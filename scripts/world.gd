@@ -655,6 +655,10 @@ func _interact() -> void:
 					current_hint = "La corsa delle 18:10 risulta ancora in servizio, ma qualcuno ha inciso il contrario sul tabellone. La discrepanza è stata annotata."
 				else:
 					current_hint = "La scritta incisa accanto alla corsa delle 18:10 contraddice gli orari ufficiali."
+					if str(visited.get("photographer_choice", "")) == "shown":
+						current_hint += " La fotografa ha riconosciuto il cestino di vimini della bicicletta di Lidia."
+					elif str(visited.get("photographer_choice", "")) == "kept":
+						current_hint += " Hai scelto di tenere per te il dettaglio della fotografia."
 			else:
 				current_hint = "Il tabellone è fermo da anni. Una riga delle corse serali è stata grattata via, ma non riesci ancora a leggerla."
 			_refresh_notebook()
