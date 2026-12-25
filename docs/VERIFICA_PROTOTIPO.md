@@ -20,8 +20,9 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Da verificare nel motore
 
-- [ ] Verificare esito del workflow GitHub Actions Godot 4.4.1 (non risulta ancora alcuna run).
-- [ ] Aprire il progetto con una versione stabile di Godot 4.x.
+- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).
+- [x] Aprire/importare il progetto con Godot 4.4.1 in modalità headless CI.
+- [ ] Provare il gioco in una finestra grafica e verificare visivamente il mondo.
 - [ ] Correggere eventuali errori di parsing o warning.
 - [ ] Verificare movimento diagonale, collisioni e velocità.
 - [ ] Verificare limiti della camera e ridimensionamento.
@@ -37,4 +38,4 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Limiti attuali
 
-La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio ha una rappresentazione e un movimento essenziali, senza spritesheet. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, puzzle integrati nel mondo, inventario/archivio completo e contenuto narrativo definitivo. Il progetto non è stato eseguito con Godot in questa sessione: nessun test runtime o export può essere dichiarato superato.
+La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio ha una rappresentazione e un movimento essenziali, senza spritesheet. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, puzzle integrati nel mondo, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing e smoke test di avvio headless su Godot 4.4.1. Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
