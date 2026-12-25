@@ -86,7 +86,8 @@ File attivi:
 - `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
-- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica e del taccuino con Godot 4.4.1.\n- `tests/test_photo_sequence.gd`: test headless che controlla i tre passaggi, la persistenza dell'indizio e l'assenza di note duplicate.
+- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica e del taccuino con Godot 4.4.1.
+- `tests/test_photo_sequence.gd`: test headless che controlla i tre passaggi, la persistenza dell'indizio e l'assenza di note duplicate.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
 - `docs/PIANO_TECNICO.md`: architettura e piattaforme.
@@ -95,7 +96,7 @@ File attivi:
 
 Dimensione del mondo: 3200×2200 unità.
 Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; la stampa cambia aspetto a ogni fase e il fissaggio aggiunge un indizio al taccuino consultabile dal pulsante HUD. Anche le prime conversazioni NPC aggiungono appunti. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
+Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; la stampa cambia aspetto a ogni fase e il fissaggio aggiunge un indizio al taccuino consultabile dal pulsante HUD. Anche le prime conversazioni NPC aggiungono appunti. Il test automatico è stato ampliato per controllare progressione, apertura e contenuto del taccuino, persistenza e prevenzione dei duplicati; l'esito CI del nuovo test deve ancora essere verificato. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
 
 ### Limiti e verifiche mancanti
 
@@ -109,7 +110,7 @@ Mancano:
 - sprite/art originali, animazioni direzionali, profondità e sorting;
 - NPC aggiuntivi, dialoghi ramificati e comportamenti più ricchi (sono presenti due NPC statici con idle e battute iniziali);
 - interni rifiniti e interazioni ambientali;
-- puzzle fotografici integrati nel mondo;
+- ulteriori puzzle fotografici integrati nel mondo;
 - audio, musica, opzioni e accessibilità;
 - progressione narrativa e finale completo.
 
