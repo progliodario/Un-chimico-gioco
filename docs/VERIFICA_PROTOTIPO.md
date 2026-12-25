@@ -19,12 +19,12 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
 - [x] Sorting Y abilitato per personaggio, NPC e 23 props ambientali separati (alberi, panchine e lampioni).
 - [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.
-- [x] Test automatico del sorting Y e dei 23 props, progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione e casa, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
+- [x] Test automatico del sorting Y e dei 23 props, progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione e casa, persistenza e prevenzione delle note duplicate (superato in CI, run 64, commit `ceed7df`).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
 
-- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).
+- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).\n- [x] Workflow aggiornato: import/parsing, smoke test e regressione gameplay superati (run 64, commit `ceed7df`).
 - [x] Aprire/importare il progetto con Godot 4.4.1 in modalità headless CI.
 - [ ] Provare il gioco in una finestra grafica e verificare visivamente il mondo.
 - [ ] Correggere eventuali errori di parsing o warning.
