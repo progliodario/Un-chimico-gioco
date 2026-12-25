@@ -300,6 +300,16 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta di mostrare la fotografia non modifica il successivo riscontro in stazione.")
 		quit(1)
 		return
+	var choice_save := ConfigFile.new()
+	if choice_save.load("user://world_progress.cfg") != OK:
+		push_error("La scelta narrativa non viene salvata.")
+		quit(1)
+		return
+	var saved_choice_state: Dictionary = choice_save.get_value("world", "visited", {})
+	if str(saved_choice_state.get("photographer_choice", "")) != "shown":
+		push_error("La scelta narrativa non sopravvive al salvataggio.")
+		quit(1)
+		return
 	var visited_after_show: Dictionary = world.get("visited")
 	visited_after_show.erase("photographer_choice")
 	world.set("visited", visited_after_show)
@@ -339,16 +349,6 @@ func _run_photo_sequence_test() -> void:
 	var persisted_kept_choice: Dictionary = kept_choice_save.get_value("world", "visited", {})
 	if str(persisted_kept_choice.get("photographer_choice", "")) != "kept":
 		push_error("La scelta alternativa non sopravvive al salvataggio.")
-		quit(1)
-		return
-	var choice_save := ConfigFile.new()
-	if choice_save.load("user://world_progress.cfg") != OK:
-		push_error("La scelta narrativa non viene salvata.")
-		quit(1)
-		return
-	var saved_choice_state: Dictionary = choice_save.get_value("world", "visited", {})
-	if str(saved_choice_state.get("photographer_choice", "")) != "shown":
-		push_error("La scelta narrativa non sopravvive al salvataggio.")
 		quit(1)
 		return
 	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue and both persistent dialogue choices.")
