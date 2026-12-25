@@ -18,6 +18,16 @@ var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi 
 var visited: Dictionary = {}
 var notes: Array[String] = []
 var photo_stage := 0
+var current_room := ""
+var autosave_elapsed := 0.0
+
+const ROOM_ENTRIES := {
+	"darkroom": {"outside":Vector2(520,510),"inside":Vector2(520,420),"name":"Camera oscura"},
+	"square": {"outside":Vector2(1270,790),"inside":Vector2(1270,670),"name":"Bar della piazza"},
+	"station": {"outside":Vector2(2530,480),"inside":Vector2(2530,400),"name":"Sala d'attesa"},
+	"house": {"outside":Vector2(675,1750),"inside":Vector2(675,1680),"name":"Casa dimenticata"},
+	"cinema": {"outside":Vector2(2595,1590),"inside":Vector2(2595,1510),"name":"Vecchio cinema"}
+}
 
 func _ready() -> void:
 	_load_progress()
@@ -30,7 +40,7 @@ func _ready() -> void:
 func _build_player() -> void:
 	player = CharacterBody2D.new()
 	player.set_script(preload("res://scripts/player.gd"))
-	player.position = Vector2(700, 610)
+	player.position = Vector2(520, 530)
 	if visited.has("player_position"):
 		player.position = visited["player_position"]
 	add_child(player)
@@ -201,6 +211,7 @@ func _draw_buildings() -> void:
 	_building(Rect2(2350,220,360,220),Color("#b9b6a4"),Color("#657174"),"STAZIONE")
 	_building(Rect2(480,1440,390,300),Color("#c7b79b"),Color("#76614f"),"CASA")
 	_building(Rect2(2390,1300,410,280),Color("#a99b8c"),Color("#54474a"),"CINEMA")
+	_draw_room_details()
 
 func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void:
 	draw_rect(Rect2(rect.position+Vector2(12,16),rect.size),Color("#29352d",0.35))
@@ -213,6 +224,23 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	draw_rect(Rect2(rect.position+Vector2(rect.size.x*0.5-24,rect.size.y-78),Vector2(48,78)),Color("#55463b"))
 	if ThemeDB.fallback_font:
 		draw_string(ThemeDB.fallback_font,rect.position+Vector2(24,36),sign_text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#f0e4cf"))
+
+func _draw_room_details() -> void:
+	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.
+	draw_rect(Rect2(274,244,342,192),Color("#75695b"))
+	draw_rect(Rect2(310,270,120,54),Color("#a18b70"))
+	draw_rect(Rect2(450,270,130,54),Color("#a18b70"))
+	draw_rect(Rect2(1170,510,200,170),Color("#b39d7c"))
+	draw_rect(Rect2(1190,535,160,50),Color("#594a3d"))
+	draw_rect(Rect2(2428,250,250,155),Color("#858b82"))
+	draw_rect(Rect2(2450,270,205,18),Color("#c6c1ae"))
+	draw_rect(Rect2(510,1470,330,246),Color("#988a74"))
+	draw_rect(Rect2(540,1500,90,80),Color("#6b5948"))
+	draw_rect(Rect2(650,1500,150,22),Color("#6b5948"))
+	draw_rect(Rect2(2430,1330,330,220),Color("#5e5352"))
+	for row in range(2):
+		for col in range(5):
+			draw_rect(Rect2(2450+col*58,1410+row*58,42,38),Color("#865d58"))
 
 func _draw_trees() -> void:
 	var trees := [Vector2(130,980),Vector2(300,1120),Vector2(930,300),Vector2(900,1000),Vector2(1030,1760),Vector2(2100,350),Vector2(2240,1180),Vector2(2920,1080),Vector2(2950,1840),Vector2(400,1900),Vector2(820,1950),Vector2(2100,1940),Vector2(1500,350),Vector2(1850,480),Vector2(2800,800),Vector2(300,350)]
@@ -237,7 +265,11 @@ func _draw_landmark_markers() -> void:
 		draw_circle(p,36,Color("#d8c29a",0.13))
 		draw_arc(p,38,0,TAU,32,Color("#e4d4b5",0.52),2.0)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	autosave_elapsed += delta
+	if autosave_elapsed >= 5.0:
+		autosave_elapsed = 0.0
+		_save_progress()
 	_update_nearby()
 
 func _update_nearby() -> void:
@@ -251,15 +283,29 @@ func _update_nearby() -> void:
 			nearest_distance = distance
 			nearest = item
 	var in_range := not nearest.is_empty() and nearest_distance <= float(nearest["radius"])
-	if in_range:
+	if current_room != "":
+		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
+		interact_button.disabled = false
+		interact_button.text = "ESCI"
+	elif in_range:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest["name"]).to_upper()
 		interact_button.disabled = false
+		interact_button.text = "ENTRA / OSSERVA"
 	else:
 		location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 		interact_button.disabled = true
+		interact_button.text = "OSSERVA"
 	hint_label.text = current_hint
 
 func _interact() -> void:
+	if current_room != "":
+		var room: Dictionary = ROOM_ENTRIES[current_room]
+		player.position = room["outside"] + Vector2(0, 48)
+		current_room = ""
+		current_hint = "Sei tornato all'aperto. Puoi continuare a esplorare il paese."
+		_save_progress()
+		_update_nearby()
+		return
 	var nearest: Dictionary = {}
 	var nearest_distance := INF
 	for item in HOTSPOTS:
@@ -271,9 +317,12 @@ func _interact() -> void:
 		return
 	var place_id: String = nearest["id"]
 	visited[place_id] = true
-	current_hint = str(nearest["hint"])
-	if place_id == "darkroom":
-		current_hint += "  Avvicinati alla porta e premi E per entrare (in sviluppo)."
+	if ROOM_ENTRIES.has(place_id):
+		current_room = place_id
+		player.position = ROOM_ENTRIES[place_id]["inside"]
+		current_hint = "Sei entrato: " + str(ROOM_ENTRIES[place_id]["name"]) + ". Esplora la stanza e premi E o ESCl per uscire."
+	else:
+		current_hint = str(nearest["hint"])
 	_save_progress()
 	_update_nearby()
 
@@ -286,6 +335,7 @@ func _save_progress() -> void:
 		visited["player_position"] = player.position
 	var config := ConfigFile.new()
 	config.set_value("world","visited",visited)
+	config.set_value("world","current_room",current_room)
 	config.set_value("world","notes",notes)
 	config.set_value("world","photo_stage",photo_stage)
 	config.save("user://world_progress.cfg")
@@ -297,6 +347,9 @@ func _load_progress() -> void:
 	var saved_visited = config.get_value("world","visited",{})
 	if saved_visited is Dictionary:
 		visited = saved_visited
+	current_room = str(config.get_value("world","current_room",""))
+	if not ROOM_ENTRIES.has(current_room):
+		current_room = ""
 	var saved_notes = config.get_value("world","notes",[])
 	if saved_notes is Array:
 		notes.clear()
