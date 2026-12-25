@@ -1,0 +1,305 @@
+extends Node2D
+
+const WORLD_SIZE := Vector2(3200, 2200)
+const HOTSPOTS := [
+	{"id":"darkroom","name":"Camera oscura","position":Vector2(520, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
+	{"id":"square","name":"Piazza del paese","position":Vector2(1320, 790),"hint":"Il bar è aperto. La piazza sembra il posto giusto per chiedere notizie.","radius":100},
+	{"id":"station","name":"Vecchia stazione","position":Vector2(2530, 480),"hint":"Il tabellone degli orari è fermo da anni, ma la sala d'attesa è ancora illuminata.","radius":90},
+	{"id":"house","name":"Casa dimenticata","position":Vector2(690, 1630),"hint":"La finestra al piano terra è socchiusa. Qualcuno potrebbe essere passato di recente.","radius":90},
+	{"id":"river","name":"Lungofiume","position":Vector2(1710, 1660),"hint":"L'acqua porta con sé foglie e piccoli oggetti. Una persona siede vicino al ponte.","radius":100},
+	{"id":"cinema","name":"Vecchio cinema","position":Vector2(2590, 1510),"hint":"La locandina è scolorita, ma dalla cabina arriva un rumore regolare.","radius":95}
+]
+
+var player: CharacterBody2D
+var location_label: Label
+var hint_label: Label
+var interact_button: Button
+var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi OSSERVA."
+var visited: Dictionary = {}
+var notes: Array[String] = []
+var photo_stage := 0
+
+func _ready() -> void:
+	_load_progress()
+	_build_collisions()
+	_build_player()
+	_build_hud()
+	queue_redraw()
+	_update_nearby()
+
+func _build_player() -> void:
+	player = CharacterBody2D.new()
+	player.set_script(preload("res://scripts/player.gd"))
+	player.position = Vector2(700, 610)
+	if visited.has("player_position"):
+		player.position = visited["player_position"]
+	add_child(player)
+	var camera := player.get_node_or_null("Camera2D")
+	if camera:
+		camera.limit_left = 0
+		camera.limit_top = 0
+		camera.limit_right = int(WORLD_SIZE.x)
+		camera.limit_bottom = int(WORLD_SIZE.y)
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+
+	var top := PanelContainer.new()
+	top.position = Vector2(18, 18)
+	top.custom_minimum_size = Vector2(260, 48)
+	top.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(top)
+	location_label = Label.new()
+	location_label.text = "LA LUCE LATENTE  •  IL PAESE"
+	location_label.add_theme_font_size_override("font_size", 17)
+	location_label.add_theme_color_override("font_color", Color("#eee3d0"))
+	top.add_child(location_label)
+
+	var bottom := PanelContainer.new()
+	bottom.anchor_left = 0.5
+	bottom.anchor_top = 1.0
+	bottom.anchor_right = 0.5
+	bottom.anchor_bottom = 1.0
+	bottom.offset_left = -220
+	bottom.offset_top = -88
+	bottom.offset_right = 220
+	bottom.offset_bottom = -14
+	bottom.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(bottom)
+	hint_label = Label.new()
+	hint_label.text = current_hint
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_label.add_theme_font_size_override("font_size", 14)
+	hint_label.add_theme_color_override("font_color", Color("#eee3d0"))
+	bottom.add_child(hint_label)
+
+	var joystick := Control.new()
+	joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
+	joystick.anchor_left = 0.0
+	joystick.anchor_top = 1.0
+	joystick.anchor_right = 0.0
+	joystick.anchor_bottom = 1.0
+	joystick.offset_left = 16
+	joystick.offset_top = -184
+	joystick.offset_right = 174
+	joystick.offset_bottom = -16
+	joystick.connect("direction_changed", Callable(player, "set_touch_direction"))
+	layer.add_child(joystick)
+
+	interact_button = Button.new()
+	interact_button.text = "OSSERVA"
+	interact_button.anchor_left = 1.0
+	interact_button.anchor_top = 1.0
+	interact_button.anchor_right = 1.0
+	interact_button.anchor_bottom = 1.0
+	interact_button.offset_left = -162
+	interact_button.offset_top = -112
+	interact_button.offset_right = -18
+	interact_button.offset_bottom = -22
+	interact_button.add_theme_font_size_override("font_size", 17)
+	interact_button.pressed.connect(_interact)
+	layer.add_child(interact_button)
+
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#202a29", 0.86)
+	style.border_color = Color("#d2c2a2", 0.4)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	return style
+
+func _add_obstacle(rect: Rect2) -> void:
+	var body := StaticBody2D.new()
+	body.position = rect.position + rect.size * 0.5
+	var shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = rect.size
+	shape.shape = rectangle
+	body.add_child(shape)
+	add_child(body)
+
+func _building_walls(rect: Rect2, door_width := 72.0) -> void:
+	var t := 24.0
+	_add_obstacle(Rect2(rect.position, Vector2(rect.size.x, t)))
+	_add_obstacle(Rect2(rect.position, Vector2(t, rect.size.y)))
+	_add_obstacle(Rect2(Vector2(rect.end.x - t, rect.position.y), Vector2(t, rect.size.y)))
+	var side := (rect.size.x - door_width) * 0.5
+	_add_obstacle(Rect2(Vector2(rect.position.x, rect.end.y - t), Vector2(side, t)))
+	_add_obstacle(Rect2(Vector2(rect.position.x + side + door_width, rect.end.y - t), Vector2(side, t)))
+
+func _build_collisions() -> void:
+	_add_obstacle(Rect2(-50, -50, WORLD_SIZE.x + 100, 40))
+	_add_obstacle(Rect2(-50, WORLD_SIZE.y + 10, WORLD_SIZE.x + 100, 40))
+	_add_obstacle(Rect2(-50, 0, 40, WORLD_SIZE.y))
+	_add_obstacle(Rect2(WORLD_SIZE.x + 10, 0, 40, WORLD_SIZE.y))
+	_building_walls(Rect2(250, 220, 390, 240))
+	_building_walls(Rect2(1090, 480, 360, 230))
+	_building_walls(Rect2(2350, 220, 360, 220))
+	_building_walls(Rect2(480, 1440, 390, 300))
+	_building_walls(Rect2(2390, 1300, 410, 280))
+	# River banks have two deliberate gaps for the stone bridges.
+	_add_obstacle(Rect2(1080, 1120, 850, 44))
+	_add_obstacle(Rect2(1080, 1940, 850, 44))
+	_add_obstacle(Rect2(1080, 1164, 44, 776))
+	_add_obstacle(Rect2(1886, 1164, 44, 776))
+	_add_obstacle(Rect2(1124, 1164, 340, 44))
+	_add_obstacle(Rect2(1580, 1164, 306, 44))
+	_add_obstacle(Rect2(1124, 1896, 340, 44))
+	_add_obstacle(Rect2(1580, 1896, 306, 44))
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#68785e"))
+	_draw_grass()
+	_draw_roads()
+	_draw_water()
+	_draw_buildings()
+	_draw_trees()
+	_draw_street_details()
+	_draw_landmark_markers()
+
+func _draw_grass() -> void:
+	for i in range(260):
+		var x := fposmod(float(i * 173 + 61), WORLD_SIZE.x)
+		var y := fposmod(float(i * 97 + 31), WORLD_SIZE.y)
+		draw_circle(Vector2(x, y), 2.0 + float(i % 3), Color("#c1b68c", 0.16))
+
+func _draw_roads() -> void:
+	var paths := [
+		PackedVector2Array([Vector2(0,650),Vector2(500,650),Vector2(920,790),Vector2(1320,790),Vector2(1800,790),Vector2(2200,560),Vector2(3200,560)]),
+		PackedVector2Array([Vector2(1320,790),Vector2(1320,1080),Vector2(1500,1250),Vector2(1500,1510),Vector2(1710,1660),Vector2(2200,1660),Vector2(2590,1510)]),
+		PackedVector2Array([Vector2(690,790),Vector2(690,1180),Vector2(690,1630)]),
+		PackedVector2Array([Vector2(2530,480),Vector2(2530,780),Vector2(2200,920),Vector2(1900,1050)])
+	]
+	for path in paths:
+		draw_polyline(path, Color("#8f816d"), 104, true)
+		draw_polyline(path, Color("#b4a58c"), 92, true)
+		for point in path:
+			draw_circle(point, 46, Color("#b4a58c"))
+
+func _draw_water() -> void:
+	draw_rect(Rect2(1124,1208,762,688), Color("#496b70"))
+	for i in range(15):
+		var y := 1230.0 + float(i) * 43.0
+		draw_line(Vector2(1150,y),Vector2(1860,y + sin(float(i))*28.0),Color("#b2c2b1",0.24),3.0)
+	# Walkable bridge decks cross the water.
+	for y in [1320.0,1730.0]:
+		draw_rect(Rect2(1040,y,930,62),Color("#8f8573"))
+		draw_rect(Rect2(1040,y+8,930,46),Color("#c0b49a"))
+		for x in range(1100,1930,90):
+			draw_line(Vector2(x,y+10),Vector2(x,y+52),Color("#827966",0.55),2.0)
+
+func _draw_buildings() -> void:
+	_building(Rect2(250,220,390,240),Color("#d4c2a3"),Color("#805f50"),"CAMERA OSCURA")
+	_building(Rect2(1090,480,360,230),Color("#d7c6a8"),Color("#875e4d"),"BAR")
+	_building(Rect2(2350,220,360,220),Color("#b9b6a4"),Color("#657174"),"STAZIONE")
+	_building(Rect2(480,1440,390,300),Color("#c7b79b"),Color("#76614f"),"CASA")
+	_building(Rect2(2390,1300,410,280),Color("#a99b8c"),Color("#54474a"),"CINEMA")
+
+func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void:
+	draw_rect(Rect2(rect.position+Vector2(12,16),rect.size),Color("#29352d",0.35))
+	draw_rect(rect,wall)
+	draw_rect(Rect2(rect.position-Vector2(12,18),Vector2(rect.size.x+24,48)),roof)
+	draw_rect(Rect2(rect.position+Vector2(22,52),Vector2(rect.size.x-44,8)),Color("#e8d7b8",0.65))
+	for x in range(0,int(rect.size.x-70),100):
+		draw_rect(Rect2(rect.position+Vector2(34+x,88),Vector2(48,62)),Color("#62716a"))
+		draw_rect(Rect2(rect.position+Vector2(38+x,92),Vector2(40,54)),Color("#a5b0a0",0.7))
+	draw_rect(Rect2(rect.position+Vector2(rect.size.x*0.5-24,rect.size.y-78),Vector2(48,78)),Color("#55463b"))
+	if ThemeDB.fallback_font:
+		draw_string(ThemeDB.fallback_font,rect.position+Vector2(24,36),sign_text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#f0e4cf"))
+
+func _draw_trees() -> void:
+	var trees := [Vector2(130,980),Vector2(300,1120),Vector2(930,300),Vector2(900,1000),Vector2(1030,1760),Vector2(2100,350),Vector2(2240,1180),Vector2(2920,1080),Vector2(2950,1840),Vector2(400,1900),Vector2(820,1950),Vector2(2100,1940),Vector2(1500,350),Vector2(1850,480),Vector2(2800,800),Vector2(300,350)]
+	for p in trees:
+		draw_circle(p+Vector2(7,12),28,Color("#344437",0.35))
+		draw_circle(p,26,Color("#526b4c"))
+		draw_circle(p+Vector2(-7,-7),15,Color("#84916a",0.75))
+		draw_circle(p+Vector2(8,5),10,Color("#71845d",0.8))
+
+func _draw_street_details() -> void:
+	for p in [Vector2(970,850),Vector2(1590,690),Vector2(1250,930)]:
+		draw_rect(Rect2(p,Vector2(62,12)),Color("#705746"))
+		draw_rect(Rect2(p+Vector2(7,12),Vector2(7,18)),Color("#4b4035"))
+		draw_rect(Rect2(p+Vector2(48,12),Vector2(7,18)),Color("#4b4035"))
+	for p in [Vector2(1020,590),Vector2(1650,850),Vector2(2200,1480),Vector2(2030,500)]:
+		draw_line(p,p+Vector2(0,62),Color("#4d4a3e"),5.0)
+		draw_circle(p,10,Color("#e0c58d",0.65))
+
+func _draw_landmark_markers() -> void:
+	for item in HOTSPOTS:
+		var p: Vector2 = item["position"]
+		draw_circle(p,36,Color("#d8c29a",0.13))
+		draw_arc(p,38,0,TAU,32,Color("#e4d4b5",0.52),2.0)
+
+func _process(_delta: float) -> void:
+	_update_nearby()
+
+func _update_nearby() -> void:
+	if not is_instance_valid(player):
+		return
+	var nearest: Dictionary = {}
+	var nearest_distance := INF
+	for item in HOTSPOTS:
+		var distance: float = player.global_position.distance_to(item["position"])
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = item
+	var in_range := not nearest.is_empty() and nearest_distance <= float(nearest["radius"])
+	if in_range:
+		location_label.text = "LA LUCE LATENTE  •  " + str(nearest["name"]).to_upper()
+		interact_button.disabled = false
+	else:
+		location_label.text = "LA LUCE LATENTE  •  IL PAESE"
+		interact_button.disabled = true
+	hint_label.text = current_hint
+
+func _interact() -> void:
+	var nearest: Dictionary = {}
+	var nearest_distance := INF
+	for item in HOTSPOTS:
+		var distance: float = player.global_position.distance_to(item["position"])
+		if distance < nearest_distance:
+			nearest_distance = distance
+			nearest = item
+	if nearest.is_empty() or nearest_distance > float(nearest["radius"]):
+		return
+	var place_id: String = nearest["id"]
+	visited[place_id] = true
+	current_hint = str(nearest["hint"])
+	if place_id == "darkroom":
+		current_hint += "  Avvicinati alla porta e premi E per entrare (in sviluppo)."
+	_save_progress()
+	_update_nearby()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		_interact()
+
+func _save_progress() -> void:
+	if is_instance_valid(player):
+		visited["player_position"] = player.position
+	var config := ConfigFile.new()
+	config.set_value("world","visited",visited)
+	config.set_value("world","notes",notes)
+	config.set_value("world","photo_stage",photo_stage)
+	config.save("user://world_progress.cfg")
+
+func _load_progress() -> void:
+	var config := ConfigFile.new()
+	if config.load("user://world_progress.cfg") != OK:
+		return
+	var saved_visited = config.get_value("world","visited",{})
+	if saved_visited is Dictionary:
+		visited = saved_visited
+	var saved_notes = config.get_value("world","notes",[])
+	if saved_notes is Array:
+		notes.clear()
+		for note in saved_notes:
+			notes.append(str(note))
+	photo_stage = int(config.get_value("world","photo_stage",0))
