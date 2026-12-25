@@ -7,11 +7,12 @@ Questa checklist distingue ciò che è stato implementato da ciò che deve ancor
 - [x] Sei luoghi definiti: camera oscura, piazza, stazione, casa, lungofiume e cinema.
 - [x] Mappa con accesso rapido ai luoghi.
 - [x] Collegamenti locali tra ambienti.
-- [x] Due interazioni esplorative per ambiente.
+- [x] Due o più interazioni esplorative per ambiente.
+- [x] Sequenza fotografica in tre passaggi: esposizione, sviluppo e fissaggio.
 - [x] Taccuino con gli indizi raccolti.
 - [x] Fondali procedurali differenti per i sei ambienti.
 - [x] Layout con scorrimento verticale per schermi piccoli.
-- [x] Salvataggio locale di luogo corrente, luoghi visitati e note.
+- [x] Salvataggio locale di luogo corrente, luoghi visitati, note e avanzamento della fotografia.
 
 ## Verifiche ancora da eseguire
 
