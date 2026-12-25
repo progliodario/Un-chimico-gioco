@@ -106,6 +106,24 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il joystick non si azzera al rilascio del dito proprietario.")
 		quit(1)
 		return
+	var interrupted_touch := InputEventScreenTouch.new()
+	interrupted_touch.index = 6
+	interrupted_touch.pressed = true
+	interrupted_touch.position = Vector2(79, 84)
+	joystick.call("_gui_input", interrupted_touch)
+	var interrupted_drag := InputEventScreenDrag.new()
+	interrupted_drag.index = 6
+	interrupted_drag.position = Vector2(20, 84)
+	joystick.call("_gui_input", interrupted_drag)
+	if joystick.get("direction") == Vector2.ZERO:
+		push_error("Il test non ha attivato il joystick prima dell'interruzione.")
+		quit(1)
+		return
+	joystick.call("_notification", NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	if joystick.get("direction") != Vector2.ZERO or int(joystick.get("active_touch")) != -1:
+		push_error("Il joystick non si azzera quando l'app perde il focus.")
+		quit(1)
+		return
 	joystick.queue_free()
 
 	if int(world.get("photo_stage")) != 0:
@@ -188,5 +206,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Gameplay regression passed: four-way movement, touch joystick ownership/release, Y-sorted props, photo, station, house, notebook and persistent clues.")
+	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook and persistent clues.")
 	quit(0)
