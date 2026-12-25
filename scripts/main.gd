@@ -11,7 +11,7 @@ const PLACES := {
 		"subtitle": "Il luogo in cui le immagini tornano lentamente alla luce.",
 		"description": "L'odore dei prodotti fotografici è rimasto nell'aria. Sul tavolo ci sono tre vaschette, un timer fermo e una busta di negativi senza data.",
 		"exits": ["square"],
-		"actions": [{"id": "negative", "label": "Esamina la busta di negativi"}, {"id": "timer", "label": "Controlla il timer fermo"}]
+		"actions": [{"id": "negative", "label": "Esamina la busta di negativi"}, {"id": "timer", "label": "Controlla il timer fermo"}, {"id": "expose", "label": "Prepara ed esponi la carta"}, {"id": "develop_photo", "label": "Immergi nel rivelatore"}, {"id": "fix_photo", "label": "Fissa la fotografia"}]
 	},
 	"square": {
 		"title": "La piazza",
@@ -51,6 +51,7 @@ const PLACES := {
 }
 
 var current_place := "darkroom"
+var photo_stage := 0
 var discovered: Dictionary = {}
 var notes: Array[String] = []
 var panel: VBoxContainer
@@ -70,6 +71,7 @@ func _load_progress() -> void:
 	var saved_place: String = str(config.get_value("progress", "current_place", "darkroom"))
 	if PLACES.has(saved_place):
 		current_place = saved_place
+	photo_stage = int(config.get_value("progress", "photo_stage", 0))
 	var saved_discovered = config.get_value("progress", "discovered", {})
 	if saved_discovered is Dictionary:
 		discovered = saved_discovered
@@ -83,6 +85,7 @@ func _load_progress() -> void:
 func _save_progress() -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "current_place", current_place)
+	config.set_value("progress", "photo_stage", photo_stage)
 	config.set_value("progress", "discovered", discovered)
 	config.set_value("progress", "notes", notes)
 	config.save("user://progress.cfg")
@@ -207,6 +210,31 @@ func _interact(action_id: String) -> void:
 	match action_id:
 		"negative":
 			_record(action_id, "Sul bordo del negativo c'è una data: 14 ottobre. Sul retro, una seconda data è stata cancellata.")
+		"expose":
+			if photo_stage == 0:
+				photo_stage = 1
+				_save_progress()
+				status_label.text = "La carta è stata esposta. I contorni sono appena visibili: ora serve il rivelatore."
+			else:
+				status_label.text = "La carta è già stata esposta. Non serve altra luce."
+		"develop_photo":
+			if photo_stage == 1:
+				photo_stage = 2
+				_save_progress()
+				status_label.text = "L'immagine emerge lentamente: una stanza, una sedia e una figura vicino alla finestra."
+			elif photo_stage < 1:
+				status_label.text = "Prima devi esporre la carta. Senza luce non c'è immagine da rivelare."
+			else:
+				status_label.text = "L'immagine è già emersa. Il passaggio successivo è fissarla."
+		"fix_photo":
+			if photo_stage == 2:
+				photo_stage = 3
+				_save_progress()
+				_record("photo_complete", "La fotografia è stabile. Sul retro compare una nota: 'Non era solo'.")
+			elif photo_stage < 2:
+				status_label.text = "Non puoi fissare un'immagine che non è ancora emersa."
+			else:
+				status_label.text = "La fotografia è già stata fissata."
 		"timer":
 			_record(action_id, "Il timer è fermo su 03:17. Qualcuno ha interrotto lo sviluppo a metà.")
 		"noticeboard":
