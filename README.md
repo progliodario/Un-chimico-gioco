@@ -29,7 +29,7 @@ Il giocatore restaura fotografie analogiche in un piccolo laboratorio di provinc
 
 ## Stato
 
-Direzione creativa, piano tecnico e primo prototipo interattivo della camera oscura presenti nella repository. Il prototipo è uno scaffold iniziale: non è ancora stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, migliorare la prima interazione e costruire una vertical slice.
+Direzione creativa, arco narrativo, mappa di sei ambienti, fondali procedurali distinti, interazioni esplorative, taccuino e salvataggio locale sono presenti nella repository. Il prototipo è ancora uno scaffold: non è stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, sostituire i segnaposto con scene artistiche rifinite e costruire una vertical slice completa.
 
 ## Piattaforme
 
