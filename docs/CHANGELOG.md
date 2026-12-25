@@ -7,7 +7,7 @@
 - Aggiunta un'interfaccia TACCUINO per consultare le osservazioni raccolte dagli NPC e dagli oggetti.
 - Collegata la fotografia alla stazione: il tabellone offre un riscontro che sblocca una busta nella casa dimenticata; ricevuta e messaggio per Lidia completano la prima catena narrativa tra tre luoghi.
 - Spostati alberi, panchine e lampioni in 23 nodi autonomi; il sorting Y li ordina con protagonista e NPC.
-- Aggiunto un test headless di regressione per il sorting, le tre fasi, il taccuino, la catena narrativa, i salvataggi e la prevenzione dei duplicati; la nuova esecuzione CI non è ancora stata verificata.
+- Aggiunto un test headless di regressione per il sorting, le tre fasi, il taccuino, la catena narrativa, i salvataggi e la prevenzione dei duplicati; GitHub Actions run 64 sul commit `ceed7df` ha superato import/parsing, smoke test e test gameplay.
 - Aggiornati README, direzione creativa, meccaniche, piano tecnico, checklist e contesto canonico.
 - **Non verificato:** resa grafica in finestra, collisioni percepite, input multitouch, test Android/Windows e nuovo esito CI.
 
