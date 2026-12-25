@@ -16,7 +16,6 @@ func _ready() -> void:
 	add_child(shape)
 	collision_layer = 1
 	collision_mask = 1
-	z_index = 20
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 5.0
