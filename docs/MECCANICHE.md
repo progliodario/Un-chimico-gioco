@@ -36,7 +36,7 @@ La prima fotografia introduce una sequenza comprensibile:
 2. Immergerla nel rivelatore e attendere che l'immagine emerga.
 3. Fissare l'immagine per renderla stabile.
 
-La sequenza è volutamente breve. Non vuole simulare un laboratorio professionale: insegna che ogni trasformazione ha condizioni e tempi, e che alcuni passaggi non si possono invertire. Il giocatore deve capire l'ordine osservando i risultati, non consultando un manuale.
+La sequenza è ora prototipata nella camera oscura: il giocatore raggiunge il banco e usa l'interazione contestuale per preparare la carta, sviluppare l'immagine e fissarla. Ogni passaggio aggiorna il suggerimento; al fissaggio viene registrato un indizio sul retro della fotografia. Dopo il completamento, l'immagine può essere riguardata. Lo stato e la nota sono inclusi nel salvataggio.\n\nLa sequenza è volutamente breve. Non vuole simulare un laboratorio professionale: insegna che ogni trasformazione ha condizioni e tempi, e che alcuni passaggi non si possono invertire. Il giocatore deve capire l'ordine osservando i risultati, non consultando un manuale.
 
 ## Interazioni e taccuino
 
