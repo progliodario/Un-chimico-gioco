@@ -215,5 +215,40 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook and persistent clues.")
+	world.call("_start_npc_dialogue", "barista")
+	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
+	if not dialogue_panel.visible:
+		push_error("Il dialogo del barista non apre il pannello conversazione.")
+		quit(1)
+		return
+	var barista_lines: Array = world.get("dialogue_lines")
+	if barista_lines.size() < 2:
+		push_error("Il dialogo del barista non contiene una sequenza di battute.")
+		quit(1)
+		return
+	for _line in range(barista_lines.size()):
+		world.call("_advance_dialogue")
+	if dialogue_panel.visible or not bool((world.get("talked_to") as Dictionary).get("barista", false)):
+		push_error("Il dialogo del barista non termina o non registra l'incontro.")
+		quit(1)
+		return
+	var notes_after_barista: Array = world.get("notes")
+	if notes_after_barista.size() != 4 or not str(notes_after_barista[3]).contains("18:10"):
+		push_error("La conversazione del barista non aggiunge il suo appunto conclusivo.")
+		quit(1)
+		return
+
+	world.call("_start_npc_dialogue", "photographer")
+	var photographer_lines: Array = world.get("dialogue_lines")
+	if photographer_lines.size() < 2:
+		push_error("La fotografa non propone il dialogo contestuale alla fotografia sviluppata.")
+		quit(1)
+		return
+	for _line in range(photographer_lines.size()):
+		world.call("_advance_dialogue")
+	if dialogue_panel.visible or not bool((world.get("talked_to") as Dictionary).get("photographer", false)):
+		push_error("Il dialogo della fotografa non termina o non registra l'incontro.")
+		quit(1)
+		return
+	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue.")
 	quit(0)
