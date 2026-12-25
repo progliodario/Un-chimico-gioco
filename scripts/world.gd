@@ -420,8 +420,14 @@ func _update_nearby() -> void:
 	if current_room != "":
 		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
 		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
+		var at_station_board := current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0
 		interact_button.disabled = false
-		interact_button.text = _photo_action_label() if at_darkroom_table else "ESCI"
+		if at_darkroom_table:
+			interact_button.text = _photo_action_label()
+		elif at_station_board:
+			interact_button.text = "CONTROLLA"
+		else:
+			interact_button.text = "ESCI"
 	elif is_instance_valid(nearest_npc) and npc_distance <= 78.0:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest_npc.get("character_name")).to_upper()
 		interact_button.disabled = false
@@ -474,6 +480,21 @@ func _interact() -> void:
 	if current_room != "":
 		if current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0:
 			_advance_photo_process()
+			return
+		if current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0:
+			if photo_stage >= 3:
+				var station_note := "Stazione: accanto all'orario delle 18:10 qualcuno ha inciso «non è partita». Sul tabellone, però, la corsa risulta ancora in servizio."
+				if not visited.has("station_clue"):
+					visited["station_clue"] = true
+					notes.append(station_note)
+					current_hint = "La corsa delle 18:10 risulta ancora in servizio, ma qualcuno ha inciso il contrario sul tabellone. La discrepanza è stata annotata."
+				else:
+					current_hint = "La scritta incisa accanto alla corsa delle 18:10 contraddice gli orari ufficiali."
+			else:
+				current_hint = "Il tabellone è fermo da anni. Una riga delle corse serali è stata grattata via, ma non riesci ancora a leggerla."
+			_refresh_notebook()
+			_save_progress()
+			_update_nearby()
 			return
 		var room: Dictionary = ROOM_ENTRIES[current_room]
 		player.position = room["outside"] + Vector2(0, 48)
