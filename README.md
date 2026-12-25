@@ -27,9 +27,20 @@ Il giocatore restaura fotografie analogiche in un piccolo laboratorio di provinc
 5. Le scelte devono avere peso narrativo senza moltiplicare inutilmente i contenuti.
 6. Nessun testo o elemento narrativo della canzone viene riprodotto: l'opera deve avere identità propria.
 
+## Ambienti attualmente prototipati
+
+- Camera oscura
+- Piazza
+- Vecchia stazione
+- Casa dimenticata
+- Lungofiume
+- Vecchio cinema
+
+Ogni luogo ha un fondale procedurale dedicato, descrizione, punti d'interazione e collegamenti. La mappa consente spostamenti rapidi.
+
 ## Stato
 
-Direzione creativa, arco narrativo, mappa di sei ambienti, fondali procedurali distinti, interazioni esplorative, taccuino e salvataggio locale sono presenti nella repository. Il prototipo è ancora uno scaffold: non è stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, sostituire i segnaposto con scene artistiche rifinite e costruire una vertical slice completa.
+Sono presenti arco narrativo, documentazione delle meccaniche, sei ambienti, fondali procedurali distinti, interazioni esplorative, taccuino, puzzle fotografico in tre passaggi e salvataggio locale. Il prototipo è ancora uno scaffold: non è stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, sostituire i segnaposto con scene artistiche rifinite e costruire una vertical slice completa.
 
 ## Piattaforme
 
