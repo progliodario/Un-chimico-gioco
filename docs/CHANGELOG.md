@@ -1,6 +1,6 @@
 # Changelog di sviluppo
 
-## 2026-12-26 — Controller direzionale del protagonista\n\n- Aggiornato `scripts/player.gd` con quattro pose leggibili (su, giù, sinistra, destra), orientamento coerente anche in diagonale e ciclo di camminata con arti animati.\n- Il controller distingue camminata e idle e azzera correttamente il movimento touch al rilascio.\n- Esteso il test headless per verificare direzione e stato di camminata; la nuova esecuzione CI è in attesa.\n\n## 2026-12-26 — Prima vertical slice narrativa e profondità ambientale
+## 2026-12-26 — Controller direzionale del protagonista\n\n- Aggiornato `scripts/player.gd` con quattro pose leggibili (su, giù, sinistra, destra), orientamento coerente anche in diagonale e ciclo di camminata con arti animati.\n- Il controller distingue camminata e idle e azzera correttamente il movimento touch al rilascio.\n- Estratta la logica di posa in un metodo deterministico per renderla testabile senza dipendere dal clock fisico del motore.\n- Esteso il test headless per le quattro direzioni, le diagonali, il ciclo di camminata e il ritorno idle; il test pulisce anche il file di salvataggio prima dell'esecuzione per essere ripetibile. La nuova esecuzione CI è in attesa.\n\n## 2026-12-26 — Prima vertical slice narrativa e profondità ambientale
 
 - Implementata nella camera oscura una sequenza interattiva in tre fasi: preparazione, sviluppo e fissaggio.
 - La stampa cambia aspetto durante lo sviluppo; il fissaggio rivela un indizio registrato nel taccuino persistente.
