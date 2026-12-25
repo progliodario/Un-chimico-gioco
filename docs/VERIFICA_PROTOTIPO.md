@@ -13,6 +13,8 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni raggiungibili.
+- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
+- [x] Sorting Y abilitato per personaggio e NPC.
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
@@ -23,6 +25,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [ ] Verificare limiti della camera e ridimensionamento.
 - [ ] Verificare tutti gli ingressi/uscite degli interni.
 - [ ] Verificare che i due ponti siano attraversabili e l'acqua bloccante.
+- [ ] Verificare che gli NPC blocchino correttamente il passaggio e che il giocatore possa interagire da vicino.
 - [ ] Provare joystick touch su dispositivo Android.
 - [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
 - [ ] Verificare salvataggio e ripristino posizione.
@@ -32,4 +35,4 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Limiti attuali
 
-La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio ha una rappresentazione e un movimento essenziali, senza spritesheet. Mancano personaggi NPC, dialoghi, audio, animazioni ambientali, puzzle integrati nel mondo, inventario/archivio completo e contenuto narrativo definitivo. Il progetto non è stato eseguito con Godot in questa sessione: nessun test runtime o export può essere dichiarato superato.
+La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio ha una rappresentazione e un movimento essenziali, senza spritesheet. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, puzzle integrati nel mondo, inventario/archivio completo e contenuto narrativo definitivo. Il progetto non è stato eseguito con Godot in questa sessione: nessun test runtime o export può essere dichiarato superato.
