@@ -10,6 +10,7 @@ var touch_direction := Vector2.ZERO
 var facing := Vector2.DOWN
 var step_phase := 0.0
 var is_walking := false
+var input_locked := false
 
 
 func _ready() -> void:
@@ -35,10 +36,18 @@ func set_touch_direction(value: Vector2) -> void:
 	touch_direction = value.limit_length(1.0)
 
 
+func set_input_locked(value: bool) -> void:
+	input_locked = value
+	if input_locked:
+		touch_direction = Vector2.ZERO
+
+
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if touch_direction.length() > direction.length():
-		direction = touch_direction
+	var direction := Vector2.ZERO
+	if not input_locked:
+		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		if touch_direction.length() > direction.length():
+			direction = touch_direction
 
 	_update_pose(direction, delta)
 	velocity = direction.normalized() * WALK_SPEED * minf(direction.length(), 1.0)
