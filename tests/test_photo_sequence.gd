@@ -55,7 +55,8 @@ func _run_photo_sequence_test() -> void:
 		push_error("La fotografia non sblocca il riscontro narrativo in stazione.")
 		quit(1)
 		return
-	if not bool((world.get("visited") as Dictionary).get("station_clue", false)):
+	var visited_state: Dictionary = world.get("visited")
+	if not bool(visited_state.get("station_clue", false)):
 		push_error("Il riscontro della stazione non viene registrato come scoperto.")
 		quit(1)
 		return
