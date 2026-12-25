@@ -67,10 +67,17 @@ func _clear() -> void:
 
 
 func _base() -> void:
-	var background := ColorRect.new()
-	background.color = BG
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(background)
+	var backdrop_script = preload("res://scripts/environment_backdrop.gd")
+	var backdrop := Control.new()
+	backdrop.set_script(backdrop_script)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	backdrop.set("place_id", current_place)
+	add_child(backdrop)
+	var shade := ColorRect.new()
+	shade.color = Color(0.04, 0.045, 0.05, 0.48)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.add_theme_constant_override("margin_left", 28)
