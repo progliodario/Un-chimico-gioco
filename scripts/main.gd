@@ -180,6 +180,7 @@ func _show_place() -> void:
 	_label(str(place["subtitle"]), 16, MUTED, HORIZONTAL_ALIGNMENT_CENTER)
 	_spacer()
 	_label(str(place["description"]), 19)
+	status_label = _label(" ", 15, MUTED)
 	_spacer()
 	_label("COSA PUOI FARE", 14, ACCENT)
 	for action_data in place["actions"]:
@@ -190,7 +191,6 @@ func _show_place() -> void:
 		_button(str(PLACES[exit_id]["title"]), _go_to.bind(exit_id))
 	_button("Taccuino", _show_journal)
 	_button("Mappa del paese", _show_map)
-	status_label = _label("", 15, MUTED)
 
 
 func _record(key: String, message: String) -> void:
