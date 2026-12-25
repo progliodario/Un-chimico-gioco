@@ -285,6 +285,13 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il dialogo non si chiude dopo la scelta narrativa.")
 		quit(1)
 		return
+	world.set("current_room", "station")
+	player.position = Vector2(2530, 330)
+	world.call("_interact")
+	if not str(world.get("current_hint")).contains("Lidia"):
+		push_error("La scelta di mostrare la fotografia non modifica il successivo riscontro in stazione.")
+		quit(1)
+		return
 	var choice_save := ConfigFile.new()
 	if choice_save.load("user://world_progress.cfg") != OK:
 		push_error("La scelta narrativa non viene salvata.")
