@@ -71,6 +71,10 @@ La camera oscura è una meccanica centrale, non l'unico ambiente. Il mondo deve 
 
 Gli edifici devono essere accessibili e avere piccoli interni esplorabili. Questi sono luoghi dello stesso mondo, non schermate distinte.
 
+## Direzione artistica
+
+Il 2D deve essere illustrato e stratificato, non una raccolta di schermate né un blockout geometrico permanente. La direzione è top-down leggermente inclinata, illustrazione dipinta con texture leggere, palette naturale/malinconica, props quotidiani, sorting Y, livelli di profondità, personaggi con animazioni direzionali e dettagli ambientali animati con parsimonia. Leggere `docs/DIREZIONE_ARTISTICA_2D.md`. Le forme geometriche attuali sono soltanto un blockout per scala, percorsi e collisioni.
+
 ## Stato tecnico effettivo nella repository
 
 La precedente implementazione basata su Control, pulsanti e schermate è stata sostituita nella scena principale da un primo prototipo top-down.
@@ -89,7 +93,7 @@ File attivi:
 
 Dimensione del mondo: 3200×2200 unità.
 Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, interni iniziali raggiungibili e salvataggio periodico locale.
+Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili e salvataggio periodico locale. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
 
 ### Limiti e verifiche mancanti
 
