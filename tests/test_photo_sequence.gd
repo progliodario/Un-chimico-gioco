@@ -70,6 +70,44 @@ func _run_photo_sequence_test() -> void:
 		return
 	player.call("_update_pose", Vector2.ZERO, 0.1)
 
+	var joystick := Control.new()
+	joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
+	joystick.size = Vector2(158, 168)
+	root.add_child(joystick)
+	await process_frame
+	var first_touch := InputEventScreenTouch.new()
+	first_touch.index = 3
+	first_touch.pressed = true
+	first_touch.position = Vector2(79, 84)
+	joystick.call("_gui_input", first_touch)
+	var second_drag := InputEventScreenDrag.new()
+	second_drag.index = 4
+	second_drag.position = Vector2(140, 84)
+	joystick.call("_gui_input", second_drag)
+	if joystick.get("direction") != Vector2.ZERO:
+		push_error("Il joystick ha accettato il trascinamento di un dito non proprietario.")
+		quit(1)
+		return
+	var owner_drag := InputEventScreenDrag.new()
+	owner_drag.index = 3
+	owner_drag.position = Vector2(140, 84)
+	joystick.call("_gui_input", owner_drag)
+	var joystick_direction: Vector2 = joystick.get("direction")
+	if joystick_direction.x < 0.95 or absf(joystick_direction.y) > 0.05:
+		push_error("Il joystick non aggiorna correttamente la direzione del dito attivo.")
+		quit(1)
+		return
+	var owner_release := InputEventScreenTouch.new()
+	owner_release.index = 3
+	owner_release.pressed = false
+	owner_release.position = Vector2(140, 84)
+	joystick.call("_gui_input", owner_release)
+	if joystick.get("direction") != Vector2.ZERO or int(joystick.get("active_touch")) != -1:
+		push_error("Il joystick non si azzera al rilascio del dito proprietario.")
+		quit(1)
+		return
+	joystick.queue_free()
+
 	if int(world.get("photo_stage")) != 0:
 		push_error("La sequenza fotografica non parte dallo stato iniziale.")
 		quit(1)
@@ -150,5 +188,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Gameplay regression passed: directional movement, Y-sorted props, photo, station, house, notebook and persistent clues.")
+	print("Gameplay regression passed: four-way movement, touch joystick ownership/release, Y-sorted props, photo, station, house, notebook and persistent clues.")
 	quit(0)
