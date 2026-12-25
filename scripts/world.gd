@@ -5,9 +5,9 @@ const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
 	{"id":"square","name":"Piazza del paese","position":Vector2(1320, 790),"hint":"Il bar è aperto. La piazza sembra il posto giusto per chiedere notizie.","radius":100},
 	{"id":"station","name":"Vecchia stazione","position":Vector2(2530, 480),"hint":"Il tabellone degli orari è fermo da anni, ma la sala d'attesa è ancora illuminata.","radius":90},
-	{"id":"house","name":"Casa dimenticata","position":Vector2(690, 1630),"hint":"La finestra al piano terra è socchiusa. Qualcuno potrebbe essere passato di recente.","radius":90},
+	{"id":"house","name":"Casa dimenticata","position":Vector2(675, 1750),"hint":"La finestra al piano terra è socchiusa. Qualcuno potrebbe essere passato di recente.","radius":90},
 	{"id":"river","name":"Lungofiume","position":Vector2(2010, 1660),"hint":"L'acqua porta con sé foglie e piccoli oggetti. Una persona siede vicino al ponte.","radius":100},
-	{"id":"cinema","name":"Vecchio cinema","position":Vector2(2590, 1510),"hint":"La locandina è scolorita, ma dalla cabina arriva un rumore regolare.","radius":95}
+	{"id":"cinema","name":"Vecchio cinema","position":Vector2(2595, 1590),"hint":"La locandina è scolorita, ma dalla cabina arriva un rumore regolare.","radius":95}
 ]
 
 var player: CharacterBody2D
@@ -228,8 +228,8 @@ func _draw_grass() -> void:
 func _draw_roads() -> void:
 	var paths := [
 		PackedVector2Array([Vector2(0,650),Vector2(500,650),Vector2(920,790),Vector2(1320,790),Vector2(1800,790),Vector2(2200,560),Vector2(3200,560)]),
-		PackedVector2Array([Vector2(1320,790),Vector2(1320,1080),Vector2(1000,1080),Vector2(1000,1250),Vector2(1000,1350),Vector2(2000,1350),Vector2(2050,1660),Vector2(2200,1660),Vector2(2590,1510)]),
-		PackedVector2Array([Vector2(690,790),Vector2(690,1180),Vector2(690,1630)]),
+		PackedVector2Array([Vector2(1320,790),Vector2(1320,1080),Vector2(1000,1080),Vector2(1000,1250),Vector2(1000,1350),Vector2(2000,1350),Vector2(2050,1660),Vector2(2200,1660),Vector2(2595,1660),Vector2(2595,1590)]),
+		PackedVector2Array([Vector2(690,790),Vector2(690,1180),Vector2(900,1320),Vector2(900,1800),Vector2(675,1800)]),
 		PackedVector2Array([Vector2(2530,480),Vector2(2530,780),Vector2(2200,920),Vector2(1900,1050)])
 	]
 	for path in paths:
