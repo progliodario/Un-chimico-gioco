@@ -252,5 +252,48 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il dialogo della fotografa non termina o non registra l'incontro.")
 		quit(1)
 		return
-	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue.")
+	world.call("_start_npc_dialogue", "photographer")
+	var choice_lines: Array = world.get("dialogue_lines")
+	if not bool(world.get("dialogue_choice_available")) or choice_lines.size() != 2:
+		push_error("La seconda conversazione della fotografa non presenta la scelta dopo la fotografia.")
+		quit(1)
+		return
+	world.call("_advance_dialogue")
+	world.call("_advance_dialogue")
+	var choice_container: HBoxContainer = world.get("dialogue_choice_container")
+	if not choice_container.visible:
+		push_error("Le due opzioni narrative non diventano visibili al termine del dialogo.")
+		quit(1)
+		return
+	world.call("_resolve_photographer_choice", true)
+	var choice_state: Dictionary = world.get("visited")
+	if str(choice_state.get("photographer_choice", "")) != "shown":
+		push_error("La scelta di mostrare la fotografia non viene registrata.")
+		quit(1)
+		return
+	var notes_after_choice: Array = world.get("notes")
+	var choice_note_found := false
+	for note in notes_after_choice:
+		if str(note).contains("Hai mostrato la fotografia"):
+			choice_note_found = true
+	if not choice_note_found:
+		push_error("La scelta narrativa non produce un appunto consultabile.")
+		quit(1)
+		return
+	world.call("_advance_dialogue")
+	if choice_container.visible or dialogue_panel.visible:
+		push_error("Il dialogo non si chiude dopo la scelta narrativa.")
+		quit(1)
+		return
+	var choice_save := ConfigFile.new()
+	if choice_save.load("user://world_progress.cfg") != OK:
+		push_error("La scelta narrativa non viene salvata.")
+		quit(1)
+		return
+	var saved_choice_state: Dictionary = choice_save.get_value("world", "visited", {})
+	if str(saved_choice_state.get("photographer_choice", "")) != "shown":
+		push_error("La scelta narrativa non sopravvive al salvataggio.")
+		quit(1)
+		return
+	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue and consequential choice.")
 	quit(0)
