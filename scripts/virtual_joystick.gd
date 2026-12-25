@@ -51,3 +51,9 @@ func _draw() -> void:
 	draw_arc(center, radius, 0, TAU, 48, Color("#c7b89c", 0.55), 2.0)
 	draw_circle(center + knob_position, radius * 0.43, Color("#d6c6a5", 0.68))
 	draw_arc(center + knob_position, radius * 0.43, 0, TAU, 32, Color("#f0e5d1", 0.75), 2.0)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		active_touch = -1
+		_set_direction(Vector2.ZERO)
