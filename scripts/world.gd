@@ -24,9 +24,9 @@ var current_room := ""
 var autosave_elapsed := 0.0
 
 const ROOM_ENTRIES := {
-	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,420),"name":"Camera oscura"},
-	"square": {"outside":Vector2(1270,790),"inside":Vector2(1270,670),"name":"Bar della piazza"},
-	"station": {"outside":Vector2(2530,480),"inside":Vector2(2530,400),"name":"Sala d'attesa"},
+	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
+	"square": {"outside":Vector2(1270,790),"inside":Vector2(1270,640),"name":"Bar della piazza"},
+	"station": {"outside":Vector2(2530,480),"inside":Vector2(2530,370),"name":"Sala d'attesa"},
 	"house": {"outside":Vector2(675,1750),"inside":Vector2(675,1680),"name":"Casa dimenticata"},
 	"cinema": {"outside":Vector2(2595,1590),"inside":Vector2(2595,1510),"name":"Vecchio cinema"}
 }
