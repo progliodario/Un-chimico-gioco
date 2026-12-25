@@ -20,9 +20,12 @@ var dialogue_panel: PanelContainer
 var dialogue_speaker_label: Label
 var dialogue_text_label: Label
 var dialogue_button: Button
+var dialogue_choice_container: HBoxContainer
 var dialogue_lines: Array[String] = []
 var dialogue_index := 0
 var dialogue_npc_id := ""
+var dialogue_choice_available := false
+var dialogue_choice_resolved := false
 var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi OSSERVA."
 var visited: Dictionary = {}
 var notes: Array[String] = []
@@ -247,6 +250,19 @@ func _build_hud() -> void:
 	dialogue_text_label.add_theme_font_size_override("font_size", 16)
 	dialogue_text_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	dialogue_content.add_child(dialogue_text_label)
+	dialogue_choice_container = HBoxContainer.new()
+	dialogue_choice_container.visible = false
+	dialogue_content.add_child(dialogue_choice_container)
+	var show_photo_button := Button.new()
+	show_photo_button.text = "MOSTRA LA FOTO"
+	show_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	show_photo_button.pressed.connect(_resolve_photographer_choice.bind(true))
+	dialogue_choice_container.add_child(show_photo_button)
+	var keep_photo_button := Button.new()
+	keep_photo_button.text = "TIENILA PER TE"
+	keep_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	keep_photo_button.pressed.connect(_resolve_photographer_choice.bind(false))
+	dialogue_choice_container.add_child(keep_photo_button)
 	dialogue_button = Button.new()
 	dialogue_button.text = "AVANTI"
 	dialogue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -254,9 +270,13 @@ func _build_hud() -> void:
 	dialogue_content.add_child(dialogue_button)
 
 func _start_npc_dialogue(npc_id: String) -> void:
-	dialogue_npc_id = npc_id
+dialogue_npc_id = npc_id
 	dialogue_index = 0
 	dialogue_lines.clear()
+	dialogue_choice_available = false
+	dialogue_choice_resolved = false
+	dialogue_choice_container.visible = false
+	dialogue_button.visible = true
 	var already_met := bool(talked_to.get(npc_id, false))
 	if npc_id == "barista":
 		dialogue_speaker_label.text = "IL BARISTA"
@@ -270,7 +290,13 @@ func _start_npc_dialogue(npc_id: String) -> void:
 			]
 	else:
 		dialogue_speaker_label.text = "LA FOTOGRAFA"
-		if already_met:
+		if already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
+			dialogue_choice_available = true
+			dialogue_lines = [
+				"La fotografa guarda la stampa che hai sviluppato. «Hai deciso cosa farne?».",
+				"«Non devi mostrarmela per forza. Ma se lo fai, potrei riconoscere qualcosa che a te è sfuggito»."
+			]
+		elif already_met:
 			dialogue_lines = ["La fotografa segue con lo sguardo la corrente. «Non confondere quello che ricordi con quello che hai visto». "]
 		elif photo_stage >= 3:
 			dialogue_lines = [
@@ -288,13 +314,38 @@ func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_panel.visible = true
 
 
+func _resolve_photographer_choice(show_photo: bool) -> void:
+	if not dialogue_panel.visible or not dialogue_choice_available or dialogue_choice_resolved:
+		return
+	dialogue_choice_resolved = true
+	dialogue_choice_container.visible = false
+	dialogue_button.visible = true
+	dialogue_button.text = "CHIUDI"
+	if show_photo:
+		visited["photographer_choice"] = "shown"
+		dialogue_text_label.text = "La fotografa osserva la stampa a lungo. «Quella bicicletta aveva un cestino di vimini. Lidia ne aveva uno uguale»."
+		if not notes.has("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."):
+			notes.append("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia.")
+	else:
+		visited["photographer_choice"] = "kept"
+		dialogue_text_label.text = "La fotografa annuisce senza insistere. «Va bene. Alcune immagini hanno bisogno di restare con chi le ha trovate»."
+		if not notes.has("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."):
+			notes.append("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato.")
+	_refresh_notebook()
+	_save_progress()
+
+
 func _advance_dialogue() -> void:
 	if not dialogue_panel.visible:
 		return
 	if dialogue_index + 1 < dialogue_lines.size():
 		dialogue_index += 1
 		dialogue_text_label.text = dialogue_lines[dialogue_index]
-		dialogue_button.text = "AVANTI" if dialogue_index + 1 < dialogue_lines.size() - 0 else "CHIUDI"
+		dialogue_button.text = "AVANTI" if dialogue_index + 1 < dialogue_lines.size() else "CHIUDI"
+		return
+	if dialogue_choice_available and not dialogue_choice_resolved:
+		dialogue_choice_container.visible = true
+		dialogue_button.visible = false
 		return
 	dialogue_panel.visible = false
 	if not bool(talked_to.get(dialogue_npc_id, false)):
@@ -594,6 +645,10 @@ func _interact() -> void:
 		if current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0:
 			if photo_stage >= 3:
 				var station_note := "Stazione: accanto all'orario delle 18:10 qualcuno ha inciso «non è partita». Sul tabellone, però, la corsa risulta ancora in servizio."
+				if str(visited.get("photographer_choice", "")) == "shown":
+					station_note += " La fotografa ha riconosciuto il cestino di vimini della bicicletta: potrebbe appartenere a Lidia."
+				elif str(visited.get("photographer_choice", "")) == "kept":
+					station_note += " Hai deciso di non condividere la fotografia; il dettaglio del cestino resta per ora un dubbio personale."
 				if not visited.has("station_clue"):
 					visited["station_clue"] = true
 					notes.append(station_note)
