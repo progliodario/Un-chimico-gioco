@@ -15,6 +15,12 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	world.call("_toggle_notebook")
+	if not bool(world.get("notebook_panel").visible):
+		push_error("Il taccuino non si apre.")
+		quit(1)
+		return
+
 	for expected_stage in range(1, 4):
 		world.call("_advance_photo_process")
 		if int(world.get("photo_stage")) != expected_stage:
@@ -23,6 +29,11 @@ func _run_photo_sequence_test() -> void:
 			return
 
 	var saved_notes: Array = world.get("notes")
+	var journal: Label = world.get("notebook_label")
+	if not journal.text.contains("corriera"):
+		push_error("L'indizio non è visibile nel taccuino.")
+		quit(1)
+		return
 	if saved_notes.size() != 1 or not str(saved_notes[0]).contains("corriera"):
 		push_error("L'indizio narrativo non è stato registrato una sola volta.")
 		quit(1)
