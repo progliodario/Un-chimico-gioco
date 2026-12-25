@@ -283,9 +283,27 @@ func _draw_room_details() -> void:
 	draw_rect(Rect2(540,1500,90,80),Color("#6b5948"))
 	draw_rect(Rect2(650,1500,150,22),Color("#6b5948"))
 	draw_rect(Rect2(2430,1330,330,220),Color("#5e5352"))
+	_draw_photo_process()
 	for row in range(2):
 		for col in range(5):
 			draw_rect(Rect2(2450+col*58,1410+row*58,42,38),Color("#865d58"))
+
+func _draw_photo_process() -> void:
+	# The developing print changes visibly as the player completes each step.
+	draw_circle(Vector2(575, 250), 58, Color("#b64b42", 0.10))
+	draw_rect(Rect2(470, 274, 88, 46), Color("#514b40"))
+	draw_rect(Rect2(476, 279, 76, 36), Color("#9b8b72"))
+	if photo_stage >= 1:
+		draw_rect(Rect2(490, 281, 48, 32), Color("#d8d0bc"))
+	if photo_stage >= 2:
+		draw_rect(Rect2(494, 285, 40, 24), Color("#a6aa9b"))
+		draw_line(Vector2(496, 304), Vector2(531, 304), Color("#59635c"), 2.0)
+		draw_line(Vector2(499, 299), Vector2(510, 289), Color("#59635c"), 2.0)
+		draw_line(Vector2(510, 289), Vector2(519, 298), Color("#59635c"), 2.0)
+	if photo_stage >= 3:
+		draw_line(Vector2(496, 307), Vector2(532, 307), Color("#393f3b"), 2.0)
+		draw_circle(Vector2(525, 290), 2.0, Color("#3f4842"))
+
 
 func _draw_trees() -> void:
 	var trees := [Vector2(130,980),Vector2(300,1120),Vector2(930,300),Vector2(900,1000),Vector2(1030,1760),Vector2(2100,350),Vector2(2240,1180),Vector2(2920,1080),Vector2(2950,1840),Vector2(400,1900),Vector2(820,1950),Vector2(2100,1940),Vector2(1500,350),Vector2(1850,480),Vector2(2800,800),Vector2(300,350)]
@@ -384,6 +402,7 @@ func _advance_photo_process() -> void:
 		_:
 			current_hint = "La fotografia mostra una pensilina quasi vuota. Il bordo dell'immagine esclude qualcuno, ma non dice chi."
 	_save_progress()
+	queue_redraw()
 	_update_nearby()
 
 
