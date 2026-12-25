@@ -16,7 +16,8 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	world.call("_toggle_notebook")
-	if not bool(world.get("notebook_panel").visible):
+	var journal_panel: PanelContainer = world.get("notebook_panel")
+	if not journal_panel.visible:
 		push_error("Il taccuino non si apre.")
 		quit(1)
 		return
