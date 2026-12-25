@@ -312,6 +312,7 @@ func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_text_label.text = dialogue_lines[0]
 	dialogue_button.text = "AVANTI" if dialogue_lines.size() > 1 else "CHIUDI"
 	dialogue_panel.visible = true
+	player.call("set_input_locked", true)
 
 
 func _resolve_photographer_choice(show_photo: bool) -> void:
@@ -348,6 +349,7 @@ func _advance_dialogue() -> void:
 		dialogue_button.visible = false
 		return
 	dialogue_panel.visible = false
+	player.call("set_input_locked", false)
 	if not bool(talked_to.get(dialogue_npc_id, false)):
 		talked_to[dialogue_npc_id] = true
 		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
