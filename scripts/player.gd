@@ -40,6 +40,13 @@ func _physics_process(delta: float) -> void:
 	if touch_direction.length() > direction.length():
 		direction = touch_direction
 
+	_update_pose(direction, delta)
+	velocity = direction.normalized() * WALK_SPEED * minf(direction.length(), 1.0)
+	move_and_slide()
+	queue_redraw()
+
+
+func _update_pose(direction: Vector2, delta: float) -> void:
 	is_walking = direction.length() > 0.08
 	if is_walking:
 		if absf(direction.x) > absf(direction.y):
@@ -49,10 +56,6 @@ func _physics_process(delta: float) -> void:
 		step_phase += delta * 11.0
 	else:
 		step_phase = 0.0
-
-	velocity = direction.normalized() * WALK_SPEED * minf(direction.length(), 1.0)
-	move_and_slide()
-	queue_redraw()
 
 
 func _draw() -> void:
