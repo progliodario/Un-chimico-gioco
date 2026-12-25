@@ -46,6 +46,20 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	world.set("current_room", "station")
+	var player: CharacterBody2D = world.get("player")
+	player.position = Vector2(2530, 330)
+	world.call("_interact")
+	var linked_notes: Array = world.get("notes")
+	if linked_notes.size() != 2 or not str(linked_notes[1]).contains("18:10"):
+		push_error("La fotografia non sblocca il riscontro narrativo in stazione.")
+		quit(1)
+		return
+	if not bool((world.get("visited") as Dictionary).get("station_clue", false)):
+		push_error("Il riscontro della stazione non viene registrato come scoperto.")
+		quit(1)
+		return
+
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
 		push_error("Il progresso non è stato salvato.")
@@ -56,5 +70,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Photo sequence test passed: 3 stages, persistent clue, no duplicate note.")
+	print("Narrative slice test passed: photo sequence, notebook, persistent clue, station follow-up.")
 	quit(0)
