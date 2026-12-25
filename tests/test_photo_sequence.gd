@@ -221,6 +221,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il dialogo del barista non apre il pannello conversazione.")
 		quit(1)
 		return
+	if not bool(player.get("input_locked")):
+		push_error("Il movimento del protagonista non viene sospeso durante il dialogo.")
+		quit(1)
+		return
 	var barista_lines: Array = world.get("dialogue_lines")
 	if barista_lines.size() < 2:
 		push_error("Il dialogo del barista non contiene una sequenza di battute.")
@@ -231,6 +235,10 @@ func _run_photo_sequence_test() -> void:
 	var dialogue_talked: Dictionary = world.get("talked_to")
 	if dialogue_panel.visible or not bool(dialogue_talked.get("barista", false)):
 		push_error("Il dialogo del barista non termina o non registra l'incontro.")
+		quit(1)
+		return
+	if bool(player.get("input_locked")):
+		push_error("Il movimento del protagonista resta bloccato dopo il dialogo.")
 		quit(1)
 		return
 	var notes_after_barista: Array = world.get("notes")
