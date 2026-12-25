@@ -29,7 +29,8 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	world.call("_advance_photo_process")
-	if (world.get("notes") as Array).size() != 1:
+	var notes_after_repeat: Array = world.get("notes")
+	if notes_after_repeat.size() != 1:
 		push_error("La ripetizione dell'osservazione ha duplicato l'indizio.")
 		quit(1)
 		return
