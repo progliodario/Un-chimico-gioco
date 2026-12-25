@@ -228,7 +228,8 @@ func _run_photo_sequence_test() -> void:
 		return
 	for _line in range(barista_lines.size()):
 		world.call("_advance_dialogue")
-	if dialogue_panel.visible or not bool((world.get("talked_to") as Dictionary).get("barista", false)):
+	var dialogue_talked: Dictionary = world.get("talked_to")
+	if dialogue_panel.visible or not bool(dialogue_talked.get("barista", false)):
 		push_error("Il dialogo del barista non termina o non registra l'incontro.")
 		quit(1)
 		return
@@ -246,7 +247,8 @@ func _run_photo_sequence_test() -> void:
 		return
 	for _line in range(photographer_lines.size()):
 		world.call("_advance_dialogue")
-	if dialogue_panel.visible or not bool((world.get("talked_to") as Dictionary).get("photographer", false)):
+	dialogue_talked = world.get("talked_to")
+	if dialogue_panel.visible or not bool(dialogue_talked.get("photographer", false)):
 		push_error("Il dialogo della fotografa non termina o non registra l'incontro.")
 		quit(1)
 		return
