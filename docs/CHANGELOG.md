@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Scelta narrativa e dialoghi senza movimento involontario
+
+- Aggiunta alla seconda conversazione della fotografa una scelta: mostrare la fotografia oppure tenerla per sé.
+- Le due opzioni producono appunti differenti, uno stato persistente e una conseguenza leggibile al successivo esame della stazione.
+- Il protagonista resta fermo durante le conversazioni; il movimento viene riabilitato alla chiusura del pannello.
+- Il test headless copre entrambe le scelte, gli appunti, il salvataggio e il riscontro successivo in stazione. GitHub Actions run 123 sul commit `0f2ece9` ha superato import/parsing, smoke test e regressione gameplay.
+
 ## 2026-12-26 — Dialoghi contestuali in-world
 
 - Sostituita la battuta singola nell'HUD con un pannello conversazione leggibile e sequenze di dialogo multi-battuta per il barista e la fotografa.
