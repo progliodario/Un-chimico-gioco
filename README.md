@@ -37,7 +37,9 @@ Gli ambienti sono quartieri e interni dello stesso mondo. Gli edifici devono ess
 
 ## Stato del progetto
 
-È stato avviato il passaggio dal vecchio prototipo a schermate a un prototipo di mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse e primi interni accessibili. Il codice non è ancora stato eseguito con Godot e non esistono ancora build Android/Windows verificate. Consultare [CONTESTO_PER_NUOVE_CHAT](docs/CONTESTO_PER_NUOVE_CHAT.md) e [VERIFICA_PROTOTIPO](docs/VERIFICA_PROTOTIPO.md) prima di proseguire.
+È stato avviato il passaggio dal vecchio prototipo a schermate a un mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse e primi interni accessibili. Il disegno geometrico è un blockout tecnico, non la grafica finale. Il codice non è ancora stato eseguito con Godot e non esistono build Android/Windows verificate.
+
+**Per riprendere il lavoro in una nuova chat:** leggere prima [Contesto canonico](docs/CONTESTO_PER_NUOVE_CHAT.md), poi [Changelog](docs/CHANGELOG.md), [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md) e [Checklist di verifica](docs/VERIFICA_PROTOTIPO.md).
 
 ## Motore
 
