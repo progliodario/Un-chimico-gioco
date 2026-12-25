@@ -18,7 +18,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
 - [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
 - [x] Sorting Y abilitato per personaggio, NPC e 23 props ambientali separati (alberi, panchine e lampioni).
-- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.
+- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test di regressione gameplay con Godot 4.4.1.
 - [x] Test automatico scritto per direzioni cardinali, diagonale, idle/camminata e rilascio joystick, oltre a sorting Y, 23 props, progressione fotografica, taccuino, indizi tra tre luoghi e persistenza; il joystick verifica che un secondo dito non rubi il controllo e che il rilascio azzeri l'input (nuova esecuzione CI in attesa).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
@@ -44,4 +44,4 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Limiti attuali
 
-La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio usa pose direzionali e un ciclo di camminata disegnati proceduralmente; resta da produrre uno spritesheet originale definitivo. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, ulteriori puzzle fotografici, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing, smoke test e test automatico di regressione con Godot 4.4.1 nel run 64 sul commit `ceed7df`. Questo non verifica ancora gameplay visivo, collisioni percepite, input touch su hardware o export. Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
+La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio usa pose direzionali e un ciclo di camminata disegnati proceduralmente; resta da produrre uno spritesheet originale definitivo. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, ulteriori puzzle fotografici, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing, smoke test e test automatico di regressione con Godot 4.4.1 nel run 64 sul commit `ceed7df`. Questo non verifica ancora gameplay visivo, collisioni percepite, input touch su hardware o export. Il nuovo test automatizzato del controller e del multitouch è in attesa di un'esecuzione CI confermata. Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
