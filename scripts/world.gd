@@ -22,7 +22,7 @@ var current_room := ""
 var autosave_elapsed := 0.0
 
 const ROOM_ENTRIES := {
-	"darkroom": {"outside":Vector2(520,510),"inside":Vector2(520,420),"name":"Camera oscura"},
+	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,420),"name":"Camera oscura"},
 	"square": {"outside":Vector2(1270,790),"inside":Vector2(1270,670),"name":"Bar della piazza"},
 	"station": {"outside":Vector2(2530,480),"inside":Vector2(2530,400),"name":"Sala d'attesa"},
 	"house": {"outside":Vector2(675,1750),"inside":Vector2(675,1680),"name":"Casa dimenticata"},
@@ -40,7 +40,7 @@ func _ready() -> void:
 func _build_player() -> void:
 	player = CharacterBody2D.new()
 	player.set_script(preload("res://scripts/player.gd"))
-	player.position = Vector2(520, 530)
+	player.position = Vector2(445, 530)
 	if visited.has("player_position"):
 		player.position = visited["player_position"]
 	add_child(player)
