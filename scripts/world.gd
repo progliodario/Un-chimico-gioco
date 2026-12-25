@@ -157,8 +157,10 @@ func _build_collisions() -> void:
 	# River banks have two deliberate gaps for the stone bridges.
 	_add_obstacle(Rect2(1080, 1120, 850, 44))
 	_add_obstacle(Rect2(1080, 1940, 850, 44))
-	_add_obstacle(Rect2(1080, 1164, 44, 776))
-	_add_obstacle(Rect2(1886, 1164, 44, 776))
+	# Left and right banks are split to leave the two stone bridges walkable.
+	for y_range in [[1164.0,1320.0],[1382.0,1730.0],[1792.0,1940.0]]:
+		_add_obstacle(Rect2(1080, y_range[0], 44, y_range[1] - y_range[0]))
+		_add_obstacle(Rect2(1886, y_range[0], 44, y_range[1] - y_range[0]))
 	_add_obstacle(Rect2(1124, 1208, 762, 112))
 	_add_obstacle(Rect2(1124, 1382, 762, 348))
 	_add_obstacle(Rect2(1124, 1792, 762, 104))
@@ -182,7 +184,7 @@ func _draw_grass() -> void:
 func _draw_roads() -> void:
 	var paths := [
 		PackedVector2Array([Vector2(0,650),Vector2(500,650),Vector2(920,790),Vector2(1320,790),Vector2(1800,790),Vector2(2200,560),Vector2(3200,560)]),
-		PackedVector2Array([Vector2(1320,790),Vector2(1320,1080),Vector2(1500,1250),Vector2(1500,1510),Vector2(1710,1660),Vector2(2200,1660),Vector2(2590,1510)]),
+		PackedVector2Array([Vector2(1320,790),Vector2(1320,1080),Vector2(1000,1250),Vector2(1000,1350),Vector2(2000,1350),Vector2(2050,1660),Vector2(2200,1660),Vector2(2590,1510)]),
 		PackedVector2Array([Vector2(690,790),Vector2(690,1180),Vector2(690,1630)]),
 		PackedVector2Array([Vector2(2530,480),Vector2(2530,780),Vector2(2200,920),Vector2(1900,1050)])
 	]
