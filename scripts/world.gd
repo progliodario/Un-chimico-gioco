@@ -159,10 +159,9 @@ func _build_collisions() -> void:
 	_add_obstacle(Rect2(1080, 1940, 850, 44))
 	_add_obstacle(Rect2(1080, 1164, 44, 776))
 	_add_obstacle(Rect2(1886, 1164, 44, 776))
-	_add_obstacle(Rect2(1124, 1164, 340, 44))
-	_add_obstacle(Rect2(1580, 1164, 306, 44))
-	_add_obstacle(Rect2(1124, 1896, 340, 44))
-	_add_obstacle(Rect2(1580, 1896, 306, 44))
+	_add_obstacle(Rect2(1124, 1208, 762, 112))
+	_add_obstacle(Rect2(1124, 1382, 762, 348))
+	_add_obstacle(Rect2(1124, 1792, 762, 104))
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#68785e"))
@@ -320,7 +319,7 @@ func _interact() -> void:
 	if ROOM_ENTRIES.has(place_id):
 		current_room = place_id
 		player.position = ROOM_ENTRIES[place_id]["inside"]
-		current_hint = "Sei entrato: " + str(ROOM_ENTRIES[place_id]["name"]) + ". Esplora la stanza e premi E o ESCl per uscire."
+		current_hint = "Sei entrato: " + str(ROOM_ENTRIES[place_id]["name"]) + ". Esplora la stanza e premi E o usa il pulsante ESCI per uscire."
 	else:
 		current_hint = str(nearest["hint"])
 	_save_progress()
