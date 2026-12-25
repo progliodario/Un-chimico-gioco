@@ -8,6 +8,7 @@ Questo registro riassume gli incrementi significativi. Per lo stato completo leg
 - Sostituita la scena principale con un mondo continuo 3200×2200.
 - Aggiunti controller CharacterBody2D, camera con smoothing, collisioni, controlli WASD/frecce e joystick touch.
 - Aggiunti hotspot, pulsante contestuale, porte e primi interni nello stesso spazio.
+- Aggiunti due NPC con idle procedurale, collisione e dialoghi contestuali.
 - Aggiunto autosalvataggio periodico locale.
 - Rimossi gli script del vecchio prototipo a schermate.
 - Definita la direzione artistica: illustrazione 2D stratificata; il blockout geometrico è provvisorio.
