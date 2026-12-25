@@ -61,6 +61,15 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	world.set("current_room", "house")
+	player.position = Vector2(675, 1615)
+	world.call("_interact")
+	var complete_notes: Array = world.get("notes")
+	if complete_notes.size() != 3 or not str(complete_notes[2]).contains("Lidia"):
+		push_error("La scoperta nella casa non collega correttamente la ricevuta a Lidia.")
+		quit(1)
+		return
+
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
 		push_error("Il progresso non è stato salvato.")
@@ -71,5 +80,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Narrative slice test passed: photo sequence, notebook, persistent clue, station follow-up.")
+	print("Narrative slice test passed: photo, station, house, notebook and persistent clues.")
 	quit(0)
