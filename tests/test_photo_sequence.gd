@@ -79,6 +79,16 @@ func _run_photo_sequence_test() -> void:
 		push_error("Lo stato della fotografia non è persistito.")
 		quit(1)
 		return
+	var persisted_notes: Array = progress.get_value("world", "notes", [])
+	if persisted_notes.size() != 3 or not str(persisted_notes[2]).contains("Lidia"):
+		push_error("Le tre note della catena narrativa non sono state salvate.")
+		quit(1)
+		return
+	var persisted_visited: Dictionary = progress.get_value("world", "visited", {})
+	if not bool(persisted_visited.get("house_memory", false)):
+		push_error("Lo stato della scoperta nella casa non è persistito.")
+		quit(1)
+		return
 
 	print("Narrative slice test passed: photo, station, house, notebook and persistent clues.")
 	quit(0)
