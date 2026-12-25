@@ -13,9 +13,9 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni raggiungibili.
-- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.\n- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
+- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.\n- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.\n- [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
 - [x] Sorting Y abilitato per personaggio e NPC.
-- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.\n- [x] Test automatico della progressione in tre fasi, dell'indizio persistente e della prevenzione delle note duplicate (in attesa dell'esito CI sul nuovo commit).
+- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.\n- [x] Test automatico della progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
