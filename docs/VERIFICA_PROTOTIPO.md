@@ -24,7 +24,8 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Da verificare nel motore
 
-- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).\n- [x] Workflow aggiornato: import/parsing, smoke test e regressione gameplay superati (run 64, commit `ceed7df`).
+- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).
+- [x] Workflow aggiornato: import/parsing, smoke test e regressione gameplay superati (run 64, commit `ceed7df`).
 - [x] Aprire/importare il progetto con Godot 4.4.1 in modalità headless CI.
 - [ ] Provare il gioco in una finestra grafica e verificare visivamente il mondo.
 - [ ] Correggere eventuali errori di parsing o warning.
