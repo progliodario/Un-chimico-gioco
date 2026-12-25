@@ -1,5 +1,6 @@
 extends Node2D
 
+var character_id := "person"
 var character_name := "Persona"
 var coat_color := Color("#52615b")
 var hair_color := Color("#51453d")
