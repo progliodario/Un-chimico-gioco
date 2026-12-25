@@ -82,8 +82,8 @@ La precedente implementazione basata su Control, pulsanti e schermate è stata s
 File attivi:
 - `project.godot`: configurazione Godot, scena principale e azioni input WASD/frecce.
 - `scenes/main.tscn`: root Node2D che usa `scripts/world.gd`.
-- `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, HUD, porte/interiori, sequenza fotografica, pannello dialoghi multi-battuta e salvataggio.
-- `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, pose procedurali per quattro direzioni e primo ciclo di camminata.
+- `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, HUD, porte/interiori, sequenza fotografica, dialoghi multi-battuta e scelta narrativa della fotografa con conseguenze persistenti.
+- `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, pose procedurali per quattro direzioni, ciclo di camminata e blocco input durante i dialoghi.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
 - `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
@@ -109,7 +109,7 @@ Mancano:
 - test multitouch su Android;
 - export e test su Windows e Android;
 - sprite/art originali, animazioni direzionali, profondità e sorting;
-- NPC aggiuntivi, dialoghi ramificati e comportamenti più ricchi (sono presenti due NPC statici con idle e battute iniziali);
+- NPC aggiuntivi e una rete più ampia di dialoghi ramificati e comportamenti; sono presenti due NPC con idle, conversazioni multi-battuta e una prima scelta narrativa persistente;
 - interni rifiniti e interazioni ambientali;
 - ulteriori puzzle fotografici integrati nel mondo;
 - audio, musica, opzioni e accessibilità;
