@@ -27,7 +27,7 @@ func _run_photo_sequence_test() -> void:
 	player.call("set_touch_direction", Vector2.RIGHT)
 	await physics_frame
 	if player.get("facing") != Vector2.RIGHT or not bool(player.get("is_walking")):
-		push_error("Il controller non aggiorna direzione e stato di camminata verso destra.")
+		push_error("Controller test: facing=%s walking=%s touch=%s velocity=%s" % [str(player.get("facing")), str(player.get("is_walking")), str(player.get("touch_direction")), str(player.velocity)])
 		quit(1)
 		return
 	player.call("set_touch_direction", Vector2.ZERO)
