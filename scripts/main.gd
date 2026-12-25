@@ -78,9 +78,14 @@ func _base() -> void:
 	margin.add_theme_constant_override("margin_top", 22)
 	margin.add_theme_constant_override("margin_bottom", 22)
 	add_child(margin)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_child(scroll)
 	panel = VBoxContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.add_theme_constant_override("separation", 12)
-	margin.add_child(panel)
+	scroll.add_child(panel)
 
 
 func _label(copy: String, size: int, color: Color = PAPER, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
@@ -125,10 +130,8 @@ func _show_map() -> void:
 
 
 func _go_to(place_id: String) -> void:
-	if place_id != current_place:
-		var exits: Array = PLACES[current_place]["exits"]
-		if not exits.has(place_id):
-			return
+	if not PLACES.has(place_id):
+		return
 	current_place = place_id
 	discovered[place_id] = true
 	_show_place()
