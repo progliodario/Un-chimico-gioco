@@ -2,35 +2,38 @@
 
 ## Principio
 
-Il mondo non deve essere grande: deve sembrare abitato. Ogni ambiente ha una funzione narrativa, una palette, un suono riconoscibile e almeno un dettaglio interattivo che aggiunge significato. La varietà viene dalla qualità delle osservazioni, non dalla quantità di metri quadrati.
+La cittadina deve essere un piccolo mondo coerente, non una raccolta di schermate. Il giocatore si muove liberamente nello spazio 2D; strade, piazza, ponti, edifici e accessi interni sono fisicamente collegati. La mappa deve essere compatta, leggibile e interessante da attraversare.
 
-## Mappa
-
-La cittadina è composta da sei luoghi principali collegati da una rete semplice. Il giocatore può usare la mappa per spostarsi rapidamente e i collegamenti locali per mantenere il senso geografico.
+## Luoghi
 
 | Luogo | Funzione | Identità sensoriale |
 |---|---|---|
 | Camera oscura | Meccanica centrale: sviluppare e restaurare immagini | Luce rossa, acqua, timer, carta |
-| Piazza | Orientamento e incontri quotidiani | Voci lontane, tazzine, campane |
+| Piazza e bar | Orientamento e incontri quotidiani | Voci lontane, tazzine, campane |
 | Vecchia stazione | Attese, partenze, tracce del passato | Annunci metallici, vento, orologio |
 | Casa dimenticata | Esplorazione di oggetti e memoria privata | Legno, polvere, scricchiolii |
 | Lungofiume | Dialoghi, pause e riflessione | Acqua, foglie, traffico distante |
 | Vecchio cinema | Immagini in movimento e memoria collettiva | Proiettore, sedili, silenzio |
 
-## Regole di progettazione degli ambienti
+## Geografia prototipale
 
-- Ogni luogo deve contenere almeno due punti d'interazione significativi.
-- Gli ambienti devono avere una silhouette e una palette riconoscibili anche su schermi piccoli.
-- Le descrizioni sono brevi e concrete; i dettagli importanti emergono attraverso gli oggetti.
-- Non tutte le interazioni devono produrre un indizio: alcune servono a dare vita al luogo.
-- I luoghi già visitati devono conservare uno stato leggibile.
-- Evitare backtracking obbligatorio eccessivo: la mappa permette spostamenti rapidi.
-- Il layout deve scorrere su Android e non presupporre un monitor desktop.
+Il mondo attuale usa una mappa 3200×2200 unità. La piazza è il nodo centrale; la camera oscura è a ovest, la stazione a nord-est, la casa a sud-ovest, il cinema a sud-est e il lungofiume attraversa la parte meridionale. Due ponti attraversano il corso d'acqua. Le strade collegano i punti d'interesse e sono previsti percorsi alternativi.
 
-## Evoluzione degli ambienti
+## Regole di progettazione
 
-Gli ambienti non devono restare statici per tutta l'avventura. Dopo alcune scoperte, personaggi o dettagli possono cambiare: una luce si accende nella casa, il barista ricorda un particolare, nella cabina del cinema compare una nuova bobina. Questi cambiamenti vanno usati con parsimonia e solo quando hanno significato.
+- Niente menu di destinazioni come struttura primaria.
+- Movimento libero e collisioni su terreno, edifici e acqua.
+- Porte e passaggi fisici per accedere agli interni.
+- Ogni luogo ha una silhouette, una palette, suoni e dettagli riconoscibili.
+- Gli ambienti devono contenere punti d'interazione, ma anche elementi non interattivi che li rendono credibili.
+- Evitare backtracking obbligatorio eccessivo; i percorsi devono essere leggibili.
+- La telecamera segue il personaggio con movimento morbido.
+- UI e controlli devono restare leggibili su Android in orizzontale.
+
+## Evoluzione
+
+I luoghi cambiano con la storia: luci che si accendono, porte che si aprono, personaggi che si spostano, nuovi oggetti e dettagli dopo certe scoperte. Queste variazioni devono essere mirate, non una simulazione complessa.
 
 ## Stato del prototipo
 
-La prima implementazione contiene sei luoghi testuali, spostamento tramite mappa e collegamenti, interazioni e taccuino. È una base funzionale di struttura, non ancora la versione artistica definitiva. Mancano ancora illustrazioni originali, collisioni/esplorazione libera, dialoghi ramificati, salvataggi persistenti e test reali nel motore.
+Il nuovo prototipo introduce un mondo continuo top-down, movimento libero, telecamera, collisioni, sei punti d'interesse, primi interni raggiungibili tramite interazione e joystick virtuale. La grafica è ancora geometrica/procedurale e serve a verificare la struttura spaziale; non è l'art direction finale. Il codice non è ancora stato eseguito in Godot.
