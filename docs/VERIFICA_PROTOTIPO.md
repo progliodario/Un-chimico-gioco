@@ -19,7 +19,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
 - [x] Sorting Y abilitato per personaggio, NPC e 23 props ambientali separati (alberi, panchine e lampioni).
 - [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.
-- [x] Test automatico di direzione/camminata, sorting Y e 23 props, progressione in tre fasi, taccuino, indizi tra tre luoghi, persistenza e prevenzione duplicati (il nuovo test controller è in attesa di CI).
+- [x] Test automatico scritto per direzioni cardinali, diagonale, idle/camminata e rilascio joystick, oltre a sorting Y, 23 props, progressione fotografica, taccuino, indizi tra tre luoghi e persistenza (nuova esecuzione CI in attesa).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
