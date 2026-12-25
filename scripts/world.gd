@@ -107,6 +107,7 @@ func _add_world_prop(kind: String, world_position: Vector2) -> void:
 	var prop := Node2D.new()
 	prop.set_script(preload("res://scripts/world_prop.gd"))
 	prop.set("prop_kind", kind)
+	prop.add_to_group("world_props")
 	prop.position = world_position
 	add_child(prop)
 
