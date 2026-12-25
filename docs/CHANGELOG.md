@@ -1,0 +1,22 @@
+# Changelog di sviluppo
+
+Questo registro riassume gli incrementi significativi. Per lo stato completo leggere `docs/CONTESTO_PER_NUOVE_CHAT.md`.
+
+## 2026-12-26 — Passaggio al mondo 2D top-down continuo
+
+- Sostituita la scena principale a schermate con un mondo Node2D continuo.
+- Aggiunti movimento libero CharacterBody2D, camera con smoothing e limiti del mondo.
+- Aggiunti controlli WASD/frecce e joystick virtuale touch.
+- Disegnata una prima cittadina procedurale con strade, edifici, alberi, acqua e ponti.
+- Aggiunte collisioni di base, hotspot e interazione contestuale.
+- Aggiunti primi interni raggiungibili dalle porte degli edifici.
+- Aggiunto salvataggio periodico locale di posizione e stato.
+- Aggiornati README, direzione creativa, mappa, piano tecnico e checklist.
+- Aggiunto contesto canonico per nuove chat.
+- **Non verificato:** il progetto non è stato eseguito con Godot; parsing, runtime, collisioni e export restano da testare.
+
+## 2026-12-26 — Inizializzazione concept
+
+- Definito il concept originale "La luce latente".
+- Definiti tono poetico/realistico, durata 2–4 ore e piattaforme Android/Windows.
+- Iniziato il prototipo di interazione fotografica e la documentazione.
