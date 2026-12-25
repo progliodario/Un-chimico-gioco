@@ -42,7 +42,7 @@ La sequenza è volutamente breve. Non vuole simulare un laboratorio professional
 
 ## Interazioni e taccuino
 
-Gli oggetti e i luoghi offrono osservazioni contestuali. Il taccuino conserverà fotografie, note e collegamenti tra persone; non assegna punteggi e non dichiara quale interpretazione sia corretta. La sua interfaccia completa non è ancora implementata nel mondo esplorabile.
+Gli oggetti e i luoghi offrono osservazioni contestuali. Il taccuino raccoglie già le note ottenute parlando con gli NPC e completando la fotografia. Si apre dal pulsante TACCUINO dell'HUD; al momento mostra un elenco testuale essenziale, non ancora un archivio illustrato con fotografie e collegamenti tra persone. Non assegna punteggi e non dichiara quale interpretazione sia corretta.
 
 ## Salvataggio
 
