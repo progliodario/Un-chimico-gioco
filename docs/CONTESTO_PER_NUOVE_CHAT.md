@@ -86,6 +86,7 @@ File attivi:
 - `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
+- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing e smoke test headless con Godot 4.4.1.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
 - `docs/PIANO_TECNICO.md`: architettura e piattaforme.
@@ -101,7 +102,7 @@ Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'
 **Importante:** il progetto non è stato eseguito nell'editor Godot in questa sessione: l'ambiente di lavoro non disponeva del binario Godot. Di conseguenza non sono confermati parsing, runtime, collisioni reali, joystick su telefono o export. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
 
 Mancano:
-- test reali in Godot 4.x e correzione di eventuali errori;
+- esito del primo workflow CI Godot 4.4.1 (il workflow è stato aggiunto ma non risulta ancora alcuna esecuzione);
 - verifica effettiva di porte, collisioni e attraversamento ponti;
 - test multitouch su Android;
 - export e test su Windows e Android;
