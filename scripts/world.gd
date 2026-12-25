@@ -154,6 +154,16 @@ func _build_collisions() -> void:
 	_building_walls(Rect2(2350, 220, 360, 220))
 	_building_walls(Rect2(480, 1440, 390, 300))
 	_building_walls(Rect2(2390, 1300, 410, 280))
+	# Furniture and counters inside accessible buildings.
+	_add_obstacle(Rect2(310, 270, 120, 54))
+	_add_obstacle(Rect2(450, 270, 130, 54))
+	_add_obstacle(Rect2(1190, 535, 160, 50))
+	_add_obstacle(Rect2(2460, 275, 190, 24))
+	_add_obstacle(Rect2(540, 1500, 90, 80))
+	_add_obstacle(Rect2(650, 1500, 150, 22))
+	for row in range(2):
+		for col in range(5):
+			_add_obstacle(Rect2(2450 + col * 58, 1410 + row * 58, 42, 38))
 	# River banks have two deliberate gaps for the stone bridges.
 	_add_obstacle(Rect2(1080, 1120, 850, 44))
 	_add_obstacle(Rect2(1080, 1940, 850, 44))
@@ -267,6 +277,11 @@ func _draw_landmark_markers() -> void:
 		draw_arc(p,38,0,TAU,32,Color("#e4d4b5",0.52),2.0)
 
 func _process(delta: float) -> void:
+	if current_room != "" and is_instance_valid(player):
+		var room_origin: Vector2 = ROOM_ENTRIES[current_room]["inside"]
+		if player.position.distance_to(room_origin) > 180.0:
+			current_room = ""
+			current_hint = "Sei uscito all'aperto. La cittadina è tutta da esplorare."
 	autosave_elapsed += delta
 	if autosave_elapsed >= 5.0:
 		autosave_elapsed = 0.0
