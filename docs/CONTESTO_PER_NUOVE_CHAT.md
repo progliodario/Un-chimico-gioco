@@ -85,7 +85,8 @@ File attivi:
 - `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, UI, porte/interiori, sequenza fotografica in camera oscura e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
-- `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.\n- `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
+- `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
+- `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
 - `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica e del taccuino con Godot 4.4.1.
 - `tests/test_photo_sequence.gd`: test headless che controlla i tre passaggi, la persistenza dell'indizio e l'assenza di note duplicate.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
