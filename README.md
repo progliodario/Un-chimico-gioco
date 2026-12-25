@@ -29,7 +29,7 @@ Il giocatore restaura fotografie analogiche in un piccolo laboratorio di provinc
 
 ## Stato
 
-Repository inizializzata con la direzione creativa. La prossima fase è definire il ciclo di gioco, la struttura narrativa e il prototipo tecnico prima di ampliare i contenuti.
+Direzione creativa, piano tecnico e primo prototipo interattivo della camera oscura presenti nella repository. Il prototipo è uno scaffold iniziale: non è ancora stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, migliorare la prima interazione e costruire una vertical slice.
 
 ## Piattaforme
 
