@@ -1,48 +1,49 @@
-# Piano tecnico iniziale
+# Piano tecnico
 
-## Scelta del motore
+## Motore
 
-Godot 4.x, progetto 2D con GDScript.
+Godot 4.x, 2D, GDScript. Il motore è adatto a un'avventura top-down contenuta, con esportazione prevista per Android e Windows. La scelta resta subordinata a test reali di progetto ed export.
 
-Motivazioni:
-- esportazione nativa per Android e Windows;
-- pipeline 2D adatta a un'avventura narrativa con interfaccia ricca;
-- dimensioni e complessità contenute;
-- controlli touch e mouse gestibili con le stesse scene;
-- licenza open source e assenza di royalty.
+## Struttura
 
-La scelta sarà confermata con un prototipo esportato realmente su entrambe le piattaforme, non soltanto con l'avvio nell'editor.
+- `scenes/main.tscn`: scena principale del mondo.
+- `scripts/world.gd`: mappa continua, disegno dei fondali, collisioni, hotspot, interni, UI e salvataggio.
+- `scripts/player.gd`: movimento, animazione procedurale di base, collisioni e camera.
+- `scripts/virtual_joystick.gd`: joystick touch per Android.
+- `docs/CONTESTO_PER_NUOVE_CHAT.md`: fonte canonica per riprendere il lavoro in nuove sessioni.
 
-## Piattaforma primaria
+## Input
 
-Android è il riferimento di progettazione:
-- orientamento orizzontale per dare spazio alla fotografia e agli strumenti della camera oscura;
-- pulsanti e aree interattive dimensionati per il tocco;
-- interfaccia adattiva per diverse proporzioni;
-- salvataggi locali affidabili;
-- attenzione a memoria, caricamento e prestazioni su dispositivi di fascia media.
+- Azioni `move_up/down/left/right` mappate su WASD e frecce.
+- Tasto E per interagire.
+- Joystick virtuale e pulsante contestuale su touchscreen.
+- Stesse regole di gioco su tutte le piattaforme.
 
-Windows riceverà supporto a mouse e tastiera senza introdurre una modalità di gioco separata.
+## Mondo
 
-## Architettura prevista
+- Coordinate di mondo 3200×2200.
+- Camera2D segue il personaggio con smoothing.
+- CharacterBody2D con collisione.
+- StaticBody2D/CollisionShape2D per confini, edifici e acqua.
+- Interazioni contestuali in prossimità di hotspot.
+- Interni integrati nello stesso spazio, raggiungibili da porte.
+- Salvataggio locale con ConfigFile in user://.
 
-- Scene indipendenti per menu, esplorazione, camera oscura, dialoghi e archivio.
-- Dati narrativi separati dalla logica delle scene.
-- Sistema di interazione riutilizzabile per oggetti e punti d'interesse.
-- Sistema di salvataggio versionato, con progressione e stato degli enigmi.
-- Gestione centralizzata di audio, impostazioni e transizioni.
-- Localizzazione predisposta fin dall'inizio, anche se inizialmente verrà pubblicata una sola lingua.
+## UI e accessibilità
 
-## Strategia di sviluppo
+- CanvasLayer separato dal mondo.
+- UI minimale per luogo, suggerimento contestuale, joystick e interazione.
+- Layout touch-first, con controlli non sovrapposti alle aree centrali.
+- Da verificare su viewport 16:9, 20:9 e finestre desktop ridimensionate.
 
-1. Prototipo giocabile della camera oscura.
-2. Verifica di controlli, leggibilità e risoluzioni su Android e Windows.
-3. Vertical slice con una fotografia completa, un personaggio e una breve scena esplorabile.
-4. Definizione del ritmo e della durata sulla base del prototipo.
-5. Produzione dei contenuti narrativi e degli ambienti.
-6. Test di salvataggi, accessibilità, prestazioni ed esportazione.
-7. Rifinitura e release.
+## Processo
 
-## Regola di ambito
+1. Validare il prototipo in Godot 4.x e correggere errori.
+2. Completare collisioni, porte e percorsi.
+3. Realizzare una vertical slice con un interno, un personaggio, un enigma e un salvataggio.
+4. Migliorare art direction, animazioni e audio.
+5. Espandere la storia e gli altri ambienti.
+6. Verificare export e prestazioni su Android e Windows.
+7. Test di release.
 
-Non aggiungere sistemi solo perché tecnicamente possibili. Ogni funzione deve migliorare la storia, il piacere degli enigmi o la qualità d'uso. Se un elemento non sostiene questi obiettivi, va semplificato o eliminato.
+Non dichiarare superati test o export finché non sono stati realmente eseguiti.
