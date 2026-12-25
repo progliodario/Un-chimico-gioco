@@ -85,6 +85,7 @@ File attivi:
 - `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, UI, porte/interiori iniziali e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
+- `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
 - `docs/PIANO_TECNICO.md`: architettura e piattaforme.
@@ -93,7 +94,7 @@ File attivi:
 
 Dimensione del mondo: 3200×2200 unità.
 Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili e salvataggio periodico locale. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
+Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali e salvataggio periodico locale. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
 
 ### Limiti e verifiche mancanti
 
@@ -105,7 +106,7 @@ Mancano:
 - test multitouch su Android;
 - export e test su Windows e Android;
 - sprite/art originali, animazioni direzionali, profondità e sorting;
-- personaggi NPC, dialoghi e comportamenti;
+- NPC aggiuntivi, dialoghi ramificati e comportamenti più ricchi (sono presenti due NPC statici con idle e battute iniziali);
 - interni rifiniti e interazioni ambientali;
 - puzzle fotografici integrati nel mondo;
 - audio, musica, opzioni e accessibilità;
