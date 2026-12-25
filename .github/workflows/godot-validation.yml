@@ -23,3 +23,6 @@ jobs:
 
       - name: Headless startup smoke test
         run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path . --quit-after 5
+
+      - name: Test darkroom photo sequence and save data
+        run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path . --script res://tests/test_photo_sequence.gd
