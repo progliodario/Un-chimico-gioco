@@ -119,7 +119,7 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il test non ha attivato il joystick prima dell'interruzione.")
 		quit(1)
 		return
-	joystick.call("_notification", NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	joystick.call("_notification", Control.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
 	if joystick.get("direction") != Vector2.ZERO or int(joystick.get("active_touch")) != -1:
 		push_error("Il joystick non si azzera quando la finestra perde il focus.")
 		quit(1)
@@ -128,7 +128,7 @@ func _run_photo_sequence_test() -> void:
 	joystick.call("_gui_input", interrupted_touch)
 	interrupted_drag.index = 7
 	joystick.call("_gui_input", interrupted_drag)
-	joystick.call("_notification", NOTIFICATION_APPLICATION_FOCUS_OUT)
+	joystick.call("_notification", Control.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	if joystick.get("direction") != Vector2.ZERO or int(joystick.get("active_touch")) != -1:
 		push_error("Il joystick non si azzera quando l'applicazione perde il focus.")
 		quit(1)
