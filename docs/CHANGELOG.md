@@ -11,10 +11,11 @@ Questo registro riassume gli incrementi significativi. Per lo stato completo leg
 - Aggiunti due NPC con idle procedurale, collisione e dialoghi contestuali.
 - Aggiunto autosalvataggio periodico locale.
 - Rimossi gli script del vecchio prototipo a schermate.
-- Aggiunto workflow GitHub Actions per import, parsing e smoke test headless con Godot 4.4.1 (esecuzione ancora da verificare).
+- Aggiunto workflow GitHub Actions per import, parsing e smoke test headless con Godot 4.4.1; il workflow è stato eseguito con successo.
 - Definita la direzione artistica: illustrazione 2D stratificata; il blockout geometrico è provvisorio.
 - Aggiornato il contesto canonico per nuove chat e la checklist.
-- **Non verificato:** nessun avvio runtime o export Godot è stato eseguito.
+- GitHub Actions ha superato import/parsing e avvio headless per 5 frame con Godot 4.4.1 (commit `b687676`).
+- **Ancora da verificare:** gameplay visivo, input touch su hardware ed export Android/Windows.
 
 ## 2026-12-26 — Passaggio al mondo 2D top-down continuo
 
