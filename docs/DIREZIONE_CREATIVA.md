@@ -66,3 +66,13 @@ Il finale mette in discussione cosa significhi conservare una memoria: mostrare 
 - Android prima di tutto: joystick touch, pulsanti grandi, UI adattiva, prestazioni su dispositivi di fascia media.
 - Windows: WASD/frecce, E per interagire, supporto mouse per UI.
 - Test su più proporzioni e risoluzioni.
+
+## Prima catena narrativa prototipata
+
+La prima sequenza giocabile collega tre luoghi senza interrompere l'esplorazione libera:
+
+1. Nella camera oscura il protagonista sviluppa una fotografia con una pensilina, una bicicletta e una figura tagliata dal bordo; sul retro compare la frase «La corriera delle 18:10 non è mai partita».
+2. Nella sala d'attesa della stazione il tabellone mostra la corsa ancora in servizio, mentre qualcuno ha inciso una frase contraddittoria.
+3. Nella casa dimenticata una busta contiene una ricevuta di riparazione della bicicletta e un messaggio indirizzato a Lidia.
+
+Gli indizi non risolvono un caso: aprono una domanda sulle persone e sui ricordi che un'immagine non riesce a contenere. Questa catena è un prototipo di progressione, non ancora la storia definitiva.
