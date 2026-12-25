@@ -6,6 +6,7 @@ var facing := Vector2.DOWN
 var step_phase := 0.0
 
 func _ready() -> void:
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 	var shape := CollisionShape2D.new()
 	var capsule := CapsuleShape2D.new()
 	capsule.radius = 11.0
