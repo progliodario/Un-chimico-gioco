@@ -341,6 +341,11 @@ func _draw_room_details() -> void:
 	draw_rect(Rect2(510,1470,330,246),Color("#988a74"))
 	draw_rect(Rect2(540,1500,90,80),Color("#6b5948"))
 	draw_rect(Rect2(650,1500,150,22),Color("#6b5948"))
+	# A small envelope rests beside the old cabinet.
+	draw_rect(Rect2(650,1594,50,36),Color("#5d4d3e"))
+	draw_rect(Rect2(655,1599,40,25),Color("#d4c6a5"))
+	draw_line(Vector2(655,1599),Vector2(675,1612),Color("#8c7960"),1.5)
+	draw_line(Vector2(695,1599),Vector2(675,1612),Color("#8c7960"),1.5)
 	draw_rect(Rect2(2430,1330,330,220),Color("#5e5352"))
 	_draw_photo_process()
 	for row in range(2):
@@ -421,11 +426,14 @@ func _update_nearby() -> void:
 		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
 		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
 		var at_station_board := current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0
+		var at_house_envelope := current_room == "house" and player.global_position.distance_to(Vector2(675, 1615)) <= 85.0
 		interact_button.disabled = false
 		if at_darkroom_table:
 			interact_button.text = _photo_action_label()
 		elif at_station_board:
 			interact_button.text = "CONTROLLA"
+		elif at_house_envelope:
+			interact_button.text = "ESAMINA"
 		else:
 			interact_button.text = "ESCI"
 	elif is_instance_valid(nearest_npc) and npc_distance <= 78.0:
@@ -492,6 +500,20 @@ func _interact() -> void:
 					current_hint = "La scritta incisa accanto alla corsa delle 18:10 contraddice gli orari ufficiali."
 			else:
 				current_hint = "Il tabellone è fermo da anni. Una riga delle corse serali è stata grattata via, ma non riesci ancora a leggerla."
+			_refresh_notebook()
+			_save_progress()
+			_update_nearby()
+			return
+		if current_room == "house" and player.global_position.distance_to(Vector2(675, 1615)) <= 85.0:
+			if visited.has("station_clue"):
+				if not visited.has("house_memory"):
+					visited["house_memory"] = true
+					notes.append("Casa: nella busta c'è una ricevuta per riparare una bicicletta, datata proprio il giorno della corsa delle 18:10. Sul retro: «Lidia, ti aspetto alla pensilina»." )
+					current_hint = "La ricevuta collega la bicicletta alla corsa delle 18:10. Sul retro qualcuno ha lasciato un messaggio per Lidia."
+				else:
+					current_hint = "La busta contiene la ricevuta della bicicletta e il messaggio per Lidia."
+			else:
+				current_hint = "La busta è chiusa da una macchia d'umidità. Il foglio all'interno è troppo fragile per essere aperto adesso."
 			_refresh_notebook()
 			_save_progress()
 			_update_nearby()
