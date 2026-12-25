@@ -5,7 +5,7 @@
 - Sostituita la battuta singola nell'HUD con un pannello conversazione leggibile e sequenze di dialogo multi-battuta per il barista e la fotografa.
 - Il dialogo della fotografa cambia in base al completamento della fotografia, così l'incontro richiama la progressione effettiva del giocatore.
 - Il giocatore avanza con il pulsante del pannello o con E; l'incontro viene registrato e l'ultima battuta diventa un appunto solo alla chiusura del dialogo.
-- Esteso il test headless per apertura, avanzamento, chiusura e persistenza delle conversazioni; la CI del commit che contiene il test è in attesa.
+- Esteso il test headless per apertura, avanzamento, chiusura e persistenza delle conversazioni; la GitHub Actions run 105 sul commit `d1ba2ab` ha superato import/parsing, smoke test e regressione gameplay, inclusi i dialoghi.
 
 ## 2026-12-26 — Recupero input dopo perdita di focus
 
@@ -20,7 +20,7 @@
 - Estratta la logica di posa in un metodo deterministico per renderla testabile senza dipendere dal clock fisico del motore.
 - Esteso il test headless per le quattro direzioni, le diagonali, il ciclo di camminata e il ritorno idle; il test pulisce anche il file di salvataggio prima dell'esecuzione per essere ripetibile.
 - Aggiunta la simulazione di tocchi concorrenti sul joystick: un secondo dito non deve modificare la direzione posseduta dal primo, e il rilascio del dito attivo deve azzerare il movimento.
-- Il joystick ora si azzera anche quando la finestra perde il focus, evitando che il protagonista continui a muoversi dopo notifiche, cambi app o interruzioni del sistema operativo. Aggiunto un test dedicato. La nuova esecuzione CI è in attesa.
+- Il joystick ora si azzera anche quando la finestra perde il focus, evitando che il protagonista continui a muoversi dopo notifiche, cambi app o interruzioni del sistema operativo. Aggiunto un test dedicato; GitHub Actions run 102 sul commit `39a6c8e` ha superato import/parsing, smoke test e regressione gameplay.
 
 ## 2026-12-26 — Prima vertical slice narrativa e profondità ambientale
 
