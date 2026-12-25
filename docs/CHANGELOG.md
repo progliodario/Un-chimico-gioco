@@ -1,5 +1,18 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Dialoghi contestuali in-world
+
+- Sostituita la battuta singola nell'HUD con un pannello conversazione leggibile e sequenze di dialogo multi-battuta per il barista e la fotografa.
+- Il dialogo della fotografa cambia in base al completamento della fotografia, così l'incontro richiama la progressione effettiva del giocatore.
+- Il giocatore avanza con il pulsante del pannello o con E; l'incontro viene registrato e l'ultima battuta diventa un appunto solo alla chiusura del dialogo.
+- Esteso il test headless per apertura, avanzamento, chiusura e persistenza delle conversazioni; la CI del commit che contiene il test è in attesa.
+
+## 2026-12-26 — Recupero input dopo perdita di focus
+
+- Il joystick azzera direzione e dito proprietario quando la finestra o l'applicazione perde il focus.
+- Il test usa le costanti di notifica qualificate tramite `Control`, come richiesto dal contesto `SceneTree`.
+- GitHub Actions run 102 sul commit `39a6c8e` ha superato import/parsing, smoke test e regressione gameplay, inclusi multitouch e recupero dopo perdita di focus.
+
 ## 2026-12-26 — Controller direzionale del protagonista
 
 - Aggiornato `scripts/player.gd` con quattro pose leggibili (su, giù, sinistra, destra), orientamento coerente anche in diagonale e ciclo di camminata con arti animati.
