@@ -292,6 +292,47 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta di mostrare la fotografia non modifica il successivo riscontro in stazione.")
 		quit(1)
 		return
+	var visited_after_show: Dictionary = world.get("visited")
+	visited_after_show.erase("photographer_choice")
+	world.set("visited", visited_after_show)
+	world.call("_start_npc_dialogue", "photographer")
+	world.call("_advance_dialogue")
+	world.call("_advance_dialogue")
+	if not choice_container.visible:
+		push_error("La scelta alternativa della fotografa non viene proposta.")
+		quit(1)
+		return
+	world.call("_resolve_photographer_choice", false)
+	var kept_choice_state: Dictionary = world.get("visited")
+	if str(kept_choice_state.get("photographer_choice", "")) != "kept":
+		push_error("La scelta di tenere la fotografia non viene registrata.")
+		quit(1)
+		return
+	var notes_after_keep: Array = world.get("notes")
+	var keep_note_found := false
+	for note in notes_after_keep:
+		if str(note).contains("Hai scelto di non mostrare la fotografia"):
+			keep_note_found = true
+	if not keep_note_found:
+		push_error("La scelta di tenere la fotografia non produce un appunto.")
+		quit(1)
+		return
+	world.call("_advance_dialogue")
+	world.call("_interact")
+	if not str(world.get("current_hint")).contains("tenere per te"):
+		push_error("La scelta di tenere la fotografia non cambia il successivo riscontro in stazione.")
+		quit(1)
+		return
+	var kept_choice_save := ConfigFile.new()
+	if kept_choice_save.load("user://world_progress.cfg") != OK:
+		push_error("La scelta alternativa non viene salvata.")
+		quit(1)
+		return
+	var persisted_kept_choice: Dictionary = kept_choice_save.get_value("world", "visited", {})
+	if str(persisted_kept_choice.get("photographer_choice", "")) != "kept":
+		push_error("La scelta alternativa non sopravvive al salvataggio.")
+		quit(1)
+		return
 	var choice_save := ConfigFile.new()
 	if choice_save.load("user://world_progress.cfg") != OK:
 		push_error("La scelta narrativa non viene salvata.")
@@ -302,5 +343,5 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta narrativa non sopravvive al salvataggio.")
 		quit(1)
 		return
-	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue and consequential choice.")
+	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue and both persistent dialogue choices.")
 	quit(0)
