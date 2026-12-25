@@ -342,8 +342,9 @@ func _update_nearby() -> void:
 	var in_range := not nearest.is_empty() and nearest_distance <= float(nearest["radius"])
 	if current_room != "":
 		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
+		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
 		interact_button.disabled = false
-		interact_button.text = "ESCI"
+		interact_button.text = _photo_action_label() if at_darkroom_table else "ESCI"
 	elif is_instance_valid(nearest_npc) and npc_distance <= 78.0:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest_npc.get("character_name")).to_upper()
 		interact_button.disabled = false
@@ -358,8 +359,39 @@ func _update_nearby() -> void:
 		interact_button.text = "OSSERVA"
 	hint_label.text = current_hint
 
+func _photo_action_label() -> String:
+	match photo_stage:
+		0: return "PREPARA"
+		1: return "SVILUPPA"
+		2: return "FISSA"
+		_: return "RIGUARDA"
+
+
+func _advance_photo_process() -> void:
+	match photo_stage:
+		0:
+			photo_stage = 1
+			current_hint = "Sotto la luce rossa prepari la carta. Il negativo è già nell'ingranditore: ora lascia che l'immagine emerga nel rivelatore."
+		1:
+			photo_stage = 2
+			current_hint = "Le forme affiorano lentamente: una pensilina, una bicicletta e una figura tagliata dal bordo. Non è ancora un'immagine stabile."
+		2:
+			photo_stage = 3
+			current_hint = "Hai fissato la fotografia. Sul retro, a matita: «La corriera delle 18:10 non è mai partita». La nota è stata aggiunta al taccuino."
+			var clue := "Fotografia sviluppata: una pensilina, una bicicletta e una figura fuori centro. Sul retro: «La corriera delle 18:10 non è mai partita»."
+			if not notes.has(clue):
+				notes.append(clue)
+		_:
+			current_hint = "La fotografia mostra una pensilina quasi vuota. Il bordo dell'immagine esclude qualcuno, ma non dice chi."
+	_save_progress()
+	_update_nearby()
+
+
 func _interact() -> void:
 	if current_room != "":
+		if current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0:
+			_advance_photo_process()
+			return
 		var room: Dictionary = ROOM_ENTRIES[current_room]
 		player.position = room["outside"] + Vector2(0, 48)
 		current_room = ""
