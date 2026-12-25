@@ -306,7 +306,7 @@ func _update_nearby() -> void:
 	elif in_range:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest["name"]).to_upper()
 		interact_button.disabled = false
-		interact_button.text = "ENTRA / OSSERVA"
+		interact_button.text = "ENTRA" if ROOM_ENTRIES.has(str(nearest["id"])) else "OSSERVA"
 	else:
 		location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 		interact_button.disabled = true
