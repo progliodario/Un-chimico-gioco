@@ -88,7 +88,7 @@ File attivi:
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
 - `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
 - `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica e del taccuino con Godot 4.4.1.
-- `tests/test_photo_sequence.gd`: test headless che controlla i tre passaggi, la persistenza dell'indizio e l'assenza di note duplicate.
+- `tests/test_photo_sequence.gd`: test headless per controller direzionale, joystick multitouch, sorting Y, sequenza fotografica, taccuino, catena narrativa e persistenza.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
 - `docs/PIANO_TECNICO.md`: architettura e piattaforme.
