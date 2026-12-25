@@ -1,122 +1,210 @@
 extends Control
 
-const BACKGROUND := Color("#171a1b")
+const BG := Color("#171a1b")
 const PAPER := Color("#e6dfcf")
 const MUTED := Color("#aaa394")
 const ACCENT := Color("#b68b63")
 
+const PLACES := {
+	"darkroom": {
+		"title": "La camera oscura",
+		"subtitle": "Il luogo in cui le immagini tornano lentamente alla luce.",
+		"description": "L'odore dei prodotti fotografici è rimasto nell'aria. Sul tavolo ci sono tre vaschette, un timer fermo e una busta di negativi senza data.",
+		"exits": ["square"],
+		"actions": [{"id": "negative", "label": "Esamina la busta di negativi"}, {"id": "timer", "label": "Controlla il timer fermo"}]
+	},
+	"square": {
+		"title": "La piazza",
+		"subtitle": "Il centro del paese, dove tutti sembrano conoscersi.",
+		"description": "Il barista sta sistemando i tavolini. Di fronte, l'insegna del vecchio studio fotografico è ancora visibile, anche se la porta è chiusa.",
+		"exits": ["darkroom", "station", "house", "cinema"],
+		"actions": [{"id": "noticeboard", "label": "Leggi gli annunci sulla bacheca"}, {"id": "bar", "label": "Scambia qualche parola al bar"}]
+	},
+	"station": {
+		"title": "La vecchia stazione",
+		"subtitle": "Un posto costruito per aspettare e ripartire.",
+		"description": "La sala d'attesa è quasi vuota. Un orologio continua a funzionare, ma è in ritardo di sette minuti. Sul binario c'è una panchina con una targhetta consumata.",
+		"exits": ["square", "river"],
+		"actions": [{"id": "timetable", "label": "Osserva il tabellone degli orari"}, {"id": "bench", "label": "Esamina la panchina"}]
+	},
+	"house": {
+		"title": "La casa dimenticata",
+		"subtitle": "Le stanze conservano abitudini anche quando le persone se ne vanno.",
+		"description": "La polvere è spessa, ma qualcuno ha lasciato una finestra socchiusa. Sul mobile dell'ingresso c'è una ciotola con chiavi di cui nessuno ricorda più la serratura.",
+		"exits": ["square", "river"],
+		"actions": [{"id": "drawer", "label": "Apri il cassetto del mobile"}, {"id": "window", "label": "Guarda fuori dalla finestra"}]
+	},
+	"river": {
+		"title": "Il lungofiume",
+		"subtitle": "L'acqua porta via le foglie, ma non sempre i pensieri.",
+		"description": "Il fiume scorre lento sotto il ponte. Una figura è seduta sul parapetto, con una macchina fotografica appoggiata accanto.",
+		"exits": ["station", "house", "cinema"],
+		"actions": [{"id": "photographer", "label": "Avvicinati alla persona sul parapetto"}, {"id": "water", "label": "Osserva ciò che galleggia"}]
+	},
+	"cinema": {
+		"title": "Il vecchio cinema",
+		"subtitle": "Le storie finiscono sullo schermo. Quelle vere, un po' meno.",
+		"description": "Le poltrone sono coperte da teli. Nella cabina di proiezione, una bobina è rimasta sul tavolo, accanto a una scatola di fotografie.",
+		"exits": ["square", "river"],
+		"actions": [{"id": "reel", "label": "Esamina la bobina"}, {"id": "seats", "label": "Controlla le ultime file"}]
+	}
+}
+
+var current_place := "darkroom"
+var discovered: Dictionary = {}
+var notes: Array[String] = []
 var panel: VBoxContainer
 var status_label: Label
-var development_stage := 0
 
 
 func _ready() -> void:
-	_show_title()
+	_show_map()
 
 
-func _clear_screen() -> void:
+func _clear() -> void:
 	for child in get_children():
 		child.queue_free()
 
 
-func _build_base() -> void:
+func _base() -> void:
 	var background := ColorRect.new()
-	background.color = BACKGROUND
+	background.color = BG
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
-
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_top", 22)
+	margin.add_theme_constant_override("margin_bottom", 22)
+	add_child(margin)
 	panel = VBoxContainer.new()
-	panel.custom_minimum_size = Vector2(560, 0)
-	panel.add_theme_constant_override("separation", 18)
-	center.add_child(panel)
+	panel.add_theme_constant_override("separation", 12)
+	margin.add_child(panel)
 
 
-func _add_label(copy: String, font_size: int, color: Color = PAPER) -> Label:
-	var label := Label.new()
-	label.text = copy
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
-	panel.add_child(label)
-	return label
+func _label(copy: String, size: int, color: Color = PAPER, align := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+	var item := Label.new()
+	item.text = copy
+	item.horizontal_alignment = align
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	item.add_theme_font_size_override("font_size", size)
+	item.add_theme_color_override("font_color", color)
+	panel.add_child(item)
+	return item
 
 
-func _add_button(copy: String, action: Callable) -> void:
-	var button := Button.new()
-	button.text = copy
-	button.custom_minimum_size = Vector2(0, 58)
-	button.add_theme_font_size_override("font_size", 19)
-	button.pressed.connect(action)
-	panel.add_child(button)
+func _button(copy: String, action: Callable) -> void:
+	var item := Button.new()
+	item.text = copy
+	item.custom_minimum_size = Vector2(0, 48)
+	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	item.add_theme_font_size_override("font_size", 17)
+	item.pressed.connect(action)
+	panel.add_child(item)
 
 
-func _show_title() -> void:
-	_clear_screen()
-	_build_base()
-	_add_label("LA LUCE LATENTE", 42, ACCENT)
-	_add_label(
-		"Una fotografia può conservare un istante.\nNon può spiegare tutto ciò che è accaduto.",
-		20
-	)
-	_add_button("ENTRA NELLA CAMERA OSCURA", _start_darkroom)
-	_add_label(
-		"Prototipo iniziale • Una storia di immagini, memoria e trasformazioni",
-		14,
-		MUTED
-	)
+func _spacer() -> void:
+	var gap := Control.new()
+	gap.custom_minimum_size.y = 5
+	panel.add_child(gap)
 
 
-func _start_darkroom() -> void:
-	development_stage = 0
-	_show_darkroom()
+func _show_map() -> void:
+	_clear()
+	_base()
+	_label("LA LUCE LATENTE", 32, ACCENT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("Scegli dove andare", 19, PAPER, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("IL PAESE", 15, MUTED)
+	for place_id in ["darkroom", "square", "station", "house", "river", "cinema"]:
+		var place: Dictionary = PLACES[place_id]
+		var prefix := "• " if discovered.has(place_id) else ""
+		_button(prefix + str(place["title"]), _go_to.bind(place_id))
+	_spacer()
+	_button("Apri il taccuino  (%d)" % notes.size(), _show_journal)
 
 
-func _show_darkroom() -> void:
-	_clear_screen()
-	_build_base()
-	_add_label("LA CAMERA OSCURA", 32, ACCENT)
-	_add_label("Negativo 01 — La stanza vuota", 22)
-	status_label = _add_label(
-		"Il foglio è immerso nella vaschetta. L'immagine non è ancora comparsa.",
-		18
-	)
-	_add_button("Aumenta l'esposizione", _expose)
-	_add_button("Avvia lo sviluppo", _develop)
-	_add_button("Fissa l'immagine", _fix_image)
-	_add_button("Torna al titolo", _show_title)
+func _go_to(place_id: String) -> void:
+	if place_id != current_place:
+		var exits: Array = PLACES[current_place]["exits"]
+		if not exits.has(place_id):
+			return
+	current_place = place_id
+	discovered[place_id] = true
+	_show_place()
 
 
-func _expose() -> void:
-	if development_stage >= 1:
-		status_label.text = "L'esposizione è già sufficiente. Procedi con lo sviluppo."
+func _show_place() -> void:
+	_clear()
+	_base()
+	var place: Dictionary = PLACES[current_place]
+	_label(str(place["title"]).to_upper(), 30, ACCENT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label(str(place["subtitle"]), 16, MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	_spacer()
+	_label(str(place["description"]), 19)
+	_spacer()
+	_label("COSA PUOI FARE", 14, ACCENT)
+	for action_data in place["actions"]:
+		_button(str(action_data["label"]), _interact.bind(str(action_data["id"])))
+	_spacer()
+	_label("LUOGHI VICINI", 14, MUTED)
+	for exit_id in place["exits"]:
+		_button(str(PLACES[exit_id]["title"]), _go_to.bind(exit_id))
+	_button("Taccuino", _show_journal)
+	_button("Mappa del paese", _show_map)
+	status_label = _label("", 15, MUTED)
+
+
+func _record(key: String, message: String) -> void:
+	if discovered.has(key):
+		status_label.text = "Hai già osservato questo dettaglio."
 		return
-
-	development_stage = 1
-	status_label.text = "La luce rivela i contorni. Una finestra compare sul margine del negativo."
-
-
-func _develop() -> void:
-	if development_stage < 1:
-		status_label.text = "Prima occorre esporre il foglio alla luce."
-		return
-
-	if development_stage >= 2:
-		status_label.text = "L'immagine è già emersa. Puoi fissarla."
-		return
-
-	development_stage = 2
-	status_label.text = "Nello sviluppo emergono una sedia, una tazza e una seconda ombra appena accennata."
+	discovered[key] = true
+	notes.append(message)
+	status_label.text = message
 
 
-func _fix_image() -> void:
-	if development_stage < 2:
-		status_label.text = "L'immagine non è ancora sviluppata."
-		return
+func _interact(action_id: String) -> void:
+	match action_id:
+		"negative":
+			_record(action_id, "Sul bordo del negativo c'è una data: 14 ottobre. Sul retro, una seconda data è stata cancellata.")
+		"timer":
+			_record(action_id, "Il timer è fermo su 03:17. Qualcuno ha interrotto lo sviluppo a metà.")
+		"noticeboard":
+			_record(action_id, "Tra gli annunci c'è un foglio ingiallito: il cinema proiettava ancora film fino a dodici anni fa.")
+		"bar":
+			_record(action_id, "Il barista ricorda molte fotografie, ma dice che le persone nelle immagini non tornavano mai a ritirarle.")
+		"timetable":
+			_record(action_id, "Una vecchia corsa serale è stata cancellata dal tabellone, ma qualcuno ne ha ripassato il nome a matita.")
+		"bench":
+			_record(action_id, "Sotto la panchina trovi un piccolo frammento di carta fotografica, protetto dalla pioggia.")
+		"drawer":
+			_record(action_id, "Nel cassetto c'è una busta vuota con scritto soltanto: 'Per quando sarai pronto'.")
+		"window":
+			_record(action_id, "Da qui si vede il fiume. Sul vetro è rimasto il contorno chiaro di una fotografia tolta da poco.")
+		"photographer":
+			_record(action_id, "La persona non vuole essere fotografata. Ti chiede invece se hai mai sviluppato un'immagine senza sapere chi fosse ritratto.")
+		"water":
+			_record(action_id, "Tra le foglie galleggia una fotografia troppo sbiadita per essere letta. La corrente la porta sotto il ponte.")
+		"reel":
+			_record(action_id, "La bobina non contiene un film, ma una sequenza di fotogrammi vuoti intervallati da brevi lampi di luce.")
+		"seats":
+			_record(action_id, "Sotto una poltrona trovi un biglietto mai strappato. Il posto è segnato, ma la data è illeggibile.")
+		_:
+			status_label.text = "Non trovi nulla di particolare."
 
-	development_stage = 3
-	status_label.text = "L'immagine si stabilizza. Sul retro, una grafia annota: «Non era solo». Hai completato il primo esperimento."
+
+func _show_journal() -> void:
+	_clear()
+	_base()
+	_label("TACCUINO", 30, ACCENT, HORIZONTAL_ALIGNMENT_CENTER)
+	_label("Le cose che hai notato finora.", 17, MUTED, HORIZONTAL_ALIGNMENT_CENTER)
+	_spacer()
+	if notes.is_empty():
+		_label("Per ora le pagine sono vuote. Esplora il paese e osserva con attenzione.", 18)
+	else:
+		for note in notes:
+			_label("— " + note, 17)
+	_spacer()
+	_button("Torna alla mappa", _show_map)
+	_button("Continua da " + str(PLACES[current_place]["title"]), _show_place)
