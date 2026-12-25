@@ -83,7 +83,7 @@ File attivi:
 - `project.godot`: configurazione Godot, scena principale e azioni input WASD/frecce.
 - `scenes/main.tscn`: root Node2D che usa `scripts/world.gd`.
 - `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, UI, porte/interiori, sequenza fotografica in camera oscura e salvataggio.
-- `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
+- `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, pose procedurali per quattro direzioni e primo ciclo di camminata.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
 - `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
@@ -97,7 +97,7 @@ File attivi:
 
 Dimensione del mondo: 3200×2200 unità.
 Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali, 23 props ambientali ordinati in profondità e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; la stampa cambia aspetto a ogni fase e il fissaggio aggiunge un indizio al taccuino consultabile dal pulsante HUD. Anche le prime conversazioni NPC aggiungono appunti. L'indizio fotografico sblocca un riscontro nella sala d'attesa della stazione; questo consente di esaminare una busta nella casa dimenticata, dove una ricevuta e un messaggio per Lidia completano la prima catena narrativa tra tre ambienti. Il test automatico controlla i 23 props Y-sortable, progressione, taccuino, riscontri in stazione e casa, persistenza e prevenzione dei duplicati; GitHub Actions run 64 sul commit `ceed7df` ha superato tutti e tre gli step (import/parsing, smoke test, test gameplay). Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
+Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali, 23 props ambientali ordinati in profondità, protagonista con pose direzionali e camminata procedurale e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; la stampa cambia aspetto a ogni fase e il fissaggio aggiunge un indizio al taccuino consultabile dal pulsante HUD. Anche le prime conversazioni NPC aggiungono appunti. L'indizio fotografico sblocca un riscontro nella sala d'attesa della stazione; questo consente di esaminare una busta nella casa dimenticata, dove una ricevuta e un messaggio per Lidia completano la prima catena narrativa tra tre ambienti. Il test automatico controlla i 23 props Y-sortable, progressione, taccuino, riscontri in stazione e casa, persistenza e prevenzione dei duplicati; GitHub Actions run 64 sul commit `ceed7df` ha superato tutti e tre gli step (import/parsing, smoke test, test gameplay). Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
 
 ### Limiti e verifiche mancanti
 
