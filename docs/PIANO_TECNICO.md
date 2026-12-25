@@ -8,7 +8,7 @@ Godot 4.x, 2D, GDScript. Il motore è adatto a un'avventura top-down contenuta, 
 
 - `scenes/main.tscn`: scena principale del mondo.
 - `scripts/world.gd`: mappa continua, disegno dei fondali, collisioni, hotspot, interni, UI e salvataggio.
-- `scripts/player.gd`: movimento, animazione procedurale di base, collisioni e camera.
+- `scripts/player.gd`: movimento, animazione procedurale di base, collisioni e camera.\n- `scripts/world_prop.gd`: props ambientali autonomi (alberi, panchine, lampioni) con disegno e ordinamento Y rispetto agli attori.
 - `scripts/virtual_joystick.gd`: joystick touch per Android.
 - `docs/CONTESTO_PER_NUOVE_CHAT.md`: fonte canonica per riprendere il lavoro in nuove sessioni.
 
@@ -22,7 +22,7 @@ Godot 4.x, 2D, GDScript. Il motore è adatto a un'avventura top-down contenuta, 
 ## Mondo
 
 - Coordinate di mondo 3200×2200.
-- Camera2D segue il personaggio con smoothing.
+- Camera2D segue il personaggio con smoothing. Il nodo mondo usa Y-sort per ordinare attori e props ambientali collocati come nodi figli.
 - CharacterBody2D con collisione.
 - StaticBody2D/CollisionShape2D per confini, edifici e acqua.
 - Interazioni contestuali in prossimità di hotspot.
