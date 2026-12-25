@@ -18,6 +18,8 @@ var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi 
 var visited: Dictionary = {}
 var notes: Array[String] = []
 var photo_stage := 0
+var talked_to: Dictionary = {}
+var npcs: Array[Node2D] = []
 var current_room := ""
 var autosave_elapsed := 0.0
 
@@ -30,9 +32,11 @@ const ROOM_ENTRIES := {
 }
 
 func _ready() -> void:
+	y_sort_enabled = true
 	_load_progress()
 	_build_collisions()
 	_build_player()
+	_build_npcs()
 	_build_hud()
 	queue_redraw()
 	_update_nearby()
@@ -50,6 +54,25 @@ func _build_player() -> void:
 		camera.limit_top = 0
 		camera.limit_right = int(WORLD_SIZE.x)
 		camera.limit_bottom = int(WORLD_SIZE.y)
+
+func _build_npcs() -> void:
+	var barista := Node2D.new()
+	barista.set_script(preload("res://scripts/npc.gd"))
+	barista.set("character_id", "barista")
+	barista.set("character_name", "Il barista")
+	barista.set("coat_color", Color("#53635b"))
+	barista.position = Vector2(1370, 640)
+	add_child(barista)
+	npcs.append(barista)
+
+	var photographer := Node2D.new()
+	photographer.set_script(preload("res://scripts/npc.gd"))
+	photographer.set("character_id", "photographer")
+	photographer.set("character_name", "La fotografa")
+	photographer.set("coat_color", Color("#725b59"))
+	photographer.position = Vector2(1790, 1580)
+	add_child(photographer)
+	npcs.append(photographer)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -291,6 +314,13 @@ func _process(delta: float) -> void:
 func _update_nearby() -> void:
 	if not is_instance_valid(player):
 		return
+	var nearest_npc: Node2D
+	var npc_distance := INF
+	for npc in npcs:
+		var distance: float = player.global_position.distance_to(npc.global_position)
+		if distance < npc_distance:
+			npc_distance = distance
+			nearest_npc = npc
 	var nearest: Dictionary = {}
 	var nearest_distance := INF
 	for item in HOTSPOTS:
@@ -303,6 +333,10 @@ func _update_nearby() -> void:
 		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
 		interact_button.disabled = false
 		interact_button.text = "ESCI"
+	elif is_instance_valid(nearest_npc) and npc_distance <= 78.0:
+		location_label.text = "LA LUCE LATENTE  •  " + str(nearest_npc.get("character_name")).to_upper()
+		interact_button.disabled = false
+		interact_button.text = "PARLA"
 	elif in_range:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest["name"]).to_upper()
 		interact_button.disabled = false
@@ -319,6 +353,25 @@ func _interact() -> void:
 		player.position = room["outside"] + Vector2(0, 48)
 		current_room = ""
 		current_hint = "Sei tornato all'aperto. Puoi continuare a esplorare il paese."
+		_save_progress()
+		_update_nearby()
+		return
+	var nearest_npc: Node2D
+	var npc_distance := INF
+	for npc in npcs:
+		var distance: float = player.global_position.distance_to(npc.global_position)
+		if distance < npc_distance:
+			npc_distance = distance
+			nearest_npc = npc
+	if is_instance_valid(nearest_npc) and npc_distance <= 78.0:
+		var npc_id: String = str(nearest_npc.get("character_id"))
+		if npc_id == "barista":
+			current_hint = "Il barista asciuga un bicchiere. «Le fotografie? Qui tutti ne hanno una scatola. Ma quasi nessuno torna a prenderle»."
+		else:
+			current_hint = "La fotografa guarda il fiume. «A volte la cosa importante non è quello che entra nell'inquadratura, ma quello che resta appena fuori»."
+		if not talked_to.has(npc_id):
+			talked_to[npc_id] = true
+			notes.append(current_hint)
 		_save_progress()
 		_update_nearby()
 		return
@@ -352,6 +405,7 @@ func _save_progress() -> void:
 	var config := ConfigFile.new()
 	config.set_value("world","visited",visited)
 	config.set_value("world","current_room",current_room)
+	config.set_value("world","talked_to",talked_to)
 	config.set_value("world","notes",notes)
 	config.set_value("world","photo_stage",photo_stage)
 	config.save("user://world_progress.cfg")
@@ -366,6 +420,9 @@ func _load_progress() -> void:
 	current_room = str(config.get_value("world","current_room",""))
 	if not ROOM_ENTRIES.has(current_room):
 		current_room = ""
+	var saved_talked = config.get_value("world","talked_to",{})
+	if saved_talked is Dictionary:
+		talked_to = saved_talked
 	var saved_notes = config.get_value("world","notes",[])
 	if saved_notes is Array:
 		notes.clear()
