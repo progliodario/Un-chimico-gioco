@@ -1,50 +1,48 @@
 # La luce latente
 
-Un'avventura narrativa breve, originale e touch-first, ispirata ai temi della trasformazione, del controllo, della memoria e dell'imprevedibilità umana.
+Un'avventura narrativa 2D top-down, esplorabile e touch-first, ispirata ai temi della trasformazione, della memoria, del controllo e dell'imprevedibilità umana.
 
 ## Visione
 
-Non è un adattamento di "Un chimico" e non ne riprende trama, personaggi o testi. Usa soltanto alcuni temi generali come punto di partenza per raccontare una storia autonoma.
+Non è un adattamento di "Un chimico" e non ne riprende trama, personaggi o testi. Racconta una storia autonoma in una cittadina italiana di provincia, dove il giocatore riordina l'archivio di una camera oscura e scopre frammenti di vite attraverso fotografie, oggetti e incontri.
 
-Il giocatore restaura fotografie analogiche in un piccolo laboratorio di provincia. Attraverso negativi incompleti, processi di sviluppo e incontri con poche persone, ricostruisce frammenti di una storia collettiva. Le trasformazioni chimiche della fotografia diventano un linguaggio di gioco e una metafora discreta del modo in cui memoria e relazioni cambiano nel tempo.
+La chimica fotografica è una grammatica interattiva, non un esame di scienze. Il tema centrale è il limite tra ciò che possiamo trasformare o controllare e ciò che possiamo soltanto comprendere con attenzione.
 
-## Obiettivi
+## Esperienza e ambito
 
-- Esperienza narrativa di circa 2–4 ore.
-- Android come piattaforma primaria; Windows come piattaforma supportata.
-- Meccaniche comprensibili, soddisfacenti e adatte al touchscreen.
-- Atmosfera poetica e malinconica, con ambientazioni credibili e quotidiane.
-- Pochi personaggi ben caratterizzati e scelte con conseguenze leggibili.
-- Grafica 2D essenziale ma curata; priorità a leggibilità, atmosfera, animazioni e sound design.
-- Ambito contenuto: un gioco completo e rifinito, non un progetto smisurato.
+- Durata obiettivo: 2–4 ore.
+- Android è la piattaforma primaria; Windows è supportato.
+- Gioco 2D top-down con movimento libero, telecamera che segue il personaggio e luoghi fisicamente collegati.
+- Mondo compatto semi-open-world: una cittadina esplorabile senza selezione di schermate tra le aree.
+- Interazioni contestuali, enigmi fotografici, pochi personaggi memorabili e scelte narrative contenute.
+- Direzione artistica 2D curata, con ambienti leggibili, animazioni, atmosfera e sound design; non si punta al fotorealismo.
+- Nessun combattimento, crafting esteso o mondo aperto enorme.
 
-## Principi di design
+## Ambienti previsti
 
-1. La chimica fotografica è una grammatica interattiva, non un esame di chimica.
-2. Gli enigmi devono essere intuitivi, coerenti e basati su osservazione e sperimentazione.
-3. Il gioco non spiega ogni metafora: lascia spazio all'interpretazione.
-4. Le persone non sono puzzle da risolvere né variabili da controllare.
-5. Le scelte devono avere peso narrativo senza moltiplicare inutilmente i contenuti.
-6. Nessun testo o elemento narrativo della canzone viene riprodotto: l'opera deve avere identità propria.
+- Camera oscura e laboratorio fotografico.
+- Piazza e bar.
+- Vecchia stazione.
+- Casa dimenticata.
+- Lungofiume e ponti.
+- Vecchio cinema.
 
-## Ambienti attualmente prototipati
+Gli ambienti sono quartieri e interni dello stesso mondo. Gli edifici devono essere accessibili da porte e passaggi, non rappresentati come destinazioni di un menu.
 
-- Camera oscura
-- Piazza
-- Vecchia stazione
-- Casa dimenticata
-- Lungofiume
-- Vecchio cinema
+## Controlli
 
-Ogni luogo ha un fondale procedurale dedicato, descrizione, punti d'interazione e collegamenti. La mappa consente spostamenti rapidi.
+- Android: joystick virtuale e pulsante contestuale.
+- Windows: WASD o frecce per muoversi, E per interagire.
+- La stessa esperienza e le stesse regole di gioco su entrambe le piattaforme.
 
-## Stato
+## Stato del progetto
 
-Sono presenti arco narrativo, documentazione delle meccaniche, sei ambienti, fondali procedurali distinti, interazioni esplorative, taccuino, puzzle fotografico in tre passaggi e salvataggio locale. Il prototipo è ancora uno scaffold: non è stato eseguito nell'editor Godot né esportato su Android/Windows. La prossima fase è validare il progetto nel motore, sostituire i segnaposto con scene artistiche rifinite e costruire una vertical slice completa.
+È stato avviato il passaggio dal vecchio prototipo a schermate a un prototipo di mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse e primi interni accessibili. Il codice non è ancora stato eseguito con Godot e non esistono ancora build Android/Windows verificate. Consultare [CONTESTO_PER_NUOVE_CHAT](docs/CONTESTO_PER_NUOVE_CHAT.md) e [VERIFICA_PROTOTIPO](docs/VERIFICA_PROTOTIPO.md) prima di proseguire.
 
-## Piattaforme
+## Motore
 
-- Android: priorità a controlli touch, interfaccia adattiva e prestazioni su dispositivi di fascia media.
-- Windows: supporto a mouse e tastiera, con la stessa esperienza di gioco.
+Godot 4.x con GDScript. La scelta è motivata da un progetto 2D contenuto e dalla necessità di esportare su Android e Windows. La compatibilità deve essere dimostrata con test reali prima di dichiarare una build funzionante.
 
-La scelta definitiva del motore e delle tecnologie sarà documentata dopo una breve verifica tecnica dei requisiti di esportazione e del prototipo.
+## Regola di sviluppo
+
+Ogni modifica deve aggiornare il codice e la documentazione di progetto, in particolare il contesto per le sessioni future. Non dichiarare test, esportazioni o funzionalità verificate se non sono state realmente eseguite.
