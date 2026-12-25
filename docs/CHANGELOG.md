@@ -1,5 +1,17 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Prima vertical slice narrativa e profondità ambientale
+
+- Implementata nella camera oscura una sequenza interattiva in tre fasi: preparazione, sviluppo e fissaggio.
+- La stampa cambia aspetto durante lo sviluppo; il fissaggio rivela un indizio registrato nel taccuino persistente.
+- Aggiunta un'interfaccia TACCUINO per consultare le osservazioni raccolte dagli NPC e dagli oggetti.
+- Collegata la fotografia alla stazione: il tabellone offre un riscontro che sblocca una busta nella casa dimenticata; ricevuta e messaggio per Lidia completano la prima catena narrativa tra tre luoghi.
+- Spostati alberi, panchine e lampioni in 23 nodi autonomi; il sorting Y li ordina con protagonista e NPC.
+- Aggiunto un test headless di regressione per il sorting, le tre fasi, il taccuino, la catena narrativa, i salvataggi e la prevenzione dei duplicati; la nuova esecuzione CI non è ancora stata verificata.
+- Aggiornati README, direzione creativa, meccaniche, piano tecnico, checklist e contesto canonico.
+- **Non verificato:** resa grafica in finestra, collisioni percepite, input multitouch, test Android/Windows e nuovo esito CI.
+
+
 Questo registro riassume gli incrementi significativi. Per lo stato completo leggere `docs/CONTESTO_PER_NUOVE_CHAT.md`.
 
 ## 2026-12-26 — Direzione 2D semi-open-world e continuità del progetto
