@@ -82,11 +82,11 @@ La precedente implementazione basata su Control, pulsanti e schermate è stata s
 File attivi:
 - `project.godot`: configurazione Godot, scena principale e azioni input WASD/frecce.
 - `scenes/main.tscn`: root Node2D che usa `scripts/world.gd`.
-- `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, UI, porte/interiori iniziali e salvataggio.
+- `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, UI, porte/interiori, sequenza fotografica in camera oscura e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, disegno procedurale del personaggio.
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
-- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing e smoke test headless con Godot 4.4.1.
+- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica con Godot 4.4.1.\n- `tests/test_photo_sequence.gd`: test headless che controlla i tre passaggi, la persistenza dell'indizio e l'assenza di note duplicate.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
 - `docs/PIANO_TECNICO.md`: architettura e piattaforme.
@@ -95,7 +95,7 @@ File attivi:
 
 Dimensione del mondo: 3200×2200 unità.
 Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali e salvataggio periodico locale. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
+Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; il fissaggio aggiunge un indizio al taccuino persistente. Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
 
 ### Limiti e verifiche mancanti
 
