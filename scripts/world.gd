@@ -2,11 +2,11 @@ extends Node2D
 
 const WORLD_SIZE := Vector2(3200, 2200)
 const HOTSPOTS := [
-	{"id":"darkroom","name":"Camera oscura","position":Vector2(520, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
+	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
 	{"id":"square","name":"Piazza del paese","position":Vector2(1320, 790),"hint":"Il bar è aperto. La piazza sembra il posto giusto per chiedere notizie.","radius":100},
 	{"id":"station","name":"Vecchia stazione","position":Vector2(2530, 480),"hint":"Il tabellone degli orari è fermo da anni, ma la sala d'attesa è ancora illuminata.","radius":90},
 	{"id":"house","name":"Casa dimenticata","position":Vector2(690, 1630),"hint":"La finestra al piano terra è socchiusa. Qualcuno potrebbe essere passato di recente.","radius":90},
-	{"id":"river","name":"Lungofiume","position":Vector2(1710, 1660),"hint":"L'acqua porta con sé foglie e piccoli oggetti. Una persona siede vicino al ponte.","radius":100},
+	{"id":"river","name":"Lungofiume","position":Vector2(2010, 1660),"hint":"L'acqua porta con sé foglie e piccoli oggetti. Una persona siede vicino al ponte.","radius":100},
 	{"id":"cinema","name":"Vecchio cinema","position":Vector2(2590, 1510),"hint":"La locandina è scolorita, ma dalla cabina arriva un rumore regolare.","radius":95}
 ]
 
