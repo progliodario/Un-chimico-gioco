@@ -37,7 +37,7 @@ Gli ambienti sono quartieri e interni dello stesso mondo. Gli edifici devono ess
 
 ## Stato del progetto
 
-È stato avviato il passaggio dal vecchio prototipo a schermate a un mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse, primi interni accessibili e due NPC con dialoghi contestuali. Il disegno geometrico è un blockout tecnico, non la grafica finale. È stato aggiunto un workflow GitHub Actions per controlli headless, ma non risulta ancora un'esecuzione completata. Non esistono build Android/Windows verificate.
+È stato avviato il passaggio dal vecchio prototipo a schermate a un mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse, primi interni accessibili e due NPC con dialoghi contestuali. Il disegno geometrico è un blockout tecnico, non la grafica finale. Il workflow GitHub Actions Godot 4.4.1 ha superato import/parsing e avvio headless per 5 frame. Restano da verificare il gameplay in finestra, i controlli su hardware e le build Android/Windows.
 
 **Per riprendere il lavoro in una nuova chat:** leggere prima [Contesto canonico](docs/CONTESTO_PER_NUOVE_CHAT.md), poi [Changelog](docs/CHANGELOG.md), [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md) e [Checklist di verifica](docs/VERIFICA_PROTOTIPO.md).
 
