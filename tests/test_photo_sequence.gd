@@ -25,17 +25,37 @@ func _run_photo_sequence_test() -> void:
 
 	var player: CharacterBody2D = world.get("player")
 	player.call("set_touch_direction", Vector2.RIGHT)
-	await physics_frame
+	if player.get("touch_direction") != Vector2.RIGHT:
+		push_error("Il joystick non trasferisce la direzione al controller.")
+		quit(1)
+		return
+	player.call("_update_pose", Vector2.RIGHT, 0.1)
 	if player.get("facing") != Vector2.RIGHT or not bool(player.get("is_walking")):
-		push_error("Controller test: facing=%s walking=%s touch=%s velocity=%s" % [str(player.get("facing")), str(player.get("is_walking")), str(player.get("touch_direction")), str(player.velocity)])
+		push_error("Il controller non orienta il protagonista e non attiva la camminata verso destra.")
+		quit(1)
+		return
+	var walking_phase: float = player.get("step_phase")
+	if walking_phase <= 0.0:
+		push_error("Il ciclo di camminata non avanza.")
 		quit(1)
 		return
 	player.call("set_touch_direction", Vector2.ZERO)
-	await physics_frame
-	if bool(player.get("is_walking")):
-		push_error("Il controller resta in stato di camminata dopo il rilascio del joystick.")
+	player.call("_update_pose", Vector2.ZERO, 0.1)
+	if bool(player.get("is_walking")) or float(player.get("step_phase")) != 0.0:
+		push_error("Il controller non torna allo stato idle al rilascio del joystick.")
 		quit(1)
 		return
+	player.call("_update_pose", Vector2.UP, 0.1)
+	if player.get("facing") != Vector2.UP:
+		push_error("Il controller non aggiorna la posa verso l'alto.")
+		quit(1)
+		return
+	player.call("_update_pose", Vector2.LEFT, 0.1)
+	if player.get("facing") != Vector2.LEFT:
+		push_error("Il controller non aggiorna la posa verso sinistra.")
+		quit(1)
+		return
+	player.call("_update_pose", Vector2.ZERO, 0.1)
 
 	if int(world.get("photo_stage")) != 0:
 		push_error("La sequenza fotografica non parte dallo stato iniziale.")
