@@ -87,7 +87,7 @@ File attivi:
 - `scripts/virtual_joystick.gd`: joystick virtuale touch.
 - `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
 - `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
-- `.github/workflows/godot-validation.yml`: workflow CI per import, parsing, smoke test headless e test di regressione della sequenza fotografica e del taccuino con Godot 4.4.1.
+- `.github/workflows/godot-validation.yml`: workflow CI per import/parsing, smoke test e test headless di gameplay: controller, joystick, sorting, fotografia, taccuino e progressione narrativa con Godot 4.4.1.
 - `tests/test_photo_sequence.gd`: test headless per controller direzionale, joystick multitouch, sorting Y, sequenza fotografica, taccuino, catena narrativa e persistenza.
 - `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
 - `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
@@ -101,7 +101,7 @@ Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'
 
 ### Limiti e verifiche mancanti
 
-**Verifica eseguita:** GitHub Actions ha completato con successo il workflow `Godot validation` sul commit `b687676dfedc299c6b4d093a2e2c3cdecf286c4e`, usando Godot 4.4.1. Sono passati import del progetto, parsing/caricamento degli script e avvio headless per 5 frame. Questo non verifica ancora la giocabilità visiva, collisioni percepite, multitouch reale o export su dispositivi. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
+**Verifica eseguita:** GitHub Actions run 64 ha completato con successo import/parsing, avvio headless e test di regressione della catena narrativa su Godot 4.4.1 (commit `ceed7df`). Il test successivo del controller direzionale e del joystick multitouch è stato aggiunto ma non ha ancora un esito CI confermato. I test headless non verificano la giocabilità visiva, collisioni percepite, multitouch reale su hardware o export su dispositivi. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
 
 Mancano:
 - test visivi/interattivi in finestra e su dispositivi reali;
