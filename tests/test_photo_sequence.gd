@@ -5,6 +5,9 @@ func _initialize() -> void:
 
 
 func _run_photo_sequence_test() -> void:
+	var save_path := ProjectSettings.globalize_path("user://world_progress.cfg")
+	if FileAccess.file_exists("user://world_progress.cfg"):
+		DirAccess.remove_absolute(save_path)
 	var packed_scene: PackedScene = load("res://scenes/main.tscn")
 	var world = packed_scene.instantiate()
 	root.add_child(world)
@@ -53,6 +56,16 @@ func _run_photo_sequence_test() -> void:
 	player.call("_update_pose", Vector2.LEFT, 0.1)
 	if player.get("facing") != Vector2.LEFT:
 		push_error("Il controller non aggiorna la posa verso sinistra.")
+		quit(1)
+		return
+	player.call("_update_pose", Vector2.DOWN, 0.1)
+	if player.get("facing") != Vector2.DOWN:
+		push_error("Il controller non aggiorna la posa verso il basso.")
+		quit(1)
+		return
+	player.call("_update_pose", Vector2(1.0, 1.0), 0.1)
+	if player.get("facing") != Vector2.DOWN:
+		push_error("La diagonale non usa una direzione cardinale stabile.")
 		quit(1)
 		return
 	player.call("_update_pose", Vector2.ZERO, 0.1)
