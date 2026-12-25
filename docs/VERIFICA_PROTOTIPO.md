@@ -15,7 +15,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Sei punti d'interesse e primi interni raggiungibili.
 - [x] Due NPC con animazione idle e dialoghi contestuali iniziali.\n- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
 - [x] Sorting Y abilitato per personaggio e NPC.
-- [x] Workflow GitHub Actions aggiunto per import/parsing e avvio headless con Godot 4.4.1.
+- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.\n- [x] Test automatico della progressione in tre fasi, dell'indizio persistente e della prevenzione delle note duplicate (in attesa dell'esito CI sul nuovo commit).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
@@ -31,7 +31,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [ ] Verificare che gli NPC blocchino correttamente il passaggio e che il giocatore possa interagire da vicino.
 - [ ] Provare joystick touch su dispositivo Android.
 - [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
-- [ ] Verificare salvataggio e ripristino posizione e avanzamento della sequenza fotografica.
+- [ ] Verificare salvataggio e ripristino posizione in una sessione runtime interattiva.\n- [ ] Verificare visivamente e con input reale la sequenza fotografica in camera oscura.
 - [ ] Provare viewport 16:9, 20:9 e finestra desktop ridimensionata.
 - [ ] Esportare e provare una build Windows.
 - [ ] Esportare e provare una build Android fisica.
