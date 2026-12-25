@@ -13,9 +13,13 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni raggiungibili.
-- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.\n- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.\n- [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.\n- [x] Primo collegamento narrativo tra camera oscura e stazione, con riscontro sbloccato dall'indizio fotografico.
+- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
+- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
+- [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
+- [x] Primo collegamento narrativo tra camera oscura e stazione, con riscontro sbloccato dall'indizio fotografico.
 - [x] Sorting Y abilitato per personaggio e NPC.
-- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.\n- [x] Test automatico della progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
+- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.
+- [x] Test automatico della progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
@@ -31,7 +35,8 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [ ] Verificare che gli NPC blocchino correttamente il passaggio e che il giocatore possa interagire da vicino.
 - [ ] Provare joystick touch su dispositivo Android.
 - [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
-- [ ] Verificare salvataggio e ripristino posizione in una sessione runtime interattiva.\n- [ ] Verificare visivamente e con input reale la sequenza fotografica in camera oscura.
+- [ ] Verificare salvataggio e ripristino posizione in una sessione runtime interattiva.
+- [ ] Verificare visivamente e con input reale la sequenza fotografica in camera oscura.
 - [ ] Provare viewport 16:9, 20:9 e finestra desktop ridimensionata.
 - [ ] Esportare e provare una build Windows.
 - [ ] Esportare e provare una build Android fisica.
