@@ -16,6 +16,13 @@ var hint_label: Label
 var interact_button: Button
 var notebook_panel: PanelContainer
 var notebook_label: Label
+var dialogue_panel: PanelContainer
+var dialogue_speaker_label: Label
+var dialogue_text_label: Label
+var dialogue_button: Button
+var dialogue_lines: Array[String] = []
+var dialogue_index := 0
+var dialogue_npc_id := ""
 var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi OSSERVA."
 var visited: Dictionary = {}
 var notes: Array[String] = []
@@ -213,6 +220,92 @@ func _build_hud() -> void:
 	interact_button.add_theme_font_size_override("font_size", 17)
 	interact_button.pressed.connect(_interact)
 	layer.add_child(interact_button)
+
+	dialogue_panel = PanelContainer.new()
+	dialogue_panel.anchor_left = 0.5
+	dialogue_panel.anchor_top = 0.5
+	dialogue_panel.anchor_right = 0.5
+	dialogue_panel.anchor_bottom = 0.5
+	dialogue_panel.offset_left = -230
+	dialogue_panel.offset_top = -105
+	dialogue_panel.offset_right = 230
+	dialogue_panel.offset_bottom = 105
+	dialogue_panel.visible = false
+	dialogue_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(dialogue_panel)
+	var dialogue_content := VBoxContainer.new()
+	dialogue_content.add_theme_constant_override("separation", 10)
+	dialogue_panel.add_child(dialogue_content)
+	dialogue_speaker_label = Label.new()
+	dialogue_speaker_label.add_theme_font_size_override("font_size", 18)
+	dialogue_speaker_label.add_theme_color_override("font_color", Color("#e5cda7"))
+	dialogue_content.add_child(dialogue_speaker_label)
+	dialogue_text_label = Label.new()
+	dialogue_text_label.custom_minimum_size = Vector2(420, 92)
+	dialogue_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialogue_text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	dialogue_text_label.add_theme_font_size_override("font_size", 16)
+	dialogue_text_label.add_theme_color_override("font_color", Color("#eee3d0"))
+	dialogue_content.add_child(dialogue_text_label)
+	dialogue_button = Button.new()
+	dialogue_button.text = "AVANTI"
+	dialogue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	dialogue_button.pressed.connect(_advance_dialogue)
+	dialogue_content.add_child(dialogue_button)
+
+func _start_npc_dialogue(npc_id: String) -> void:
+	dialogue_npc_id = npc_id
+	dialogue_index = 0
+	dialogue_lines.clear()
+	var already_met := bool(talked_to.get(npc_id, false))
+	if npc_id == "barista":
+		dialogue_speaker_label.text = "IL BARISTA"
+		if already_met:
+			dialogue_lines = ["Il barista posa il bicchiere sul banco. «Se trovi altre fotografie, non avere fretta di decidere cosa raccontano». "]
+		else:
+			dialogue_lines = [
+				"«Le fotografie? Qui tutti ne hanno una scatola. Ma quasi nessuno torna a prenderle».",
+				"«Una volta la stazione si riempiva ogni sera. Non per i treni: per chi aspettava».",
+				"«C'era una corsa delle 18:10. La gente arrivava in anticipo, anche quando sapeva che avrebbe aspettato a lungo»."
+			]
+	else:
+		dialogue_speaker_label.text = "LA FOTOGRAFA"
+		if already_met:
+			dialogue_lines = ["La fotografa segue con lo sguardo la corrente. «Non confondere quello che ricordi con quello che hai visto». "]
+		elif photo_stage >= 3:
+			dialogue_lines = [
+				"«Hai sviluppato quella fotografia. La bicicletta è nitida, la persona no».",
+				"«Forse chi ha scattato voleva ricordare qualcuno. O forse voleva lasciare fuori qualcuno».",
+				"«Se vai alla stazione, guarda la riga delle 18:10. Non fermarti al tabellone»."
+			]
+		else:
+			dialogue_lines = [
+				"«A volte la cosa importante non è quello che entra nell'inquadratura, ma quello che resta appena fuori».",
+				"«Quando avrai una fotografia tra le mani, prova a guardare anche i bordi»."
+			]
+	dialogue_text_label.text = dialogue_lines[0]
+	dialogue_button.text = "AVANTI" if dialogue_lines.size() > 1 else "CHIUDI"
+	dialogue_panel.visible = true
+
+
+func _advance_dialogue() -> void:
+	if not dialogue_panel.visible:
+		return
+	if dialogue_index + 1 < dialogue_lines.size():
+		dialogue_index += 1
+		dialogue_text_label.text = dialogue_lines[dialogue_index]
+		dialogue_button.text = "AVANTI" if dialogue_index + 1 < dialogue_lines.size() - 0 else "CHIUDI"
+		return
+	dialogue_panel.visible = false
+	if not bool(talked_to.get(dialogue_npc_id, false)):
+		talked_to[dialogue_npc_id] = true
+		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
+		if not notes.has(closing_note):
+			notes.append(closing_note)
+		_refresh_notebook()
+	_save_progress()
+	_update_nearby()
+
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -491,6 +584,9 @@ func _advance_photo_process() -> void:
 
 
 func _interact() -> void:
+	if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
+		_advance_dialogue()
+		return
 	if current_room != "":
 		if current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0:
 			_advance_photo_process()
@@ -540,16 +636,8 @@ func _interact() -> void:
 			nearest_npc = npc
 	if is_instance_valid(nearest_npc) and npc_distance <= 78.0:
 		var npc_id: String = str(nearest_npc.get("character_id"))
-		if npc_id == "barista":
-			current_hint = "Il barista asciuga un bicchiere. «Le fotografie? Qui tutti ne hanno una scatola. Ma quasi nessuno torna a prenderle»."
-		else:
-			current_hint = "La fotografa guarda il fiume. «A volte la cosa importante non è quello che entra nell'inquadratura, ma quello che resta appena fuori»."
-		if not talked_to.has(npc_id):
-			talked_to[npc_id] = true
-			notes.append(current_hint)
-			_refresh_notebook()
-		_save_progress()
-		_update_nearby()
+		_start_npc_dialogue(npc_id)
+		current_hint = "Stai parlando con " + str(nearest_npc.get("character_name")) + "."
 		return
 	var nearest: Dictionary = {}
 	var nearest_distance := INF
@@ -573,7 +661,10 @@ func _interact() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		_interact()
+		if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
+			_advance_dialogue()
+		else:
+			_interact()
 
 func _save_progress() -> void:
 	if is_instance_valid(player):
