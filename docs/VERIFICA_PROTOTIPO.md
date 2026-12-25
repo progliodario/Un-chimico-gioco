@@ -13,7 +13,9 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni raggiungibili.
-- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
+- [x] Due NPC con animazione idle, pannello conversazione multi-battuta e dialogo contestuale alla progressione fotografica.
+- [x] Scelta narrativa della fotografa: mostrare la fotografia oppure tenerla per sé, con appunti e conseguenze persistenti nel successivo esame della stazione.
+- [x] Movimento del protagonista sospeso durante i dialoghi e riabilitato alla chiusura.
 - [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
 - [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
 - [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
@@ -27,6 +29,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).
 - [x] Workflow aggiornato: import/parsing, smoke test e regressione gameplay superati (run 64, commit `ceed7df`).
 - [x] Workflow controller e joystick: import/parsing, smoke test e regressione gameplay superati (run 102, commit `39a6c8e`).
+- [x] Workflow dialoghi e scelte narrative: import/parsing, smoke test e regressione gameplay superati (run 123, commit `0f2ece9`).
 - [x] Aprire/importare il progetto con Godot 4.4.1 in modalità headless CI.
 - [ ] Provare il gioco in una finestra grafica e verificare visivamente il mondo.
 - [ ] Correggere eventuali errori di parsing o warning.
@@ -45,4 +48,4 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 
 ## Limiti attuali
 
-La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio usa pose direzionali e un ciclo di camminata disegnati proceduralmente; resta da produrre uno spritesheet originale definitivo. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, ulteriori puzzle fotografici, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing, smoke test e test automatico di regressione con Godot 4.4.1 nel run 64 sul commit `ceed7df`. Questo non verifica ancora gameplay visivo, collisioni percepite, input touch su hardware o export. Il test automatizzato del controller, del multitouch e del recupero focus è stato superato in CI (run 102, commit `39a6c8e`). Anche il test dei dialoghi multi-battuta è stato superato in CI (run 105, commit `d1ba2ab`). Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
+La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio usa pose direzionali e un ciclo di camminata disegnati proceduralmente; resta da produrre uno spritesheet originale definitivo. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, ulteriori puzzle fotografici, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing, smoke test e test automatico di regressione con Godot 4.4.1 nel run 64 sul commit `ceed7df`. Questo non verifica ancora gameplay visivo, collisioni percepite, input touch su hardware o export. Il test automatizzato del controller, del multitouch e del recupero focus è stato superato in CI (run 102, commit `39a6c8e`). Anche il test dei dialoghi multi-battuta è stato superato in CI (run 105, commit `d1ba2ab`); la run 123 (commit `0f2ece9`) ha verificato entrambe le scelte della fotografa, la loro persistenza e l'effetto sul successivo esame della stazione. Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
