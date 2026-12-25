@@ -71,7 +71,7 @@ func _build_npcs() -> void:
 	photographer.set("character_id", "photographer")
 	photographer.set("character_name", "La fotografa")
 	photographer.set("coat_color", Color("#725b59"))
-	photographer.position = Vector2(1790, 1580)
+	photographer.position = Vector2(2070, 1590)
 	add_child(photographer)
 	_add_npc_collision(photographer)
 	npcs.append(photographer)
