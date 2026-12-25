@@ -1,32 +1,35 @@
 # Verifica del prototipo
 
-Questa checklist distingue ciò che è stato implementato da ciò che deve ancora essere verificato nel motore. Non considerare una voce superata finché non è stata provata in Godot o su una build reale.
+Questa checklist separa il codice presente dai test effettivamente eseguiti. Le voci non sono considerate verificate finché non vengono provate con Godot o su una build.
 
-## Struttura già presente nel codice
+## Presente nel repository
 
-- [x] Sei luoghi definiti: camera oscura, piazza, stazione, casa, lungofiume e cinema.
-- [x] Mappa con accesso rapido ai luoghi.
-- [x] Collegamenti locali tra ambienti.
-- [x] Due o più interazioni esplorative per ambiente.
-- [x] Sequenza fotografica in tre passaggi: esposizione, sviluppo e fissaggio.
-- [x] Taccuino con gli indizi raccolti.
-- [x] Fondali procedurali differenti per i sei ambienti.
-- [x] Layout con scorrimento verticale per schermi piccoli.
-- [x] Salvataggio locale di luogo corrente, luoghi visitati, note e avanzamento della fotografia.
+- [x] Progetto Godot 4.x con scena principale Node2D.
+- [x] Mondo top-down continuo 3200×2200.
+- [x] Personaggio CharacterBody2D con movimento libero.
+- [x] Camera2D con smoothing e limiti del mondo.
+- [x] Input WASD e frecce configurato.
+- [x] Joystick virtuale touch e pulsante contestuale.
+- [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
+- [x] Collisioni per confini, edifici e corso d'acqua.
+- [x] Sei punti d'interesse e primi interni raggiungibili.
+- [x] Salvataggio periodico locale della posizione e dello stato.
 
-## Verifiche ancora da eseguire
+## Da verificare nel motore
 
-- [ ] Aprire il progetto con la versione stabile di Godot 4.x.
+- [ ] Aprire il progetto con una versione stabile di Godot 4.x.
 - [ ] Correggere eventuali errori di parsing o warning.
-- [ ] Verificare che ogni fondale si ridisegni correttamente al cambio luogo e al ridimensionamento.
-- [ ] Provare tutti i pulsanti con mouse e touch.
-- [ ] Verificare che il feedback delle interazioni sia sempre visibile.
-- [ ] Chiudere e riaprire il gioco per verificare il salvataggio.
+- [ ] Verificare movimento diagonale, collisioni e velocità.
+- [ ] Verificare limiti della camera e ridimensionamento.
+- [ ] Verificare tutti gli ingressi/uscite degli interni.
+- [ ] Verificare che i due ponti siano attraversabili e l'acqua bloccante.
+- [ ] Provare joystick touch su dispositivo Android.
+- [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
+- [ ] Verificare salvataggio e ripristino posizione.
 - [ ] Provare viewport 16:9, 20:9 e finestra desktop ridimensionata.
-- [ ] Verificare contrasto, dimensione del testo e aree touch.
-- [ ] Esportare una build Windows.
-- [ ] Esportare una build Android e provarla su un dispositivo fisico.
+- [ ] Esportare e provare una build Windows.
+- [ ] Esportare e provare una build Android fisica.
 
-## Limite noto
+## Limiti attuali
 
-Il prototipo attuale usa descrizioni e fondali geometrici generati via codice. Non è ancora una versione artistica completa, non contiene audio, animazioni ambientali, personaggi animati o esplorazione libera con movimento. Questi elementi vanno aggiunti dopo la validazione della struttura di gioco, senza confondere lo stato del codice con una build già testata.
+La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio ha una rappresentazione e un movimento essenziali, senza spritesheet. Mancano personaggi NPC, dialoghi, audio, animazioni ambientali, puzzle integrati nel mondo, inventario/archivio completo e contenuto narrativo definitivo. Il progetto non è stato eseguito con Godot in questa sessione: nessun test runtime o export può essere dichiarato superato.
