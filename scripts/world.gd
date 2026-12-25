@@ -39,6 +39,7 @@ func _ready() -> void:
 	_build_collisions()
 	_build_player()
 	_build_npcs()
+	_build_props()
 	_build_hud()
 	queue_redraw()
 	_update_nearby()
@@ -86,6 +87,29 @@ func _add_npc_collision(npc: Node2D) -> void:
 	shape.shape = circle
 	body.add_child(shape)
 	npc.add_child(body)
+
+func _build_props() -> void:
+	var trees := [
+		Vector2(130,980),Vector2(300,1120),Vector2(930,300),Vector2(900,1000),
+		Vector2(1030,1760),Vector2(2100,350),Vector2(2240,1180),Vector2(2920,1080),
+		Vector2(2950,1840),Vector2(400,1900),Vector2(820,1950),Vector2(2100,1940),
+		Vector2(1500,350),Vector2(1850,480),Vector2(2800,800),Vector2(300,350)
+	]
+	for tree_position in trees:
+		_add_world_prop("tree", tree_position)
+	for bench_position in [Vector2(970,850), Vector2(1590,690), Vector2(1250,930)]:
+		_add_world_prop("bench", bench_position)
+	for lamp_position in [Vector2(1020,590), Vector2(1650,850), Vector2(2200,1480), Vector2(2030,500)]:
+		_add_world_prop("lamp", lamp_position)
+
+
+func _add_world_prop(kind: String, world_position: Vector2) -> void:
+	var prop := Node2D.new()
+	prop.set_script(preload("res://scripts/world_prop.gd"))
+	prop.set("prop_kind", kind)
+	prop.position = world_position
+	add_child(prop)
+
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
@@ -274,8 +298,6 @@ func _draw() -> void:
 	_draw_roads()
 	_draw_water()
 	_draw_buildings()
-	_draw_trees()
-	_draw_street_details()
 	_draw_landmark_markers()
 
 func _draw_grass() -> void:
@@ -368,23 +390,6 @@ func _draw_photo_process() -> void:
 		draw_line(Vector2(496, 307), Vector2(532, 307), Color("#393f3b"), 2.0)
 		draw_circle(Vector2(525, 290), 2.0, Color("#3f4842"))
 
-
-func _draw_trees() -> void:
-	var trees := [Vector2(130,980),Vector2(300,1120),Vector2(930,300),Vector2(900,1000),Vector2(1030,1760),Vector2(2100,350),Vector2(2240,1180),Vector2(2920,1080),Vector2(2950,1840),Vector2(400,1900),Vector2(820,1950),Vector2(2100,1940),Vector2(1500,350),Vector2(1850,480),Vector2(2800,800),Vector2(300,350)]
-	for p in trees:
-		draw_circle(p+Vector2(7,12),28,Color("#344437",0.35))
-		draw_circle(p,26,Color("#526b4c"))
-		draw_circle(p+Vector2(-7,-7),15,Color("#84916a",0.75))
-		draw_circle(p+Vector2(8,5),10,Color("#71845d",0.8))
-
-func _draw_street_details() -> void:
-	for p in [Vector2(970,850),Vector2(1590,690),Vector2(1250,930)]:
-		draw_rect(Rect2(p,Vector2(62,12)),Color("#705746"))
-		draw_rect(Rect2(p+Vector2(7,12),Vector2(7,18)),Color("#4b4035"))
-		draw_rect(Rect2(p+Vector2(48,12),Vector2(7,18)),Color("#4b4035"))
-	for p in [Vector2(1020,590),Vector2(1650,850),Vector2(2200,1480),Vector2(2030,500)]:
-		draw_line(p,p+Vector2(0,62),Color("#4d4a3e"),5.0)
-		draw_circle(p,10,Color("#e0c58d",0.65))
 
 func _draw_landmark_markers() -> void:
 	for item in HOTSPOTS:
