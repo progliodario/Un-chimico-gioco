@@ -9,7 +9,7 @@
 - Spostati alberi, panchine e lampioni in 23 nodi autonomi; il sorting Y li ordina con protagonista e NPC.
 - Aggiunto un test headless di regressione per il sorting, le tre fasi, il taccuino, la catena narrativa, i salvataggi e la prevenzione dei duplicati; GitHub Actions run 64 sul commit `ceed7df` ha superato import/parsing, smoke test e test gameplay.
 - Aggiornati README, direzione creativa, meccaniche, piano tecnico, checklist e contesto canonico.
-- **Non verificato:** resa grafica in finestra, collisioni percepite, input multitouch, test Android/Windows e nuovo esito CI.
+- **Ancora da verificare:** resa grafica in finestra, collisioni percepite, input multitouch e test Android/Windows.
 
 
 Questo registro riassume gli incrementi significativi. Per lo stato completo leggere `docs/CONTESTO_PER_NUOVE_CHAT.md`.
