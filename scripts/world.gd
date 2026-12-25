@@ -14,6 +14,8 @@ var player: CharacterBody2D
 var location_label: Label
 var hint_label: Label
 var interact_button: Button
+var notebook_panel: PanelContainer
+var notebook_label: Label
 var current_hint := "Esplora liberamente il paese. Avvicinati ai luoghi e premi OSSERVA."
 var visited: Dictionary = {}
 var notes: Array[String] = []
@@ -100,6 +102,17 @@ func _build_hud() -> void:
 	location_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	top.add_child(location_label)
 
+	var notebook_button := Button.new()
+	notebook_button.text = "TACCUINO"
+	notebook_button.anchor_left = 1.0
+	notebook_button.anchor_right = 1.0
+	notebook_button.offset_left = -158
+	notebook_button.offset_top = 18
+	notebook_button.offset_right = -18
+	notebook_button.offset_bottom = 62
+	notebook_button.pressed.connect(_toggle_notebook)
+	layer.add_child(notebook_button)
+
 	var bottom := PanelContainer.new()
 	bottom.anchor_left = 0.5
 	bottom.anchor_top = 1.0
@@ -119,6 +132,35 @@ func _build_hud() -> void:
 	hint_label.add_theme_font_size_override("font_size", 14)
 	hint_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	bottom.add_child(hint_label)
+
+	notebook_panel = PanelContainer.new()
+	notebook_panel.anchor_left = 0.5
+	notebook_panel.anchor_top = 0.5
+	notebook_panel.anchor_right = 0.5
+	notebook_panel.anchor_bottom = 0.5
+	notebook_panel.offset_left = -210
+	notebook_panel.offset_top = -145
+	notebook_panel.offset_right = 210
+	notebook_panel.offset_bottom = 145
+	notebook_panel.visible = false
+	notebook_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(notebook_panel)
+	var notebook_content := VBoxContainer.new()
+	notebook_content.add_theme_constant_override("separation", 12)
+	notebook_panel.add_child(notebook_content)
+	var notebook_title := Label.new()
+	notebook_title.text = "TACCUINO  •  APPUNTI"
+	notebook_title.add_theme_font_size_override("font_size", 18)
+	notebook_title.add_theme_color_override("font_color", Color("#eee3d0"))
+	notebook_content.add_child(notebook_title)
+	notebook_label = Label.new()
+	notebook_label.custom_minimum_size = Vector2(380, 210)
+	notebook_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notebook_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	notebook_label.add_theme_font_size_override("font_size", 15)
+	notebook_label.add_theme_color_override("font_color", Color("#eee3d0"))
+	notebook_content.add_child(notebook_label)
+	_refresh_notebook()
 
 	var joystick := Control.new()
 	joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
@@ -158,6 +200,23 @@ func _panel_style() -> StyleBoxFlat:
 	style.content_margin_top = 8
 	style.content_margin_bottom = 8
 	return style
+
+func _toggle_notebook() -> void:
+	notebook_panel.visible = not notebook_panel.visible
+	_refresh_notebook()
+
+
+func _refresh_notebook() -> void:
+	if not is_instance_valid(notebook_label):
+		return
+	if notes.is_empty():
+		notebook_label.text = "Per ora il taccuino è vuoto. Parla con le persone e osserva i luoghi per raccogliere appunti."
+		return
+	var entries := PackedStringArray()
+	for note in notes:
+		entries.append("• " + note)
+	notebook_label.text = "\n\n".join(entries)
+
 
 func _add_obstacle(rect: Rect2) -> void:
 	var body := StaticBody2D.new()
@@ -399,6 +458,7 @@ func _advance_photo_process() -> void:
 			var clue := "Fotografia sviluppata: una pensilina, una bicicletta e una figura fuori centro. Sul retro: «La corriera delle 18:10 non è mai partita»."
 			if not notes.has(clue):
 				notes.append(clue)
+			_refresh_notebook()
 		_:
 			current_hint = "La fotografia mostra una pensilina quasi vuota. Il bordo dell'immagine esclude qualcuno, ma non dice chi."
 	_save_progress()
@@ -434,6 +494,7 @@ func _interact() -> void:
 		if not talked_to.has(npc_id):
 			talked_to[npc_id] = true
 			notes.append(current_hint)
+			_refresh_notebook()
 		_save_progress()
 		_update_nearby()
 		return
