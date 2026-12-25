@@ -6,7 +6,8 @@
 - Il controller distingue camminata e idle e azzera correttamente il movimento touch al rilascio.
 - Estratta la logica di posa in un metodo deterministico per renderla testabile senza dipendere dal clock fisico del motore.
 - Esteso il test headless per le quattro direzioni, le diagonali, il ciclo di camminata e il ritorno idle; il test pulisce anche il file di salvataggio prima dell'esecuzione per essere ripetibile.
-- Aggiunta la simulazione di tocchi concorrenti sul joystick: un secondo dito non deve modificare la direzione posseduta dal primo, e il rilascio del dito attivo deve azzerare il movimento. La nuova esecuzione CI è in attesa.
+- Aggiunta la simulazione di tocchi concorrenti sul joystick: un secondo dito non deve modificare la direzione posseduta dal primo, e il rilascio del dito attivo deve azzerare il movimento.
+- Il joystick ora si azzera anche quando la finestra perde il focus, evitando che il protagonista continui a muoversi dopo notifiche, cambi app o interruzioni del sistema operativo. Aggiunto un test dedicato. La nuova esecuzione CI è in attesa.
 
 ## 2026-12-26 — Prima vertical slice narrativa e profondità ambientale
 
