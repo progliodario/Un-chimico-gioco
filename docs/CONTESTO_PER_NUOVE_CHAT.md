@@ -99,10 +99,10 @@ Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'
 
 ### Limiti e verifiche mancanti
 
-**Importante:** il progetto non è stato eseguito nell'editor Godot in questa sessione: l'ambiente di lavoro non disponeva del binario Godot. Di conseguenza non sono confermati parsing, runtime, collisioni reali, joystick su telefono o export. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
+**Verifica eseguita:** GitHub Actions ha completato con successo il workflow `Godot validation` sul commit `b687676dfedc299c6b4d093a2e2c3cdecf286c4e`, usando Godot 4.4.1. Sono passati import del progetto, parsing/caricamento degli script e avvio headless per 5 frame. Questo non verifica ancora la giocabilità visiva, collisioni percepite, multitouch reale o export su dispositivi. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
 
 Mancano:
-- esito del primo workflow CI Godot 4.4.1 (il workflow è stato aggiunto ma non risulta ancora alcuna esecuzione);
+- test visivi/interattivi in finestra e su dispositivi reali;
 - verifica effettiva di porte, collisioni e attraversamento ponti;
 - test multitouch su Android;
 - export e test su Windows e Android;
