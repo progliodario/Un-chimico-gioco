@@ -7,6 +7,28 @@
 3. Scoprire dettagli che cambiano il significato di ciò che si è già visto.
 4. Muoversi in un mondo piccolo, ma riconoscibile e interconnesso.
 
+## Esplorazione top-down
+
+Il giocatore controlla direttamente il protagonista in una mappa continua. Non si selezionano luoghi da un elenco: si attraversano strade, piazza, ponti e accessi agli edifici.
+
+- Movimento con WASD/frecce su Windows.
+- Joystick virtuale e pulsante contestuale su Android.
+- Camera che segue il personaggio.
+- Collisioni con muri, arredi e acqua.
+- Porte e passaggi per entrare e uscire dagli interni.
+- Interazioni contestuali a distanza ravvicinata.
+- Sorting verticale per collocare personaggi e NPC nello spazio.
+
+## Personaggi
+
+Gli NPC devono essere incontrati fisicamente nello spazio. Avvicinandosi compare l'azione contestuale per parlare. Le conversazioni sono brevi e specifiche del personaggio; lo stato dei primi incontri viene salvato.
+
+Nel prototipo sono presenti due figure provvisorie:
+- Il barista, all'interno del bar in piazza.
+- La fotografa, vicino al lungofiume.
+
+Sono attori provvisori con disegno e animazione idle procedurali. Il cast e i dialoghi definitivi devono ancora essere scritti.
+
 ## Camera oscura: primo puzzle
 
 La prima fotografia introduce una sequenza comprensibile:
@@ -16,25 +38,16 @@ La prima fotografia introduce una sequenza comprensibile:
 
 La sequenza è volutamente breve. Non vuole simulare un laboratorio professionale: insegna che ogni trasformazione ha condizioni e tempi, e che alcuni passaggi non si possono invertire. Il giocatore deve capire l'ordine osservando i risultati, non consultando un manuale.
 
-## Esplorazione
+## Interazioni e taccuino
 
-Ogni luogo presenta:
-- una descrizione d'atmosfera;
-- due o più punti d'interazione;
-- una connessione con altri luoghi;
-- uno o più indizi o dettagli di carattere.
-
-La mappa offre spostamento rapido per evitare viaggi ripetitivi. I collegamenti mostrati nella schermata del luogo mantengono comunque la geografia leggibile.
-
-## Taccuino
-
-Il taccuino conserva le osservazioni scoperte. Non assegna punteggi e non dichiara quale interpretazione sia corretta. In futuro potrà raggruppare gli indizi per fotografia o personaggio, ma solo quando questo aiuterà davvero a comprendere la storia.
+Gli oggetti e i luoghi offrono osservazioni contestuali. Il taccuino conserverà fotografie, note e collegamenti tra persone; non assegna punteggi e non dichiara quale interpretazione sia corretta. La sua interfaccia completa non è ancora implementata nel mondo esplorabile.
 
 ## Salvataggio
 
 Il prototipo conserva localmente:
-- luogo corrente;
-- luoghi visitati e interazioni già scoperte;
+- posizione del personaggio;
+- luogo interno corrente, se presente;
+- luoghi visitati e conversazioni già avvenute;
 - note raccolte;
 - avanzamento della prima sequenza fotografica.
 
@@ -42,4 +55,4 @@ Il sistema dovrà diventare versionato prima della release, per consentire aggio
 
 ## Prossimo incremento di gameplay
 
-La vertical slice dovrà includere una fotografia completa, un personaggio incontrabile in almeno due luoghi, un oggetto che collega due ambienti e una scelta narrativa con conseguenza visibile. Solo dopo aver validato questa piccola esperienza si produrranno le altre fotografie.
+La vertical slice dovrà includere una piccola area rifinita, un personaggio con dialogo completo, una fotografia interamente giocabile, un oggetto che collega due ambienti e una scelta narrativa con conseguenza visibile. Solo dopo aver validato questa esperienza si produrranno gli altri contenuti.
