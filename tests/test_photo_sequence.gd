@@ -23,6 +23,20 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	var player: CharacterBody2D = world.get("player")
+	player.call("set_touch_direction", Vector2.RIGHT)
+	await physics_frame
+	if player.get("facing") != Vector2.RIGHT or not bool(player.get("is_walking")):
+		push_error("Il controller non aggiorna direzione e stato di camminata verso destra.")
+		quit(1)
+		return
+	player.call("set_touch_direction", Vector2.ZERO)
+	await physics_frame
+	if bool(player.get("is_walking")):
+		push_error("Il controller resta in stato di camminata dopo il rilascio del joystick.")
+		quit(1)
+		return
+
 	if int(world.get("photo_stage")) != 0:
 		push_error("La sequenza fotografica non parte dallo stato iniziale.")
 		quit(1)
@@ -61,7 +75,6 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	world.set("current_room", "station")
-	var player: CharacterBody2D = world.get("player")
 	player.position = Vector2(2530, 330)
 	world.call("_interact")
 	var linked_notes: Array = world.get("notes")
@@ -104,5 +117,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Gameplay regression passed: Y-sorted props, photo, station, house, notebook and persistent clues.")
+	print("Gameplay regression passed: directional movement, Y-sorted props, photo, station, house, notebook and persistent clues.")
 	quit(0)
