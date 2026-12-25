@@ -63,6 +63,7 @@ func _build_npcs() -> void:
 	barista.set("coat_color", Color("#53635b"))
 	barista.position = Vector2(1370, 640)
 	add_child(barista)
+	_add_npc_collision(barista)
 	npcs.append(barista)
 
 	var photographer := Node2D.new()
@@ -72,7 +73,17 @@ func _build_npcs() -> void:
 	photographer.set("coat_color", Color("#725b59"))
 	photographer.position = Vector2(1790, 1580)
 	add_child(photographer)
+	_add_npc_collision(photographer)
 	npcs.append(photographer)
+
+func _add_npc_collision(npc: Node2D) -> void:
+	var body := StaticBody2D.new()
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 12.0
+	shape.shape = circle
+	body.add_child(shape)
+	npc.add_child(body)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
