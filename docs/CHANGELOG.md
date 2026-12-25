@@ -2,6 +2,18 @@
 
 Questo registro riassume gli incrementi significativi. Per lo stato completo leggere `docs/CONTESTO_PER_NUOVE_CHAT.md`.
 
+## 2026-12-26 — Direzione 2D semi-open-world e continuità del progetto
+
+- Recepite le indicazioni dell'utente: il gioco deve essere un vero 2D top-down esplorabile, non una successione di schermate.
+- Sostituita la scena principale con un mondo continuo 3200×2200.
+- Aggiunti controller CharacterBody2D, camera con smoothing, collisioni, controlli WASD/frecce e joystick touch.
+- Aggiunti hotspot, pulsante contestuale, porte e primi interni nello stesso spazio.
+- Aggiunto autosalvataggio periodico locale.
+- Rimossi gli script del vecchio prototipo a schermate.
+- Definita la direzione artistica: illustrazione 2D stratificata; il blockout geometrico è provvisorio.
+- Aggiornato il contesto canonico per nuove chat e la checklist.
+- **Non verificato:** nessun avvio runtime o export Godot è stato eseguito.
+
 ## 2026-12-26 — Passaggio al mondo 2D top-down continuo
 
 - Sostituita la scena principale a schermate con un mondo Node2D continuo.
