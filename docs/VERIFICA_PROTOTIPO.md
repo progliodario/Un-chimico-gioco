@@ -13,7 +13,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni raggiungibili.
-- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
+- [x] Due NPC con animazione idle e dialoghi contestuali iniziali.\n- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
 - [x] Sorting Y abilitato per personaggio e NPC.
 - [x] Workflow GitHub Actions aggiunto per import/parsing e avvio headless con Godot 4.4.1.
 - [x] Salvataggio periodico locale della posizione e dello stato.
@@ -31,7 +31,7 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [ ] Verificare che gli NPC blocchino correttamente il passaggio e che il giocatore possa interagire da vicino.
 - [ ] Provare joystick touch su dispositivo Android.
 - [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
-- [ ] Verificare salvataggio e ripristino posizione.
+- [ ] Verificare salvataggio e ripristino posizione e avanzamento della sequenza fotografica.
 - [ ] Provare viewport 16:9, 20:9 e finestra desktop ridimensionata.
 - [ ] Esportare e provare una build Windows.
 - [ ] Esportare e provare una build Android fisica.
