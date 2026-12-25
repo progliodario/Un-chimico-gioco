@@ -16,10 +16,10 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
 - [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
 - [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
-- [x] Primo collegamento narrativo tra camera oscura e stazione, con riscontro sbloccato dall'indizio fotografico.
+- [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
 - [x] Sorting Y abilitato per personaggio e NPC.
 - [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test regressione della sequenza fotografica con Godot 4.4.1.
-- [x] Test automatico della progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
+- [x] Test automatico della progressione in tre fasi, apertura del taccuino, visibilità dell'indizio, riscontro in stazione e casa, persistenza e prevenzione delle note duplicate (esito CI ancora da acquisire).
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
