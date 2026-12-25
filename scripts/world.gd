@@ -270,7 +270,7 @@ func _build_hud() -> void:
 	dialogue_content.add_child(dialogue_button)
 
 func _start_npc_dialogue(npc_id: String) -> void:
-dialogue_npc_id = npc_id
+	dialogue_npc_id = npc_id
 	dialogue_index = 0
 	dialogue_lines.clear()
 	dialogue_choice_available = false
