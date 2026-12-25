@@ -15,10 +15,12 @@ Questa checklist separa il codice presente dai test effettivamente eseguiti. Le 
 - [x] Sei punti d'interesse e primi interni raggiungibili.
 - [x] Due NPC con animazione idle e dialoghi contestuali iniziali.
 - [x] Sorting Y abilitato per personaggio e NPC.
+- [x] Workflow GitHub Actions aggiunto per import/parsing e avvio headless con Godot 4.4.1.
 - [x] Salvataggio periodico locale della posizione e dello stato.
 
 ## Da verificare nel motore
 
+- [ ] Verificare esito del workflow GitHub Actions Godot 4.4.1 (non risulta ancora alcuna run).
 - [ ] Aprire il progetto con una versione stabile di Godot 4.x.
 - [ ] Correggere eventuali errori di parsing o warning.
 - [ ] Verificare movimento diagonale, collisioni e velocità.
