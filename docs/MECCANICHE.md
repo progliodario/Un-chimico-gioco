@@ -17,7 +17,8 @@ Il giocatore controlla direttamente il protagonista in una mappa continua. Non s
 - Collisioni con muri, arredi e acqua.
 - Porte e passaggi per entrare e uscire dagli interni.
 - Interazioni contestuali a distanza ravvicinata.
-- Sorting verticale per collocare personaggi, NPC e props nello spazio.\n- Il protagonista aggiorna la direzione verso cui guarda in base al movimento e usa un ciclo di camminata procedurale; il joystick torna allo stato idle al rilascio.
+- Sorting verticale per collocare personaggi, NPC e props nello spazio.
+- Il protagonista aggiorna la direzione verso cui guarda in base al movimento e usa un ciclo di camminata procedurale; il joystick torna allo stato idle al rilascio.
 
 ## Personaggi
 
