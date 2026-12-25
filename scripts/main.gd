@@ -58,7 +58,34 @@ var status_label: Label
 
 
 func _ready() -> void:
+	_load_progress()
+	discovered[current_place] = true
 	_show_map()
+
+
+func _load_progress() -> void:
+	var config := ConfigFile.new()
+	if config.load("user://progress.cfg") != OK:
+		return
+	var saved_place: String = str(config.get_value("progress", "current_place", "darkroom"))
+	if PLACES.has(saved_place):
+		current_place = saved_place
+	var saved_discovered = config.get_value("progress", "discovered", {})
+	if saved_discovered is Dictionary:
+		discovered = saved_discovered
+	var saved_notes = config.get_value("progress", "notes", [])
+	if saved_notes is Array:
+		notes.clear()
+		for note in saved_notes:
+			notes.append(str(note))
+
+
+func _save_progress() -> void:
+	var config := ConfigFile.new()
+	config.set_value("progress", "current_place", current_place)
+	config.set_value("progress", "discovered", discovered)
+	config.set_value("progress", "notes", notes)
+	config.save("user://progress.cfg")
 
 
 func _clear() -> void:
@@ -141,6 +168,7 @@ func _go_to(place_id: String) -> void:
 		return
 	current_place = place_id
 	discovered[place_id] = true
+	_save_progress()
 	_show_place()
 
 
@@ -171,6 +199,7 @@ func _record(key: String, message: String) -> void:
 		return
 	discovered[key] = true
 	notes.append(message)
+	_save_progress()
 	status_label.text = message
 
 
