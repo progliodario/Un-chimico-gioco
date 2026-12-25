@@ -438,10 +438,14 @@ func _update_nearby() -> void:
 
 func _photo_action_label() -> String:
 	match photo_stage:
-		0: return "PREPARA"
-		1: return "SVILUPPA"
-		2: return "FISSA"
-		_: return "RIGUARDA"
+		0:
+			return "PREPARA"
+		1:
+			return "SVILUPPA"
+		2:
+			return "FISSA"
+		_:
+			return "RIGUARDA"
 
 
 func _advance_photo_process() -> void:
