@@ -10,6 +10,19 @@ func _run_photo_sequence_test() -> void:
 	root.add_child(world)
 	await process_frame
 
+	if not bool(world.get("y_sort_enabled")):
+		push_error("Il mondo non applica il sorting verticale.")
+		quit(1)
+		return
+	var prop_count := 0
+	for child in world.get_children():
+		if child.is_in_group("world_props"):
+			prop_count += 1
+	if prop_count != 23:
+		push_error("Numero di props Y-sortable inatteso: %d." % prop_count)
+		quit(1)
+		return
+
 	if int(world.get("photo_stage")) != 0:
 		push_error("La sequenza fotografica non parte dallo stato iniziale.")
 		quit(1)
@@ -91,5 +104,5 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	print("Narrative slice test passed: photo, station, house, notebook and persistent clues.")
+	print("Gameplay regression passed: Y-sorted props, photo, station, house, notebook and persistent clues.")
 	quit(0)
