@@ -40,7 +40,7 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main`. Baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success. La successiva revisione documentale ha superato nuovamente import/parsing Godot 4.4.1, smoke test headless e regressione gameplay nella [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success.
+Il branch operativo è `main`. Ultima verifica automatizzata: GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), completed/success sul commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`; import/parsing Godot 4.4.1, smoke test e regressione gameplay superati, inclusi i controlli di caricamento e geometria del legno della porta del bar.
 
 La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup. La CI headless non dimostra resa grafica, giocabilità in finestra, touch su Android fisico, ascolto del mix o build esportate.
 
@@ -63,7 +63,7 @@ La regressione include controller e joystick, layout HUD, 42 props in 14 famigli
 - `scripts/virtual_joystick.gd`: input touch.
 - `scripts/npc.gd`, `scripts/world_prop.gd`: NPC e props ambientali.
 - `art/plaza_paving.svg`: texture vettoriale originale per la pavimentazione della piazza.
-- `art/bar_facade_plaster.svg`, `art/bar_roof_tiles.svg` e `art/bar_door_wood.svg`: materiali vettoriali originali per intonaco, tegole e porta del bar; la porta è in attesa della propria CI. Resa ancora da osservare e calibrare in finestra.
+- `art/bar_facade_plaster.svg`, `art/bar_roof_tiles.svg` e `art/bar_door_wood.svg`: materiali vettoriali originali per intonaco, tegole e porta del bar; caricamento e coerenza geometrica della porta sono coperti dalla run 524. Resa ancora da osservare e calibrare in finestra.
 - `scripts/dialogue_catalog.gd`: contenuti dialogo e condizioni contestuali.
 - `scripts/photo_archive.gd`, `scripts/archive_artwork.gd`: archivio e miniature.
 - `scripts/darkroom_art.gd`: primo set dressing illustrato della camera oscura.

@@ -109,7 +109,7 @@ HEAD verificato su `main` prima dell'ultima tranche: `4a1d0e8c50e497124bbf982137
 
 ## Verifica e CI
 
-Ultima verifica automatizzata: GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), completed/success sul commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`. Il job ha completato import/parsing, smoke test e regressione completa; il test SVG della pavimentazione è quindi stato eseguito con successo. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
+Ultima verifica automatizzata: GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), completed/success sul commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli sulla texture della porta del bar e sulla coerenza geometrica della sua apertura. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
 
 La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 
@@ -119,7 +119,7 @@ La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 
 
 Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
 
-1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI.
+1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI. Il materiale della porta del bar ora ha anche una regressione geometrica headless; questo non sostituisce la prova visiva.
 2. Correggere i difetti che impediscono il percorso principale; provare i viewport grafici e, se disponibile, il multitouch/sospensione su Android fisico.
 3. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, la fotografia 18:10, il riscontro, l'archivio e un soundscape ascoltato.
 4. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.

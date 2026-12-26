@@ -12,7 +12,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
-- [x] Materiali illustrati iniziali della micro-area: pavimentazione `art/plaza_paving.svg` (880×310), intonaco bar `art/bar_facade_plaster.svg` (360×230) e tegole `art/bar_roof_tiles.svg` (384×48). Run 504 valida piazza e intonaco; run 51930048234 valida caricamento e integrazione delle tegole. Aggiunto anche `art/bar_door_wood.svg` (108×164), applicato alla porta del bar e in attesa della propria CI. La resa in finestra resta da verificare.
+- [x] Materiali illustrati iniziali della micro-area: pavimentazione `art/plaza_paving.svg` (880×310), intonaco bar `art/bar_facade_plaster.svg` (360×230), tegole `art/bar_roof_tiles.svg` (384×48) e legno porta `art/bar_door_wood.svg` (108×164). Run 504 valida piazza e intonaco; run 51930048234 valida tegole; run 51933201419 valida caricamento, pixel centrali, geometria dell'apertura e proporzioni della porta. La resa in finestra resta da verificare.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
@@ -47,6 +47,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [x] Materiale della porta del bar: import/parsing Godot 4.4.1, smoke test e regressione completa, inclusi caricamento SVG, pixel centrale opaco, rettangolo d'apertura (54×82 in posizione prevista) e rapporto d'aspetto non deformato; GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`, completed/success. La prova è headless e non dimostra la resa visiva.
 
 - [x] Import/parsing, smoke test e regressione completa dopo la correzione del nome `draw_ellipse` e l'introduzione di `art/plaza_paving.svg`: GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`, completed/success. Il job ha completato tutti e quattro gli step; la run headless non verifica rendering o hardware.
 

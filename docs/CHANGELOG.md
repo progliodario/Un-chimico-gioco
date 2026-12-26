@@ -1,8 +1,11 @@
-## 2026-12-26 — Materiale in legno per la porta del bar
+# Changelog — La luce latente
 
-- Aggiunta `art/bar_door_wood.svg`, texture vettoriale originale 108×164 con venature, variazioni di tono e usura discreta.
-- Applicata esclusivamente alla porta del bar, mantenendo telaio, pannelli, maniglia, soglia e apertura esistenti.
-- Estesa la regressione per controllare caricamento e dimensioni; la CI di questa tranche è ancora da eseguire.
+## 2026-12-26 — Legno della porta del bar e coerenza geometrica
+
+- Reso più leggibile il materiale originale `art/bar_door_wood.svg`: i pannelli della porta del bar conservano il dettaglio della venatura attraverso sovrapposizioni trasparenti, senza modificare sagoma, telaio o collisioni.
+- Estratta la geometria dell'apertura in `_building_door_rect()` per evitare che dimensioni e posizione divergano dal materiale.
+- Estesa la regressione: caricamento SVG, pixel centrale opaco, posizione/dimensioni dell'apertura e rapporto d'aspetto texture/porta.
+- GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`, completed/success: import/parsing, smoke test e regressione gameplay superati. La verifica resta headless, non visiva.
 
 ## 2026-12-26 — Verifica CI delle tegole in terracotta
 
