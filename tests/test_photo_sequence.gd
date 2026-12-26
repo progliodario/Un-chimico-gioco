@@ -200,6 +200,38 @@ func _run_photo_sequence_test() -> void:
 			push_error("Un NPC non ha un'ombra ellittica correttamente ordinata sotto lo sprite.")
 			quit(1)
 			return
+
+	var expected_npc_ids := ["barista", "photographer", "station_clerk"]
+	for index in range(world_npcs.size()):
+		var identity_art := world_npcs[index].get_node_or_null("CharacterSprite/IdentityAccessories")
+		if identity_art == null or str(identity_art.get("character_id")) != str(expected_npc_ids[index]):
+			push_error("Un personaggio non riceve i propri dettagli illustrati distintivi.")
+			quit(1)
+			return
+		var accessory_phase := float(identity_art.get("detail_phase"))
+		identity_art.call("_process", 0.4)
+		if float(identity_art.get("detail_phase")) <= accessory_phase:
+			push_error("La fase dei dettagli dei personaggi non avanza.")
+			quit(1)
+			return
+	var town_glow_count := 0
+	for index in range(4):
+		var lamp_glow := world.get_node_or_null("TownLampGlow_%d" % index)
+		if lamp_glow == null:
+			push_error("Manca un alone animato per uno dei lampioni principali.")
+			quit(1)
+			return
+		var glow_phase := float(lamp_glow.get("light_phase"))
+		lamp_glow.call("_process", 0.5)
+		if float(lamp_glow.get("light_phase")) <= glow_phase:
+			push_error("La pulsazione dei lampioni non avanza.")
+			quit(1)
+			return
+		town_glow_count += 1
+	if town_glow_count != 4:
+		push_error("Il numero di punti luce del paese non coincide con i lampioni previsti.")
+		quit(1)
+		return
 	player.call("set_touch_direction", Vector2.RIGHT)
 	if player.get("touch_direction") != Vector2.RIGHT:
 		push_error("Il joystick non trasferisce la direzione al controller.")
