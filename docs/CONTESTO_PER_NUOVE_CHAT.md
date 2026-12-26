@@ -57,7 +57,7 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
-- Il quarto movimento si conclude al banco della camera oscura con una scelta tra condividere, restituire o custodire l'archivio; lo stato `visited.archive_ending_choice` è persistente e sblocca la scheda illustrata `archive_ending`.
+- Il quarto movimento si conclude al banco della camera oscura con una scelta tra condividere, restituire o custodire l'archivio; lo stato `visited.archive_ending_choice` è persistente e sblocca la scheda illustrata `archive_ending`. Barista, Marta e fotografa reagiscono poi in modo distinto a ciascun esito.
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
@@ -103,9 +103,9 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 
 ## Verifica e CI
 
-Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su `main`. GitHub Actions [run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964), commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi gating, dialogo, tutte e tre le scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento.
+Ultimo commit gameplay verificato: `2481cc18ff228d8f6131b6563de143de7c8ffdd2` su `main`. GitHub Actions [run 248](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554), commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi i dialoghi contestuali di barista, Marta e fotografa per tutte e tre le scelte finali. La run 235 copre gating, flusso, tre scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento.
 
-La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento e finali alternativi. Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
+La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
