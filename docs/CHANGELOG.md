@@ -1,5 +1,11 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Suggerimenti contestuali e priorità delle interazioni al lungofiume
+
+- Il pulsante e il suggerimento descrivono le fasi del puzzle: lastra da osservare, tacche da allineare, confronto con il riflesso e risultato delle due ombre.
+- La presenza della fotografa entro il raggio di dialogo mantiene la priorità sull'hotspot del fiume; il suggerimento del puzzle non sovrascrive quello della conversazione.
+- Aggiunta regressione per i suggerimenti e la sovrapposizione dei raggi d'interazione. GitHub Actions run 179 sul commit `93b305c369edc89dcf90224480fdbd76a40e7efc` e run 180 sul commit `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923`: completed/success.
+
 ## 2026-12-26 — Lastra fotografica visibile nel mondo
 
 - Aggiunto `scripts/river_plate_art.gd`: un elemento ambientale illustrato sul bordo del fiume rende visibile il punto di interesse prima dell'interazione.
@@ -19,7 +25,8 @@
 
 - Il mondo forza il salvataggio quando l'app viene sospesa, perde il focus, riceve una richiesta di chiusura della finestra o una richiesta Android di ritorno/uscita.
 - Il salvataggio usa il percorso atomico già esistente (file temporaneo e backup), senza introdurre un secondo formato o un nuovo sistema parallelo.
-- La regressione headless imposta posizioni nuove e invia le notifiche di sospensione e perdita del focus, poi rilegge il ConfigFile per verificare che la posizione sia stata effettivamente scritta.
+- La regressione headless imposta posizioni nuove e invia le notifiche di sospensione, perdita del focus, chiusura finestra e richiesta Android di ritorno, poi rilegge il ConfigFile per verificare che la posizione sia stata effettivamente scritta.
+- GitHub Actions run 178 sul commit `1e9025f36fdeddf6ecfdd280d159bcf3e15163a0`: completed/success.
 - GitHub Actions run 167 sul commit `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`: completed/success. La copertura headless non equivale ancora a una prova su Android fisico.
 
 ## 2026-12-26 — Reazioni narrative alla bobina del cinema

@@ -58,7 +58,7 @@ Il cinema introduce una grammatica diversa dalla camera oscura: il giocatore non
 
 ## Terzo episodio fotografico: il riflesso del lungofiume
 
-Dopo la proiezione della bobina del cinema, il giocatore può esaminare una lastra nascosta tra le pietre del ponte. Il primo passaggio recupera la lastra e riconosce le tacche di registro; il secondo la allinea al riflesso dell'acqua. L'immagine restituisce due ombre, ma non i volti né la direzione del cammino. L'episodio aggiunge una nota e una scheda illustrata; Marta e la fotografa reagiscono in modo diverso, senza trasformare il riflesso in una prova conclusiva. Lo stato `visited.river_reflection_stage` è persistente e aggiorna anche l'illustrazione della lastra (`scripts/river_plate_art.gd`).
+Dopo la proiezione della bobina del cinema, il giocatore può esaminare una lastra nascosta tra le pietre del ponte. Il primo passaggio recupera la lastra e riconosce le tacche di registro; il secondo la allinea al riflesso dell'acqua. I suggerimenti contestuali seguono la fase attuale e il dialogo della fotografa mantiene la priorità quando il giocatore le è vicino. L'immagine restituisce due ombre, ma non i volti né la direzione del cammino. L'episodio aggiunge una nota e una scheda illustrata; Marta e la fotografa reagiscono in modo diverso, senza trasformare il riflesso in una prova conclusiva. Lo stato `visited.river_reflection_stage` è persistente e aggiorna anche l'illustrazione della lastra (`scripts/river_plate_art.gd`).
 
 ## Salvataggio
 

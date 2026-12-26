@@ -27,7 +27,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
 - [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
-- [x] Salvataggio immediato su sospensione app, perdita focus, chiusura finestra e richiesta Android di ritorno/uscita; test headless di sospensione e perdita focus.
+- [x] Salvataggio immediato su sospensione app, perdita focus, chiusura finestra e richiesta Android di ritorno/uscita; test headless di tutte e quattro le notifiche.
 - [x] Scrittura temporanea, copia `.bak`, recupero da salvataggio corrotto e conservazione del backup dopo una nuova scrittura: test headless superato nella run 132.
 - [x] Workflow GitHub Actions con Godot 4.4.1.
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
