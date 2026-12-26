@@ -1005,11 +1005,34 @@ func _run_photo_sequence_test() -> void:
 		return
 	unknown_room_world.queue_free()
 	await process_frame
+	# If the room id is valid but the position key is absent, use that room's
+	# designated entry point instead of the global outdoor default.
+	var missing_position_save := ConfigFile.new()
+	missing_position_save.set_value("world", "schema_version", 1)
+	missing_position_save.set_value("world", "visited", {})
+	missing_position_save.set_value("world", "current_room", "cinema")
+	missing_position_save.set_value("world", "talked_to", {})
+	missing_position_save.set_value("world", "notes", [])
+	missing_position_save.set_value("world", "photo_stage", 0)
+	if missing_position_save.save("user://world_progress.cfg") != OK:
+		push_error("Impossibile creare il fixture senza posizione interna.")
+		quit(1)
+		return
+	var missing_position_world = packed_scene.instantiate()
+	root.add_child(missing_position_world)
+	await process_frame
+	var missing_position_player := missing_position_world.get("player") as CharacterBody2D
+	if str(missing_position_world.get("current_room")) != "cinema" or missing_position_player == null or missing_position_player.position.distance_to(Vector2(2595, 1510)) > 2.0:
+		push_error("Un salvataggio senza posizione non usa il punto d'ingresso del locale ripristinato.")
+		quit(1)
+		return
+	missing_position_world.queue_free()
+	await process_frame
 	world.set_process(true)
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
-	print("Regression checkpoint: five interior transitions, valid/invalid room resume and safe unknown-room recovery passed.")
+	print("Regression checkpoint: five interior transitions, valid/invalid/unknown room recovery and missing-position fallback passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
