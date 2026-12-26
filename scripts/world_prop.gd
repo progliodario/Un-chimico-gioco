@@ -5,6 +5,12 @@ var prop_kind := "tree"
 var sway_phase := 0.0
 
 
+func _ready() -> void:
+	# Give each animated prop a deterministic phase based on its placement.
+	# This avoids synchronized wind motion without introducing randomness into tests or saves.
+	sway_phase = fposmod(position.x * 0.017 + position.y * 0.011, TAU)
+
+
 func _process(delta: float) -> void:
 	if prop_kind in ["tree", "flowerbed", "clothesline", "awning"]:
 		sway_phase += delta
