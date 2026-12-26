@@ -1,5 +1,14 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Micro-animazioni dei personaggi e stati leggibili nell'archivio
+
+- `scripts/player.gd`: aggiunti un respiro idle molto contenuto, un piccolo rimbalzo legato alla fase del passo e una risposta minima della scala dell'ombra. Nessuna modifica a collisioni, velocità o input.
+- `scripts/npc.gd`: respiro e movimento verticale appena percettibili, con fasi iniziali sfalsate tra barista, fotografa e Marta per evitare un'oscillazione sincronizzata.
+- `scripts/photo_archive.gd`: le schede mostrano ora se la traccia è completata o ancora in corso; la fotografia delle 18:10 non viene marcata completa prima del fissaggio.
+- Estesa la regressione per controllare pose, ombre, movimento idle, sfalsamento NPC, stati delle schede e ripristino del progresso.
+- Run 403 sul commit `e271b6313b30c5c89de5f7f519bf63243f16a4cc` fallita per una variabile locale duplicata nel test; corretta nella run 404, completed/success sul commit `f59d657506c404f7d7071cf3a31e985433015ac5`. Ulteriore test delle fasi indipendenti NPC: run 406, completed/success sul commit `ca841b905e8183ea41f4cd5865a339f1e3b36a54`.
+- I test headless verificano logica e fasi, non il rendering visivo su finestra o dispositivo.
+
 ## 2026-12-26 — Archivio adattivo per schermi stretti
 
 - Le schede di `scripts/photo_archive.gd` ora usano una disposizione verticale sotto 520 px e mantengono la disposizione affiancata su viewport più larghi; le miniature restano sopra il testo sui telefoni stretti.
