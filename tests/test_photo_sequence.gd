@@ -78,6 +78,21 @@ func _run_photo_sequence_test() -> void:
 			push_error("Manca il nuovo prop ambientale: " + required_kind)
 			quit(1)
 			return
+	var awning_prop: Node2D
+	for child in world.get_children():
+		if child.is_in_group("world_props") and str(child.get("prop_kind")) == "awning":
+			awning_prop = child
+			break
+	if awning_prop == null:
+		push_error("La piazza non contiene una tenda da sole animabile.")
+		quit(1)
+		return
+	var initial_awning_phase := float(awning_prop.get("sway_phase"))
+	awning_prop.call("_process", 0.5)
+	if float(awning_prop.get("sway_phase")) <= initial_awning_phase:
+		push_error("Il movimento leggero delle tende da sole non avanza.")
+		quit(1)
+		return
 
 	var player: CharacterBody2D = world.get("player")
 	var player_art := player.get_node_or_null("CharacterSprite") as AnimatedSprite2D
