@@ -16,6 +16,8 @@ jobs:
   headless-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      XDG_DATA_HOME: ${{ runner.temp }}/godot-user-data
     steps:
       - name: Checkout
         uses: actions/checkout@v4
