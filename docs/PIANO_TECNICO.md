@@ -23,6 +23,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura; creato solo in esecuzioni grafiche, non usato nei test headless.
+- `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: sprite vettoriali; `player.gd` compone SpriteFrames/AtlasTexture a runtime.
 - `tests/test_photo_sequence.gd`: regressione headless.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione.

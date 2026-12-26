@@ -15,7 +15,7 @@ Il giocatore impara a usare la camera oscura e scopre che alcuni negativi sono s
 La stazione, la casa e il lungofiume presentano prospettive diverse su persone e momenti comuni. Le testimonianze non combaciano perfettamente, ma non sono necessariamente menzogne.
 
 ### III. La proiezione
-Il vecchio cinema conserva una sequenza di immagini che collega alcuni personaggi. Il giocatore può ricostruire l'ordine, ma non ottenere una spiegazione definitiva di ogni gesto.
+Il vecchio cinema conserva una bobina incompleta. Una persona lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga. Il giocatore può ricostruire l'ordine dei fotogrammi, ma non ottenere una spiegazione definitiva di ogni gesto.
 
 ### IV. Ciò che resta
 Il protagonista deve decidere come completare l'archivio: rendere pubbliche tutte le immagini, restituirle a chi potrebbe riconoscersi, oppure conservare alcune fotografie senza attribuirle a nessuno. Il finale riflette il modo in cui il giocatore ha trattato le storie incontrate.
