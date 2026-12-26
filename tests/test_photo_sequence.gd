@@ -921,8 +921,13 @@ func _run_photo_sequence_test() -> void:
 			return
 		player.position = inside_position + Vector2(0, 58)
 		world.call("_process", 0.016)
+		if str(world.get("current_room")) != room_id:
+			push_error("Il protagonista esce automaticamente da %s prima di usare il comando ESCI." % room_id)
+			quit(1)
+			return
+		world.call("_interact")
 		if str(world.get("current_room")) != "" or player.position != outside_position + Vector2(0, 48):
-			push_error("L'uscita dal locale %s non ripristina lo spazio esterno." % room_id)
+			push_error("Il comando ESCI non ripristina lo spazio esterno dal locale %s." % room_id)
 			quit(1)
 			return
 		world.call("_save_progress")

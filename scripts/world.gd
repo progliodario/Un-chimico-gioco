@@ -1037,11 +1037,6 @@ func _is_near_room_exit() -> bool:
 
 
 func _process(delta: float) -> void:
-	if current_room != "" and _is_near_room_exit():
-		var room_entry: Dictionary = ROOM_ENTRIES[current_room]
-		player.position = room_entry["outside"] + Vector2(0, 48)
-		current_room = ""
-		current_hint = "Sei uscito all'aperto. La cittadina è tutta da esplorare."
 	autosave_elapsed += delta
 	if autosave_elapsed >= 5.0:
 		autosave_elapsed = 0.0
