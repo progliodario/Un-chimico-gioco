@@ -1,3 +1,16 @@
+## 2026-12-26 — Materiale in legno per la porta del bar
+
+- Aggiunta `art/bar_door_wood.svg`, texture vettoriale originale 108×164 con venature, variazioni di tono e usura discreta.
+- Applicata esclusivamente alla porta del bar, mantenendo telaio, pannelli, maniglia, soglia e apertura esistenti.
+- Estesa la regressione per controllare caricamento e dimensioni; la CI di questa tranche è ancora da eseguire.
+
+## 2026-12-26 — Verifica CI delle tegole in terracotta
+
+- GitHub Actions [run 51930048234](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51930048234), sul commit `4a1d0e8c50e497124bbf98213707681e27951306`, completed/success.
+- Import/parsing Godot 4.4.1, smoke test headless e regressione della sequenza fotografica/salvataggi completati con successo.
+- La regressione verifica il caricamento e le dimensioni 384×48 di `art/bar_roof_tiles.svg`; l'integrazione sul solo tetto del bar è inclusa nel commit verificato.
+- Nessuna verifica grafica in finestra, su Android fisico, audio o export è implicata da questa run.
+
 ## 2026-12-26 — Tegole in terracotta per il tetto del bar
 
 - Aggiunta `art/bar_roof_tiles.svg`, texture vettoriale originale 384×48 con tegole sfalsate, variazioni calde, fughe e usura leggera.
