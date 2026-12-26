@@ -69,6 +69,14 @@ const ROOM_ENTRIES := {
 	"cinema": {"outside":Vector2(2595,1590),"inside":Vector2(2595,1510),"name":"Vecchio cinema"}
 }
 
+const ROOM_INTERIOR_BOUNDS := {
+	"darkroom": Rect2(285, 255, 320, 193),
+	"square": Rect2(1125, 515, 290, 183),
+	"station": Rect2(2385, 255, 290, 173),
+	"house": Rect2(515, 1475, 320, 253),
+	"cinema": Rect2(2425, 1335, 340, 233)
+}
+
 func _ready() -> void:
 	y_sort_enabled = true
 	_load_progress()
@@ -1444,6 +1452,12 @@ func _load_progress() -> void:
 	current_room = str(config.get_value("world", "current_room", ""))
 	if not ROOM_ENTRIES.has(current_room):
 		current_room = ""
+	if not current_room.is_empty():
+		var room_bounds: Rect2 = ROOM_INTERIOR_BOUNDS[current_room]
+		var room_default: Vector2 = ROOM_ENTRIES[current_room]["inside"]
+		var room_position = visited.get("player_position", room_default)
+		if not room_position is Vector2 or not room_bounds.has_point(room_position):
+			visited["player_position"] = room_default
 	var saved_talked = config.get_value("world", "talked_to", {})
 	talked_to = {}
 	if saved_talked is Dictionary:
