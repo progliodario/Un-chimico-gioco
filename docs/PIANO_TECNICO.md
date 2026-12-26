@@ -5,7 +5,7 @@
 - Motore: Godot 4.x, GDScript; workflow CI attuale con Godot 4.4.1.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Orientamento di riferimento Android: orizzontale.
-- Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI.
+- Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI. HUD ridimensionato in base alla larghezza del viewport; breakpoint compatto sotto 520 px, con hint sopra i controlli touch e dialoghi ridotti.
 - Salvataggio locale: ConfigFile in `user://world_progress.cfg`, schema v1, scrittura temporanea e copia `user://world_progress.bak`; caricamento con fallback e validazione. Le migrazioni successive devono essere esplicite; schemi futuri non supportati bloccano le scritture per evitare perdita dati.
 - Branch operativo: `main` soltanto.
 
