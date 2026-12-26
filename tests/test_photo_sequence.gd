@@ -38,9 +38,15 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il catalogo dialoghi non reagisce al terzo episodio fotografico.")
 		quit(1)
 		return
-	var save_path := ProjectSettings.globalize_path("user://world_progress.cfg")
-	if FileAccess.file_exists("user://world_progress.cfg"):
-		DirAccess.remove_absolute(save_path)
+	# The regression deliberately writes recovery fixtures. Clear all three files
+	# first so a previous interrupted/local run cannot leak state into this run.
+	for save_uri in ["user://world_progress.cfg", "user://world_progress.tmp.cfg", "user://world_progress.bak"]:
+		if FileAccess.file_exists(save_uri):
+			var remove_error := DirAccess.remove_absolute(ProjectSettings.globalize_path(save_uri))
+			if remove_error != OK:
+				push_error("Impossibile isolare i fixture di salvataggio (%s): %s." % [save_uri, error_string(remove_error)])
+				quit(1)
+				return
 	var packed_scene: PackedScene = load("res://scenes/main.tscn")
 	var world = packed_scene.instantiate()
 	root.add_child(world)
