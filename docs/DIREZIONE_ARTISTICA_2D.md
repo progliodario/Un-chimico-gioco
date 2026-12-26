@@ -36,7 +36,8 @@ Usare sorting per asse Y per far passare il personaggio dietro o davanti a alber
 ## Animazione ambientale
 
 Non animare tutto. Dare movimento a pochi elementi significativi:
-- acqua e riflessi;\n- luce rossa e superfici liquide nella camera oscura;
+- acqua e riflessi;
+- luce rossa e superfici liquide nella camera oscura;
 - foglie e rami;
 - tende e panni;
 - luci delle finestre;
