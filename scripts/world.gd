@@ -1458,6 +1458,13 @@ func _load_progress() -> void:
 	current_room = str(config.get_value("world", "current_room", ""))
 	if not ROOM_ENTRIES.has(current_room):
 		current_room = ""
+		var restored_position = visited.get("player_position", Vector2(445, 530))
+		if restored_position is Vector2:
+			for room_id in ROOM_INTERIOR_BOUNDS:
+				var stale_room_bounds: Rect2 = ROOM_INTERIOR_BOUNDS[room_id]
+				if stale_room_bounds.has_point(restored_position):
+					visited["player_position"] = Vector2(445, 530)
+					break
 	if not current_room.is_empty():
 		var room_bounds: Rect2 = ROOM_INTERIOR_BOUNDS[current_room]
 		var room_default: Vector2 = ROOM_ENTRIES[current_room]["inside"]
