@@ -147,11 +147,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un secondo dito può sottrarre o rilasciare il joystick al dito proprietario.")
 		quit(1)
 		return
-	var owner_release := InputEventScreenTouch.new()
-	owner_release.index = 4
-	owner_release.position = Vector2(144, 72)
-	owner_release.pressed = false
-	joystick_probe.call("_gui_input", owner_release)
+	var joystick_owner_release := InputEventScreenTouch.new()
+	joystick_owner_release.index = 4
+	joystick_owner_release.position = Vector2(144, 72)
+	joystick_owner_release.pressed = false
+	joystick_probe.call("_gui_input", joystick_owner_release)
 	if int(joystick_probe.get("active_touch")) != -1 or joystick_probe.get("direction") != Vector2.ZERO:
 		push_error("Il rilascio del dito proprietario non azzera il joystick.")
 		quit(1)
@@ -597,11 +597,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il joystick non aggiorna correttamente la direzione del dito attivo.")
 		quit(1)
 		return
-	var owner_release := InputEventScreenTouch.new()
-	owner_release.index = 3
-	owner_release.pressed = false
-	owner_release.position = Vector2(140, 84)
-	joystick.call("_gui_input", owner_release)
+	var joystick_owner_release := InputEventScreenTouch.new()
+	joystick_owner_release.index = 3
+	joystick_owner_release.pressed = false
+	joystick_owner_release.position = Vector2(140, 84)
+	joystick.call("_gui_input", joystick_owner_release)
 	if joystick.get("direction") != Vector2.ZERO or int(joystick.get("active_touch")) != -1:
 		push_error("Il joystick non si azzera al rilascio del dito proprietario.")
 		quit(1)
