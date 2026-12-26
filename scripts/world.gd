@@ -8,6 +8,7 @@ const SAVE_SCHEMA_VERSION := 1
 const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
 const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg")
 const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
+const BAR_DOOR_TEXTURE: Texture2D = preload("res://art/bar_door_wood.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -947,6 +948,9 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	var door_rect := Rect2(door_position, Vector2(54, 82))
 	draw_rect(door_rect.grow(5), Color("#514236"))
 	draw_rect(door_rect, Color("#66503e"))
+	if sign_text == "BAR":
+		# Keep the timber grain inside the existing door opening and preserve its frame.
+		draw_texture_rect(BAR_DOOR_TEXTURE, door_rect, false)
 	draw_rect(Rect2(door_position + Vector2(6, 8), Vector2(42, 68)), Color("#82684d"))
 	draw_rect(Rect2(door_position + Vector2(11, 13), Vector2(32, 25)), Color("#53635e", 0.85))
 	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a"))
