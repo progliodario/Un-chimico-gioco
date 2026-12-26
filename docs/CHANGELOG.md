@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Schermo di proiezione sincronizzato con la bobina
+
+- Aggiunto `scripts/cinema_screen_art.gd`, un CanvasItem dedicato allo schermo del vecchio cinema.
+- Lo schermo ha tre stati: immagine debole prima dell'allineamento, riferimenti visibili dopo l'allineamento, fotogramma della banchina dopo la proiezione. La figura resta anonima e il pacco non viene attribuito a chi lo raccoglie: il dettaglio conserva l'ambiguità dell'episodio.
+- `world.gd` inizializza lo schermo dallo stato salvato `cinema_reel_stage` e lo aggiorna quando la bobina avanza; nessuna modifica a collisioni, geometria o regole di progressione.
+- La regressione controlla stato iniziale, pulsazione, sincronizzazione dopo l'allineamento e dopo la proiezione. GitHub Actions run 342 sul commit 79949e489904b8d92fb3d559e278bf62bff32293 completed/success. [Apri la run 342](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883493414).
+- La verifica headless non osserva la qualità della composizione, il contrasto o la leggibilità del fotogramma in finestra.
+
 ## 2026-12-26 — Fascio animato del proiettore al vecchio cinema
 
 - Aggiunto `scripts/cinema_beam_art.gd`: un layer dedicato sopra il fascio statico del blockout, con lieve variazione della luce, pulviscolo che attraversa il cono e rotazione lenta delle due bobine visibili sul proiettore.
