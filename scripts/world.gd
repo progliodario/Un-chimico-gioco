@@ -5,6 +5,7 @@ const SAVE_PATH := "user://world_progress.cfg"
 const SAVE_TEMP_PATH := "user://world_progress.tmp.cfg"
 const SAVE_BACKUP_PATH := "user://world_progress.bak"
 const SAVE_SCHEMA_VERSION := 1
+const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
 	{"id":"square","name":"Piazza del paese","position":Vector2(1320, 790),"hint":"Il bar è aperto. La piazza sembra il posto giusto per chiedere notizie.","radius":100},
@@ -287,53 +288,13 @@ func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_choice_container.visible = false
 	dialogue_button.visible = true
 	var already_met := bool(talked_to.get(npc_id, false))
-	if npc_id == "barista":
-		dialogue_speaker_label.text = "IL BARISTA"
-		if already_met:
-			dialogue_lines = ["Il barista posa il bicchiere sul banco. «Se trovi altre fotografie, non avere fretta di decidere cosa raccontano». "]
-		else:
-			dialogue_lines = [
-				"«Le fotografie? Qui tutti ne hanno una scatola. Ma quasi nessuno torna a prenderle».",
-				"«Una volta la stazione si riempiva ogni sera. Non per i treni: per chi aspettava».",
-				"«C'era una corsa delle 18:10. La gente arrivava in anticipo, anche quando sapeva che avrebbe aspettato a lungo»."
-			]
-	elif npc_id == "station_clerk":
-		dialogue_speaker_label.text = "MARTA"
-		if already_met and visited.has("house_memory"):
-			dialogue_lines = [
-				"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
-				"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
-				"«Non so chi sia arrivato. Il registro segna soltanto che la sala d'attesa è rimasta aperta fino a tardi»."
-			]
-		elif already_met:
-			dialogue_lines = ["Marta sistema una pila di vecchi orari. «Le tabelle erano precise. Le attese, molto meno». "]
-		else:
-			dialogue_lines = [
-				"«Mi chiamo Marta. Per trent'anni ho tenuto aperta questa biglietteria».",
-				"«La corsa delle 18:10 compariva sul tabellone anche nelle sere in cui non arrivava nessun autobus».",
-				"«Io annotavo soltanto quello che vedevo. Non sempre bastava a capire chi stesse aspettando»."
-			]
-	else:
-		dialogue_speaker_label.text = "LA FOTOGRAFA"
-		if already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
-			dialogue_choice_available = true
-			dialogue_lines = [
-				"La fotografa guarda la stampa che hai sviluppato. «Hai deciso cosa farne?».",
-				"«Non devi mostrarmela per forza. Ma se lo fai, potrei riconoscere qualcosa che a te è sfuggito»."
-			]
-		elif already_met:
-			dialogue_lines = ["La fotografa segue con lo sguardo la corrente. «Non confondere quello che ricordi con quello che hai visto». "]
-		elif photo_stage >= 3:
-			dialogue_lines = [
-				"«Hai sviluppato quella fotografia. La bicicletta è nitida, la persona no».",
-				"«Forse chi ha scattato voleva ricordare qualcuno. O forse voleva lasciare fuori qualcuno».",
-				"«Se vai alla stazione, guarda la riga delle 18:10. Non fermarti al tabellone»."
-			]
-		else:
-			dialogue_lines = [
-				"«A volte la cosa importante non è quello che entra nell'inquadratura, ma quello che resta appena fuori».",
-				"«Quando avrai una fotografia tra le mani, prova a guardare anche i bordi»."
-			]
+	var dialogue_data: Dictionary = DIALOGUE_CATALOG.get_dialogue(npc_id, already_met, photo_stage, visited)
+	dialogue_speaker_label.text = str(dialogue_data.get("speaker", ""))
+	for line in dialogue_data.get("lines", []):
+		dialogue_lines.append(str(line))
+	dialogue_choice_available = bool(dialogue_data.get("choice_available", false))
+	if dialogue_lines.is_empty():
+		dialogue_lines.append("Non c'è altro da aggiungere, per ora.")
 	dialogue_text_label.text = dialogue_lines[0]
 	dialogue_button.text = "AVANTI" if dialogue_lines.size() > 1 else "CHIUDI"
 	dialogue_panel.visible = true

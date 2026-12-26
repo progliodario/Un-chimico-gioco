@@ -5,6 +5,18 @@ func _initialize() -> void:
 
 
 func _run_photo_sequence_test() -> void:
+	var dialogue_catalog = preload("res://scripts/dialogue_catalog.gd")
+	var marta_first: Dictionary = dialogue_catalog.get_dialogue("station_clerk", false, 3, {})
+	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
+	var photographer_choice: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {})
+	if str(marta_first.get("speaker", "")) != "MARTA" or not str(marta_first.get("lines", [])[1]).contains("18:10"):
+		push_error("Il catalogo dialoghi non restituisce il primo incontro di Marta.")
+		quit(1)
+		return
+	if not str(marta_after_house.get("lines", [])[0]).contains("Lidia") or not bool(photographer_choice.get("choice_available", false)):
+		push_error("Il catalogo dialoghi non gestisce i contesti e la scelta della fotografa.")
+		quit(1)
+		return
 	var save_path := ProjectSettings.globalize_path("user://world_progress.cfg")
 	if FileAccess.file_exists("user://world_progress.cfg"):
 		DirAccess.remove_absolute(save_path)

@@ -1,0 +1,63 @@
+extends RefCounted
+
+## Centralizes short, state-aware conversations without owning game state.
+static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, visited: Dictionary) -> Dictionary:
+	var speaker := ""
+	var lines: Array[String] = []
+	var choice_available := false
+	match npc_id:
+		"barista":
+			speaker = "IL BARISTA"
+			if already_met:
+				lines = ["Il barista posa il bicchiere sul banco. «Se trovi altre fotografie, non avere fretta di decidere cosa raccontano»."]
+			else:
+				lines = [
+					"«Le fotografie? Qui tutti ne hanno una scatola. Ma quasi nessuno torna a prenderle».",
+					"«Una volta la stazione si riempiva ogni sera. Non per i treni: per chi aspettava».",
+					"«C'era una corsa delle 18:10. La gente arrivava in anticipo, anche quando sapeva che avrebbe aspettato a lungo»."
+				]
+		"station_clerk":
+			speaker = "MARTA"
+			if already_met and visited.has("house_memory"):
+				lines = [
+					"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
+					"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
+					"«Non so chi sia arrivato. Il registro segna soltanto che la sala d'attesa è rimasta aperta fino a tardi»."
+				]
+			elif already_met:
+				lines = ["Marta sistema una pila di vecchi orari. «Le tabelle erano precise. Le attese, molto meno»."]
+			else:
+				lines = [
+					"«Mi chiamo Marta. Per trent'anni ho tenuto aperta questa biglietteria».",
+					"«La corsa delle 18:10 compariva sul tabellone anche nelle sere in cui non arrivava nessun autobus».",
+					"«Io annotavo soltanto quello che vedevo. Non sempre bastava a capire chi stesse aspettando»."
+				]
+		"photographer":
+			speaker = "LA FOTOGRAFA"
+			if already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
+				choice_available = true
+				lines = [
+					"La fotografa guarda la stampa che hai sviluppato. «Hai deciso cosa farne?».",
+					"«Non devi mostrarmela per forza. Ma se lo fai, potrei riconoscere qualcosa che a te è sfuggito»."
+				]
+			elif already_met:
+				lines = ["La fotografa segue con lo sguardo la corrente. «Non confondere quello che ricordi con quello che hai visto»."]
+			elif photo_stage >= 3:
+				lines = [
+					"«Hai sviluppato quella fotografia. La bicicletta è nitida, la persona no».",
+					"«Forse chi ha scattato voleva ricordare qualcuno. O forse voleva lasciare fuori qualcuno».",
+					"«Se vai alla stazione, guarda la riga delle 18:10. Non fermarti al tabellone»."
+				]
+			else:
+				lines = [
+					"«A volte la cosa importante non è quello che entra nell'inquadratura, ma quello che resta appena fuori».",
+					"«Quando avrai una fotografia tra le mani, prova a guardare anche i bordi»."
+				]
+		_:
+			speaker = "ABITANTE"
+			lines = ["La persona ti saluta con un cenno. Per ora non ha altro da aggiungere."]
+	return {
+		"speaker": speaker,
+		"lines": lines,
+		"choice_available": choice_available
+	}
