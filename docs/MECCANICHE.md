@@ -46,7 +46,7 @@ La sequenza è volutamente breve. Non vuole simulare un laboratorio professional
 
 Gli oggetti e i luoghi offrono osservazioni contestuali. I dialoghi dei tre personaggi sono definiti in `scripts/dialogue_catalog.gd`, che restituisce battute e disponibilità di scelta in base agli incontri precedenti, alla fotografia sviluppata e ai luoghi scoperti. Il catalogo separa il contenuto testuale dal flusso di presentazione del mondo.
 
-L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa e scelta di condividere o trattenere la fotografia. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
+L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa, scelta di condividere o trattenere la fotografia, bobina del cinema e lastra del lungofiume. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
 
 ## Soundscape ambientale
 
@@ -56,6 +56,10 @@ Tre loop originali accompagnano la cittadina, la camera oscura e il vecchio cine
 
 Il cinema introduce una grammatica diversa dalla camera oscura: il giocatore non sviluppa un negativo, ma recupera una bobina incompleta. Nella sala di proiezione può allineare i segni di registro e avviare il proiettore. La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma successivo è bruciato e non mostra chi lo raccolga. Il completamento aggiunge un appunto e una scheda nell'archivio. Lo stato `visited.cinema_reel_stage` è persistente e usa il dizionario di progressione già salvato.
 
+## Terzo episodio fotografico: il riflesso del lungofiume
+
+Dopo la proiezione della bobina del cinema, il giocatore può esaminare una lastra nascosta tra le pietre del ponte. Il primo passaggio recupera la lastra e riconosce le tacche di registro; il secondo la allinea al riflesso dell'acqua. L'immagine restituisce due ombre, ma non i volti né la direzione del cammino. L'episodio aggiunge una nota e una scheda illustrata; Marta e la fotografa reagiscono in modo diverso, senza trasformare il riflesso in una prova conclusiva. Lo stato `visited.river_reflection_stage` è persistente.
+
 ## Salvataggio
 
 Il prototipo conserva localmente:
@@ -63,17 +67,17 @@ Il prototipo conserva localmente:
 - luogo interno corrente, se presente;
 - luoghi visitati e conversazioni già avvenute;
 - note raccolte;
-- avanzamento della prima sequenza fotografica.
+- avanzamento della prima sequenza fotografica e degli episodi del cinema/lungofiume.
 
-Il salvataggio usa lo schema v1, scrive prima su un file temporaneo e conserva una copia `.bak` dell’ultimo stato valido. Se il file principale non è leggibile, il caricamento tenta il backup; se entrambi non sono validi, le scritture vengono bloccate per non sovrascrivere dati potenzialmente recuperabili. I valori caricati vengono limitati a intervalli coerenti. Le future modifiche allo schema richiederanno migrazioni esplicite e test dedicati.
+Il salvataggio usa lo schema v1, scrive prima su un file temporaneo e conserva una copia `.bak` dell’ultimo stato valido. Un flush esplicito avviene anche su sospensione dell'app, perdita del focus, chiusura della finestra e richiesta Android di ritorno/uscita. Se il file principale non è leggibile, il caricamento tenta il backup; se entrambi non sono validi, le scritture vengono bloccate per non sovrascrivere dati potenzialmente recuperabili. I valori caricati vengono limitati a intervalli coerenti. Le future modifiche allo schema richiederanno migrazioni esplicite e test dedicati.
 
 ## Prossimo incremento di gameplay
 
-La vertical slice dovrà includere una piccola area rifinita, un personaggio con dialogo completo, una fotografia interamente giocabile, un oggetto che collega due ambienti e una scelta narrativa con conseguenza visibile. Solo dopo aver validato questa esperienza si produrranno gli altri contenuti.
+La priorità è realizzare e verificare in finestra una vertical slice artistica: micro-area esterna e camera oscura, protagonista e un NPC coerenti, dialogo, puzzle fotografico, riscontro e soundscape. I tre episodi attuali sono prototipi giocabili e non sostituiscono la storia completa.
 
 
 ## Perimetro e priorità
 
 Le meccaniche definitive incluse nella 1.0 e quelle esplicitamente escluse sono elencate in `DIREZIONE_E_ROADMAP_1_0.md`. Questo documento descrive i sistemi attuali e i requisiti di design, non una lista di funzionalità già completate.
 
-La prossima verifica di gameplay deve concentrarsi su una vertical slice: movimento e interazione in una piccola area, conversazione con un personaggio, puzzle fotografico completo, riscontro nel mondo e scelta persistente. Il taccuino va evoluto in archivio visuale solo dopo aver stabilizzato il modello delle fotografie e delle note. Evitare inventario, crafting o quest system generici: introdurli solo se una necessità concreta della storia li richiede.
+La prossima verifica di gameplay deve concentrarsi sulla resa in finestra e sulla vertical slice artistica. L'archivio illustrato è già presente in forma prototipale e va rifinito senza trasformarlo in un quest log generico. Evitare inventario, crafting o quest system generici: introdurli solo se una necessità concreta della storia li richiede.

@@ -19,8 +19,9 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Blocco del movimento durante le conversazioni.
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
 - [x] Secondo episodio nel cinema: allineamento della pellicola, proiezione, appunto persistente e scheda archivio; test headless superato.
+- [x] Terzo episodio al lungofiume, sbloccato dal cinema: recupero e allineamento di una lastra al riflesso, appunto persistente e scheda archivio; test headless superato.
 - [x] Tre loop audio originali caricabili, uno per cittadina/camera oscura/cinema; test headless su WAV, sample rate e dimensione superato. Ascolto qualitativo e livelli su dispositivi reali ancora da verificare.
-- [x] Dialoghi di Marta e fotografa aggiornati dopo la bobina del cinema, senza chiudere l'interpretazione: run 164, commit `9faea246816a5ee769c593d52c33720dae7c64fd`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51872118719).
+- [x] Dialoghi contestuali dopo la bobina del cinema e la lastra del lungofiume, senza chiudere l'interpretazione: run 172, commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
 - [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 23 props ambientali separati.
@@ -70,7 +71,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - È presente un primo kit vettoriale originale per protagonista e NPC; scala e resa vanno verificate visivamente.
 - L'archivio fotografico ha schede illustrate, ma non è ancora una raccolta di fotografie dipinte definitive.
 - Sono presenti tre NPC provvisori, non il cast definitivo.
-- La catena 18:10/Lidia è una prima progressione prototipale, non la storia completa.
+- La catena 18:10/Lidia, la bobina del cinema e la lastra del lungofiume sono tre episodi prototipali, non la storia completa.
 - Non è implementato un arco completo nei sei luoghi né il finale.
 - Mancano ulteriori puzzle fotografici e la storia completa; i tre soundscape originali esistono ma non sono stati ascoltati/mixati su hardware. Mancano musica, opzioni e rifinitura.
 - Non risultano prove visive in finestra, test Android fisico o export Windows/Android.

@@ -15,7 +15,7 @@ Il giocatore impara a usare la camera oscura e scopre che alcuni negativi sono s
 La stazione, la casa e il lungofiume presentano prospettive diverse su persone e momenti comuni. Le testimonianze non combaciano perfettamente, ma non sono necessariamente menzogne.
 
 ### III. La proiezione
-Il vecchio cinema conserva una bobina incompleta. Una persona lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga. Il giocatore può ricostruire l'ordine dei fotogrammi, ma non ottenere una spiegazione definitiva di ogni gesto.
+Il vecchio cinema conserva una bobina incompleta. Una persona lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga. Al lungofiume, una lastra allineata al riflesso restituisce due ombre sul ponte, senza volti né direzione leggibile. I due frammenti si richiamano, ma non dimostrano che siano le stesse persone. Il giocatore può ricostruire l'ordine delle immagini, non ottenere una spiegazione definitiva di ogni gesto.
 
 ### IV. Ciò che resta
 Il protagonista deve decidere come completare l'archivio: rendere pubbliche tutte le immagini, restituirle a chi potrebbe riconoscersi, oppure conservare alcune fotografie senza attribuirle a nessuno. Il finale riflette il modo in cui il giocatore ha trattato le storie incontrate.
@@ -40,7 +40,7 @@ Questi profili sono una base di lavoro per il cast definitivo, non ancora una sc
 - **Dettaglio quotidiano:** ricorda di aver comprato due panini durante una sera di attesa, senza sapere perché quel particolare sia rimasto.
 - **Funzione narrativa:** dopo la scoperta della busta di Lidia, suggerisce che la stazione potesse essere un luogo d'attesa per qualcuno in arrivo, non necessariamente un luogo di partenza. Non identifica la persona e non chiude il significato della fotografia.
 
-Marta è ora presente nel prototipo nella sala d'attesa. Il primo incontro introduce la sua voce; il secondo, dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda nell'archivio. Dopo la proiezione del cinema, torna ai registri e nota che il pacco non risulta preso in carico. Il suo dialogo è gestito dal catalogo state-aware e il personaggio è coperto da CI, ma il suo arco definitivo resta da scrivere.
+Marta è ora presente nel prototipo nella sala d'attesa. Il primo incontro introduce la sua voce; il secondo, dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda nell'archivio. Dopo la proiezione del cinema, torna ai registri e nota che il pacco non risulta preso in carico. Dopo la lastra del lungofiume, ammette che il registro non può contenere un riflesso o un'attesa che non ha visto. Il suo dialogo è gestito dal catalogo state-aware e il personaggio è coperto da CI, ma il suo arco definitivo resta da scrivere.
 
 ## Scelte e conseguenze
 
@@ -68,4 +68,4 @@ Prima di scrivere tutti i dialoghi:
 - controllare che le scelte modifichino stati e relazioni in modo percepibile senza creare rami ingestibili;
 - progettare il finale come esito tematico delle azioni, non come premio per aver raccolto ogni oggetto.
 
-La sequenza 18:10/Lidia è soltanto il primo prototipo giocabile. Nomi, eventi e dettagli narrativi futuri vanno sviluppati in modo originale e coerente, senza derivare scene o formulazioni da opere esterne.
+Le sequenze 18:10/Lidia, bobina del cinema e lastra del lungofiume sono prototipi giocabili, non una sceneggiatura completa. Nomi, eventi e dettagli narrativi futuri vanno sviluppati in modo originale e coerente, senza derivare scene o formulazioni da opere esterne.

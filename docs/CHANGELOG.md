@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Terzo episodio fotografico: le ombre sul lungofiume
+
+- Dopo aver completato la bobina del cinema, il giocatore può trovare una lastra fotografica presso il ponte sul fiume e allinearla al riflesso dell'acqua.
+- Il confronto mostra due ombre senza volti né direzione leggibile: aggiunge un indizio, non una soluzione certa sull'identità delle persone o sul pacco della stazione.
+- Aggiunti appunto persistente, scheda illustrata dedicata, azioni contestuali a due passaggi e reazioni di Marta e della fotografa.
+- La regressione copre lo sblocco condizionale, il puzzle, archivio, appunto, dialoghi e salvataggio. Le prime esecuzioni hanno evidenziato un fixture incompleto e un ramo di dialogo collocato nel personaggio sbagliato; entrambi corretti prima della verifica finale.
+- GitHub Actions run 172 sul commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`: completed/success.
+
 ## 2026-12-26 — Salvataggio sugli eventi di ciclo di vita
 
 - Il mondo forza il salvataggio quando l'app viene sospesa, perde il focus, riceve una richiesta di chiusura della finestra o una richiesta Android di ritorno/uscita.

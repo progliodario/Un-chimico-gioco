@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb` su `main`. Ultimo run CI verificato: [run 167](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873122407), commit `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`, completed/success.
+Ultimo commit gameplay verificato: `27e0b5fd435ae44e6ccc921e145a3f4f78331468` su `main`. GitHub Actions [run 172](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781), commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -55,8 +55,9 @@ Ultimo HEAD verificato: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb` su `main`. Ul
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
+- Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
-- Dopo la bobina del cinema, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le due reazioni.
+- Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
@@ -90,8 +91,8 @@ Ultimo HEAD verificato: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb` su `main`. Ul
 - Gli spritesheet vettoriali di protagonista e NPC sono un primo kit originale, non asset finali con animazioni e rifinitura definitive.
 - L'archivio fotografico illustrato è presente e progressivo, ma le miniature sono illustrazioni di supporto e non fotografie dipinte finali.
 - Sono presenti tre NPC provvisori (barista, fotografa, Marta), non ancora il cast e gli archi definitivi.
-- La catena 18:10/Lidia e la bobina del cinema sono due episodi prototipali, non la storia completa.
-- Mancano il terzo e gli eventuali ulteriori episodi definitivi, il quarto movimento narrativo e il finale.
+- La catena 18:10/Lidia, la bobina del cinema e la lastra del lungofiume sono tre episodi prototipali, non la storia completa.
+- Mancano la sceneggiatura completa, gli archi definitivi dei personaggi, il quarto movimento narrativo e il finale; gli episodi prototipali vanno ancora rifiniti e integrati nel racconto completo.
 - I tre soundscape originali sono implementati e caricabili; mancano ascolto qualitativo su hardware, mix finale e musica.
 - Mancano opzioni complete, verifica UI su diversi rapporti d'aspetto, test Android/Windows e build esportate.
 - Non è ancora dimostrata l'esperienza visiva in finestra né quella touch su hardware reale.
@@ -99,13 +100,13 @@ Ultimo HEAD verificato: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb` su `main`. Ul
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [167](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873122407).
-- Commit: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`.
+- GitHub Actions run [172](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
+- Commit: `27e0b5fd435ae44e6ccc921e145a3f4f78331468`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, secondo episodio fotografico nel cinema, caricamento delle tre risorse audio, persistenza di stato, scelte, recupero backup e salvataggio su notifiche di sospensione/perdita focus. Run 167 superata; ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, schede archivio, dialoghi contestuali, persistenza di stato e scelte. Run 172 superata. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
@@ -115,7 +116,7 @@ Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
 1. Rendere disponibile un runtime grafico Godot e verificare in finestra il percorso già implementato, annotando problemi visivi e di usabilità.
 2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
 3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
-4. Sviluppare il terzo episodio fotografico e la struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
+4. Integrare i tre episodi prototipali nella struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
 5. Definire gli archi del cast, il quarto movimento e il finale.
 6. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
 7. Build Android/Windows e test reali prima della release.
