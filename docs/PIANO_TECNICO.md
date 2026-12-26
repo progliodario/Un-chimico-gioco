@@ -15,7 +15,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 
 - `project.godot`: configurazione, scena e input.
 - `scenes/main.tscn`: root Node2D e istanza del mondo.
-- `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, taccuino e salvataggio.
+- `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, scelta conclusiva dell'archivio, taccuino e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
 - `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto, idle leggero e identità per personaggio.
@@ -27,6 +27,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/river_water_art.gd`: layer CanvasItem con fase animata periodica per increspature e riflessi; il rendering è escluso in headless, mentre la fase è coperta da test.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
 - `visited.river_reflection_stage`: progressione persistente del terzo episodio, con suggerimenti contestuali e aggiornamento della prop illustrata.
+- `visited.archive_ending_choice`: scelta persistente del quarto movimento (condividere, restituire o custodire), con scheda illustrata e blocco della ripetizione.
 - `audio/*.wav`: tre loop ambientali originali; `world.gd` seleziona il flusso town/darkroom/cinema in base a `current_room`.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: sprite vettoriali; `player.gd` compone SpriteFrames/AtlasTexture a runtime.
 - `tests/test_photo_sequence.gd`: regressione headless.
