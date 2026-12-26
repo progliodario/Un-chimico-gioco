@@ -12,7 +12,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
-- [x] Materiali illustrati iniziali della micro-area: pavimentazione della piazza `art/plaza_paving.svg` (880×310) e intonaco della facciata bar `art/bar_facade_plaster.svg` (360×230). La regressione verifica il caricamento e le dimensioni di entrambe le texture; la nuova tranche richiede una nuova run CI. La resa in finestra resta da verificare.
+- [x] Materiali illustrati iniziali della micro-area: pavimentazione `art/plaza_paving.svg` (880×310), intonaco bar `art/bar_facade_plaster.svg` (360×230) e tegole `art/bar_roof_tiles.svg` (384×48). La run 504 ha validato piazza e intonaco; la texture tegole e la sua integrazione sono in attesa della CI successiva. La resa in finestra resta da verificare.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
