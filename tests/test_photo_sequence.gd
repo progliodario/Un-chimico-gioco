@@ -976,7 +976,7 @@ func _run_photo_sequence_test() -> void:
 	root.add_child(invalid_resume_world)
 	await process_frame
 	var invalid_resume_player := invalid_resume_world.get("player") as CharacterBody2D
-	var expected_room_spawn: Vector2 = invalid_resume_world.get("ROOM_ENTRIES")[resume_room]["inside"]
+	var expected_room_spawn := Vector2(2595, 1510)
 	if str(invalid_resume_world.get("current_room")) != resume_room or invalid_resume_player == null or invalid_resume_player.position != expected_room_spawn:
 		push_error("Un salvataggio con posizione esterna non viene ricondotto all'ingresso interno sicuro.")
 		quit(1)
