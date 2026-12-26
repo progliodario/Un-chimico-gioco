@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Arresto immediato del protagonista durante i dialoghi
+
+- `set_input_locked(true)` azzera ora anche la velocità fisica, non soltanto il vettore touch, evitando inerzia residua all'apertura di una conversazione.
+- `set_touch_direction()` ignora i nuovi comandi mentre l'input è bloccato, così il joystick non può accumulare movimento da applicare alla chiusura del dialogo.
+- Estesa la regressione con controlli sul layer collisioni degli NPC, sulla maschera del protagonista, sull'azzeramento immediato della velocità e sul rifiuto dell'input touch durante il blocco.
+- GitHub Actions [run 550](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943219706), completed/success sul commit `627613018843fa2c654414c243be88f407a4a3f8`. Import/parsing, smoke test headless e regressione gameplay superati. Le collisioni sono verificate strutturalmente, non tramite una prova grafica o un percorso fisico manuale.
+
+
 ## 2026-12-26 — Proprietà esclusiva del puntatore nel joystick
 
 - Separato lo stato del mouse da quello del dito attivo: un input mouse non può sottrarre il joystick a un dito già acquisito e un touch non può iniziare mentre il controllo mouse è attivo.

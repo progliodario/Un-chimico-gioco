@@ -6,7 +6,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 - [x] Progetto Godot 4.x e scena principale Node2D.
 - [x] Mondo top-down continuo prototipale 3200×2200.
-- [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale. Aggiunti respiro idle, piccolo rimbalzo del passo e risposta minima della scala dell'ombra; run 404 verifica la logica, non il rendering.
+- [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale. Aggiunti respiro idle, piccolo rimbalzo del passo e risposta minima della scala dell'ombra; run 550 verifica l'azzeramento immediato di velocità e input touch durante i dialoghi, non il rendering.
 - [x] Camera2D con smoothing.
 - [x] Joystick virtuale touch e pulsante contestuale; run 547 verifica raggio nullo, ripristino normalizzato, proprietà esclusiva del dito, isolamento dei tocchi secondari, separazione mouse/touch e reset al cambio di focus. La prova è headless, non verifica il multitouch su hardware.
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
@@ -47,6 +47,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [x] Blocco del movimento durante i dialoghi e struttura collisioni NPC: GitHub Actions [run 550](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943219706), completed/success sul commit `627613018843fa2c654414c243be88f407a4a3f8`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Verificati collision shape circolari da raggio 12 sul layer del mondo, maschera collisioni del protagonista, azzeramento immediato della velocità e rifiuto dei nuovi input touch mentre il dialogo è attivo. Verifica headless/strutturale, non prova fisica in finestra.
 
 - [x] Proprietà del puntatore nel joystick virtuale: GitHub Actions [run 547](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51935657078), completed/success sul commit `051e6302509ce22a5e8c3af02f4997a3522ce605`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; testati dito proprietario, input secondario, rilascio, conflitto mouse/touch e perdita focus. Verifica headless, non prova su dispositivo.
 
