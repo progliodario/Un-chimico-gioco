@@ -51,6 +51,26 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il mondo non applica il sorting verticale.")
 		quit(1)
 		return
+	# Exercise the responsive HUD at narrow portrait and standard landscape sizes.
+	world.call("_layout_hud_for_viewport", Vector2(360, 640))
+	var portrait_hint: PanelContainer = world.get("hud_hint_panel")
+	var portrait_joystick: Control = world.get("hud_joystick")
+	var portrait_interact: Button = world.get("interact_button")
+	if portrait_hint.offset_bottom > portrait_joystick.offset_top or portrait_joystick.offset_right >= 360.0 + portrait_interact.offset_left:
+		push_error("L'HUD mobile compatto sovrappone il suggerimento ai controlli touch.")
+		quit(1)
+		return
+	var portrait_top: PanelContainer = world.get("hud_top_panel")
+	var portrait_archive: Button = world.get("hud_notebook_button")
+	if portrait_top.position.x + portrait_top.custom_minimum_size.x >= 360.0 + portrait_archive.offset_left:
+		push_error("Il titolo e il pulsante archivio si sovrappongono sullo schermo stretto.")
+		quit(1)
+		return
+	world.call("_layout_hud_for_viewport", Vector2(853, 480))
+	if portrait_hint.offset_bottom != -14.0 or portrait_joystick.offset_right != 156.0:
+		push_error("Il layout HUD landscape non ripristina le dimensioni previste.")
+		quit(1)
+		return
 	if not world.has_method("_draw_square_paving"):
 		push_error("La piazza non inizializza il proprio passaggio di pavimentazione.")
 		quit(1)
