@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Orologio fermo sulle 18:10 nella camera oscura
+
+- Inserito un piccolo orologio analogico sulla parete, fermo sulle 18:10: il motivo temporale della storia ora ricompare anche nell'ambiente principale del laboratorio.
+- Il dettaglio è puramente narrativo e grafico: non introduce un timer di gioco, scadenze o pressione sul giocatore.
+- GitHub Actions run 316 sul commit 18413838f6674169f5007a00053562d1df59cdcb completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay. [Apri la run 316](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882591786).
+- La CI non verifica la resa visiva dell'orologio in finestra.
+
 ## 2026-12-26 — Atmosfera animata nella camera oscura
 
 - Aggiunta una pulsazione molto contenuta alla luce rossa di sicurezza, con una variazione lenta dell'alone.
