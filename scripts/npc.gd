@@ -6,6 +6,8 @@ var coat_color := Color("#52615b")
 var hair_color := Color("#51453d")
 var idle_phase := 0.0
 var character_sprite: Sprite2D
+var character_shadow: Polygon2D
+var idle_breath_phase := 0.0
 
 
 func _ready() -> void:
@@ -13,7 +15,7 @@ func _ready() -> void:
 	if sheet == null:
 		push_warning("Spritesheet NPC non disponibile.")
 		return
-	var character_shadow := Polygon2D.new()
+	character_shadow = Polygon2D.new()
 	character_shadow.name = "CharacterShadow"
 	character_shadow.color = Color("#28312d", 0.26)
 	character_shadow.position = Vector2(0, 7)
@@ -48,7 +50,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	idle_phase += delta
 	if is_instance_valid(character_sprite):
-		character_sprite.position.y = -41.0 + sin(idle_phase * 1.4) * 0.8
+		character_sprite.position.y = -41.0 + sin(idle_phase * 1.4) * 0.62
+		idle_breath_phase = sin(idle_phase * 1.4 + 0.8)
+		if is_instance_valid(character_shadow):
+			character_shadow.scale.x = 1.0 + idle_breath_phase * 0.022
 
 
 func _draw() -> void:
