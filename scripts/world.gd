@@ -557,16 +557,55 @@ func _draw_buildings() -> void:
 	_draw_room_details()
 
 func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void:
-	draw_rect(Rect2(rect.position+Vector2(12,16),rect.size),Color("#29352d",0.35))
-	draw_rect(rect,wall)
-	draw_rect(Rect2(rect.position-Vector2(12,18),Vector2(rect.size.x+24,48)),roof)
-	draw_rect(Rect2(rect.position+Vector2(22,52),Vector2(rect.size.x-44,8)),Color("#e8d7b8",0.65))
-	for x in range(0,int(rect.size.x-70),100):
-		draw_rect(Rect2(rect.position+Vector2(34+x,88),Vector2(48,62)),Color("#62716a"))
-		draw_rect(Rect2(rect.position+Vector2(38+x,92),Vector2(40,54)),Color("#a5b0a0",0.7))
-	draw_rect(Rect2(rect.position+Vector2(rect.size.x*0.5-24,rect.size.y-78),Vector2(48,78)),Color("#55463b"))
+	# A consistent small-town facade kit: layered roof, worn plaster, framed windows and doors.
+	draw_rect(Rect2(rect.position + Vector2(14, 19), rect.size), Color("#29352d", 0.30))
+	draw_rect(rect, wall)
+	draw_rect(Rect2(rect.position + Vector2(0, rect.size.y - 20), Vector2(rect.size.x, 20)), Color("#756552", 0.32))
+	draw_line(rect.position + Vector2(0, rect.size.y - 20), rect.position + Vector2(rect.size.x, rect.size.y - 20), Color("#e0cba9", 0.38), 2)
+	var roof_rect := Rect2(rect.position - Vector2(12, 18), Vector2(rect.size.x + 24, 48))
+	draw_rect(roof_rect, roof)
+	draw_rect(Rect2(roof_rect.position + Vector2(0, 37), Vector2(roof_rect.size.x, 7)), Color("#463d37", 0.35))
+	for tile_x in range(8, int(roof_rect.size.x - 8), 28):
+		draw_line(
+			roof_rect.position + Vector2(tile_x, 5),
+			roof_rect.position + Vector2(tile_x + 12, 34),
+			Color("#e1c4a0", 0.20),
+			1.2
+		)
+	draw_line(rect.position + Vector2(22, 52), rect.position + Vector2(rect.size.x - 22, 52), Color("#e8d7b8", 0.65), 4)
+
+	var sign_width := minf(160.0, rect.size.x - 44.0)
+	var sign_rect := Rect2(rect.position + Vector2(18, 8), Vector2(sign_width, 31))
+	draw_rect(sign_rect, Color("#57483b"))
+	draw_rect(sign_rect.grow(-3), Color("#8a6c50"))
+	draw_line(sign_rect.position + Vector2(5, 25), sign_rect.position + Vector2(sign_rect.size.x - 5, 25), Color("#d4bd98", 0.45), 1)
 	if ThemeDB.fallback_font:
-		draw_string(ThemeDB.fallback_font,rect.position+Vector2(24,36),sign_text,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#f0e4cf"))
+		draw_string(ThemeDB.fallback_font, rect.position + Vector2(25, 30), sign_text, HORIZONTAL_ALIGNMENT_LEFT, sign_width - 12, 13, Color("#f0e4cf"))
+
+	for x in range(0, int(rect.size.x - 70), 100):
+		var window_position := rect.position + Vector2(34 + x, 88)
+		var window_rect := Rect2(window_position, Vector2(48, 62))
+		draw_rect(window_rect.grow(5), Color("#695847"))
+		draw_rect(window_rect, Color("#3d514d"))
+		draw_rect(window_rect.grow(-4), Color("#9eae9e", 0.82))
+		draw_rect(Rect2(window_position + Vector2(5, 5), Vector2(16, 49)), Color("#d5d0b6", 0.24))
+		draw_line(window_position + Vector2(24, 2), window_position + Vector2(24, 60), Color("#5d665c", 0.86), 2)
+		draw_line(window_position + Vector2(2, 31), window_position + Vector2(46, 31), Color("#5d665c", 0.86), 2)
+		draw_rect(Rect2(window_position + Vector2(-7, 5), Vector2(5, 52)), Color("#86664e"))
+		draw_rect(Rect2(window_position + Vector2(50, 5), Vector2(5, 52)), Color("#86664e"))
+		draw_rect(Rect2(window_position + Vector2(-7, 61), Vector2(62, 5)), Color("#b49a76"))
+		draw_line(window_position + Vector2(0, 65), window_position + Vector2(48, 65), Color("#e2c9a4", 0.6), 1)
+
+	var door_position := rect.position + Vector2(rect.size.x * 0.5 - 27, rect.size.y - 82)
+	var door_rect := Rect2(door_position, Vector2(54, 82))
+	draw_rect(door_rect.grow(5), Color("#514236"))
+	draw_rect(door_rect, Color("#66503e"))
+	draw_rect(Rect2(door_position + Vector2(6, 8), Vector2(42, 68)), Color("#82684d"))
+	draw_rect(Rect2(door_position + Vector2(11, 13), Vector2(32, 25)), Color("#53635e", 0.85))
+	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a"))
+	draw_circle(door_position + Vector2(43, 45), 2.4, Color("#d8bd8c"))
+	draw_rect(Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), Color("#9a8871"))
+	draw_line(door_position + Vector2(-8, 82), door_position + Vector2(62, 82), Color("#d5c4a5", 0.65), 1)
 
 func _draw_room_details() -> void:
 	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.
