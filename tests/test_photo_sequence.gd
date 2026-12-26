@@ -921,8 +921,13 @@ func _run_photo_sequence_test() -> void:
 			return
 		player.position = inside_position + Vector2(0, 58)
 		world.call("_process", 0.016)
+		var exit_button := world.get("interact_button") as Button
 		if str(world.get("current_room")) != room_id:
 			push_error("Il protagonista esce automaticamente da %s prima di usare il comando ESCI." % room_id)
+			quit(1)
+			return
+		if exit_button == null or exit_button.disabled or exit_button.text != "ESCI":
+			push_error("Il pulsante ESCI non è disponibile alla soglia del locale %s." % room_id)
 			quit(1)
 			return
 		world.call("_interact")
