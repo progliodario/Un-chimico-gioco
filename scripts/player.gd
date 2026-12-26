@@ -11,6 +11,7 @@ var facing := Vector2.DOWN
 var step_phase := 0.0
 var is_walking := false
 var input_locked := false
+var character_sprite: AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -30,6 +31,42 @@ func _ready() -> void:
 	camera.position_smoothing_speed = 5.0
 	camera.enabled = true
 	add_child(camera)
+
+	character_sprite = AnimatedSprite2D.new()
+	character_sprite.name = "CharacterSprite"
+	character_sprite.sprite_frames = _build_sprite_frames()
+	character_sprite.position = Vector2(0, -41)
+	add_child(character_sprite)
+	character_sprite.play("idle_down")
+
+
+func _build_sprite_frames() -> SpriteFrames:
+	var frames := SpriteFrames.new()
+	var sheet := load("res://art/player_sheet.svg") as Texture2D
+	if sheet == null:
+		push_warning("Spritesheet del protagonista non disponibile.")
+		return frames
+	var directions := ["down", "left", "right", "up"]
+	for row in range(directions.size()):
+		var direction_name: String = directions[row]
+		var idle_name := "idle_" + direction_name
+		frames.add_animation(idle_name)
+		frames.set_animation_loop(idle_name, true)
+		frames.set_animation_speed(idle_name, 1.0)
+		var idle_texture := AtlasTexture.new()
+		idle_texture.atlas = sheet
+		idle_texture.region = Rect2(0, row * 64, 64, 64)
+		frames.add_frame(idle_name, idle_texture)
+		var walk_name := "walk_" + direction_name
+		frames.add_animation(walk_name)
+		frames.set_animation_loop(walk_name, true)
+		frames.set_animation_speed(walk_name, 8.0)
+		for frame_index in range(4):
+			var frame_texture := AtlasTexture.new()
+			frame_texture.atlas = sheet
+			frame_texture.region = Rect2(frame_index * 64, row * 64, 64, 64)
+			frames.add_frame(walk_name, frame_texture, 0.12)
+	return frames
 
 
 func set_touch_direction(value: Vector2) -> void:
@@ -65,52 +102,19 @@ func _update_pose(direction: Vector2, delta: float) -> void:
 		step_phase += delta * 11.0
 	else:
 		step_phase = 0.0
+	if is_instance_valid(character_sprite):
+		var direction_name := "down"
+		if facing == Vector2.UP:
+			direction_name = "up"
+		elif facing == Vector2.LEFT:
+			direction_name = "left"
+		elif facing == Vector2.RIGHT:
+			direction_name = "right"
+		var animation_name := ("walk_" if is_walking else "idle_") + direction_name
+		if character_sprite.animation != animation_name:
+			character_sprite.play(animation_name)
 
 
 func _draw() -> void:
-	var stride := sin(step_phase) * 3.2 if is_walking else 0.0
-	var bob := absf(sin(step_phase)) * 1.5 if is_walking else 0.0
-	var facing_side := facing.x != 0.0
-	var looking_up := facing == Vector2.UP
-
-	# Soft ground shadow and feet keep the character anchored to the map.
-	var shadow := PackedVector2Array()
-	for i in range(25):
-		var angle := TAU * float(i) / 24.0
-		shadow.append(Vector2(cos(angle) * 13.0, 15.0 + sin(angle) * 6.0))
-	draw_colored_polygon(shadow, Color(0, 0, 0, 0.22))
-
-	var leg_color := Color("#51483f")
-	if is_walking:
-		draw_line(Vector2(-4, 8 - bob), Vector2(-5 - stride, 18 - bob), leg_color, 4.0)
-		draw_line(Vector2(4, 8 - bob), Vector2(5 + stride, 18 - bob), leg_color, 4.0)
-	else:
-		draw_line(Vector2(-4, 8), Vector2(-4, 17), leg_color, 4.0)
-		draw_line(Vector2(4, 8), Vector2(4, 17), leg_color, 4.0)
-
-	# Jacket silhouette, collar and shoulder highlights.
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-7, -7 - bob), Vector2(7, -7 - bob),
-		Vector2(10, 5 - bob), Vector2(7, 11 - bob),
-		Vector2(-7, 11 - bob), Vector2(-10, 5 - bob)
-	]), BODY_COLOR)
-	draw_line(Vector2(-6, -4 - bob), Vector2(-8, 5 - bob), COAT_LIGHT, 2.0)
-	draw_line(Vector2(6, -4 - bob), Vector2(8, 5 - bob), COAT_LIGHT, 2.0)
-	draw_line(Vector2(-3, -5 - bob), Vector2(0, 1 - bob), Color("#c4b397"), 1.4)
-
-	if facing_side:
-		var side_sign := signf(facing.x)
-		draw_circle(Vector2(side_sign * 1.0, -14 - bob), 8.0, SKIN_COLOR)
-		draw_arc(Vector2(side_sign * 1.0, -15 - bob), 8.0, PI, TAU, 20, HAIR_COLOR, 4.0)
-		draw_circle(Vector2(side_sign * 5.0, -14 - bob), 1.3, Color("#302c29"))
-		draw_line(Vector2(side_sign * 7.0, -9 - bob), Vector2(side_sign * 9.0, -5 - bob), SKIN_COLOR, 2.0)
-	elif looking_up:
-		draw_circle(Vector2(0, -14 - bob), 8.0, SKIN_COLOR)
-		draw_arc(Vector2(0, -16 - bob), 8.0, PI, TAU, 20, HAIR_COLOR, 5.0)
-		draw_arc(Vector2(0, -14 - bob), 6.0, PI, TAU, 16, Color("#8f725b"), 2.0)
-	else:
-		draw_circle(Vector2(0, -14 - bob), 8.0, SKIN_COLOR)
-		draw_arc(Vector2(0, -15 - bob), 8.0, PI, TAU, 20, HAIR_COLOR, 4.0)
-		draw_circle(Vector2(-3, -14 - bob), 1.1, Color("#302c29"))
-		draw_circle(Vector2(3, -14 - bob), 1.1, Color("#302c29"))
-		draw_line(Vector2(-2, -9 - bob), Vector2(2, -9 - bob), Color("#9b6655"), 1.0)
+	# The original directional character sheet provides all character poses.
+	pass

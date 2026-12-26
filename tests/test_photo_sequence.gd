@@ -27,13 +27,25 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	var player: CharacterBody2D = world.get("player")
+	var player_art := player.get_node_or_null("CharacterSprite") as AnimatedSprite2D
+	if player_art == null or player_art.sprite_frames.get_frame_count("walk_down") != 4:
+		push_error("Il protagonista non carica lo spritesheet direzionale.")
+		quit(1)
+		return
+	var world_npcs: Array = world.get("npcs")
+	var barista_art := world_npcs[0].get_node_or_null("CharacterSprite") as Sprite2D
+	var photographer_art := world_npcs[1].get_node_or_null("CharacterSprite") as Sprite2D
+	if barista_art == null or photographer_art == null or barista_art.texture != photographer_art.texture or barista_art.region_rect.position.x == photographer_art.region_rect.position.x:
+		push_error("Barista e fotografa non caricano sprite distinti dal foglio NPC.")
+		quit(1)
+		return
 	player.call("set_touch_direction", Vector2.RIGHT)
 	if player.get("touch_direction") != Vector2.RIGHT:
 		push_error("Il joystick non trasferisce la direzione al controller.")
 		quit(1)
 		return
 	player.call("_update_pose", Vector2.RIGHT, 0.1)
-	if player.get("facing") != Vector2.RIGHT or not bool(player.get("is_walking")):
+	if player.get("facing") != Vector2.RIGHT or not bool(player.get("is_walking")) or player_art.animation != "walk_right":
 		push_error("Il controller non orienta il protagonista e non attiva la camminata verso destra.")
 		quit(1)
 		return
