@@ -1,3 +1,9 @@
+## 2026-12-26 — Reazioni dei personaggi alla scelta conclusiva
+
+- Aggiunte al catalogo dialoghi nove reazioni contestuali: barista, Marta e fotografa reagiscono a ciascuna delle tre decisioni sull'archivio (condividere, restituire, custodire).
+- Le battute riconoscono le conseguenze pratiche della decisione senza risolvere il mistero o dichiarare una versione definitiva degli eventi.
+- Regressione estesa per verificare tutte le combinazioni personaggio/esito. GitHub Actions run 248 sul commit 2481cc18ff228d8f6131b6563de143de7c8ffdd2 completed/success. [Apri la run 248](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
+
 ## 2026-12-26 — Quarto movimento: ciò che resta
 
 - Implementata una prima conclusione interattiva al banco della camera oscura, accessibile solo dopo il completamento della fotografia 18:10, della stazione, della memoria della casa, della bobina del cinema, della lastra del lungofiume e della scelta con la fotografa.
