@@ -41,7 +41,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 ## Verifiche effettivamente eseguite
 
 - [x] Import/parsing Godot 4.4.1 in CI.
-- [x] Quarto movimento: gating, flusso dialogo, tre esiti, scheda archivio, persistenza e blocco della ripetizione; GitHub Actions run 235, commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).\n- [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
+- [x] Quarto movimento: gating, flusso dialogo, tre esiti, scheda archivio, persistenza e blocco della ripetizione; GitHub Actions run 235, commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
+- [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
 - [x] Fase animata delle tende da sole e regressione gameplay: GitHub Actions run 221, commit `d412661e4e154ea7bf8440d0beeb81e7cc507682`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879516236).
 - [x] Geometria della pavimentazione della piazza e presenza del passaggio di disegno: GitHub Actions run 195, commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
 - [x] Smoke test headless di avvio per 5 frame.
