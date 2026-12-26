@@ -487,7 +487,7 @@ func _on_hud_viewport_resized() -> void:
 
 func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	var viewport_width := maxf(viewport_size.x, 280.0)
-	var compact := viewport_width < 520.0
+	var compact := viewport_width < 760.0
 	var narrow := viewport_width < 390.0
 
 	# Keep the title and archive action apart even on narrow portrait screens.
@@ -504,7 +504,7 @@ func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	hud_hint_panel.offset_left = -hint_width * 0.5
 	hud_hint_panel.offset_right = hint_width * 0.5
 	if compact:
-		# In portrait, move the hint above the two touch controls instead of covering them.
+		# On compact viewports, keep the hint clear of both touch controls.
 		hud_hint_panel.offset_top = -236
 		hud_hint_panel.offset_bottom = -164
 	else:
