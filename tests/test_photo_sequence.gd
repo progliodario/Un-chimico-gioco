@@ -164,6 +164,16 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture illustrata del legno della porta del bar non è caricabile o ha proporzioni inattese.")
 		quit(1)
 		return
+	var bar_window_texture := load("res://art/bar_window_glass.svg") as Texture2D
+	if bar_window_texture == null or bar_window_texture.get_width() != 48 or bar_window_texture.get_height() != 62:
+		push_error("La texture illustrata del vetro delle finestre del bar non è caricabile o ha proporzioni inattese.")
+		quit(1)
+		return
+	var bar_window_image := bar_window_texture.get_image()
+	if bar_window_image == null or bar_window_image.is_empty() or bar_window_image.get_pixel(24, 31).a < 0.9:
+		push_error("La texture del vetro delle finestre del bar è vuota o non contiene il materiale al centro.")
+		quit(1)
+		return
 	var bar_door_image := bar_door_texture.get_image()
 	if bar_door_image == null or bar_door_image.is_empty() or bar_door_image.get_pixel(54, 82).a < 0.9:
 		push_error("La texture del legno della porta del bar è vuota o non contiene il materiale al centro.")
