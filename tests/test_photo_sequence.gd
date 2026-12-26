@@ -284,6 +284,20 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	world.set("current_room", "station")
+	player.position = Vector2(2700, 450)
+	world.call("_process", 0.016)
+	if str(world.get("current_room")) != "station":
+		push_error("Il protagonista esce dalla stazione passando attraverso una parete laterale.")
+		quit(1)
+		return
+	player.position = Vector2(2530, 430)
+	world.call("_process", 0.016)
+	if str(world.get("current_room")) != "":
+		push_error("Il passaggio fisico della porta non consente di uscire dalla stazione.")
+		quit(1)
+		return
+
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
 		push_error("Il progresso non è stato salvato.")

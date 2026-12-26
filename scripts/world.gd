@@ -547,12 +547,20 @@ func _draw_landmark_markers() -> void:
 		draw_circle(p,36,Color("#d8c29a",0.13))
 		draw_arc(p,38,0,TAU,32,Color("#e4d4b5",0.52),2.0)
 
+func _is_near_room_exit() -> bool:
+	if current_room.is_empty() or not ROOM_ENTRIES.has(current_room) or not is_instance_valid(player):
+		return false
+	var room_entry: Dictionary = ROOM_ENTRIES[current_room]
+	var inside_position: Vector2 = room_entry["inside"]
+	return absf(player.position.x - inside_position.x) <= 38.0 and player.position.y >= inside_position.y + 58.0
+
+
 func _process(delta: float) -> void:
-	if current_room != "" and is_instance_valid(player):
-		var room_origin: Vector2 = ROOM_ENTRIES[current_room]["inside"]
-		if player.position.y > room_origin.y + 70.0:
-			current_room = ""
-			current_hint = "Sei uscito all'aperto. La cittadina è tutta da esplorare."
+	if current_room != "" and _is_near_room_exit():
+		var room_entry: Dictionary = ROOM_ENTRIES[current_room]
+		player.position = room_entry["outside"] + Vector2(0, 48)
+		current_room = ""
+		current_hint = "Sei uscito all'aperto. La cittadina è tutta da esplorare."
 	autosave_elapsed += delta
 	if autosave_elapsed >= 5.0:
 		autosave_elapsed = 0.0
@@ -588,15 +596,21 @@ func _update_nearby() -> void:
 		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
 		var at_station_board := current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0
 		var at_house_envelope := current_room == "house" and player.global_position.distance_to(Vector2(675, 1615)) <= 85.0
-		interact_button.disabled = false
 		if at_darkroom_table:
+			interact_button.disabled = false
 			interact_button.text = _photo_action_label()
 		elif at_station_board:
+			interact_button.disabled = false
 			interact_button.text = "CONTROLLA"
 		elif at_house_envelope:
+			interact_button.disabled = false
 			interact_button.text = "ESAMINA"
-		else:
+		elif _is_near_room_exit():
+			interact_button.disabled = false
 			interact_button.text = "ESCI"
+		else:
+			interact_button.disabled = true
+			interact_button.text = "OSSERVA"
 	elif is_instance_valid(nearest_npc) and npc_distance <= 78.0:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest_npc.get("character_name")).to_upper()
 		interact_button.disabled = false
@@ -703,6 +717,10 @@ func _interact() -> void:
 				current_hint = "La busta è chiusa da una macchia d'umidità. Il foglio all'interno è troppo fragile per essere aperto adesso."
 			_refresh_notebook()
 			_save_progress()
+			_update_nearby()
+			return
+		if not _is_near_room_exit():
+			current_hint = "La porta è in fondo alla stanza. Puoi uscire solo raggiungendo il passaggio."
 			_update_nearby()
 			return
 		var room: Dictionary = ROOM_ENTRIES[current_room]
