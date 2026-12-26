@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `d9acba8430b373a6ce96a65950b304904d5fac0f` su `main`. GitHub Actions [run 415](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888398088) completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay dopo l'aggiunta di piccoli spostamenti/rotazioni idle indipendenti per gli NPC e fasi spaziali deterministiche per le animazioni dei props ambientali. La run 406 sul commit `ca841b905e8183ea41f4cd5865a339f1e3b36a54` copre le fasi idle indipendenti; run 404 sul commit `f59d657506c404f7d7071cf3a31e985433015ac5` copre respiro/rimbalzo del protagonista, ombre e stati delle schede archivio. La run 403 sul commit `e271b6313b30c5c89de5f7f519bf63243f16a4cc` è fallita per un nome locale duplicato nel test, corretto prima della run 404. Run 415 verifica la logica delle fasi e l'aggiornamento degli sprite, non la resa visiva in finestra. Le run 391, 383, 382 e 373 documentano rispettivamente layout archivio responsive, conteggio progressi, dettagli della piazza e accessori/aloni NPC. Le run 361, 350, 342, 332/325, 316/308/301, 289, 278 e 261 coprono le rispettive feature già elencate. Verificare sempre il vero HEAD prima di proseguire.
+Ultimo commit gameplay verificato: `d9acba8430b373a6ce96a65950b304904d5fac0f` su `main`. GitHub Actions [run 415](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888398088) completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay con micro-gesti NPC e fasi ambientali spazialmente differenziate. Il successivo HEAD documentale verificato prima di questa revisione è `f7c250b1d36f91c20f2519e04f465964db099086`; [run 421](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888538684) completed/success anche su quel contenuto: import/parsing, smoke test e regressione gameplay. Run 415 verifica logica e aggiornamento degli sprite, non la resa visiva in finestra. Run 406/404 coprono le tranche precedenti di animazioni e archivio; run 391 layout archivio responsive; run 383 progressi; run 382 piazza; run 373 accessori e aloni NPC. Le run 361, 350, 342, 332/325, 316/308/301, 289, 278 e 261 coprono le rispettive feature già elencate nella checklist. Verificare sempre il vero HEAD prima di proseguire.
 
 ### File attivi
 
@@ -93,7 +93,7 @@ Ultimo commit gameplay verificato: `d9acba8430b373a6ce96a65950b304904d5fac0f` su
 - I dialoghi sono gestiti da `dialogue_catalog.gd`; gli interni consentono conversazioni e l'uscita avviene solo attraversando il vano porta.
 - La camera oscura ha un primo set dressing CanvasItem dedicato, con stampa che segue lo stato fotografico. Il vecchio cinema ha un banco di proiezione e un episodio giocabile; entrambe le rese grafiche non sono state ancora osservate in finestra.
 - Salvataggio locale `user://world_progress.cfg` con ConfigFile, autosave periodico, schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi.
-- Il mondo forza un salvataggio quando riceve notifiche di sospensione dell'app, perdita del focus, chiusura della finestra o richiesta Android di ritorno/uscita. Il test headless verifica le notifiche di sospensione e perdita del focus.
+- Il mondo forza un salvataggio quando riceve notifiche di sospensione dell'app, perdita del focus, chiusura della finestra o richiesta Android di ritorno/uscita. La regressione headless invoca e verifica tutti e quattro i percorsi, senza sostituire la prova su dispositivo reale.
 
 ### Cosa NON è ancora completo
 
@@ -102,7 +102,7 @@ Ultimo commit gameplay verificato: `d9acba8430b373a6ce96a65950b304904d5fac0f` su
 - L'archivio fotografico illustrato è presente e progressivo, ma le miniature sono illustrazioni di supporto e non fotografie dipinte finali.
 - Sono presenti tre NPC provvisori (barista, fotografa, Marta), non ancora il cast e gli archi definitivi.
 - La catena 18:10/Lidia, la bobina del cinema e la lastra del lungofiume sono tre episodi prototipali, non la storia completa.
-- Mancano la sceneggiatura completa, gli archi definitivi dei personaggi, il quarto movimento narrativo e il finale; gli episodi prototipali vanno ancora rifiniti e integrati nel racconto completo.
+- Il quarto movimento è presente come prima conclusione interattiva con tre esiti persistenti, scheda d'archivio, traccia fisica e reazioni contestuali dei tre NPC. Mancano ancora la sceneggiatura completa, gli archi definitivi dei personaggi e una scena finale rifinita; gli episodi prototipali vanno integrati nel racconto completo.
 - I tre soundscape originali sono implementati e caricabili; mancano ascolto qualitativo su hardware, mix finale e musica.
 - Mancano opzioni complete, verifica UI su diversi rapporti d'aspetto, test Android/Windows e build esportate.
 - Non è ancora dimostrata l'esperienza visiva in finestra né quella touch su hardware reale.
@@ -111,7 +111,7 @@ Ultimo commit gameplay verificato: `d9acba8430b373a6ce96a65950b304904d5fac0f` su
 
 Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su `main`. GitHub Actions [run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955), commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success: import/parsing, smoke test, regressione gameplay e sincronizzazione della traccia fisica sul banco con la scelta conclusiva. La run 248 verifica le nove reazioni contestuali e la run 235 il gating e le tre scelte persistenti.
 
-La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento, run 248 le reazioni dei personaggi, run 261 la traccia fisica sul banco e run 278 l'adattamento HUD. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
+La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione della piazza, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali. Run 415 è l'ultima verifica gameplay dedicata; run 421 ripete import/parsing, smoke test e regressione sul successivo HEAD documentale. Le run precedenti sono elencate nella checklist.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
