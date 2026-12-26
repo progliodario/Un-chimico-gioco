@@ -23,7 +23,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/npc_accessory_art.gd`: accessori disegnati sopra lo sprite per differenziare visivamente i tre NPC; test headless su identità e fase, non sul rendering.
 - `scripts/town_lamp_glow_art.gd`: aloni animati e pulviscolo leggero per quattro lampioni; test headless su inizializzazione e fase.
 - `scripts/world_prop.gd`: props ambientali Y-sortable.
-- `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali. L'archivio espone un indicatore a sei tappe calcolato dallo stato narrativo; test headless su progresso parziale e completo.
+- `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali. L'archivio espone un indicatore a sei tappe calcolato dallo stato narrativo; test headless su progresso parziale e completo. Le schede usano layout verticale sotto 520 px, con test headless della soglia.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali, comprese le reazioni dei tre NPC alla scelta conclusiva.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura, con pulsazione della luce rossa, riflessi mobili nei bagni, pulviscolo animato e orologio fermo sulle 18:10; il nodo mantiene anche lo stato della traccia fisica del finale. Le regressioni verificano la fase, non il rendering.
 - `scripts/river_plate_art.gd`: prop CanvasItem della lastra fotografica sul lungofiume, sincronizzato con `visited.river_reflection_stage`.
