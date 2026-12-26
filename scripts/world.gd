@@ -26,6 +26,9 @@ var dialogue_speaker_label: Label
 var dialogue_text_label: Label
 var dialogue_button: Button
 var dialogue_choice_container: HBoxContainer
+var dialogue_show_photo_button: Button
+var dialogue_keep_photo_button: Button
+var dialogue_archive_button: Button
 var dialogue_lines: Array[String] = []
 var dialogue_index := 0
 var dialogue_npc_id := ""
@@ -350,16 +353,22 @@ func _build_hud() -> void:
 	dialogue_choice_container = HBoxContainer.new()
 	dialogue_choice_container.visible = false
 	dialogue_content.add_child(dialogue_choice_container)
-	var show_photo_button := Button.new()
-	show_photo_button.text = "MOSTRA LA FOTO"
-	show_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	show_photo_button.pressed.connect(_resolve_photographer_choice.bind(true))
-	dialogue_choice_container.add_child(show_photo_button)
-	var keep_photo_button := Button.new()
-	keep_photo_button.text = "TIENILA PER TE"
-	keep_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	keep_photo_button.pressed.connect(_resolve_photographer_choice.bind(false))
-	dialogue_choice_container.add_child(keep_photo_button)
+	dialogue_show_photo_button = Button.new()
+	dialogue_show_photo_button.text = "MOSTRA LA FOTO"
+	dialogue_show_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue_show_photo_button.pressed.connect(_on_dialogue_choice.bind(0))
+	dialogue_choice_container.add_child(dialogue_show_photo_button)
+	dialogue_keep_photo_button = Button.new()
+	dialogue_keep_photo_button.text = "TIENILA PER TE"
+	dialogue_keep_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue_keep_photo_button.pressed.connect(_on_dialogue_choice.bind(1))
+	dialogue_choice_container.add_child(dialogue_keep_photo_button)
+	dialogue_archive_button = Button.new()
+	dialogue_archive_button.text = "CUSTODISCI"
+	dialogue_archive_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue_archive_button.visible = false
+	dialogue_archive_button.pressed.connect(_on_dialogue_choice.bind(2))
+	dialogue_choice_container.add_child(dialogue_archive_button)
 	dialogue_button = Button.new()
 	dialogue_button.text = "AVANTI"
 	dialogue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -373,6 +382,11 @@ func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_choice_available = false
 	dialogue_choice_resolved = false
 	dialogue_choice_container.visible = false
+	dialogue_show_photo_button.visible = true
+	dialogue_keep_photo_button.visible = true
+	dialogue_archive_button.visible = false
+	dialogue_show_photo_button.text = "MOSTRA LA FOTO"
+	dialogue_keep_photo_button.text = "TIENILA PER TE"
 	dialogue_button.visible = true
 	var already_met := bool(talked_to.get(npc_id, false))
 	var dialogue_data: Dictionary = DIALOGUE_CATALOG.get_dialogue(npc_id, already_met, photo_stage, visited)
@@ -393,6 +407,7 @@ func _resolve_photographer_choice(show_photo: bool) -> void:
 		return
 	dialogue_choice_resolved = true
 	dialogue_choice_container.visible = false
+	dialogue_archive_button.visible = false
 	dialogue_button.visible = true
 	dialogue_button.text = "CHIUDI"
 	if show_photo:
@@ -409,6 +424,116 @@ func _resolve_photographer_choice(show_photo: bool) -> void:
 	_save_progress()
 
 
+func _on_dialogue_choice(option_index: int) -> void:
+	if dialogue_npc_id == "archive_ending":
+		match option_index:
+			0:
+				_resolve_archive_choice("shared")
+			1:
+				_resolve_archive_choice("returned")
+			2:
+				_resolve_archive_choice("preserved")
+	else:
+		_resolve_photographer_choice(option_index == 0)
+
+
+func _can_close_archive() -> bool:
+	return (
+		photo_stage >= 3
+		and bool(visited.get("station_clue", false))
+		and bool(visited.get("house_memory", false))
+		and int(visited.get("cinema_reel_stage", 0)) >= 2
+		and int(visited.get("river_reflection_stage", 0)) >= 2
+		and visited.has("photographer_choice")
+	)
+
+
+func _darkroom_action_label() -> String:
+	if visited.has("archive_ending_choice"):
+		return "RIGUARDA"
+	if _can_close_archive():
+		return "ARCHIVIA"
+	return _photo_action_label()
+
+
+func _archive_ending_hint() -> String:
+	match str(visited.get("archive_ending_choice", "")):
+		"shared":
+			return "Hai scelto di condividere le immagini, lasciando accanto a ciascuna anche i dubbi e ciò che non si può sapere."
+		"returned":
+			return "Hai restituito le fotografie a chi potrebbe riconoscersi e custodito senza nomi quelle senza destinatario certo."
+		"preserved":
+			return "Hai scelto di custodire le immagini senza attribuire loro una storia definitiva."
+		_:
+			return "Le scatole dell'archivio aspettano una decisione."
+
+
+func _start_archive_ending() -> void:
+	if not _can_close_archive() or visited.has("archive_ending_choice"):
+		return
+	dialogue_npc_id = "archive_ending"
+	dialogue_index = 0
+	dialogue_lines = [
+		"Le scatole sono aperte. Le immagini non sono più soltanto indizi: sono cose affidate a qualcuno, anche quando il nome manca.",
+		"Puoi lasciare che il paese le veda, cercare chi potrebbe riconoscersi, oppure custodire ciò che non sai a chi appartenga.",
+		"Non c'è un modo per sviluppare il fotogramma bruciato. C'è soltanto un modo di prenderti cura di ciò che è rimasto."
+	]
+	dialogue_speaker_label.text = "CIÒ CHE RESTA"
+	dialogue_text_label.text = dialogue_lines[0]
+	dialogue_choice_available = true
+	dialogue_choice_resolved = false
+	dialogue_choice_container.visible = false
+	dialogue_show_photo_button.visible = true
+	dialogue_keep_photo_button.visible = true
+	dialogue_archive_button.visible = true
+	dialogue_show_photo_button.text = "CONDIVIDI"
+	dialogue_keep_photo_button.text = "RESTITUISCI"
+	dialogue_archive_button.text = "CUSTODISCI"
+	dialogue_button.visible = true
+	dialogue_button.text = "AVANTI"
+	dialogue_panel.visible = true
+	player.call("set_input_locked", true)
+
+
+func _resolve_archive_choice(choice: String) -> void:
+	if (
+		not dialogue_panel.visible
+		or dialogue_npc_id != "archive_ending"
+		or not dialogue_choice_available
+		or dialogue_choice_resolved
+		or not _can_close_archive()
+		or not ["shared", "returned", "preserved"].has(choice)
+	):
+		return
+	dialogue_choice_resolved = true
+	dialogue_choice_container.visible = false
+	dialogue_show_photo_button.visible = false
+	dialogue_keep_photo_button.visible = false
+	dialogue_archive_button.visible = false
+	dialogue_button.visible = true
+	dialogue_button.text = "CHIUDI"
+	visited["archive_ending_choice"] = choice
+	var epilogue := ""
+	var archive_note := ""
+	match choice:
+		"shared":
+			epilogue = "La bacheca del paese si riempie di immagini e annotazioni. Accanto a ogni fotografia lasci anche ciò che non sai. Alcune persone si fermano a guardare; nessuno può riempire il fotogramma bruciato."
+			archive_note = "Archivio: hai scelto di condividere le fotografie con il paese, lasciando visibili anche i dubbi e i limiti di ogni immagine."
+		"returned":
+			epilogue = "Prepari buste per le fotografie che potrebbero avere un destinatario. Le altre restano in custodia, senza un nome scritto per abitudine. Non hai riempito i vuoti con supposizioni."
+			archive_note = "Archivio: hai restituito le immagini a chi potrebbe riconoscersi e custodito anonime quelle senza destinatario certo."
+		"preserved":
+			epilogue = "Riponi le stampe con cura. Non le hai cancellate: hai lasciato aperta la possibilità che un giorno qualcuno le riconosca, senza obbligarle a diventare una storia sola."
+			archive_note = "Archivio: hai scelto di custodire le fotografie senza attribuire loro una storia definitiva."
+	dialogue_text_label.text = epilogue
+	current_hint = _archive_ending_hint()
+	if not notes.has(archive_note):
+		notes.append(archive_note)
+	_refresh_notebook()
+	_save_progress()
+	_update_nearby()
+
+
 func _advance_dialogue() -> void:
 	if not dialogue_panel.visible:
 		return
@@ -423,7 +548,7 @@ func _advance_dialogue() -> void:
 		return
 	dialogue_panel.visible = false
 	player.call("set_input_locked", false)
-	if not bool(talked_to.get(dialogue_npc_id, false)):
+	if dialogue_npc_id != "archive_ending" and not bool(talked_to.get(dialogue_npc_id, false)):
 		talked_to[dialogue_npc_id] = true
 		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
 		if not notes.has(closing_note):
@@ -742,7 +867,7 @@ func _update_nearby() -> void:
 		var at_cinema_projector := current_room == "cinema" and player.global_position.distance_to(Vector2(2620, 1450)) <= 90.0
 		if at_darkroom_table:
 			interact_button.disabled = false
-			interact_button.text = _photo_action_label()
+			interact_button.text = _darkroom_action_label()
 		elif at_station_board:
 			interact_button.disabled = false
 			interact_button.text = "CONTROLLA"
@@ -906,7 +1031,13 @@ func _interact() -> void:
 			current_hint = "Stai parlando con " + str(room_npc.get("character_name")) + "."
 			return
 		if current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0:
-			_advance_photo_process()
+			if visited.has("archive_ending_choice"):
+				current_hint = _archive_ending_hint()
+				_update_nearby()
+			elif _can_close_archive():
+				_start_archive_ending()
+			else:
+				_advance_photo_process()
 			return
 		if current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0:
 			if photo_stage >= 3:
