@@ -68,7 +68,7 @@ Dopo il completamento della prima fotografia, il riscontro alla stazione, la mem
 - **Restituisci:** preparare le immagini che potrebbero avere un destinatario e custodire anonime quelle senza un nome certo.
 - **Custodisci:** conservare le stampe senza attribuire loro una storia definitiva.
 
-La decisione viene registrata una sola volta in `visited.archive_ending_choice`, aggiunge un appunto persistente e una scheda illustrata nell'archivio. Il banco mostra poi un richiamo all'esito scelto; non è possibile riaprire la scena per cambiare decisione. La regressione copre prerequisiti, tre opzioni, aggiornamento dell'archivio, persistenza e blocco della ripetizione. La struttura narrativa è implementata ma non è ancora una scena finale rifinita: mancano verifica visiva, sound design conclusivo e validazione del ritmo in una partita completa.
+La decisione viene registrata una sola volta in `visited.archive_ending_choice`, aggiunge un appunto persistente e una scheda illustrata nell'archivio. Il banco mostra poi un richiamo all'esito scelto; non è possibile riaprire la scena per cambiare decisione. Nei dialoghi successivi barista, Marta e fotografa reagiscono in modo distinto all'esito; nessuna reazione trasforma la scelta in una spiegazione definitiva degli eventi. La regressione copre prerequisiti, tre opzioni, aggiornamento dell'archivio, persistenza e blocco della ripetizione. La struttura narrativa è implementata ma non è ancora una scena finale rifinita: mancano verifica visiva, sound design conclusivo e validazione del ritmo in una partita completa.
 
 ## Salvataggio
 
