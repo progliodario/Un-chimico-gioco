@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato su `main` in questa sessione: `181a36cfc5169306cca2826e7a12fca17d7c9be1` (unico branch operativo: `main`). Dopo la precedente run 473 è stata corretta la collisione di nome con `CanvasItem.draw_ellipse` in `world_prop.gd` e introdotta una texture SVG originale per la pavimentazione della piazza, integrata in `world.gd` e coperta da un controllo di caricamento/dimensioni nella regressione. **Non risulta ancora una run CI associata alla nuova tranche**: import/parsing, smoke test e regressione completa sono quindi pendenti. Nessuna verifica grafica in finestra o su Android è stata eseguita. La Fase 1 resta bloccante. In questa sessione non erano disponibili un eseguibile Godot locale né accesso di rete per `git clone`; le modifiche sono state applicate tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main` prima di questo aggiornamento documentale: `47077302b6232fef8dbd5ea248982b4ad3e531dd` (unico branch operativo: `main`). La correzione del conflitto con `CanvasItem.draw_ellipse` e l'integrazione della texture SVG della piazza sono state validate da GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay, incluso caricamento/dimensioni della texture. La run non verifica il rendering in finestra né Android fisico. La Fase 1 resta bloccante. Le modifiche sono state applicate tramite integrazione GitHub; non è stata eseguita una prova grafica locale. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
@@ -109,7 +109,7 @@ Ultimo HEAD verificato su `main` in questa sessione: `181a36cfc5169306cca2826e7a
 
 ## Verifica e CI
 
-Ultima verifica completa storicamente registrata prima delle modifiche più recenti: GitHub Actions [run 479](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923839911), completed/success sul precedente commit documentale. Questa evidenza non copre la correzione parser e la nuova texture introdotte nei commit `f0f417a`–`bb3cbb3` e successivi. La CI aggiornata è pendente; non riportare la run 479 come prova della nuova tranche. La regressione include ora anche il caricamento della texture SVG, ma tale controllo non è ancora stato eseguito da CI.
+Ultima verifica automatizzata: GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), completed/success sul commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`. Il job ha completato import/parsing, smoke test e regressione completa; il test SVG della pavimentazione è quindi stato eseguito con successo. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
 
 La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 
