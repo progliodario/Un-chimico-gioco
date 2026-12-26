@@ -438,7 +438,6 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 		player.global_position = Vector2(doorway_center + 39.0, doorway_y + 58.0)
-		await physics_frame
 		if bool(world.call("_is_near_room_exit")):
 			push_error("L'uscita di %s si attiva fuori dalla larghezza utile del vano." % str(doorway["id"]))
 			quit(1)
