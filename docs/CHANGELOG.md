@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Archivio leggibile e micro-dettagli della piazza
+
+- Esteso `scripts/photo_archive.gd` con un indicatore di avanzamento su sei tracce narrative: stampa fissata, indizio della stazione, ricordo della casa, bobina del cinema, lastra del fiume e scelta conclusiva. La barra distingue il completamento effettivo degli episodi dalle fasi intermedie.
+- Aggiunto un getter di stato per rendere verificabile il conteggio senza dipendere da screenshot o dal rendering.
+- Rifinita la pavimentazione della piazza in `world.gd` con piccole scheggiature, aloni d'umidità e foglie cadute; nessuna modifica a collisioni, percorsi o hotspot.
+- Run 382 sul commit `09ad58b0bb8ee61928bc1ab290767ed14200fb6e` completed/success. Run 383 sul commit `6f2b3e9fdc5a793238fb769e5621c9b14104786c` aggiunge la copertura degli stati parziali e completi dell'indicatore; verificare il suo esito finale prima di dichiarare la tranche interamente verde.
+- I test headless coprono la logica di progressione, non il rendering della barra o dei dettagli della piazza.
+
 ## 2026-12-26 — Identità dei personaggi e luce urbana
 
 - Aggiunto `scripts/npc_accessory_art.gd`: dettagli sovrapposti ai tre sprite NPC per rendere leggibili grembiule e spilla del barista, tracolla/fotocamera della fotografa e sciarpa/punzonatrice di Marta.
