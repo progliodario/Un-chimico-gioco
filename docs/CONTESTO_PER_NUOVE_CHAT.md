@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `d412661e4e154ea7bf8440d0beeb81e7cc507682` su `main`. GitHub Actions [run 221](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879516236), commit `d412661e4e154ea7bf8440d0beeb81e7cc507682`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi geometria/ordine di disegno delle ombre e avanzamento della fase animata delle tende. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su `main`. GitHub Actions [run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964), commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi gating, flusso, tre scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -56,7 +56,7 @@ Ultimo commit gameplay verificato: `d412661e4e154ea7bf8440d0beeb81e7cc507682` su
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
-- Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
+- Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.\n- Il quarto movimento si conclude al banco della camera oscura con una scelta tra condividere, restituire o custodire l'archivio; lo stato `visited.archive_ending_choice` è persistente e sblocca la scheda illustrata `archive_ending`.
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
