@@ -20,7 +20,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Primo set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; non verificato visivamente.
 - [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
-- [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.
+- [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.\n- [x] Traccia fisica della scelta finale sul banco della camera oscura, sincronizzata con il salvataggio e ripristinata all'avvio; run 261. Il test headless verifica lo stato, non la resa grafica.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
@@ -42,7 +42,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 - [x] Import/parsing Godot 4.4.1 in CI.
 - [x] Quarto movimento: gating, flusso dialogo, tre esiti, scheda archivio, persistenza e blocco della ripetizione; GitHub Actions run 235, commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
-- [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
+- [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).\n- [x] Sincronizzazione della traccia fisica sul banco con la scelta persistente: GitHub Actions run 261, commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955). La resa grafica resta da verificare in finestra.
 - [x] Fase animata delle tende da sole e regressione gameplay: GitHub Actions run 221, commit `d412661e4e154ea7bf8440d0beeb81e7cc507682`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879516236).
 - [x] Geometria della pavimentazione della piazza e presenza del passaggio di disegno: GitHub Actions run 195, commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
 - [x] Smoke test headless di avvio per 5 frame.
