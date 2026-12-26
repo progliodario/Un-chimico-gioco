@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD verificato su `main`: `9ec560aa73a96f2c068fda89e3ef80304b32807e`. Run 539 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati, soglia e architrave in pietra; la geometria di porta, architrave e soglia è ora derivata dallo stesso rettangolo porta e coperta da regressione. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main`: `75210edd6871f9bc8331ef0d9126165ec2ee06d7`. Run 542 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il joystick gestisce ora anche un input ricevuto quando il controllo ha dimensione zero durante il layout iniziale; la regressione verifica sia il caso limite sia il ripristino di un vettore normalizzato dopo il layout. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati, soglia e architrave in pietra; la geometria di porta, architrave e soglia è derivata dallo stesso rettangolo porta e coperta da regressione. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
@@ -50,7 +50,7 @@ HEAD verificato su `main`: `9ec560aa73a96f2c068fda89e3ef80304b32807e`. Run 539 c
 - `scenes/main.tscn`: root Node2D, script mondo.
 - `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo con breakpoint compatto sotto 760 px, hint sopra i controlli touch sui viewport compatti, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte e architrave del bar, collisioni, hotspot, interni, NPC, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, respiro idle e lieve rimbalzo durante il passo, ombra di contatto con risposta sottile al movimento, blocco input durante dialoghi. Run 404 verifica la logica, non il rendering.
-- `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
+- `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus; il raggio nullo durante il layout viene gestito senza divisioni non valide (run 542).
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e micro-animazioni idle con fasi sfalsate, piccolo spostamento laterale e rotazione quasi impercettibile. Run 406/415 verificano fasi e aggiornamento, non il rendering.
 - `scripts/npc_accessory_art.gd`: dettagli sovrapposti allo sprite per distinguere barista, fotografa e Marta; run 373 verifica presenza e fase, non il rendering.
 - `scripts/town_lamp_glow_art.gd`: aloni caldi a bassa intensità e pulviscolo minimo attorno ai quattro lampioni principali; run 373 verifica inizializzazione e fase, non il rendering.
@@ -119,7 +119,7 @@ La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 
 
 Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
 
-1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI. Il materiale della porta del bar ora ha anche una regressione geometrica headless; questo non sostituisce la prova visiva.
+1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI. Il materiale della porta del bar ha una regressione geometrica headless; anche il joystick ha una prova sul controllo a dimensione zero e sul ripristino del vettore normalizzato (run 542). Nessuna delle due sostituisce la prova visiva o il multitouch reale.
 2. Correggere i difetti che impediscono il percorso principale; provare i viewport grafici e, se disponibile, il multitouch/sospensione su Android fisico.
 3. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, la fotografia 18:10, il riscontro, l'archivio e un soundscape ascoltato.
 4. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.

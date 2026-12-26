@@ -18,7 +18,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scenes/main.tscn`: root Node2D e istanza del mondo.
 - `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, scelta conclusiva dell'archivio, taccuino e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, respiro idle, piccolo rimbalzo di camminata, risposta dell'ombra, input lock e Camera2D.
-- `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
+- `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus; `_update_direction()` azzera l'input quando il controllo non ha ancora un raggio valido, evitando divisioni per zero durante il layout iniziale. Run 542 verifica il caso limite e il successivo ripristino della direzione normalizzata; il multitouch resta da provare su Android fisico.
 - `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto e micro-animazioni idle con fasi sfalsate, lievi spostamenti laterali e rotazioni contenute.
 - `scripts/npc_accessory_art.gd`: accessori disegnati sopra lo sprite per differenziare visivamente i tre NPC; test headless su identità e fase, non sul rendering.
 - `scripts/town_lamp_glow_art.gd`: aloni animati e pulviscolo leggero per quattro lampioni; test headless su inizializzazione e fase.
@@ -93,6 +93,8 @@ Il workflow attuale usa Godot 4.4.1, limita i permessi a `contents: read`, annul
 3. test headless `tests/test_photo_sequence.gd`, che include regressione gameplay, salvataggi, input e geometria HUD su 14 viewport compatti, landscape e desktop.
 
 Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. La revisione della roadmap e dell'handoff è stata nuovamente verificata dalla run 464 sul commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success; import/parsing, smoke test e regressione gameplay superati con fixture di salvataggio ripuliti e directory utente CI isolata. La run 473 sul commit `05876a77c460d37e67a297e880fcb40ca8b4b0df` ha verificato anche la matrice geometrica HUD su 14 viewport; il controllo non equivale a osservazione visiva o test hardware. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay. La run 421 sul precedente HEAD documentale è completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
+
+GitHub Actions run 542 sul commit `75210edd6871f9bc8331ef0d9126165ec2ee06d7`, completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay; aggiunti controlli sul joystick a dimensione zero e sul vettore normalizzato dopo il layout. La prova resta headless e non sostituisce il multitouch reale.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 

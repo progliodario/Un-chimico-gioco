@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Robustezza del joystick durante il layout iniziale
+
+- Protetto `_update_direction()` in `scripts/virtual_joystick.gd` dal caso in cui il controllo riceva un input prima di avere dimensioni valide: il vettore viene azzerato senza dividere per un raggio nullo.
+- Estesa `tests/test_photo_sequence.gd` con una prova a dimensione zero e una seconda prova dopo il layout, che controlla la normalizzazione del vettore.
+- GitHub Actions [run 542](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51935141181), commit `75210edd6871f9bc8331ef0d9126165ec2ee06d7`, completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
+- La prova è headless: non sostituisce il test multitouch su Android fisico.
+
+
 ## 2026-12-26 — Geometria condivisa per soglia, porta e architrave del bar
 
 - Estratta la posizione della soglia in `_building_door_threshold_rect()`, calcolandola a partire dal medesimo rettangolo porta usato per architrave e apertura.

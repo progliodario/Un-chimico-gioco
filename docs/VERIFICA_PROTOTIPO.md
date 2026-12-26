@@ -8,7 +8,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Mondo top-down continuo prototipale 3200×2200.
 - [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale. Aggiunti respiro idle, piccolo rimbalzo del passo e risposta minima della scala dell'ombra; run 404 verifica la logica, non il rendering.
 - [x] Camera2D con smoothing.
-- [x] Joystick virtuale touch e pulsante contestuale.
+- [x] Joystick virtuale touch e pulsante contestuale; run 542 verifica che un input durante il layout a dimensione zero venga azzerato senza divisioni non valide e che il controllo ripristini un vettore normalizzato dopo aver ricevuto dimensioni valide. La prova è headless, non verifica il multitouch su hardware.
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
@@ -47,6 +47,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [x] Robustezza del joystick virtuale durante il layout iniziale: GitHub Actions [run 542](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51935141181), commit `75210edd6871f9bc8331ef0d9126165ec2ee06d7`, completed/success. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; il test controlla il caso a dimensione zero e la normalizzazione dopo il layout. Verifica headless, non prova multitouch su dispositivo.
 
 - [x] Geometria della soglia del bar centralizzata in `_building_door_threshold_rect()`: run 539, commit `9ec560aa73a96f2c068fda89e3ef80304b32807e`, completed/success. Il test controlla posizione, dimensioni 70×7 e rapporto d'aspetto 10:1 della texture 140×14. Import/parsing, smoke test e regressione gameplay superati; verifica headless, non visiva.
 
