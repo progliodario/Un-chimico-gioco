@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato prima dell'aggiornamento documentale: `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`.
+Ultimo HEAD verificato prima dell'aggiornamento documentale: `4e697b559f5fe2054d2035d270df43251006b92e`.
 
 ### File attivi
 
@@ -55,6 +55,7 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `54b8f79cf3e034aa48
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
+- Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
@@ -95,13 +96,13 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `54b8f79cf3e034aa48
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [156](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871351802).
-- Commit: `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`.
+- GitHub Actions run [159](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871681948).
+- Commit: `4e697b559f5fe2054d2035d270df43251006b92e`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, secondo episodio fotografico nel cinema, persistenza di stato, scelte e salvataggi. Run 156 superata.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, secondo episodio fotografico nel cinema, caricamento delle tre risorse audio, persistenza di stato, scelte e salvataggi. Run 159 superata; ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 

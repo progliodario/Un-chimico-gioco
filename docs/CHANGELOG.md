@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Primo soundscape originale e adattivo
+
+- Creati tre loop WAV originali senza campioni esterni: ambiente della cittadina (acqua, vento e richiami lontani), camera oscura (ventilazione e gocce) e proiettore del cinema (motore e trascinamento della pellicola).
+- Il soundscape cambia in base all'ambiente interno/esterno e usa un livello di volume prudente.
+- La regressione carica tutte e tre le risorse e verifica formato, sample rate e contenuto. Non è stato eseguito un ascolto su speaker o dispositivo fisico.
+- GitHub Actions run 159 sul commit `4e697b559f5fe2054d2035d270df43251006b92e`: completed/success.
+
 ## 2026-12-26 — Secondo episodio fotografico: la bobina del cinema
 
 - Aggiunta una nuova interazione nel vecchio cinema: il giocatore allinea i segni di registro della pellicola e avvia la proiezione.
