@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato: `3f7cf3015d4650f09ae479919c642d466068c81b`. Verificare di nuovo prima di lavorare.
+Ultimo HEAD verificato prima dell'aggiornamento documentale: `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
 
 ### File attivi
 
@@ -53,6 +53,9 @@ Ultimo HEAD verificato: `3f7cf3015d4650f09ae479919c642d466068c81b`. Verificare d
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con disegno e idle procedurale.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
+- `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
+- `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
+- `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi.
 - `tests/test_photo_sequence.gd`: test headless integrato.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
@@ -68,7 +71,8 @@ Ultimo HEAD verificato: `3f7cf3015d4650f09ae479919c642d466068c81b`. Verificare d
 - Secondo incontro con fotografa: mostrare o tenere la fotografia; stato persistente, appunti differenti e conseguenza testuale nella stazione.
 - Sequenza camera oscura in tre fasi: preparazione, sviluppo, fissaggio; stampa che cambia e indizio sulla corsa delle 18:10.
 - Catena narrativa camera oscura → stazione → casa; riferimento a Lidia.
-- Taccuino consultabile, attualmente essenziale e testuale.
+- Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta e scelta; appunti consultabili nella stessa interfaccia.
+- Protagonista con quattro direzioni e cicli di camminata; barista e fotografa con sprite distinti.
 - Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico; la tranche corrente introduce schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi. Verificare il run CI del commit corrente.
 
 ### Cosa NON è ancora completo
@@ -85,13 +89,14 @@ Ultimo HEAD verificato: `3f7cf3015d4650f09ae479919c642d466068c81b`. Verificare d
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [132](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51868693626).
-- Commit: `3f7cf3015d4650f09ae479919c642d466068c81b`.
+- GitHub Actions run [139](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
+- Commit: `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
+- Stato: `completed`, conclusione: `success`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, sequenza fotografica, taccuino, indizi stazione/casa, dialoghi, blocco input, entrambe le scelte della fotografa, salvataggi e conseguenze.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, dialoghi, scelte, salvataggi e conseguenze.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 

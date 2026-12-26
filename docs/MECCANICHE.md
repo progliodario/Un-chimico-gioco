@@ -28,7 +28,7 @@ Nel prototipo sono presenti due figure provvisorie:
 - Il barista, all'interno del bar in piazza.
 - La fotografa, vicino al lungofiume.
 
-Sono attori provvisori con disegno e animazione idle procedurali. Il cast e i dialoghi definitivi devono ancora essere scritti.
+Sono attori provvisori con sprite vettoriali originali e idle leggero; il cast e i dialoghi definitivi devono ancora essere scritti. Il cast e i dialoghi definitivi devono ancora essere scritti.
 
 ## Camera oscura: primo puzzle
 
@@ -43,7 +43,7 @@ La sequenza è volutamente breve. Non vuole simulare un laboratorio professional
 
 ## Interazioni e taccuino
 
-Gli oggetti e i luoghi offrono osservazioni contestuali. Il taccuino raccoglie già le note ottenute parlando con gli NPC e completando la fotografia. Si apre dal pulsante TACCUINO dell'HUD; al momento mostra un elenco testuale essenziale, non ancora un archivio illustrato con fotografie e collegamenti tra persone. Non assegna punteggi e non dichiara quale interpretazione sia corretta.
+Gli oggetti e i luoghi offrono osservazioni contestuali. L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa e scelta di condividere o trattenere la fotografia. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
 
 ## Salvataggio
 

@@ -1,5 +1,19 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Kit vettoriale originale per i personaggi
+
+- Aggiunti `art/player_sheet.svg` e `art/npc_sheet.svg`: sprite originali con palette e proporzioni coordinate.
+- Il protagonista usa quattro orientamenti e quattro frame di camminata per direzione, composti in `SpriteFrames` tramite `AtlasTexture`.
+- Barista e fotografa condividono il foglio NPC ma occupano regioni distinte e hanno silhouette/accessori differenziati.
+- Test headless superati nella GitHub Actions run 139 sul commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
+
+## 2026-12-26 — Archivio fotografico illustrato
+
+- Sostituito il taccuino essenziale con un archivio adattivo: schede progressive per fotografia, riscontro alla stazione, busta della casa e scelta di condivisione.
+- Gli appunti completi restano leggibili; i reperti compaiono solo dopo la relativa scoperta.
+- Miniature originali disegnate dal motore, senza asset esterni o dipendenze aggiuntive.
+- GitHub Actions run 138 sul commit `864709d766ddde9d9f64370666764e908da5a53b`: completed/success, inclusi i test di progressione dell'archivio.
+
 ## 2026-12-26 — Salvataggio versionato e recuperabile
 
 - Introdotto schema di progressione v1 con validazione di posizione, conversazioni, note e avanzamento fotografico.

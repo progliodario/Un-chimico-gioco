@@ -16,7 +16,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
-- [x] Taccuino testuale con appunti da fotografia e incontri.
+- [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta e scelta; appunti consultabili nella stessa interfaccia.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
@@ -36,7 +36,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test taccuino, indizi stazione/casa e persistenza.
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
-- [x] GitHub Actions run 132: commit `3f7cf3015d4650f09ae479919c642d466068c81b`, stato completed/success, workflow Godot 4.4.1, inclusa regressione salvataggi e recupero sicuro del backup. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51868693626).
+- [x] GitHub Actions run 138: commit `864709d766ddde9d9f64370666764e908da5a53b`, stato completed/success, workflow Godot 4.4.1, inclusi i test delle schede archivio. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869623773).
+- [x] Spritesheet protagonista/NPC, caricamento, animazione direzionale e sprite distinti: GitHub Actions run 139, commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
 
 ## Da verificare manualmente o su hardware
 
@@ -55,9 +56,9 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Non ancora presenti / limiti
 
-- La grafica è un blockout geometrico/procedurale, non la direzione artistica finale.
-- Protagonista e NPC non hanno spritesheet definitivi.
-- Il taccuino è testuale, non un archivio illustrato.
+- Il mondo e gli edifici restano un blockout geometrico/procedurale, non la direzione artistica finale.
+- È presente un primo kit vettoriale originale per protagonista e NPC; scala e resa vanno verificate visivamente.
+- L'archivio fotografico ha schede illustrate, ma non è ancora una raccolta di fotografie dipinte definitive.
 - Sono presenti due NPC provvisori, non il cast definitivo.
 - La catena 18:10/Lidia è una prima progressione prototipale, non la storia completa.
 - Non è implementato un arco completo nei sei luoghi né il finale.

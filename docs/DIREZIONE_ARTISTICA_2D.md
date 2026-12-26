@@ -52,7 +52,7 @@ Non animare tutto. Dare movimento a pochi elementi significativi:
 
 ## Regola di produzione
 
-I disegni geometrici presenti nel primo prototipo sono un blockout tecnico per testare scala, percorsi e collisioni. Non sono l'art direction finale e non devono essere spacciati per asset definitivi. Prima di creare molti asset, realizzare una piccola area verticale completa e coerente, poi riutilizzare il linguaggio visivo.
+Il primo kit vettoriale originale è ora presente: protagonista a quattro direzioni con cicli di camminata e due NPC differenziati. È una base di pipeline, non la vertical slice finale: va osservato in finestra e su telefono, quindi calibrato in scala, ombre e silhouette. Il disegno geometrico/procedurale del mondo resta un blockout tecnico.
 
 
 ## Standard di produzione per la 1.0
