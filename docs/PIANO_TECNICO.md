@@ -17,9 +17,9 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `project.godot`: configurazione, scena e input.
 - `scenes/main.tscn`: root Node2D e istanza del mondo.
 - `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, scelta conclusiva dell'archivio, taccuino e salvataggio.
-- `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
+- `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, respiro idle, piccolo rimbalzo di camminata, risposta dell'ombra, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
-- `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto, idle leggero e identità per personaggio.
+- `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto e micro-animazioni idle con fasi sfalsate per personaggio.
 - `scripts/npc_accessory_art.gd`: accessori disegnati sopra lo sprite per differenziare visivamente i tre NPC; test headless su identità e fase, non sul rendering.
 - `scripts/town_lamp_glow_art.gd`: aloni animati e pulviscolo leggero per quattro lampioni; test headless su inizializzazione e fase.
 - `scripts/world_prop.gd`: props ambientali Y-sortable.
