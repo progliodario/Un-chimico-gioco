@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Proprietà esclusiva del puntatore nel joystick
+
+- Separato lo stato del mouse da quello del dito attivo: un input mouse non può sottrarre il joystick a un dito già acquisito e un touch non può iniziare mentre il controllo mouse è attivo.
+- Il rilascio del puntatore proprietario e la perdita del focus azzerano l'input; i tocchi secondari non possono interrompere il gesto in corso.
+- Estesa la regressione con acquisizione del primo dito, isolamento di un secondo dito, rilascio del proprietario, conflitto mouse/touch e reset al cambio di focus.
+- GitHub Actions [run 547](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51935657078), completed/success sul commit `051e6302509ce22a5e8c3af02f4997a3522ce605`. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Il test è automatizzato/headless: non sostituisce una prova multitouch su Android fisico.
+
+
 ## 2026-12-26 — Robustezza del joystick durante il layout iniziale
 
 - Protetto `_update_direction()` in `scripts/virtual_joystick.gd` dal caso in cui il controllo riceva un input prima di avere dimensioni valide: il vettore viene azzerato senza dividere per un raggio nullo.
