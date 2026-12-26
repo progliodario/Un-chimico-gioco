@@ -23,7 +23,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Quattro aloni caldi animati attorno ai lampioni principali; run 373 verifica presenza e avanzamento della fase, non il rendering.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
-- [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
+- [x] Interazione con NPC negli interni e uscita vincolata al vano porta; run 560 verifica fisicamente centro e stipiti di tutti e cinque gli ingressi e la soglia logica di uscita. Prova headless, non sostituisce il percorso manuale.
 - [x] Set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; aggiunte pulsazione della luce di sicurezza, increspature/riflessi dei bagni e particelle di polvere in movimento e orologio fermo sulle 18:10. Run 301 e run 308 verificano l'avanzamento della fase ambientale; run 316 verifica import/parsing e regressione dopo l'aggiunta dell'orologio. Nessuna di queste run verifica il rendering visivo.
 - [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa. Le fasi idle sono sfalsate; piccoli spostamenti laterali e rotazioni quasi impercettibili aggiungono variazione; run 406/415 verificano la logica, non la resa grafica.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
@@ -48,7 +48,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
-- [x] Collisioni fisiche del protagonista contro NPC e confine della mappa: GitHub Actions [run 555](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943648589), completed/success sul commit `0f7b824537eafaf1ccc46d8d8edb05f1f91cfd9a`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; `test_move()` rileva il corpo statico del barista e il limite occidentale. Verificata anche la capsula del protagonista. Prova headless del motore fisico, non percorso manuale in finestra.
+- [x] Collisioni fisiche del protagonista contro NPC, confine della mappa e vani porta: GitHub Actions [run 560](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51950455896), completed/success sul commit `1737e174b88fc05f76d06b3a6267b3c5238fcda1`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; `test_move()` rileva il corpo statico del barista, il limite occidentale e i cinque ingressi. Il centro dei vani è attraversabile, gli stipiti bloccano il movimento fuori asse e la soglia logica viene riconosciuta entro la larghezza utile. Verificata anche la capsula del protagonista. Prova headless del motore fisico, non percorso manuale in finestra.
 
 - [x] Blocco del movimento durante i dialoghi e struttura collisioni NPC: GitHub Actions [run 550](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943219706), completed/success sul commit `627613018843fa2c654414c243be88f407a4a3f8`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Verificati collision shape circolari da raggio 12 sul layer del mondo, maschera collisioni del protagonista, azzeramento immediato della velocità e rifiuto dei nuovi input touch mentre il dialogo è attivo. Verifica headless/strutturale, non prova fisica in finestra.
 
