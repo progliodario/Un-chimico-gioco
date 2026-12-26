@@ -48,6 +48,9 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
+- [x] Geometria della soglia del bar centralizzata in `_building_door_threshold_rect()`: run 539, commit `9ec560aa73a96f2c068fda89e3ef80304b32807e`, completed/success. Il test controlla posizione, dimensioni 70×7 e rapporto d'aspetto 10:1 della texture 140×14. Import/parsing, smoke test e regressione gameplay superati; verifica headless, non visiva.
+
+
 - [x] Architrave in pietra della porta del bar: GitHub Actions [run 536](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934125360), commit `7ebc7832025aabaa2cade281d5c6b9043f85fd71`, completed/success. Import/parsing Godot 4.4.1, smoke test e regressione; caricamento SVG 140×20, pixel centrale, allineamento del rettangolo 70×10 sopra il vano porta e rapporto d'aspetto. Verifica headless, non visiva.
 
 

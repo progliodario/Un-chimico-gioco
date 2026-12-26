@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD verificato su `main`: `7ebc7832025aabaa2cade281d5c6b9043f85fd71`. Run 536 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati, soglia e architrave in pietra; i test controllano caricamento, pixel centrali, geometria e proporzioni dei materiali. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main`: `9ec560aa73a96f2c068fda89e3ef80304b32807e`. Run 539 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati, soglia e architrave in pietra; la geometria di porta, architrave e soglia è ora derivata dallo stesso rettangolo porta e coperta da regressione. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 

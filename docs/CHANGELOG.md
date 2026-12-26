@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Geometria condivisa per soglia, porta e architrave del bar
+
+- Estratta la posizione della soglia in `_building_door_threshold_rect()`, calcolandola a partire dal medesimo rettangolo porta usato per architrave e apertura.
+- Il disegno della lastra e della linea superiore usa ora il rettangolo condiviso, eliminando coordinate duplicate.
+- Estesa la regressione con controllo della posizione (1235, 710), dimensioni 70×7 e rapporto d'aspetto 10:1 della soglia.
+- GitHub Actions [run 539](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934489248), commit `9ec560aa73a96f2c068fda89e3ef80304b32807e`, completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Nessuna prova visiva o hardware è implicata.
+
+
 ## 2026-12-26 — Architrave in pietra per la porta del bar
 
 - Aggiunta `art/bar_lintel_stone.svg` (140×20), materiale originale in pietra consumata con bordo superiore chiaro, variazioni tonali e piccole abrasioni.
