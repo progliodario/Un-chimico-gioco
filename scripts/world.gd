@@ -659,6 +659,8 @@ func _update_nearby() -> void:
 		interact_button.disabled = true
 		interact_button.text = "OSSERVA"
 	hint_label.text = current_hint
+	if current_room == "" and in_range and str(nearest.get("id", "")) == "river":
+		hint_label.text = _river_action_hint()
 
 func _cinema_action_label() -> String:
 	match int(visited.get("cinema_reel_stage", 0)):
@@ -686,6 +688,18 @@ func _advance_cinema_reel() -> void:
 	_refresh_notebook()
 	_save_progress()
 	_update_nearby()
+
+
+func _river_action_hint() -> String:
+	if int(visited.get("cinema_reel_stage", 0)) < 2:
+		return "Una lastra fotografica è incastrata tra le pietre. I suoi segni non hanno ancora un riferimento."
+	match int(visited.get("river_reflection_stage", 0)):
+		0:
+			return "Le tacche sulla lastra ricordano i segni della bobina. Puoi provare ad allinearle."
+		1:
+			return "La lastra è stata ripulita. Ora puoi confrontarla con il riflesso dell'acqua."
+		_:
+			return "Il riflesso conserva due ombre, ma non i volti né la direzione del cammino."
 
 
 func _river_action_label() -> String:

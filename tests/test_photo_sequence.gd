@@ -546,8 +546,8 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", "")
 	player.position = Vector2(2010, 1660)
 	world.call("_update_nearby")
-	if str(world.get("interact_button").text) != "OSSERVA":
-		push_error("Il terzo episodio è accessibile prima della bobina del cinema.")
+	if str(world.get("interact_button").text) != "OSSERVA" or not str(world.get("hint_label").text).contains("lastra"):
+		push_error("Il terzo episodio è accessibile prima della bobina del cinema o non spiega il punto di interesse.")
 		quit(1)
 		return
 	world.call("_interact")
@@ -621,13 +621,13 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", "")
 	player.position = Vector2(2010, 1660)
 	world.call("_update_nearby")
-	if str(world.get("interact_button").text) != "ALLINEA":
-		push_error("Il lungofiume non sblocca il puzzle dopo la proiezione del cinema.")
+	if str(world.get("interact_button").text) != "ALLINEA" or not str(world.get("hint_label").text).contains("tacche"):
+		push_error("Il lungofiume non sblocca il puzzle o non mostra un suggerimento contestuale.")
 		quit(1)
 		return
 	world.call("_interact")
-	if int(world.get("visited").get("river_reflection_stage", 0)) != 1 or str(world.get("interact_button").text) != "CONFRONTA":
-		push_error("La scoperta della lastra sul fiume non prepara il confronto.")
+	if int(world.get("visited").get("river_reflection_stage", 0)) != 1 or str(world.get("interact_button").text) != "CONFRONTA" or not str(world.get("hint_label").text).contains("riflesso"):
+		push_error("La scoperta della lastra sul fiume non prepara il confronto o il suggerimento non cambia.")
 		quit(1)
 		return
 	world.call("_interact")
@@ -638,6 +638,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	if int(river_plate_art.get("plate_stage")) != 2:
 		push_error("La grafica della lastra non segue lo stato del terzo episodio.")
+	if not str(world.get("hint_label").text).contains("due ombre"):
+		push_error("Il suggerimento non descrive il risultato ambiguo del riflesso.")
+		quit(1)
+		return
 		quit(1)
 		return
 	var river_archive_entries: Array = journal_panel.call("get_entry_ids")
