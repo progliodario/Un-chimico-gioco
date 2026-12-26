@@ -6,6 +6,7 @@
 - Piattaforme: Android prioritaria, Windows supportata.
 - Orientamento di riferimento Android: orizzontale.
 - Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI. HUD ridimensionato in base alla larghezza del viewport; breakpoint compatto sotto 520 px, con hint sopra i controlli touch e dialoghi ridotti.
+- Audio ambientale: due AudioStreamPlayer e Tween per crossfade di 1,6 s tra i tre WAV originali; se una transizione viene interrotta, viene riutilizzato il player meno udibile. Verificare ascolto e livelli su hardware prima del gate audio 1.0.
 - Salvataggio locale: ConfigFile in `user://world_progress.cfg`, schema v1, scrittura temporanea e copia `user://world_progress.bak`; caricamento con fallback e validazione. Le migrazioni successive devono essere esplicite; schemi futuri non supportati bloccano le scritture per evitare perdita dati.
 - Branch operativo: `main` soltanto.
 
