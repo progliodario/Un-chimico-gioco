@@ -69,6 +69,7 @@ func _ready() -> void:
 	_build_player()
 	_build_npcs()
 	_build_props()
+	_build_town_lamp_glows()
 	_build_river_water_art()
 	_build_darkroom_art()
 	_build_river_plate_art()
@@ -183,6 +184,21 @@ func _add_world_prop(kind: String, world_position: Vector2) -> void:
 	prop.add_to_group("world_props")
 	prop.position = world_position
 	add_child(prop)
+
+
+func _build_town_lamp_glows() -> void:
+	var lamp_positions := [
+		Vector2(1020, 590),
+		Vector2(1650, 850),
+		Vector2(2200, 1480),
+		Vector2(2030, 500)
+	]
+	for index in range(lamp_positions.size()):
+		var glow := Node2D.new()
+		glow.name = "TownLampGlow_%d" % index
+		glow.set_script(preload("res://scripts/town_lamp_glow_art.gd"))
+		glow.position = lamp_positions[index]
+		add_child(glow)
 
 
 func _build_soundscape() -> void:
