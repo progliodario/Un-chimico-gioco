@@ -166,8 +166,14 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 	card_style.content_margin_bottom = 7
 	card.add_theme_stylebox_override("panel", card_style)
 	entries_container.add_child(card)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var compact_layout := uses_compact_entry_layout(get_viewport_rect().size.x)
+	var row: BoxContainer
+	if compact_layout:
+		row = VBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+	else:
+		row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
 	card.add_child(row)
 	var artwork := Control.new()
 	artwork.set_script(preload("res://scripts/archive_artwork.gd"))
@@ -203,3 +209,7 @@ func get_entry_ids() -> Array[String]:
 
 func get_progress_count() -> int:
 	return progress_count
+
+
+func uses_compact_entry_layout(viewport_width: float) -> bool:
+	return viewport_width < 520.0
