@@ -25,7 +25,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
 - [x] Set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; aggiunte pulsazione della luce di sicurezza, increspature/riflessi dei bagni e particelle di polvere in movimento e orologio fermo sulle 18:10. Run 301 e run 308 verificano l'avanzamento della fase ambientale; run 316 verifica import/parsing e regressione dopo l'aggiunta dell'orologio. Nessuna di queste run verifica il rendering visivo.
-- [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa. Le fasi idle sono sfalsate tra i tre personaggi; run 406 verifica la logica, non la resa grafica.
+- [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa. Le fasi idle sono sfalsate; piccoli spostamenti laterali e rotazioni quasi impercettibili aggiungono variazione; run 406/415 verificano la logica, non la resa grafica.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
 - [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.
 - [x] Traccia fisica della scelta finale sul banco della camera oscura, sincronizzata con il salvataggio e ripristinata all'avvio; run 261. Il test headless verifica lo stato, non la resa grafica.
@@ -38,7 +38,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Dialoghi contestuali dopo la bobina del cinema e la lastra del lungofiume, senza chiudere l'interpretazione: run 172, commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
 - [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia. Indicatore di avanzamento su sei tracce narrative; run 383 verifica stati parziali e completamento, non la resa visiva. Sotto 520 px le schede si dispongono in verticale; run 391 verifica la soglia logica, non il rendering su dispositivo. Ogni scheda dichiara se la traccia è in corso o completata; run 404 copre lo stato.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
-- [x] Y-sort e 42 props ambientali separati, in 14 famiglie visive (alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica).
+- [x] Y-sort e 42 props ambientali separati, in 14 famiglie visive (alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica). Alberi, fioriere, tende e bucato usano fasi animate deterministiche legate alla posizione; run 415 verifica che le fasi non siano sincronizzate, non il rendering.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
 - [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
 - [x] Salvataggio immediato su sospensione app, perdita focus, chiusura finestra e richiesta Android di ritorno/uscita; test headless di tutte e quattro le notifiche.
