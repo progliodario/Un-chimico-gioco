@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato prima della correzione backup: `549ca850c21e32705807bed61eb1b59431c2dce5`. Verificare di nuovo prima di lavorare.
+Ultimo HEAD verificato: `3f7cf3015d4650f09ae479919c642d466068c81b`. Verificare di nuovo prima di lavorare.
 
 ### File attivi
 
@@ -85,8 +85,8 @@ Ultimo HEAD verificato prima della correzione backup: `549ca850c21e32705807bed61
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [131](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51868548285).
-- Commit: `549ca850c21e32705807bed61eb1b59431c2dce5`.
+- GitHub Actions run [132](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51868693626).
+- Commit: `3f7cf3015d4650f09ae479919c642d466068c81b`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
