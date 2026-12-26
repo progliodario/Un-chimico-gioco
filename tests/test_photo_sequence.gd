@@ -955,6 +955,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	world.call("_advance_dialogue")
 	var archive_panel = world.get("notebook_panel")
+	if not bool(archive_panel.call("uses_compact_entry_layout", 360.0)) or bool(archive_panel.call("uses_compact_entry_layout", 853.0)):
+		push_error("L'archivio non seleziona il layout leggibile per viewport mobile e landscape.")
+		quit(1)
+		return
 	if not archive_panel.call("get_entry_ids").has("archive_ending"):
 		push_error("La scelta conclusiva non compare nell'archivio illustrato.")
 		quit(1)
