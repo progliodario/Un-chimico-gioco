@@ -562,6 +562,22 @@ func _run_photo_sequence_test() -> void:
 		push_error("La proiezione non produce un appunto consultabile.")
 		quit(1)
 		return
+	world.call("_start_npc_dialogue", "station_clerk")
+	var marta_after_cinema: Array = world.get("dialogue_lines")
+	if marta_after_cinema.is_empty() or not str(marta_after_cinema[0]).contains("registro"):
+		push_error("Marta non reagisce al nuovo riscontro della bobina.")
+		quit(1)
+		return
+	for _line in range(marta_after_cinema.size()):
+		world.call("_advance_dialogue")
+	world.call("_start_npc_dialogue", "photographer")
+	var photographer_after_cinema: Array = world.get("dialogue_lines")
+	if photographer_after_cinema.is_empty() or not str(photographer_after_cinema[0]).contains("fotogramma bruciato"):
+		push_error("La fotografa non reagisce al secondo episodio fotografico.")
+		quit(1)
+		return
+	for _line in range(photographer_after_cinema.size()):
+		world.call("_advance_dialogue")
 	world.call("_save_progress")
 	var cinema_save := ConfigFile.new()
 	if cinema_save.load("user://world_progress.cfg") != OK or int(cinema_save.get_value("world", "visited", {}).get("cinema_reel_stage", 0)) != 2:

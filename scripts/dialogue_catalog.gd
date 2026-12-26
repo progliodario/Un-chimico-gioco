@@ -18,7 +18,13 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 				]
 		"station_clerk":
 			speaker = "MARTA"
-			if already_met and visited.has("house_memory"):
+			if already_met and visited.has("house_memory") and int(visited.get("cinema_reel_stage", 0)) >= 2:
+				lines = [
+					"Marta cerca una riga nel registro. «Quel pacco non compare. Non era una spedizione, o nessuno lo ha mai preso in carico».",
+					"«Non so se fosse stato lasciato per chi doveva arrivare o per chi stava per partire».",
+					"«I registri non segnano le intenzioni. A volte nemmeno i nomi»."
+				]
+			elif already_met and visited.has("house_memory"):
 				lines = [
 					"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
 					"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
@@ -40,6 +46,8 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 					"La fotografa guarda la stampa che hai sviluppato. «Hai deciso cosa farne?».",
 					"«Non devi mostrarmela per forza. Ma se lo fai, potrei riconoscere qualcosa che a te è sfuggito»."
 				]
+			elif already_met and int(visited.get("cinema_reel_stage", 0)) >= 2:
+				lines = ["La fotografa guarda il fotogramma bruciato. «Non è un vuoto da riempire. È il limite di quello che la pellicola ci ha restituito»."]
 			elif already_met:
 				lines = ["La fotografa segue con lo sguardo la corrente. «Non confondere quello che ricordi con quello che hai visto»."]
 			elif photo_stage >= 3:
