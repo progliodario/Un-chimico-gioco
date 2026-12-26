@@ -886,20 +886,38 @@ func _run_photo_sequence_test() -> void:
 		return
 	print("Regression checkpoint: Marta's contextual conversations and archive entry passed.")
 
-	world.set("current_room", "station")
-	player.position = Vector2(2700, 450)
-	world.call("_process", 0.016)
-	if str(world.get("current_room")) != "station":
-		push_error("Il protagonista esce dalla stazione passando attraverso una parete laterale.")
+	# Exercise the complete enter/exit state transition for every interior.
+	var room_transition_cases := [
+		{"id": "darkroom", "outside": Vector2(445, 510), "inside": Vector2(445, 390)},
+		{"id": "square", "outside": Vector2(1270, 790), "inside": Vector2(1270, 640)},
+		{"id": "station", "outside": Vector2(2530, 480), "inside": Vector2(2530, 370)},
+		{"id": "house", "outside": Vector2(675, 1750), "inside": Vector2(675, 1680)},
+		{"id": "cinema", "outside": Vector2(2595, 1590), "inside": Vector2(2595, 1510)}
+	]
+	for room_case in room_transition_cases:
+		var room_id := str(room_case["id"])
+		var outside_position: Vector2 = room_case["outside"]
+		var inside_position: Vector2 = room_case["inside"]
+		world.set("current_room", "")
+		player.position = outside_position
+		world.call("_interact")
+		if str(world.get("current_room")) != room_id or player.position != inside_position:
+			push_error("L'ingresso nel locale %s non imposta stanza e posizione previste." % room_id)
+			quit(1)
+			return
+		player.position = inside_position + Vector2(0, 58)
+		world.call("_process", 0.016)
+		if str(world.get("current_room")) != "" or player.position != outside_position + Vector2(0, 48):
+			push_error("L'uscita dal locale %s non ripristina lo spazio esterno." % room_id)
+			quit(1)
+			return
+		world.call("_save_progress")
+	var transition_save := ConfigFile.new()
+	if transition_save.load("user://world_progress.cfg") != OK or str(transition_save.get_value("world", "current_room", "invalid")) != "":
+		push_error("La transizione d'uscita non viene persistita come stato esterno.")
 		quit(1)
 		return
-	player.position = Vector2(2530, 430)
-	world.call("_process", 0.016)
-	if str(world.get("current_room")) != "":
-		push_error("Il passaggio fisico della porta non consente di uscire dalla stazione.")
-		quit(1)
-		return
-	print("Regression checkpoint: interior doorway traversal passed.")
+	print("Regression checkpoint: all five interior entry/exit transitions passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
