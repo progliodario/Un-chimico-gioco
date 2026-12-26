@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Transizioni complete dei cinque interni
+
+- Estesa la regressione per entrare e uscire realmente dallo stato di ciascun locale: camera oscura, bar, stazione, casa e cinema.
+- Verificati identificativo della stanza, posizione interna, teletrasporto di uscita sulla posizione esterna prevista e persistenza di `current_room` vuoto dopo l'uscita.
+- GitHub Actions [run 565](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51950687066), completed/success sul commit `ade7fe778fa16f62f68fc153003d829327cc3386`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La prova non sostituisce un percorso manuale in finestra o su Android.
+
+
 ## 2026-12-26 — Regressione fisica dei cinque vani porta
 
 - Estesa `tests/test_photo_sequence.gd` con interrogazioni `CharacterBody2D.test_move()` sui cinque ingressi (camera oscura, bar, stazione, casa e cinema).
