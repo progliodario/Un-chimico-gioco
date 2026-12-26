@@ -1,14 +1,6 @@
 extends Node2D
 
 var photo_stage := 0
-var elapsed := 0.0
-
-
-func _process(delta: float) -> void:
-	elapsed += delta
-	queue_redraw()
-
-
 func _draw() -> void:
 	# A compact, warm-dark room with worn plaster, tiled floor and used furniture.
 	draw_rect(Rect2(0, 0, 342, 192), Color("#5d5148"))
@@ -49,7 +41,7 @@ func _draw() -> void:
 		draw_circle(Vector2(drawer_x + 17, 92), 1.5, Color("#c7b18b"))
 
 	# Enlarger column and lens, with a pool of red safelight.
-	var pulse := 0.08 + (sin(elapsed * 1.3) + 1.0) * 0.025
+	var pulse := 0.10
 	draw_circle(Vector2(299, 19), 40, Color("#b64b42", pulse))
 	draw_circle(Vector2(299, 19), 22, Color("#b64b42", pulse * 1.5))
 	draw_line(Vector2(226, 10), Vector2(226, 63), Color("#343a36"), 5)
