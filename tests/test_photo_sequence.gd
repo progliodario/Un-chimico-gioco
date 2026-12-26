@@ -157,6 +157,28 @@ func _run_photo_sequence_test() -> void:
 		push_error("Lo schermo del cinema non riflette lo stato iniziale della bobina.")
 		quit(1)
 		return
+	var station_timetable_art := world.get_node_or_null("StationTimetableArt")
+	if station_timetable_art == null or bool(station_timetable_art.get("clue_found")):
+		push_error("Il tabellone della stazione non parte dallo stato ufficiale.")
+		quit(1)
+		return
+	var house_receipt_art := world.get_node_or_null("HouseReceiptArt")
+	if house_receipt_art == null or bool(house_receipt_art.get("memory_revealed")):
+		push_error("La ricevuta della casa non parte nello stato sigillato.")
+		quit(1)
+		return
+	station_timetable_art.call("set_clue_found", true)
+	if not bool(station_timetable_art.get("clue_found")):
+		push_error("Il tabellone non registra la scoperta del segno inciso.")
+		quit(1)
+		return
+	station_timetable_art.call("set_clue_found", false)
+	house_receipt_art.call("set_memory_revealed", true)
+	if not bool(house_receipt_art.get("memory_revealed")):
+		push_error("La ricevuta non passa allo stato rivelato.")
+		quit(1)
+		return
+	house_receipt_art.call("set_memory_revealed", false)
 	var initial_screen_phase := float(cinema_screen_art.get("screen_phase"))
 	cinema_screen_art.call("_process", 0.5)
 	if float(cinema_screen_art.get("screen_phase")) <= initial_screen_phase:
@@ -362,6 +384,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il riscontro della stazione non viene registrato come scoperto.")
 		quit(1)
 		return
+	if not bool(station_timetable_art.get("clue_found")):
+		push_error("La grafica del tabellone non segue la scoperta della traccia.")
+		quit(1)
+		return
 	var station_archive_entries: Array = journal_panel.call("get_entry_ids")
 	if not station_archive_entries.has("station_board"):
 		push_error("Il riscontro della stazione non compare nell'archivio.")
@@ -374,6 +400,10 @@ func _run_photo_sequence_test() -> void:
 	var complete_notes: Array = world.get("notes")
 	if complete_notes.size() != 3 or not str(complete_notes[2]).contains("Lidia"):
 		push_error("La scoperta nella casa non collega correttamente la ricevuta a Lidia.")
+		quit(1)
+		return
+	if not bool(house_receipt_art.get("memory_revealed")):
+		push_error("La ricevuta illustrata non si apre dopo la scoperta nella casa.")
 		quit(1)
 		return
 	var house_archive_entries: Array = journal_panel.call("get_entry_ids")
