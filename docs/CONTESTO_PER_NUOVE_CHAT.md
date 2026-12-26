@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, branch `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Il test di salvataggio isola i fixture principale/temporaneo/backup e il workflow usa una directory utente temporanea. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` copre le micro-gestualità NPC e le fasi ambientali spazialmente differenziate. Nessuna prova grafica in finestra, touch su hardware, ascolto qualitativo o export è dimostrata dalla CI. Verificare sempre il vero HEAD prima di proseguire.
+Ultima baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0` su `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Il test di salvataggio isola i fixture principale/temporaneo/backup e il workflow usa una directory utente temporanea. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` copre le micro-gestualità NPC e le fasi ambientali spazialmente differenziate. Nessuna prova grafica in finestra, touch su hardware, ascolto qualitativo o export è dimostrata dalla CI. Verificare sempre il vero HEAD prima di proseguire.
 
 ### File attivi
 
