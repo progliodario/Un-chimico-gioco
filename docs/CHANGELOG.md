@@ -1,3 +1,9 @@
+## 2026-12-26 — Uscita dagli interni tramite comando esplicito
+
+- Rimossa la transizione automatica all'esterno quando il protagonista raggiunge la soglia: ora il comportamento corrisponde al suggerimento «premi E o usa il pulsante ESCI».
+- Estesa la regressione per verificare che raggiungere la soglia non chiuda da solo l'interno e che il comando di interazione completi correttamente l'uscita in tutti e cinque i locali.
+- GitHub Actions [run 574](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51965161573), completed/success sul commit `ff0c017678493f90eb3f8d12bd879c37cc10ee37`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Verifica headless; non sostituisce test manuali in finestra o su Android.
+
 ## 2026-12-26 — Ripristino della stanza interna dopo il riavvio
 
 - Estesa la regressione di persistenza: dopo aver salvato il protagonista all'interno del cinema, viene istanziata una nuova scena mondo e si verifica il ripristino sia di `current_room` sia della posizione interna del protagonista.
