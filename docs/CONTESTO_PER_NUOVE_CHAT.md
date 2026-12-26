@@ -53,7 +53,7 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e idle leggero.
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
-- `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
+- `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage` e con la traccia fisica della scelta conclusiva.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
@@ -103,9 +103,9 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 
 ## Verifica e CI
 
-Ultimo commit gameplay verificato: `2481cc18ff228d8f6131b6563de143de7c8ffdd2` su `main`. GitHub Actions [run 248](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554), commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi i dialoghi contestuali di barista, Marta e fotografa per tutte e tre le scelte finali. La run 235 copre gating, flusso, tre scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento.
+Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su `main`. GitHub Actions [run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955), commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success: import/parsing, smoke test, regressione gameplay e sincronizzazione della traccia fisica sul banco con la scelta conclusiva. La run 248 verifica le nove reazioni contestuali e la run 235 il gating e le tre scelte persistenti.
 
-La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
+La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento, run 248 le reazioni dei personaggi e run 261 la traccia fisica sul banco. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
