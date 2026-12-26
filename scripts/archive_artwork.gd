@@ -22,6 +22,8 @@ func _draw() -> void:
 			_draw_cinema_reel()
 		"river_reflection":
 			_draw_river_reflection()
+		"archive_ending":
+			_draw_archive_ending()
 	for i in range(12):
 		var px := 13.0 + fposmod(float(i * 29 + 7), maxf(size.x - 26.0, 1.0))
 		var py := 12.0 + fposmod(float(i * 17 + 3), maxf(size.y - 24.0, 1.0))
@@ -109,3 +111,15 @@ func _draw_river_reflection() -> void:
 	draw_circle(Vector2(78, 28), 4, Color("#3d4945"))
 	draw_line(Vector2(35, 62), Vector2(52, 62), Color("#e1d5bc", 0.75), 1.5)
 	draw_line(Vector2(72, 67), Vector2(91, 67), Color("#e1d5bc", 0.75), 1.5)
+
+
+func _draw_archive_ending() -> void:
+	draw_rect(Rect2(15, 14, size.x - 30, size.y - 28), Color("#b7a98e"))
+	draw_rect(Rect2(20, 19, size.x - 40, size.y - 38), Color("#e8dec8"))
+	for index in range(3):
+		var card_position := Vector2(26 + index * 25, 27 + (index % 2) * 7)
+		draw_rect(Rect2(card_position, Vector2(42, 48)), Color("#f3ead7"))
+		draw_rect(Rect2(card_position + Vector2(4, 4), Vector2(34, 24)), [Color("#8d9b8d"), Color("#9ba99e"), Color("#7d887f")][index])
+		draw_line(card_position + Vector2(5, 34), card_position + Vector2(35, 34), Color("#8c7c63", 0.75), 1.2)
+		draw_line(card_position + Vector2(5, 39), card_position + Vector2(28, 39), Color("#8c7c63", 0.55), 1.0)
+	draw_line(Vector2(24, 77), Vector2(size.x - 24, 77), Color("#a18e6d", 0.7), 1.2)
