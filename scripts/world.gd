@@ -5,6 +5,7 @@ const SAVE_PATH := "user://world_progress.cfg"
 const SAVE_TEMP_PATH := "user://world_progress.tmp.cfg"
 const SAVE_BACKUP_PATH := "user://world_progress.bak"
 const SAVE_SCHEMA_VERSION := 1
+const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -826,29 +827,9 @@ func _square_paving_points() -> PackedVector2Array:
 func _draw_square_paving() -> void:
 	# A compact stone apron gives the bar square a material identity without
 	# changing collision, navigation, hotspots or the road network.
-	var paving := _square_paving_points()
-	draw_colored_polygon(paving, Color("#9b927f"))
-	draw_polyline(
-		PackedVector2Array([paving[0], paving[1], paving[2], paving[3], paving[0]]),
-		Color("#d0c3a7", 0.62),
-		3.0,
-		true
-	)
-
-	# Horizontal joints follow the trapezoidal edge of the paved area.
-	for row in range(1, 11):
-		var amount := float(row) / 11.0
-		var y := lerpf(720.0, 1030.0, amount)
-		var left_x := lerpf(940.0, 900.0, amount)
-		var right_x := lerpf(1730.0, 1780.0, amount)
-		draw_line(Vector2(left_x, y), Vector2(right_x, y), Color("#5e6256", 0.22), 1.4)
-
-	# Slightly splayed joints keep the paving from reading as a rigid grid.
-	for column in range(1, 12):
-		var amount := float(column) / 12.0
-		var top := Vector2(940.0 + 790.0 * amount, 720.0)
-		var bottom := Vector2(900.0 + 880.0 * amount, 1030.0)
-		draw_line(top, bottom, Color("#5e6256", 0.19), 1.2)
+	# Hand-illustrated paving texture follows the exact trapezoid used by the
+	# collision-free plaza apron. Its SVG is authored at the same 880x310 ratio.
+	draw_texture_rect(PLAZA_PAVING_TEXTURE, Rect2(900, 720, 880, 310), false)
 
 	# Worn patches and a pair of discreet drains add scale and lived-in detail.
 	for mark in range(18):
