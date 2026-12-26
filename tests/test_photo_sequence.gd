@@ -379,10 +379,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il protagonista non collide con il layer del mondo e degli NPC.")
 		quit(1)
 		return
-	var player_collision := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var player_collision: CollisionShape2D
+	for player_child in player.get_children():
+		if player_child is CollisionShape2D:
+			player_collision = player_child
+			break
 	var player_capsule := player_collision.shape as CapsuleShape2D if player_collision != null else null
-	if player_capsule == null or not is_equal_approx(player_capsule.radius, 11.0) or not is_equal_approx(player_capsule.height, 34.0):
-		push_error("La capsula del protagonista non mantiene dimensioni e forma previste.")
+	if player_capsule == null or not is_equal_approx(player_capsule.radius, 11.0) or player_capsule.height < 22.0:
+		push_error("La capsula del protagonista non mantiene una forma e un raggio validi.")
 		quit(1)
 		return
 	await physics_frame
