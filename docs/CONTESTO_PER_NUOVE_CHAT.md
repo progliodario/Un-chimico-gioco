@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato prima dell'aggiornamento documentale: `9faea246816a5ee769c593d52c33720dae7c64fd`. Ultimo run di gameplay confermato: run 164, completed/success.
+Ultimo HEAD verificato: `1c400d8f2fa78952188c3c584eef34f2facecf4f`. Ultimo run CI verificato: run 165, commit `1c400d8f2fa78952188c3c584eef34f2facecf4f`, completed/success; ultimo incremento gameplay coperto: run 164.
 
 ### File attivi
 

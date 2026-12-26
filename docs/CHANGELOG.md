@@ -4,7 +4,7 @@
 
 - Dopo la proiezione, Marta rilegge il registro e osserva che il pacco non risulta preso in carico; la fotografa commenta il fotogramma bruciato senza colmare ciò che non è visibile.
 - Le reazioni sono condizionali allo stato del secondo episodio e agli incontri precedenti; nessuna delle due offre una soluzione definitiva.
-- Aggiunta regressione per i dialoghi successivi al cinema. GitHub Actions run 164 sul commit `9faea246816a5ee769c593d52c33720dae7c64fd`: completed/success.
+- Aggiunta regressione per i dialoghi successivi al cinema. La prima esecuzione ha evidenziato che il fixture di recupero del salvataggio non conteneva i flag narrativi necessari al test successivo; il fixture è stato corretto senza cambiare la progressione di gioco. GitHub Actions run 164 sul commit `9faea246816a5ee769c593d52c33720dae7c64fd`: completed/success.
 
 ## 2026-12-26 — Primo soundscape originale e adattivo
 
