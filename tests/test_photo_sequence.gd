@@ -406,6 +406,44 @@ func _run_photo_sequence_test() -> void:
 		return
 	player.position = Vector2(445, 530)
 	await physics_frame
+	# Every accessible building must expose a physically traversable doorway.
+	# The same probe also checks that the adjacent wall jamb still blocks movement.
+	var doorway_cases := [
+		{"id": "darkroom", "center": 445.0, "inside_y": 390.0},
+		{"id": "square", "center": 1270.0, "inside_y": 640.0},
+		{"id": "station", "center": 2530.0, "inside_y": 370.0},
+		{"id": "house", "center": 675.0, "inside_y": 1680.0},
+		{"id": "cinema", "center": 2595.0, "inside_y": 1510.0}
+	]
+	for doorway in doorway_cases:
+		var doorway_center := float(doorway["center"])
+		var doorway_y := float(doorway["inside_y"])
+		player.global_position = Vector2(doorway_center, doorway_y + 20.0)
+		await physics_frame
+		if player.test_move(player.global_transform, Vector2(0, 60)):
+			push_error("Il vano porta di %s è bloccato da una collisione del muro." % str(doorway["id"]))
+			quit(1)
+			return
+		player.global_position = Vector2(doorway_center + 30.0, doorway_y + 20.0)
+		await physics_frame
+		if not player.test_move(player.global_transform, Vector2(0, 60)):
+			push_error("Lo stipite del vano %s non blocca il passaggio fuori asse." % str(doorway["id"]))
+			quit(1)
+			return
+		player.global_position = Vector2(doorway_center, doorway_y + 58.0)
+		await physics_frame
+		if not bool(world.call("_is_near_room_exit")):
+			push_error("La soglia di uscita di %s non viene riconosciuta." % str(doorway["id"]))
+			quit(1)
+			return
+		player.global_position = Vector2(doorway_center + 39.0, doorway_y + 58.0)
+		await physics_frame
+		if bool(world.call("_is_near_room_exit")):
+			push_error("L'uscita di %s si attiva fuori dalla larghezza utile del vano." % str(doorway["id"]))
+			quit(1)
+			return
+	player.global_position = Vector2(445, 530)
+	await physics_frame
 	player.velocity = Vector2(180, 0)
 	player.call("set_touch_direction", Vector2.RIGHT)
 	player.call("set_input_locked", true)
