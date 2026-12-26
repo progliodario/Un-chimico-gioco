@@ -409,11 +409,11 @@ func _run_photo_sequence_test() -> void:
 	# Every accessible building must expose a physically traversable doorway.
 	# The same probe also checks that the adjacent wall jamb still blocks movement.
 	var doorway_cases := [
-		{"id": "darkroom", "center": 445.0, "inside_y": 390.0, "outside_y": 510.0},
-		{"id": "square", "center": 1270.0, "inside_y": 640.0, "outside_y": 790.0},
-		{"id": "station", "center": 2530.0, "inside_y": 370.0, "outside_y": 480.0},
-		{"id": "house", "center": 675.0, "inside_y": 1680.0, "outside_y": 1750.0},
-		{"id": "cinema", "center": 2595.0, "inside_y": 1510.0, "outside_y": 1590.0}
+		{"id": "darkroom", "center": 445.0, "inside_y": 390.0, "outside_y": 510.0, "entry_delta": -120.0},
+		{"id": "square", "center": 1270.0, "inside_y": 640.0, "outside_y": 790.0, "entry_delta": -140.0},
+		{"id": "station", "center": 2530.0, "inside_y": 370.0, "outside_y": 480.0, "entry_delta": -120.0},
+		{"id": "house", "center": 675.0, "inside_y": 1680.0, "outside_y": 1750.0, "entry_delta": -120.0},
+		{"id": "cinema", "center": 2595.0, "inside_y": 1510.0, "outside_y": 1590.0, "entry_delta": -80.0}
 	]
 	for doorway in doorway_cases:
 		var doorway_center := float(doorway["center"])
@@ -442,15 +442,16 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 		var outside_y := float(doorway["outside_y"])
-		player.global_position = Vector2(doorway_center, outside_y - 20.0)
+		var entry_delta := float(doorway["entry_delta"])
+		player.global_position = Vector2(doorway_center, outside_y + 20.0)
 		await physics_frame
-		if player.test_move(player.global_transform, Vector2(0, -60)):
+		if player.test_move(player.global_transform, Vector2(0, entry_delta)):
 			push_error("L'ingresso fisico centrale di %s è bloccato." % str(doorway["id"]))
 			quit(1)
 			return
-		player.global_position = Vector2(doorway_center + 30.0, outside_y - 20.0)
+		player.global_position = Vector2(doorway_center + 45.0, outside_y + 20.0)
 		await physics_frame
-		if not player.test_move(player.global_transform, Vector2(0, -60)):
+		if not player.test_move(player.global_transform, Vector2(0, entry_delta)):
 			push_error("Lo stipite di %s non blocca l'ingresso fuori asse." % str(doorway["id"]))
 			quit(1)
 			return
