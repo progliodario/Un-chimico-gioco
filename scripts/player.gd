@@ -12,6 +12,8 @@ var step_phase := 0.0
 var is_walking := false
 var input_locked := false
 var character_sprite: AnimatedSprite2D
+var character_shadow: Polygon2D
+var idle_phase := 0.0
 
 
 func _ready() -> void:
@@ -26,7 +28,7 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
 
-	var character_shadow := Polygon2D.new()
+	character_shadow = Polygon2D.new()
 	character_shadow.name = "CharacterShadow"
 	character_shadow.color = Color("#28312d", 0.26)
 	character_shadow.position = Vector2(0, 7)
@@ -107,6 +109,7 @@ func _physics_process(delta: float) -> void:
 func _update_pose(direction: Vector2, delta: float) -> void:
 	is_walking = direction.length() > 0.08
 	if is_walking:
+		idle_phase = 0.0
 		if absf(direction.x) > absf(direction.y):
 			facing = Vector2.RIGHT if direction.x > 0.0 else Vector2.LEFT
 		else:
@@ -114,6 +117,7 @@ func _update_pose(direction: Vector2, delta: float) -> void:
 		step_phase += delta * 11.0
 	else:
 		step_phase = 0.0
+		idle_phase += delta
 	if is_instance_valid(character_sprite):
 		var direction_name := "down"
 		if facing == Vector2.UP:
@@ -125,6 +129,12 @@ func _update_pose(direction: Vector2, delta: float) -> void:
 		var animation_name := ("walk_" if is_walking else "idle_") + direction_name
 		if character_sprite.animation != animation_name:
 			character_sprite.play(animation_name)
+		if is_walking:
+			character_sprite.position.y = -41.0 - absf(sin(step_phase * 2.0)) * 1.15
+			character_shadow.scale.x = 1.0 + sin(step_phase * 2.0) * 0.035
+		else:
+			character_sprite.position.y = -41.0 + sin(idle_phase * 1.7) * 0.38
+			character_shadow.scale.x = 1.0 + sin(idle_phase * 1.7) * 0.018
 
 
 func _draw() -> void:
