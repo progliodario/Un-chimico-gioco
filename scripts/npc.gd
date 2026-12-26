@@ -17,7 +17,12 @@ func _ready() -> void:
 	character_sprite.name = "CharacterSprite"
 	character_sprite.texture = sheet
 	character_sprite.region_enabled = true
-	character_sprite.region_rect = Rect2(0, 0, 64, 64) if character_id == "barista" else Rect2(64, 0, 64, 64)
+	if character_id == "barista":
+		character_sprite.region_rect = Rect2(0, 0, 64, 64)
+	elif character_id == "photographer":
+		character_sprite.region_rect = Rect2(64, 0, 64, 64)
+	else:
+		character_sprite.region_rect = Rect2(128, 0, 64, 64)
 	character_sprite.position = Vector2(0, -41)
 	add_child(character_sprite)
 

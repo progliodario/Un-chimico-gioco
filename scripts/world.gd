@@ -95,6 +95,16 @@ func _build_npcs() -> void:
 	_add_npc_collision(photographer)
 	npcs.append(photographer)
 
+	var station_clerk := Node2D.new()
+	station_clerk.set_script(preload("res://scripts/npc.gd"))
+	station_clerk.set("character_id", "station_clerk")
+	station_clerk.set("character_name", "Marta")
+	station_clerk.set("coat_color", Color("#66716c"))
+	station_clerk.position = Vector2(2590, 370)
+	add_child(station_clerk)
+	_add_npc_collision(station_clerk)
+	npcs.append(station_clerk)
+
 func _add_npc_collision(npc: Node2D) -> void:
 	var body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
@@ -276,6 +286,22 @@ func _start_npc_dialogue(npc_id: String) -> void:
 				"«Una volta la stazione si riempiva ogni sera. Non per i treni: per chi aspettava».",
 				"«C'era una corsa delle 18:10. La gente arrivava in anticipo, anche quando sapeva che avrebbe aspettato a lungo»."
 			]
+	elif npc_id == "station_clerk":
+		dialogue_speaker_label.text = "MARTA"
+		if already_met and visited.has("house_memory"):
+			dialogue_lines = [
+				"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
+				"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
+				"«Non so chi sia arrivato. Il registro segna soltanto che la sala d'attesa è rimasta aperta fino a tardi»."
+			]
+		elif already_met:
+			dialogue_lines = ["Marta sistema una pila di vecchi orari. «Le tabelle erano precise. Le attese, molto meno». "]
+		else:
+			dialogue_lines = [
+				"«Mi chiamo Marta. Per trent'anni ho tenuto aperta questa biglietteria».",
+				"«La corsa delle 18:10 compariva sul tabellone anche nelle sere in cui non arrivava nessun autobus».",
+				"«Io annotavo soltanto quello che vedevo. Non sempre bastava a capire chi stesse aspettando»."
+			]
 	else:
 		dialogue_speaker_label.text = "LA FOTOGRAFA"
 		if already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
@@ -343,6 +369,8 @@ func _advance_dialogue() -> void:
 		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
 		if not notes.has(closing_note):
 			notes.append(closing_note)
+		if dialogue_npc_id == "station_clerk" and visited.has("house_memory"):
+			visited["station_clerk_memory"] = true
 		_refresh_notebook()
 	_save_progress()
 	_update_nearby()
@@ -558,6 +586,12 @@ func _update_nearby() -> void:
 			nearest = item
 	var in_range := not nearest.is_empty() and nearest_distance <= float(nearest["radius"])
 	if current_room != "":
+		if is_instance_valid(nearest_npc) and npc_distance <= 78.0:
+			location_label.text = "LA LUCE LATENTE  •  " + str(nearest_npc.get("character_name")).to_upper()
+			interact_button.disabled = false
+			interact_button.text = "PARLA"
+			hint_label.text = current_hint
+			return
 		location_label.text = "LA LUCE LATENTE  •  " + str(ROOM_ENTRIES[current_room]["name"]).to_upper()
 		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
 		var at_station_board := current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0
@@ -624,6 +658,18 @@ func _interact() -> void:
 		_advance_dialogue()
 		return
 	if current_room != "":
+		var room_npc: Node2D
+		var room_npc_distance := INF
+		for npc in npcs:
+			var candidate_distance: float = player.global_position.distance_to(npc.global_position)
+			if candidate_distance < room_npc_distance:
+				room_npc_distance = candidate_distance
+				room_npc = npc
+		if is_instance_valid(room_npc) and room_npc_distance <= 78.0:
+			var room_npc_id := str(room_npc.get("character_id"))
+			_start_npc_dialogue(room_npc_id)
+			current_hint = "Stai parlando con " + str(room_npc.get("character_name")) + "."
+			return
 		if current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0:
 			_advance_photo_process()
 			return
@@ -801,7 +847,7 @@ func _load_progress() -> void:
 	var saved_talked = config.get_value("world", "talked_to", {})
 	talked_to = {}
 	if saved_talked is Dictionary:
-		for character_id in ["barista", "photographer"]:
+		for character_id in ["barista", "photographer", "station_clerk"]:
 			if bool(saved_talked.get(character_id, false)):
 				talked_to[character_id] = true
 	var saved_notes = config.get_value("world", "notes", [])

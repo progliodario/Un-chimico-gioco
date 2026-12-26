@@ -79,6 +79,8 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		_add_entry("station_board", "La riga incisa", "VECCHIA STAZIONE", "Il tabellone e la scritta sul margine raccontano due versioni della stessa attesa.", "station_board")
 	if bool(visited.get("house_memory", false)):
 		_add_entry("house_envelope", "La busta di Lidia", "CASA DIMENTICATA", "Una ricevuta di riparazione e poche parole lasciate sul retro. Non spiegano tutto.", "envelope")
+	if bool(visited.get("station_clerk_memory", false)):
+		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MARTA", "Un dettaglio quotidiano rimasto nella memoria di chi teneva aperta la stazione. Non chiarisce chi sia arrivato.", "station_board")
 	var choice := str(visited.get("photographer_choice", ""))
 	if choice == "shown":
 		_add_entry("photographer_choice", "Una fotografia condivisa", "SCELTA", "La fotografa ha riconosciuto il cestino di vimini. Il dettaglio cambia ciò che si può immaginare, non ciò che si può sapere.", "shared_photo")

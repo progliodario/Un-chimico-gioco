@@ -35,7 +35,8 @@ func _run_photo_sequence_test() -> void:
 	var world_npcs: Array = world.get("npcs")
 	var barista_art := world_npcs[0].get_node_or_null("CharacterSprite") as Sprite2D
 	var photographer_art := world_npcs[1].get_node_or_null("CharacterSprite") as Sprite2D
-	if barista_art == null or photographer_art == null or barista_art.texture != photographer_art.texture or barista_art.region_rect.position.x == photographer_art.region_rect.position.x:
+	var station_clerk_art := world_npcs[2].get_node_or_null("CharacterSprite") as Sprite2D
+	if world_npcs.size() != 3 or barista_art == null or photographer_art == null or station_clerk_art == null or barista_art.texture != photographer_art.texture or photographer_art.texture != station_clerk_art.texture or barista_art.region_rect.position.x == photographer_art.region_rect.position.x or station_clerk_art.region_rect.position.x == photographer_art.region_rect.position.x:
 		push_error("Barista e fotografa non caricano sprite distinti dal foglio NPC.")
 		quit(1)
 		return
@@ -227,6 +228,44 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	world.set("current_room", "station")
+	player.position = Vector2(2590, 370)
+	world.call("_update_nearby")
+	if str(world.get("interact_button").text) != "PARLA":
+		push_error("Marta non è interagibile all'interno della stazione.")
+		quit(1)
+		return
+	world.call("_interact")
+	if not bool(world.get("dialogue_panel").visible) or str(world.get("dialogue_npc_id")) != "station_clerk":
+		push_error("L'interazione interna non avvia il dialogo di Marta.")
+		quit(1)
+		return
+	var marta_first_lines: Array = world.get("dialogue_lines")
+	if marta_first_lines.size() < 2 or not str(marta_first_lines[1]).contains("18:10"):
+		push_error("Il primo dialogo di Marta non contestualizza la corsa serale.")
+		quit(1)
+		return
+	for _line in range(marta_first_lines.size()):
+		world.call("_advance_dialogue")
+	world.call("_interact")
+	var marta_second_lines: Array = world.get("dialogue_lines")
+	if marta_second_lines.size() < 2 or not str(marta_second_lines[0]).contains("Lidia"):
+		push_error("Il secondo incontro di Marta non reagisce alla scoperta nella casa.")
+		quit(1)
+		return
+	for _line in range(marta_second_lines.size()):
+		world.call("_advance_dialogue")
+	var marta_state: Dictionary = world.get("visited")
+	if not bool(marta_state.get("station_clerk_memory", false)):
+		push_error("Il ricordo di Marta non viene registrato come conseguenza narrativa.")
+		quit(1)
+		return
+	var marta_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not marta_archive_entries.has("station_clerk_memory"):
+		push_error("Il ricordo di Marta non compare nell'archivio fotografico.")
+		quit(1)
+		return
+
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
 		push_error("Il progresso non è stato salvato.")
@@ -237,7 +276,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var persisted_notes: Array = progress.get_value("world", "notes", [])
-	if persisted_notes.size() != 3 or not str(persisted_notes[2]).contains("Lidia"):
+	if persisted_notes.size() != 5 or not str(persisted_notes[3]).contains("Lidia"):
 		push_error("Le tre note della catena narrativa non sono state salvate.")
 		quit(1)
 		return
@@ -274,7 +313,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var notes_after_barista: Array = world.get("notes")
-	if notes_after_barista.size() != 4 or not str(notes_after_barista[3]).contains("18:10"):
+	if notes_after_barista.size() != 6 or not str(notes_after_barista[5]).contains("18:10"):
 		push_error("La conversazione del barista non aggiunge il suo appunto conclusivo.")
 		quit(1)
 		return
