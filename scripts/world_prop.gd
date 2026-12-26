@@ -54,7 +54,7 @@ func _draw_tree() -> void:
 
 
 func _draw_bench() -> void:
-	draw_polygon(PackedVector2Array([Vector2(-35, 8), Vector2(34, 8), Vector2(27, 18), Vector2(-29, 18)]), [Color("#344037", 0.24)])
+	draw_colored_polygon(PackedVector2Array([Vector2(-35, 8), Vector2(34, 8), Vector2(27, 18), Vector2(-29, 18)]), Color("#344037", 0.24))
 	draw_rect(Rect2(-31, -10, 62, 8), Color("#705746"))
 	draw_rect(Rect2(-29, -21, 58, 7), Color("#80634d"))
 	draw_rect(Rect2(-25, -2, 6, 18), Color("#4b4035"))
@@ -132,7 +132,7 @@ func _draw_crate() -> void:
 
 
 func _draw_trash_bin() -> void:
-	draw_polygon(PackedVector2Array([Vector2(-15, -18), Vector2(15, -18), Vector2(12, 16), Vector2(-12, 16)]), [Color("#596a60")])
+	draw_colored_polygon(PackedVector2Array([Vector2(-15, -18), Vector2(15, -18), Vector2(12, 16), Vector2(-12, 16)]), Color("#596a60"))
 	draw_rect(Rect2(-17, -21, 34, 6), Color("#46534d"))
 	draw_line(Vector2(-11, -12), Vector2(-9, 10), Color("#b5bca8", 0.45), 1)
 	draw_line(Vector2(0, -12), Vector2(0, 10), Color("#b5bca8", 0.35), 1)
