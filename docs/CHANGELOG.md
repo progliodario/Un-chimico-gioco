@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Breakpoint HUD compatto e regressione multi-viewport
+
+- Corretto il breakpoint del layout HUD: il suggerimento contestuale passa alla posizione sopra i controlli touch sotto 760 px di larghezza, evitando la sovrapposizione nella fascia landscape compatta precedentemente non coperta.
+- Sostituito il controllo puntuale su un portrait e un solo landscape con una matrice di 14 viewport: soglie strette, Android landscape compatto, soglia 760 px, 16:9 e desktop ridimensionato.
+- La regressione calcola i rettangoli di titolo, archivio, suggerimento, joystick, azione e dialogo; controlla i margini, le collisioni geometriche e il ripristino del layout landscape dopo un viewport compatto.
+- Questa è una verifica automatica delle geometrie dei controlli, non un test di rendering, leggibilità tipografica o interazione touch su dispositivo. Esito CI da registrare dopo l'esecuzione sul commit di questa modifica.
+
 ## 2026-12-26 — Roadmap 1.0 riscritta come piano di produzione
 
 - Riorganizzata la roadmap in fasi con dipendenze esplicite, deliverable e gate verificabili.
