@@ -234,9 +234,9 @@ Non usare una categoria come sinonimo di un'altra.
 
 ## 12. Stato iniziale della roadmap (2026-12-26)
 
-**Stato:** prototipo funzionale in CI, non vertical slice artistica e non release candidate.
+**Stato:** prototipo funzionale in CI, non vertical slice artistica e non release candidate. Il salvataggio locale è stato consolidato con schema v1, scrittura temporanea, backup recuperabile e test automatici per file corrotti e autosalvataggio successivo al recupero. Il prossimo gate di prodotto resta la vertical slice artistica: una micro-area completa, verificata in finestra, prima di estendere il kit visivo.
 
-Già presenti nel codice: mondo continuo prototipale 3200×2200, sei hotspot/luoghi, primi interni, movimento tastiera/touch, joystick con gestione dito/focus, due NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, taccuino testuale, catena camera oscura → stazione → casa, salvataggio ConfigFile e 23 props Y-sortable.
+Già presenti nel codice: mondo continuo prototipale 3200×2200, sei hotspot/luoghi, primi interni, movimento tastiera/touch, joystick con gestione dito/focus, due NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, taccuino testuale, catena camera oscura → stazione → casa, salvataggio ConfigFile con schema v1 e backup verificato automaticamente, e 23 props Y-sortable.
 
 Verifica automatica documentata: GitHub Actions run **128**, commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, conclusione `success`; workflow Godot 4.4.1 con import/parsing, avvio headless e regressione della sequenza fotografica/dati salvati. Questo non prova gameplay visivo, comportamento su touchscreen fisico o export.
 
