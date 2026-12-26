@@ -1,3 +1,12 @@
+## 2026-12-26 — Quarto movimento: ciò che resta
+
+- Implementata una prima conclusione interattiva al banco della camera oscura, accessibile solo dopo il completamento della fotografia 18:10, della stazione, della memoria della casa, della bobina del cinema, della lastra del lungofiume e della scelta con la fotografa.
+- Il giocatore sceglie una sola volta tra condividere le immagini con i dubbi, restituirle a chi potrebbe riconoscersi custodendo anonime le altre, oppure conservare l'archivio senza attribuzioni definitive.
+- La decisione è salvata in visited.archive_ending_choice, aggiunge un appunto e una scheda illustrata; la scena non può essere riaperta per cambiare esito.
+- Estesi i controlli headless per prerequisiti, dialogo a tre battute, visibilità delle tre opzioni, tutti e tre gli esiti, aggiornamento dell'archivio, persistenza e blocco della ripetizione.
+- Il primo test ha individuato un difetto nel test stesso: le due scelte di prova successive non attraversavano tutte le battute del dialogo e lasciavano la finestra aperta. Il test è stato corretto per seguire il flusso reale; run 235 sul commit 3477747c601f1aa119606b4a7e7f8ae5e78261df è completed/success. [Apri la run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
+- Il movimento IV è ora prototipato, ma non costituisce ancora il finale 1.0: mancano rifinitura narrativa, scena/animazioni conclusive, audio, verifica in finestra e prova in una partita completa.
+
 # Changelog di sviluppo
 
 ## 2026-12-26 — Tende da sole animate dal vento
