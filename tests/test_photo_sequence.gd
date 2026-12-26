@@ -937,15 +937,20 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", resume_room)
 	player.position = resume_position
 	world.call("_save_progress")
-	world.call("_load_progress")
-	if str(world.get("current_room")) != resume_room or player.position != resume_position:
-		push_error("Il salvataggio non ripristina stanza interna e posizione coerenti.")
+	var resumed_world = packed_scene.instantiate()
+	root.add_child(resumed_world)
+	await process_frame
+	var resumed_player := resumed_world.get("player") as CharacterBody2D
+	if str(resumed_world.get("current_room")) != resume_room or resumed_player == null or resumed_player.position != resume_position:
+		push_error("Un nuovo avvio non ripristina stanza interna e posizione coerenti.")
 		quit(1)
 		return
+	resumed_world.queue_free()
+	await process_frame
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
-	print("Regression checkpoint: all five interior entry/exit transitions and interior resume persistence passed.")
+	print("Regression checkpoint: all five interior entry/exit transitions and fresh-instance resume persistence passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
