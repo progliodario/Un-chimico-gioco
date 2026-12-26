@@ -152,6 +152,17 @@ func _run_photo_sequence_test() -> void:
 		push_error("La fase del fascio luminoso del cinema non avanza.")
 		quit(1)
 		return
+	var cinema_screen_art := world.get_node_or_null("CinemaProjectionScreenArt")
+	if cinema_screen_art == null or int(cinema_screen_art.get("reel_stage")) != 0:
+		push_error("Lo schermo del cinema non riflette lo stato iniziale della bobina.")
+		quit(1)
+		return
+	var initial_screen_phase := float(cinema_screen_art.get("screen_phase"))
+	cinema_screen_art.call("_process", 0.5)
+	if float(cinema_screen_art.get("screen_phase")) <= initial_screen_phase:
+		push_error("La pulsazione dello schermo del cinema non avanza.")
+		quit(1)
+		return
 	var world_npcs: Array = world.get("npcs")
 	var barista_art := world_npcs[0].get_node_or_null("CharacterSprite") as Sprite2D
 	var photographer_art := world_npcs[1].get_node_or_null("CharacterSprite") as Sprite2D
@@ -661,10 +672,18 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'allineamento della pellicola non prepara la proiezione.")
 		quit(1)
 		return
+	if int(cinema_screen_art.get("reel_stage")) != 1:
+		push_error("Lo schermo non mostra i riferimenti dopo l'allineamento.")
+		quit(1)
+		return
 	world.call("_interact")
 	var cinema_state: Dictionary = world.get("visited")
 	if int(cinema_state.get("cinema_reel_stage", -1)) != 2:
 		push_error("La proiezione del cinema non completa il secondo episodio fotografico.")
+		quit(1)
+		return
+	if int(cinema_screen_art.get("reel_stage")) != 2:
+		push_error("Lo schermo non visualizza il fotogramma dopo la proiezione.")
 		quit(1)
 		return
 	var cinema_archive_entries: Array = journal_panel.call("get_entry_ids")
