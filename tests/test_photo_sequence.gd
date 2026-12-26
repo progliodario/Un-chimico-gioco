@@ -169,6 +169,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture del legno della porta del bar è vuota o non contiene il materiale al centro.")
 		quit(1)
 		return
+	if not world.has_method("_building_door_rect"):
+		push_error("La geometria della porta non è esposta al controllo di coerenza con la texture.")
+		quit(1)
+		return
+	var bar_door_rect: Rect2 = world.call("_building_door_rect", Rect2(1090, 480, 360, 230))
+	if bar_door_rect.position != Vector2(1243, 628) or bar_door_rect.size != Vector2(54, 82):
+		push_error("La porta del bar non mantiene l'apertura prevista per il materiale illustrato.")
+		quit(1)
+		return
+	if not is_equal_approx(bar_door_rect.size.x / bar_door_rect.size.y, float(bar_door_texture.get_width()) / float(bar_door_texture.get_height())):
+		push_error("La texture del legno verrebbe deformata nell'apertura della porta del bar.")
+		quit(1)
+		return
 	var plaza_points: PackedVector2Array = world.call("_square_paving_points")
 	if plaza_points.size() != 4 or plaza_points[0] != Vector2(940, 720) or plaza_points[2] != Vector2(1780, 1030):
 		push_error("La superficie della piazza non mantiene il perimetro previsto.")
