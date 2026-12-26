@@ -1,3 +1,9 @@
+## 2026-12-26 — Verifica dell'azione di uscita nell'HUD
+
+- Rafforzata la regressione delle cinque porte: dopo aver raggiunto la soglia, il test verifica che il pulsante contestuale sia abilitato e mostri esattamente «ESCI».
+- Il test preme quindi l'azione e controlla che il protagonista torni all'esterno. Insieme alla prova precedente, questo copre sia l'assenza di uscita automatica sia la disponibilità reale del comando dichiarato dall'interfaccia.
+- GitHub Actions [run 578](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51965591584), completed/success sul commit `2131b6e19606ed504c4f418d1e40e73dd95aaa5e`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
+
 ## 2026-12-26 — Stabilizzazione della prova di ripresa interna
 
 - Resa deterministica la regressione di ripresa: prima di avviare una seconda istanza del mondo, il test verifica il contenuto effettivo del file di salvataggio e sospende l'autosave periodico della prima istanza, evitando interferenze temporali tra due mondi simultanei.
