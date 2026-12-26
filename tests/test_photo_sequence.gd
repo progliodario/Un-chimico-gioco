@@ -592,6 +592,22 @@ func _run_photo_sequence_test() -> void:
 		push_error("La progressione del cinema non sopravvive al salvataggio.")
 		quit(1)
 		return
+	# Android may suspend the process before the five-second autosave interval.
+	player.position = Vector2(812, 904)
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)
+	var pause_save := ConfigFile.new()
+	if pause_save.load("user://world_progress.cfg") != OK or pause_save.get_value("world", "visited", {}).get("player_position") != Vector2(812, 904):
+		push_error("La sospensione dell'app non salva la posizione più recente.")
+		quit(1)
+		return
+	# Desktop focus loss and a mobile app switch must flush the same state.
+	player.position = Vector2(920, 1010)
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	var focus_save := ConfigFile.new()
+	if focus_save.load("user://world_progress.cfg") != OK or focus_save.get_value("world", "visited", {}).get("player_position") != Vector2(920, 1010):
+		push_error("La perdita del focus non salva la posizione più recente.")
+		quit(1)
+		return
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, versioned saves and safe backup recovery.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, versioned saves, safe backup recovery and lifecycle saves.")
 	quit(0)

@@ -66,6 +66,13 @@ func _ready() -> void:
 	queue_redraw()
 	_update_nearby()
 
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST:
+			_save_progress()
+
+
 func _build_player() -> void:
 	player = CharacterBody2D.new()
 	player.set_script(preload("res://scripts/player.gd"))
