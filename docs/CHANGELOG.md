@@ -1,3 +1,5 @@
+# Changelog di sviluppo
+
 ## 2026-12-26 — Tende da sole animate dal vento
 
 - Estesa l'animazione ambientale dei props: le tende da sole ora oscillano con una deformazione minima e sfasata tra le fasce, senza modificare ingombri o posizione.
@@ -11,8 +13,6 @@
 - Le ombre sono nodi Polygon2D separati, con poligono a 12 vertici, collocati al punto d'appoggio e aggiunti prima degli sprite per rispettare l'ordine di disegno.
 - Movimento, collisioni, Y-sort, dialoghi e persistenza non sono stati modificati.
 - Estesa la regressione per controllare presenza, numero di vertici e ordine dei nodi. GitHub Actions run 215 sul commit `4ccc4fc16756f0c6531b89cd477a77d132260404` è completed/success: import/parsing, smoke test e regressione gameplay. La verifica visiva resta da eseguire.
-
-# Changelog di sviluppo
 
 ## 2026-12-26 — Pavimentazione illustrata della piazza
 
