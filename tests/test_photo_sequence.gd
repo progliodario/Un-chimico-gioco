@@ -66,6 +66,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il protagonista non carica lo spritesheet direzionale.")
 		quit(1)
 		return
+	var river_plate_art := world.get_node_or_null("RiverPlateArt")
+	if river_plate_art == null or int(river_plate_art.get("plate_stage")) != 0:
+		push_error("La lastra del lungofiume non viene inizializzata come elemento ambientale.")
+		quit(1)
+		return
 	var world_npcs: Array = world.get("npcs")
 	var barista_art := world_npcs[0].get_node_or_null("CharacterSprite") as Sprite2D
 	var photographer_art := world_npcs[1].get_node_or_null("CharacterSprite") as Sprite2D
@@ -629,6 +634,10 @@ func _run_photo_sequence_test() -> void:
 	var river_state: Dictionary = world.get("visited")
 	if int(river_state.get("river_reflection_stage", 0)) != 2:
 		push_error("L'allineamento della lastra sul fiume non completa il terzo episodio.")
+		quit(1)
+		return
+	if int(river_plate_art.get("plate_stage")) != 2:
+		push_error("La grafica della lastra non segue lo stato del terzo episodio.")
 		quit(1)
 		return
 	var river_archive_entries: Array = journal_panel.call("get_entry_ids")

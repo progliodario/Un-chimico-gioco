@@ -61,6 +61,7 @@ func _ready() -> void:
 	_build_npcs()
 	_build_props()
 	_build_darkroom_art()
+	_build_river_plate_art()
 	_build_hud()
 	_build_soundscape()
 	queue_redraw()
@@ -186,6 +187,15 @@ func _update_soundscape(force: bool = false) -> void:
 	soundscape_player.stream = stream
 	soundscape_player.play()
 	active_soundscape = next_soundscape
+
+
+func _build_river_plate_art() -> void:
+	var plate := Node2D.new()
+	plate.name = "RiverPlateArt"
+	plate.set_script(preload("res://scripts/river_plate_art.gd"))
+	plate.position = Vector2(2010, 1660)
+	plate.set("plate_stage", int(visited.get("river_reflection_stage", 0)))
+	add_child(plate)
 
 
 func _build_darkroom_art() -> void:
@@ -703,6 +713,10 @@ func _advance_river_reflection() -> void:
 			notes.append(river_note)
 	else:
 		current_hint = "Nel riflesso restano due ombre, ma l'acqua continua a muoversi. La lastra non può dire se siano le stesse persone della bobina."
+	var plate_art := get_node_or_null("RiverPlateArt")
+	if is_instance_valid(plate_art):
+		plate_art.set("plate_stage", int(visited.get("river_reflection_stage", 0)))
+		plate_art.queue_redraw()
 	_refresh_notebook()
 	_save_progress()
 	_update_nearby()
