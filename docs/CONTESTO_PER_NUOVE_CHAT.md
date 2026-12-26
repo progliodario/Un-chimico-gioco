@@ -72,7 +72,7 @@ Ultimo commit gameplay verificato: `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8` su
 
 - Mondo continuo 3200×2200 con sei punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
 - Primi interni e porte; due ponti e collisioni per edifici/acqua/confini.
-- 23 props ambientali separati e ordinati in profondità.
+- 42 props ambientali originali separati e ordinati in profondità, in 14 famiglie.
 - Protagonista con quattro orientamenti e camminata procedurale.
 - Joystick virtuale con gestione del dito proprietario, multitouch, rilascio e perdita focus.
 - Tre NPC: barista, fotografa e Marta (ex addetta alla biglietteria), con dialoghi multi-battuta e stato persistente.
@@ -109,7 +109,7 @@ Ultimo run verificato:
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, scheda archivio, dialoghi contestuali, persistenza, prop illustrato e sincronizzazione del suo stato. Run 185 superata; gating/replay verificati nella run 174, prop illustrata e sincronizzazione nella run 176, eventi di ciclo di vita nella run 178, suggerimenti e priorità NPC nella run 180. Ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodi del cinema e del lungofiume, gating/replay senza duplicati, scheda archivio, dialoghi contestuali, persistenza, lastra illustrata, suggerimenti dinamici, priorità NPC e avanzamento della fase delle increspature animate. Run 190 superata per import/parsing, smoke test e regressione gameplay; run 185 verifica il kit di props, run 189 il renderer architettonico. Le quattro notifiche di ciclo di vita sono coperte dalla run 178. L'audio non è stato ascoltato su dispositivo e la grafica non è stata verificata in finestra.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
