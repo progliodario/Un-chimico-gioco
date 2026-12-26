@@ -173,7 +173,7 @@ La micro-area fissa scala, prospettiva, palette, texture, line weight, illuminaz
 
 ### Stato degli asset
 
-Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. La pavimentazione della piazza è stata aggiornata con la prima texture SVG originale (`art/plaza_paving.svg`), integrata nel mondo e con un controllo automatico di caricamento aggiunto alla regressione; la nuova tranche non ha ancora una run CI associata. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La texture è un primo materiale illustrato, non il completamento della piazza né il riferimento sufficiente per produrre in massa gli altri asset. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
+Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. La piazza usa `art/plaza_paving.svg`; la facciata del bar usa `art/bar_facade_plaster.svg` e il tetto `art/bar_roof_tiles.svg`. Le tre texture originali sono integrate e la regressione ne controlla caricamento e dimensioni. La tranche intonaco è stata verificata dalla run 504, completed/success sul commit `ec1f62b`; la texture delle tegole è una modifica successiva e resta in attesa della propria CI. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
 
 ### Audio
 
