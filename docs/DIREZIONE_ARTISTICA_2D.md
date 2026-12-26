@@ -52,7 +52,7 @@ Non animare tutto. Dare movimento a pochi elementi significativi:
 
 ## Regola di produzione
 
-Il primo kit vettoriale originale è ora presente: protagonista a quattro direzioni con cicli di camminata e due NPC differenziati. È una base di pipeline, non la vertical slice finale: va osservato in finestra e su telefono, quindi calibrato in scala, ombre e silhouette. Il disegno geometrico/procedurale del mondo resta un blockout tecnico.
+Il primo kit vettoriale originale è ora presente: protagonista a quattro direzioni con cicli di camminata e tre NPC differenziati. La camera oscura dispone anche di un set dressing dedicato con pavimento, stampe, banco, ingranditore, vasche e stampa di lavoro. È una base di pipeline, non la vertical slice finale: va osservato in finestra e su telefono, quindi calibrato in scala, ombre, silhouette e leggibilità. Il disegno geometrico/procedurale del mondo resta un blockout tecnico.
 
 
 ## Standard di produzione per la 1.0

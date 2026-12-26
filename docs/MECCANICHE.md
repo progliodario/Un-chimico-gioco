@@ -15,7 +15,7 @@ Il giocatore controlla direttamente il protagonista in una mappa continua. Non s
 - Joystick virtuale e pulsante contestuale su Android.
 - Camera che segue il personaggio.
 - Collisioni con muri, arredi e acqua.
-- Porte e passaggi per entrare e uscire dagli interni.
+- Porte e passaggi per entrare e uscire dagli interni; l'uscita è vincolata al vano porta, non al semplice superamento di una coordinata Y.
 - Interazioni contestuali a distanza ravvicinata.
 - Sorting verticale per collocare personaggi, NPC e props nello spazio.
 - Il protagonista aggiorna la direzione verso cui guarda in base al movimento e usa un ciclo di camminata procedurale; il joystick torna allo stato idle al rilascio.
@@ -44,7 +44,9 @@ La sequenza è volutamente breve. Non vuole simulare un laboratorio professional
 
 ## Interazioni e taccuino
 
-Gli oggetti e i luoghi offrono osservazioni contestuali. L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa e scelta di condividere o trattenere la fotografia. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
+Gli oggetti e i luoghi offrono osservazioni contestuali. I dialoghi dei tre personaggi sono definiti in `scripts/dialogue_catalog.gd`, che restituisce battute e disponibilità di scelta in base agli incontri precedenti, alla fotografia sviluppata e ai luoghi scoperti. Il catalogo separa il contenuto testuale dal flusso di presentazione del mondo.
+
+L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa e scelta di condividere o trattenere la fotografia. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
 
 ## Salvataggio
 
