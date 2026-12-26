@@ -8,7 +8,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Mondo top-down continuo prototipale 3200×2200.
 - [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale.
 - [x] Camera2D con smoothing.
-- [x] Joystick virtuale touch e pulsante contestuale.
+- [x] Joystick virtuale touch e pulsante contestuale.\n- [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
 - [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra.
@@ -41,7 +41,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
-- [x] Import/parsing Godot 4.4.1 in CI.
+- [x] Import/parsing Godot 4.4.1 in CI.\n- [x] Layout HUD compatto e landscape: test delle distanze tra titolo/archivio e suggerimento/controlli touch; GitHub Actions run 278, commit `02b72d6a0a8154b3c189679fc2af2b34d9a88c7d`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880985457). La run 277 precedente è fallita per un difetto introdotto nel refactoring, poi corretto.
 - [x] Quarto movimento: gating, flusso dialogo, tre esiti, scheda archivio, persistenza e blocco della ripetizione; GitHub Actions run 235, commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
 - [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
 - [x] Sincronizzazione della traccia fisica sul banco con la scelta persistente: GitHub Actions run 261, commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955). La resa grafica resta da verificare in finestra.
