@@ -7,6 +7,7 @@ const SAVE_BACKUP_PATH := "user://world_progress.bak"
 const SAVE_SCHEMA_VERSION := 1
 const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
 const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg")
+const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -907,6 +908,9 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	draw_line(rect.position + Vector2(0, rect.size.y - 20), rect.position + Vector2(rect.size.x, rect.size.y - 20), Color("#e0cba9", 0.38), 2)
 	var roof_rect := Rect2(rect.position - Vector2(12, 18), Vector2(rect.size.x + 24, 48))
 	draw_rect(roof_rect, roof)
+	if sign_text == "BAR":
+		# Terracotta tiles add a second authored material while keeping the shared roof silhouette.
+		draw_texture_rect(BAR_ROOF_TEXTURE, roof_rect, false)
 	draw_rect(Rect2(roof_rect.position + Vector2(0, 37), Vector2(roof_rect.size.x, 7)), Color("#463d37", 0.35))
 	for tile_x in range(8, int(roof_rect.size.x - 8), 28):
 		draw_line(
