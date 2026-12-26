@@ -1,3 +1,5 @@
+# Changelog di sviluppo
+
 ## 2026-12-26 — Verifica CI della correzione parser e della pavimentazione SVG
 
 - GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), associata al commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`, completata con esito `success`.
@@ -6,8 +8,6 @@
 - La run non verifica il rendering in finestra, la qualità artistica percepita, il touch su Android, l'audio ascoltato o gli export.
 - La Fase 1 resta aperta e bloccante: serve ancora una prova grafica reale.
 
-# Changelog di sviluppo
-
 ## 2026-12-26 — Prima pavimentazione illustrata e correzione parser dei props
 
 - Corretto il conflitto GDScript in `scripts/world_prop.gd`: la funzione privata che disegna ellissi è ora `_draw_ellipse_radii`, evitando di ridefinire il metodo nativo `CanvasItem.draw_ellipse`. Aggiornati tutti e tre i richiami.
@@ -15,7 +15,7 @@
 - `scripts/world.gd` usa la texture al posto del reticolo geometrico uniforme; restano invariati perimetro, collisioni e percorsi.
 - `tests/test_photo_sequence.gd` verifica che la risorsa SVG venga caricata come texture e mantenga le dimensioni 880×310.
 - Commit: parser `f0f417a`; texture `7b67f52`; integrazione `b522888`; regressione `bb3cbb3`.
-- **Verifica pendente:** non è disponibile un risultato CI associato a questi commit e non è stata osservata la resa in finestra o su Android. Non dichiarare superata la correzione finché il workflow Godot 4.4.1 non viene eseguito.
+- **Verifica automatizzata successiva:** la GitHub Actions run 490 sul commit `47077302b6232fef8dbd5ea248982b4ad3e531dd` ha poi superato import/parsing, smoke test e regressione completa, incluso il caricamento SVG. Restano da verificare la resa in finestra e Android fisico.
 
 
 ## 2026-12-26 — Breakpoint HUD compatto e regressione multi-viewport
