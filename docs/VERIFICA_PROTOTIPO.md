@@ -19,6 +19,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Schermo del cinema con tre stati narrativi (sfocato, allineamento, proiezione della banchina), fori di trascinamento, banda di scansione e breve lampo di cambio fotogramma; run 342 verifica gli stati, run 350 la temporizzazione della transizione, non il rendering in finestra.
 - [x] Tabellone della stazione illustrato: corsa 18:10 e scritta marginale che compare dopo la scoperta di `station_clue`; run 361 verifica lo stato, non il rendering.
 - [x] Busta e ricevuta illustrate nella casa: la ricevuta emerge dopo `house_memory`; run 361 verifica lo stato, non il rendering.
+- [x] Accessori distintivi per barista, fotografa e Marta sovrapposti agli sprite condivisi; run 373 verifica identità e avanzamento della fase, non la resa visiva.
+- [x] Quattro aloni caldi animati attorno ai lampioni principali; run 373 verifica presenza e avanzamento della fase, non il rendering.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
