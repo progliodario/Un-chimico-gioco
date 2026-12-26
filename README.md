@@ -38,7 +38,7 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main` (nessun branch di lavoro aggiuntivo). Ultimo HEAD verificato prima di questa sincronizzazione documentale: `cddd38dbac565a26de7417750b29c1f59911bbc8`; GitHub Actions [run 440](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889644794) completed/success. La run ha superato import/parsing Godot 4.4.1, smoke test headless e regressione gameplay sullo stato corrente, inclusa la nuova pulizia dei fixture di salvataggio. Il commit di test `0271a512de7a2d1983a747e0c792df32e9d603b4` rende il test indipendente da file `user://` residui; la CI isola anche la directory utente con `XDG_DATA_HOME`. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay: micro-gesti NPC e fasi ambientali non sincronizzate.
+Il branch operativo è `main` (nessun branch di lavoro aggiuntivo). Ultimo HEAD verificato prima di questa sincronizzazione documentale: `a33c22b8e37f4047fa10561e74787fc77b4c627e`; GitHub Actions [run 446](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889774132) completed/success. La run ha superato import/parsing Godot 4.4.1, smoke test headless e regressione gameplay sullo stato corrente, inclusa la nuova pulizia dei fixture di salvataggio. Il commit di test `0271a512de7a2d1983a747e0c792df32e9d603b4` rende il test indipendente da file `user://` residui; la CI isola anche la directory utente con `XDG_DATA_HOME`. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay: micro-gesti NPC e fasi ambientali non sincronizzate.
 
 
 
