@@ -178,7 +178,7 @@ func _draw_clothesline() -> void:
 	draw_line(Vector2(53, 0), Vector2(53, -45), Color("#66513f"), 4)
 	for index in range(3):
 		var x := -35.0 + index * 34.0
-		var cloth_color := [Color("#e2d4b8"), Color("#8c9a91"), Color("#b77d70")][index]
+		var cloth_color: Color = [Color("#e2d4b8"), Color("#8c9a91"), Color("#b77d70")][index]
 		draw_colored_polygon(PackedVector2Array([Vector2(x, 0), Vector2(x + 26, 0), Vector2(x + 25 + flutter, 24), Vector2(x + 2, 23)]), cloth_color)
 		draw_line(Vector2(x + 2, 2), Vector2(x + 3, 5), Color("#d7c6a9"), 1)
 
