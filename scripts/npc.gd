@@ -38,6 +38,12 @@ func _ready() -> void:
 	character_sprite.position = Vector2(0, -41)
 	add_child(character_sprite)
 
+	var accessories := Node2D.new()
+	accessories.name = "IdentityAccessories"
+	accessories.set_script(preload("res://scripts/npc_accessory_art.gd"))
+	accessories.set("character_id", character_id)
+	character_sprite.add_child(accessories)
+
 
 func _process(delta: float) -> void:
 	idle_phase += delta
