@@ -1,8 +1,10 @@
+# Changelog — La luce latente
+
 ## 2026-12-26 — Ripresa interna sicura e corridoio libero nel cinema
 
 - Il caricamento ora controlla che la posizione salvata sia compatibile con il locale interno registrato; dati fuori stanza o non validi riportano il protagonista al punto d'ingresso sicuro.
 - La regressione ha rilevato un conflitto reale tra punto di ripresa e sedute del cinema. È stato aperto un corridoio centrale allineato alla porta, sia nel disegno sia nelle collisioni.
-- La run 585 verifica recupero da posizione salvata esterna, ripresa in una nuova istanza e attraversamento del corridoio centrale: import/parsing, smoke test e gameplay headless completed/success su Godot 4.4.1.
+- La run 585 verifica recupero da posizione salvata esterna, ripresa in una nuova istanza e attraversamento del corridoio centrale: import/parsing, smoke test e gameplay headless completed/success su Godot 4.4.1. La run 586 ripete la pipeline completa con esito positivo sul commit che aggiorna questa documentazione.
 
 ## 2026-12-26 — Verifica dell'azione di uscita nell'HUD
 
@@ -27,8 +29,6 @@
 - Estesa la regressione di persistenza: dopo aver salvato il protagonista all'interno del cinema, viene istanziata una nuova scena mondo e si verifica il ripristino sia di `current_room` sia della posizione interna del protagonista.
 - La prova usa uno spazio libero della stanza, evitando arredi e collisioni che renderebbero ambiguo il controllo della posizione.
 - GitHub Actions [run 572](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51964936837), completed/success sul commit `d8a12127980c84a6acf1f5f5e103965a912d641b`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Verifica headless; non sostituisce test manuali in finestra o su Android.
-
-# Changelog — La luce latente
 
 ## 2026-12-26 — Attraversamento fisico bidirezionale dei cinque vani
 
