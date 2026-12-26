@@ -173,7 +173,7 @@ La micro-area fissa scala, prospettiva, palette, texture, line weight, illuminaz
 
 ### Stato degli asset
 
-Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, pavimentazione della piazza, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
+Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. La pavimentazione della piazza è stata aggiornata con la prima texture SVG originale (`art/plaza_paving.svg`), integrata nel mondo e con un controllo automatico di caricamento aggiunto alla regressione; la nuova tranche non ha ancora una run CI associata. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La texture è un primo materiale illustrato, non il completamento della piazza né il riferimento sufficiente per produrre in massa gli altri asset. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
 
 ### Audio
 
@@ -230,7 +230,7 @@ Baseline gameplay verificata prima della revisione documentale: commit `8fd37813
 
 La successiva revisione documentale della roadmap e dei documenti di handoff ha superato nuovamente import/parsing, smoke test e regressione nella GitHub Actions [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), completed/success sul commit `9632e102622e34321aa3d251ee21a8060bee9900`.
 
-La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. La verifica automatizzata più recente è la run 473 sul commit `05876a77c460d37e67a297e880fcb40ca8b4b0df`: import/parsing, smoke test e regressione gameplay superati, inclusa la matrice geometrica HUD su 14 viewport. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
+La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. La verifica automatizzata più recente storicamente registrata prima delle modifiche alla pavimentazione e della correzione parser è la run 479 sul commit documentale precedente, completed/success. La nuova tranche (commit `f0f417a` e successivi) non ha ancora una run associata: la verifica automatizzata va ripetuta prima di considerare la modifica validata. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
 
 **La CI headless non prova** resa grafica, giocabilità in finestra, qualità del mix, multitouch su telefono, sospensione/ripresa reale o build esportate. La checklist è la fonte per la cronologia dettagliata delle prove.
 
