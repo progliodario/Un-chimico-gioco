@@ -10,7 +10,7 @@ La cittadina è un piccolo mondo coerente, non una raccolta di schermate. Il gio
 |---|---|---|
 | Camera oscura | Meccanica fotografica centrale e archivio | Luce rossa, acqua, timer, carta |
 | Piazza e bar | Orientamento e incontri quotidiani | Voci, tazzine, campane |
-| Vecchia stazione | Attese, partenze e tracce del passato | Annunci metallici, vento, orologio |
+| Vecchia stazione | Attese, partenze e tracce del passato; Marta conserva registri e ricordi della biglietteria | Annunci metallici, vento, orologio, carta dei registri |
 | Casa dimenticata | Oggetti e memoria privata | Legno, polvere, scricchiolii |
 | Lungofiume | Dialoghi, pause e attraversamento | Acqua, foglie, traffico distante |
 | Vecchio cinema | Immagini in movimento e memoria collettiva | Proiettore, sedili, silenzio |
@@ -39,6 +39,6 @@ I luoghi possono cambiare con la storia: luci che si accendono, porte che si apr
 
 ## Stato del prototipo
 
-Nel codice sono presenti mondo continuo top-down, sei punti d'interesse, primi interni, ponti e collisioni procedurali. La grafica è geometrica/procedurale e serve a verificare la struttura spaziale; non è l'art direction finale.
+Nel codice sono presenti mondo continuo top-down, sei punti d'interesse, primi interni, ponti, collisioni procedurali e tre NPC; Marta è interagibile dentro la sala d'attesa. La grafica è geometrica/procedurale e serve a verificare la struttura spaziale; non è l'art direction finale.
 
 La CI headless ha superato import/parsing, smoke test e regressione nel run 128 (commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`). Questo non verifica visivamente la navigazione, la leggibilità della mappa, l'attraversamento percepito dei ponti o la giocabilità su hardware. Consultare `VERIFICA_PROTOTIPO.md` per lo stato delle prove.

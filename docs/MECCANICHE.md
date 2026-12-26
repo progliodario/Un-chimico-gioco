@@ -24,11 +24,12 @@ Il giocatore controlla direttamente il protagonista in una mappa continua. Non s
 
 Gli NPC devono essere incontrati fisicamente nello spazio. Avvicinandosi compare l'azione contestuale per parlare. Le conversazioni sono brevi e specifiche del personaggio; lo stato dei primi incontri viene salvato. Il prototipo ora usa un pannello dedicato con più battute, avanzamento tramite pulsante o tasto E e un appunto aggiunto al taccuino al termine del primo incontro. Il dialogo della fotografa cambia dopo aver sviluppato la prima immagine, collegando il suo consiglio al prossimo luogo da esplorare. In un secondo incontro, dopo aver sviluppato la fotografia, il giocatore può mostrarle la stampa oppure tenerla per sé. La scelta viene salvata, aggiunge un appunto specifico e modifica il testo del successivo esame della stazione. Il protagonista viene fermato durante il dialogo per evitare movimenti involontari.
 
-Nel prototipo sono presenti due figure provvisorie:
+Nel prototipo sono presenti tre figure provvisorie:
 - Il barista, all'interno del bar in piazza.
 - La fotografa, vicino al lungofiume.
+- Marta, ex addetta alla biglietteria, nella sala d'attesa della stazione.
 
-Sono attori provvisori con sprite vettoriali originali e idle leggero; il cast e i dialoghi definitivi devono ancora essere scritti. Il cast e i dialoghi definitivi devono ancora essere scritti.
+Gli attori usano sprite vettoriali originali e idle leggero. Marta è interagibile anche dentro l'edificio; il suo dialogo cambia dopo la scoperta nella casa e sblocca un ricordo consultabile nell'archivio. Il cast e gli archi definitivi devono ancora essere scritti.
 
 ## Camera oscura: primo puzzle
 

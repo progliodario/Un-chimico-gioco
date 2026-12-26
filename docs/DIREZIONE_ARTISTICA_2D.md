@@ -28,7 +28,7 @@ Usare sorting per asse Y per far passare il personaggio dietro o davanti a alber
 ## Personaggi
 
 - Protagonista con sprite direzionale a 4 direzioni, animazioni idle e camminata.
-- NPC con silhouette e palette distinguibili.
+- NPC con silhouette e palette distinguibili; il foglio vettoriale corrente contiene regioni distinte per barista, fotografa e Marta.
 - Animazioni contenute ma espressive: respirazione, piccoli gesti, sguardi, attività quotidiane.
 - Ombre leggere per ancorare i personaggi al terreno.
 

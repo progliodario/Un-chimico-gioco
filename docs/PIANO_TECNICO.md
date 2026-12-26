@@ -18,7 +18,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, collisioni, hotspot, interni, HUD, dialoghi, progressione, taccuino e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
-- `scripts/npc.gd`: rappresentazione e idle NPC.
+- `scripts/npc.gd`: sprite condiviso a regioni, idle leggero e identità per personaggio.
 - `scripts/world_prop.gd`: props ambientali Y-sortable.
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: sprite vettoriali; `player.gd` compone SpriteFrames/AtlasTexture a runtime.
