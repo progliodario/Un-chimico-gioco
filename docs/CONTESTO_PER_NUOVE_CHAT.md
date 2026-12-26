@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultima verifica completa della repository prima di questa sincronizzazione documentale: GitHub Actions [run 446](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889774132), completed/success sul commit `a33c22b8e37f4047fa10561e74787fc77b4c627e`. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay sono superati. Il test di salvataggio ripulisce i fixture principale/temporaneo/backup residui; la CI isola `user://` tramite `XDG_DATA_HOME`. Il commit `0271a512de7a2d1983a747e0c792df32e9d603b4` contiene la modifica al test, mentre `02df2dcb2026cb6f28d7d7ee2195176f5b7cea56` contiene l'isolamento del percorso utente nel workflow. L'ultima tranche di nuove animazioni gameplay è il commit `d9acba8430b373a6ce96a65950b304904d5fac0f`, verificato dalla run 415: micro-gesti NPC e fasi ambientali spazialmente differenziate. Run 440 non verifica la resa visiva, il touch su hardware, l'ascolto audio o gli export. Le run precedenti sono elencate nella checklist. Verificare sempre il vero HEAD prima di proseguire.
+Ultimo HEAD verificato: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, branch `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Il test di salvataggio isola i fixture principale/temporaneo/backup e il workflow usa una directory utente temporanea. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` copre le micro-gestualità NPC e le fasi ambientali spazialmente differenziate. Nessuna prova grafica in finestra, touch su hardware, ascolto qualitativo o export è dimostrata dalla CI. Verificare sempre il vero HEAD prima di proseguire.
 
 ### File attivi
 
@@ -117,15 +117,14 @@ La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 
 
 ## Prossimo lavoro raccomandato
 
-Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
-1. Rendere disponibile un runtime grafico Godot e verificare in finestra il percorso già implementato, annotando problemi visivi e di usabilità.
-2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
-3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
-4. Rifinire la pavimentazione della piazza e il nuovo kit di props in una micro-area visiva completa, sostituendo progressivamente il blockout e verificando scala/sorting in finestra.
-5. Integrare i tre episodi e la scelta conclusiva in un arco coerente nei sei luoghi, senza ampliare la mappa.
-6. Sviluppare gli archi del cast e trasformare il quarto movimento prototipale in una scena finale completa, con conseguenze e ritmo verificati.
-7. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
-8. Build Android/Windows e test reali prima della release.
+Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
+
+1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI.
+2. Correggere i difetti che impediscono il percorso principale; provare i viewport grafici e, se disponibile, il multitouch/sospensione su Android fisico.
+3. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, la fotografia 18:10, il riscontro, l'archivio e un soundscape ascoltato.
+4. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.
+5. **Fase 4–6:** estendere lo standard ai sei luoghi, rifinire UI/audio/prestazioni, poi esportare e verificare Android e Windows.
+6. Aggiornare checklist e changelog con evidenze reali a ogni gate. CI headless non sostituisce test visivi o hardware.
 
 ## Documenti di riferimento
 
