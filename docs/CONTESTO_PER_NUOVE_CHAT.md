@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `b8794b5200cbb0677242cdb9b79a06e6c222685a` su `main`. GitHub Actions [run 301](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882306656), commit `b8794b5200cbb0677242cdb9b79a06e6c222685a`, completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay dopo l'aggiunta della fase animata della luce di sicurezza e dei riflessi nei bagni della camera oscura. La run 289 verifica il crossfade audio a due player, la run 278 il layout HUD compatto/landscape, la run 261 la traccia fisica del finale, la run 248 le nove reazioni contestuali e la run 235 gating, tre scelte persistenti e blocco della ripetizione. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `71b62d9ceb1916360c3951d1fe6c695c91fa8dc2` su `main`. GitHub Actions [run 308](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882429721), commit `71b62d9ceb1916360c3951d1fe6c695c91fa8dc2`, completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay dopo l'aggiunta delle particelle di polvere in movimento nel fascio della luce rossa della camera oscura. La run 301 verifica la fase della luce di sicurezza e dei riflessi nei bagni; la run 289 il crossfade audio a due player; la run 278 il layout HUD compatto/landscape; la run 261 la traccia fisica del finale; la run 248 le nove reazioni contestuali e la run 235 gating e scelte persistenti. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -53,7 +53,7 @@ Ultimo commit gameplay verificato: `b8794b5200cbb0677242cdb9b79a06e6c222685a` su
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e idle leggero.
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
-- `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage` e con la traccia fisica della scelta conclusiva; fase ambientale animata per luce rossa e riflessi dei bagni, verificata come stato dalla run 301 (non come resa visiva).
+- `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage` e con la traccia fisica della scelta conclusiva; fase ambientale animata per luce rossa, riflessi dei bagni e particelle di polvere, con fase verificata dalle run 301 e 308 (non come resa visiva).
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
