@@ -12,7 +12,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
-- [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra.
+- [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra. Sono stati aggiunti scheggiature minute, aloni d'umidità e foglie cadute come dettagli statici; la resa resta da verificare in finestra.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
@@ -36,7 +36,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Terzo episodio al lungofiume, sbloccato dal cinema: lastra ambientale illustrata, recupero e allineamento al riflesso, appunto persistente e scheda archivio; test headless superato. La resa grafica resta da verificare in finestra.
 - [x] Tre loop audio originali caricabili, uno per cittadina/camera oscura/cinema; test headless su WAV, sample rate e dimensione superato. Ascolto qualitativo e livelli su dispositivi reali ancora da verificare.
 - [x] Dialoghi contestuali dopo la bobina del cinema e la lastra del lungofiume, senza chiudere l'interpretazione: run 172, commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
-- [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia.
+- [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia. Indicatore di avanzamento su sei tracce narrative; run 383 verifica stati parziali e completamento, non la resa visiva.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 42 props ambientali separati, in 14 famiglie visive (alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica).
 - [x] Salvataggio locale ConfigFile e autosave periodico.
