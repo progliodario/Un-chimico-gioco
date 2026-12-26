@@ -6,6 +6,7 @@ var entry_ids: Array[String] = []
 var progress_label: Label
 var progress_bar: ProgressBar
 var progress_count := 0
+var entry_completion: Dictionary = {}
 
 
 func _ready() -> void:
@@ -88,6 +89,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	if not is_instance_valid(entries_container):
 		return
 	entry_ids.clear()
+	entry_completion.clear()
 	progress_count = 0
 	if photo_stage >= 3:
 		progress_count += 1
@@ -112,7 +114,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 			photo_status = "Nel rivelatore emergono la pensilina e una bicicletta."
 		elif photo_stage >= 3:
 			photo_status = "Stampa fissata. Sul retro compare la nota delle 18:10."
-		_add_entry("photo_18_10", "La corsa delle 18:10", "FOTOGRAFIA", photo_status, "bus_stop")
+		_add_entry("photo_18_10", "La corsa delle 18:10", "FOTOGRAFIA", photo_status, "bus_stop", photo_stage >= 3)
 	if bool(visited.get("station_clue", false)):
 		_add_entry("station_board", "La riga incisa", "VECCHIA STAZIONE", "Il tabellone e la scritta sul margine raccontano due versioni della stessa attesa.", "station_board")
 	if bool(visited.get("house_memory", false)):
@@ -152,8 +154,9 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		notes_label.text = "\n".join(lines)
 
 
-func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String) -> void:
+func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String, is_complete := true) -> void:
 	entry_ids.append(entry_id)
+	entry_completion[entry_id] = is_complete
 	var card := PanelContainer.new()
 	var card_style := StyleBoxFlat.new()
 	card_style.bg_color = Color("#303a36", 0.92)
@@ -189,6 +192,11 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 	category_label.add_theme_font_size_override("font_size", 10)
 	category_label.add_theme_color_override("font_color", Color("#d6b98b"))
 	copy.add_child(category_label)
+	var status_label := Label.new()
+	status_label.text = "TRACCIA COMPLETATA" if is_complete else "TRACCIA IN CORSO"
+	status_label.add_theme_font_size_override("font_size", 9)
+	status_label.add_theme_color_override("font_color", Color("#a9c0a7") if is_complete else Color("#d6b98b"))
+	copy.add_child(status_label)
 	var title_label := Label.new()
 	title_label.text = title
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -213,3 +221,7 @@ func get_progress_count() -> int:
 
 func uses_compact_entry_layout(viewport_width: float) -> bool:
 	return viewport_width < 520.0
+
+
+func is_entry_complete(entry_id: String) -> bool:
+	return bool(entry_completion.get(entry_id, false))
