@@ -103,13 +103,13 @@ Ultimo commit gameplay verificato: `31ea1d526bef66e6b0ac048789cf314e2623eb31` su
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [185](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776).
-- Commit: `5e94262846f09f5c681d4e99473402d20987a1f5`.
+- GitHub Actions run [195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
+- Commit: `31ea1d526bef66e6b0ac048789cf314e2623eb31`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
-- Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
+- Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`, inclusa la geometria della pavimentazione della piazza.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodi del cinema e del lungofiume, gating/replay senza duplicati, scheda archivio, dialoghi contestuali, persistenza, lastra illustrata, suggerimenti dinamici, priorità NPC e avanzamento della fase delle increspature animate. Run 190 superata per import/parsing, smoke test e regressione gameplay; run 185 verifica il kit di props, run 189 il renderer architettonico. Le quattro notifiche di ciclo di vita sono coperte dalla run 178. L'audio non è stato ascoltato su dispositivo e la grafica non è stata verificata in finestra.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, geometria e presenza del disegno della pavimentazione, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodi del cinema e del lungofiume, gating/replay senza duplicati, scheda archivio, dialoghi contestuali, persistenza, lastra illustrata, suggerimenti dinamici, priorità NPC e avanzamento della fase delle increspature animate. Run 190 superata per import/parsing e regressione gameplay; run 195 copre anche la pavimentazione della piazza. Run 185 verifica il kit di props, run 189 il renderer architettonico e run 178 le quattro notifiche di ciclo di vita. L'audio non è stato ascoltato su dispositivo e la grafica non è stata verificata in finestra.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
