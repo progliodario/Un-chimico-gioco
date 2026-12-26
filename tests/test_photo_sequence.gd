@@ -4,6 +4,58 @@ func _initialize() -> void:
 	call_deferred("_run_photo_sequence_test")
 
 
+
+func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
+	world.call("_layout_hud_for_viewport", viewport_size)
+	var top_panel := world.get("hud_top_panel") as PanelContainer
+	var archive_button := world.get("hud_notebook_button") as Button
+	var hint_panel := world.get("hud_hint_panel") as PanelContainer
+	var joystick := world.get("hud_joystick") as Control
+	var interact_button := world.get("interact_button") as Button
+	var dialogue_panel := world.get("dialogue_panel") as PanelContainer
+	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null:
+		return "manca uno dei controlli HUD attesi"
+
+	var width := viewport_size.x
+	var height := viewport_size.y
+	var title_width := maxf(top_panel.custom_minimum_size.x, top_panel.get_combined_minimum_size().x)
+	var title_right := top_panel.position.x + title_width
+	var archive_left := width + archive_button.offset_left
+	var archive_right := width + archive_button.offset_right
+	if title_right > archive_left:
+		return "titolo e pulsante archivio si sovrappongono"
+	if archive_left < 0.0 or archive_right > width:
+		return "pulsante archivio fuori dal viewport"
+
+	var hint_rect := Rect2(
+		Vector2(width * 0.5 + hint_panel.offset_left, height + hint_panel.offset_top),
+		Vector2(hint_panel.offset_right - hint_panel.offset_left, hint_panel.offset_bottom - hint_panel.offset_top)
+	)
+	var joystick_rect := Rect2(
+		Vector2(joystick.offset_left, height + joystick.offset_top),
+		Vector2(joystick.offset_right - joystick.offset_left, joystick.offset_bottom - joystick.offset_top)
+	)
+	var interact_rect := Rect2(
+		Vector2(width + interact_button.offset_left, height + interact_button.offset_top),
+		Vector2(interact_button.offset_right - interact_button.offset_left, interact_button.offset_bottom - interact_button.offset_top)
+	)
+	for control_rect in [hint_rect, joystick_rect, interact_rect]:
+		if control_rect.position.x < 0.0 or control_rect.position.y < 0.0 or control_rect.end.x > width or control_rect.end.y > height:
+			return "un controllo principale esce dai limiti del viewport"
+	if hint_rect.intersects(joystick_rect) or hint_rect.intersects(interact_rect):
+		return "il suggerimento centrale si sovrappone ai controlli touch"
+	if joystick_rect.intersects(interact_rect):
+		return "joystick e pulsante azione si sovrappongono"
+
+	var dialogue_rect := Rect2(
+		Vector2(width * 0.5 + dialogue_panel.offset_left, height * 0.5 + dialogue_panel.offset_top),
+		Vector2(dialogue_panel.offset_right - dialogue_panel.offset_left, dialogue_panel.offset_bottom - dialogue_panel.offset_top)
+	)
+	if dialogue_rect.position.x < 0.0 or dialogue_rect.position.y < 0.0 or dialogue_rect.end.x > width or dialogue_rect.end.y > height:
+		return "il pannello dialogo esce dai limiti del viewport"
+	return ""
+
+
 func _run_photo_sequence_test() -> void:
 	var watchdog := Timer.new()
 	watchdog.wait_time = 45.0
@@ -57,24 +109,35 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il mondo non applica il sorting verticale.")
 		quit(1)
 		return
-	# Exercise the responsive HUD at narrow portrait and standard landscape sizes.
-	world.call("_layout_hud_for_viewport", Vector2(360, 640))
-	var portrait_hint: PanelContainer = world.get("hud_hint_panel")
-	var portrait_joystick: Control = world.get("hud_joystick")
-	var portrait_interact: Button = world.get("interact_button")
-	if portrait_hint.offset_bottom > portrait_joystick.offset_top or portrait_joystick.offset_right >= 360.0 + portrait_interact.offset_left:
-		push_error("L'HUD mobile compatto sovrappone il suggerimento ai controlli touch.")
-		quit(1)
-		return
-	var portrait_top: PanelContainer = world.get("hud_top_panel")
-	var portrait_archive: Button = world.get("hud_notebook_button")
-	if portrait_top.position.x + portrait_top.custom_minimum_size.x >= 360.0 + portrait_archive.offset_left:
-		push_error("Il titolo e il pulsante archivio si sovrappongono sullo schermo stretto.")
-		quit(1)
-		return
+	# Validate UI geometry across compact Android, landscape and desktop viewports.
+	var hud_viewports: Array[Vector2] = [
+		Vector2(360, 640),
+		Vector2(389, 640),
+		Vector2(390, 640),
+		Vector2(519, 320),
+		Vector2(520, 320),
+		Vector2(640, 360),
+		Vector2(720, 360),
+		Vector2(752, 423),
+		Vector2(759, 427),
+		Vector2(760, 428),
+		Vector2(854, 480),
+		Vector2(800, 600),
+		Vector2(1280, 720),
+		Vector2(1920, 1080)
+	]
+	for hud_viewport in hud_viewports:
+		var layout_issue := _hud_layout_issue(world, hud_viewport)
+		if not layout_issue.is_empty():
+			push_error("Layout HUD non valido a %s: %s." % [str(hud_viewport), layout_issue])
+			quit(1)
+			return
+	print("Regression checkpoint: HUD geometry validated across %d target viewports." % hud_viewports.size())
 	world.call("_layout_hud_for_viewport", Vector2(853, 480))
-	if portrait_hint.offset_bottom != -14.0 or portrait_joystick.offset_right != 156.0:
-		push_error("Il layout HUD landscape non ripristina le dimensioni previste.")
+	var landscape_hint := world.get("hud_hint_panel") as PanelContainer
+	var landscape_joystick := world.get("hud_joystick") as Control
+	if landscape_hint.offset_bottom != -14.0 or landscape_joystick.offset_right != 156.0:
+		push_error("Il layout HUD landscape non ripristina le dimensioni previste dopo il viewport compatto.")
 		quit(1)
 		return
 	if not world.has_method("_draw_square_paving"):
