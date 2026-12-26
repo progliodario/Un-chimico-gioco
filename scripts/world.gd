@@ -1468,9 +1468,12 @@ func _load_progress() -> void:
 	if not current_room.is_empty():
 		var room_bounds: Rect2 = ROOM_INTERIOR_BOUNDS[current_room]
 		var room_default: Vector2 = ROOM_ENTRIES[current_room]["inside"]
-		var room_position = visited.get("player_position", room_default)
-		if not room_position is Vector2 or not room_bounds.has_point(room_position):
+		if not visited.has("player_position"):
 			visited["player_position"] = room_default
+		else:
+			var room_position = visited["player_position"]
+			if not room_position is Vector2 or not room_bounds.has_point(room_position):
+				visited["player_position"] = room_default
 	var saved_talked = config.get_value("world", "talked_to", {})
 	talked_to = {}
 	if saved_talked is Dictionary:
