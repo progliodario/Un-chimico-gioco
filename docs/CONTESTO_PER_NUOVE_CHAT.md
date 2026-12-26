@@ -42,13 +42,13 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD verificato su `main`: `81d67559acbd71b6e38cb405d674f011dcf8c110`. Run 533 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati e soglia in pietra; i test controllano caricamento, pixel centrali e coerenza geometrica di porta e finestra. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main`: `7ebc7832025aabaa2cade281d5c6b9043f85fd71`. Run 536 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati, soglia e architrave in pietra; i test controllano caricamento, pixel centrali, geometria e proporzioni dei materiali. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
-- `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo con breakpoint compatto sotto 760 px, hint sopra i controlli touch sui viewport compatti, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo con breakpoint compatto sotto 760 px, hint sopra i controlli touch sui viewport compatti, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte e architrave del bar, collisioni, hotspot, interni, NPC, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, respiro idle e lieve rimbalzo durante il passo, ombra di contatto con risposta sottile al movimento, blocco input durante dialoghi. Run 404 verifica la logica, non il rendering.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e micro-animazioni idle con fasi sfalsate, piccolo spostamento laterale e rotazione quasi impercettibile. Run 406/415 verificano fasi e aggiornamento, non il rendering.

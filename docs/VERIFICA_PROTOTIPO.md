@@ -48,6 +48,9 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
+- [x] Architrave in pietra della porta del bar: GitHub Actions [run 536](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934125360), commit `7ebc7832025aabaa2cade281d5c6b9043f85fd71`, completed/success. Import/parsing Godot 4.4.1, smoke test e regressione; caricamento SVG 140×20, pixel centrale, allineamento del rettangolo 70×10 sopra il vano porta e rapporto d'aspetto. Verifica headless, non visiva.
+
+
 - [x] Vetro e soglia in pietra del bar: GitHub Actions [run 533](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933623595), commit `81d67559acbd71b6e38cb405d674f011dcf8c110`, completed/success. Import/parsing Godot 4.4.1, smoke test e regressione completa; controllati caricamento e pixel centrali delle texture 48×62 e 140×14, geometria 48×62 della finestra e rapporto d'aspetto del vetro. Headless, non prova la resa visiva.
 - [x] Vetro invecchiato del bar: GitHub Actions [run 528](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933510091), commit `c0ba2a17aa923013cf4f0e130e5993829d0afd60`, completed/success. Import/parsing, smoke test e regressione; caricamento, dimensioni e pixel centrali del materiale. Headless, non prova la resa visiva.
 

@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Architrave in pietra per la porta del bar
+
+- Aggiunta `art/bar_lintel_stone.svg` (140×20), materiale originale in pietra consumata con bordo superiore chiaro, variazioni tonali e piccole abrasioni.
+- Integrato sopra il vano porta esistente del bar; la sagoma della porta, la soglia, i percorsi e le collisioni restano invariati.
+- Estratta la geometria in `_building_door_lintel_rect()` e aggiunti controlli di caricamento, dimensioni, pixel centrale, allineamento e rapporto d'aspetto.
+- GitHub Actions [run 536](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934125360), commit `7ebc7832025aabaa2cade281d5c6b9043f85fd71`, completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Nessuna prova visiva in finestra o su Android è implicata.
+
+
 ## 2026-12-26 — Vetro delle finestre e soglia in pietra del bar
 
 - Aggiunta `art/bar_window_glass.svg` (48×62), vetro verde-grigio con riflessi e segni del tempo, integrato soltanto nelle finestre del bar sotto i listelli.
