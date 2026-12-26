@@ -855,6 +855,23 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il finale può essere riaperto e modificato dopo la decisione conclusiva.")
 		quit(1)
 		return
+	var ending_reaction_cases := [
+		{"choice": "shared", "words": ["bacheca", "bacheca", "bacheca"]},
+		{"choice": "returned", "words": ["buste", "buste", "busta"]},
+		{"choice": "preserved", "words": ["scatole", "custodire", "custodirle"]}
+	]
+	for reaction_case in ending_reaction_cases:
+		var reaction_state := {"archive_ending_choice": str(reaction_case["choice"]), "cinema_reel_stage": 2, "river_reflection_stage": 2}
+		var barista_ending: Dictionary = dialogue_catalog.get_dialogue("barista", true, 3, reaction_state)
+		var marta_ending: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, reaction_state)
+		var photographer_ending: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, reaction_state)
+		var reaction_dialogues := [barista_ending, marta_ending, photographer_ending]
+		for reaction_index in range(reaction_dialogues.size()):
+			var reaction_lines: Array = reaction_dialogues[reaction_index].get("lines", [])
+			if reaction_lines.is_empty() or not str(reaction_lines[0]).to_lower().contains(str(reaction_case["words"][reaction_index])):
+				push_error("Un personaggio non reagisce alla scelta finale: " + str(reaction_case["choice"]))
+				quit(1)
+				return
 
 	watchdog.stop()
 	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery and lifecycle saves.")
