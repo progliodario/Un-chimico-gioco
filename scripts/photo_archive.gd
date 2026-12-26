@@ -90,6 +90,14 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		_add_entry("photographer_choice", "Una fotografia condivisa", "SCELTA", "La fotografa ha riconosciuto il cestino di vimini. Il dettaglio cambia ciò che si può immaginare, non ciò che si può sapere.", "shared_photo")
 	elif choice == "kept":
 		_add_entry("photographer_choice", "Una fotografia custodita", "SCELTA", "Hai tenuto la stampa per te. Il dettaglio resta tuo, almeno per ora.", "kept_photo")
+	var ending_choice := str(visited.get("archive_ending_choice", ""))
+	match ending_choice:
+		"shared":
+			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai lasciato consultabili le fotografie insieme ai dubbi che le accompagnano.", "archive_ending")
+		"returned":
+			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending")
+		"preserved":
+			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending")
 	if entry_ids.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "Nessuna stampa catalogata. Torna al banco della camera oscura e osserva ciò che emerge."
