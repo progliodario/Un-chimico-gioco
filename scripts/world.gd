@@ -142,6 +142,25 @@ func _build_props() -> void:
 	for lamp_position in [Vector2(1020,590), Vector2(1650,850), Vector2(2200,1480), Vector2(2030,500)]:
 		_add_world_prop("lamp", lamp_position)
 
+	# Everyday objects make each district readable without introducing new systems.
+	for planter_position in [Vector2(1110,735), Vector2(1510,735), Vector2(1085,930), Vector2(1515,930)]:
+		_add_world_prop("planter", planter_position)
+	_add_world_prop("bicycle", Vector2(1450,875))
+	_add_world_prop("noticeboard", Vector2(1160,665))
+	_add_world_prop("mailbox", Vector2(430,1745))
+	for crate_position in [Vector2(2315,505), Vector2(2350,505)]:
+		_add_world_prop("crate", crate_position)
+	for bin_position in [Vector2(1570,900), Vector2(2835,1570)]:
+		_add_world_prop("trash_bin", bin_position)
+	for awning_position in [Vector2(1140,475), Vector2(1370,475)]:
+		_add_world_prop("awning", awning_position)
+	for flowerbed_position in [Vector2(970,740), Vector2(1690,900)]:
+		_add_world_prop("flowerbed", flowerbed_position)
+	for fence_position in [Vector2(450,1810), Vector2(790,1810)]:
+		_add_world_prop("fence", fence_position)
+	_add_world_prop("clothesline", Vector2(900,1705))
+	_add_world_prop("street_sign", Vector2(1880,770))
+
 
 func _add_world_prop(kind: String, world_position: Vector2) -> void:
 	var prop := Node2D.new()

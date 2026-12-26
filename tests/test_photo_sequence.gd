@@ -55,10 +55,20 @@ func _run_photo_sequence_test() -> void:
 	for child in world.get_children():
 		if child.is_in_group("world_props"):
 			prop_count += 1
-	if prop_count != 23:
+	var prop_kinds: Dictionary = {}
+	for child in world.get_children():
+		if child.is_in_group("world_props"):
+			var kind := str(child.get("prop_kind"))
+			prop_kinds[kind] = int(prop_kinds.get(kind, 0)) + 1
+	if prop_count != 41:
 		push_error("Numero di props Y-sortable inatteso: %d." % prop_count)
 		quit(1)
 		return
+	for required_kind in ["planter", "bicycle", "noticeboard", "mailbox", "crate", "trash_bin", "awning", "flowerbed", "fence", "clothesline", "street_sign"]:
+		if int(prop_kinds.get(required_kind, 0)) <= 0:
+			push_error("Manca il nuovo prop ambientale: " + required_kind)
+			quit(1)
+			return
 
 	var player: CharacterBody2D = world.get("player")
 	var player_art := player.get_node_or_null("CharacterSprite") as AnimatedSprite2D
