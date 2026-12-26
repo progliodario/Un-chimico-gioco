@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Audit di coerenza repository e isolamento dei fixture di test
+
+- `tests/test_photo_sequence.gd`: la regressione rimuove all'avvio salvataggio principale, temporaneo e backup residui, evitando che un'esecuzione precedente interrotta alteri lo stato iniziale del test.
+- `.github/workflows/godot-validation.yml`: aggiunti permessi minimi di sola lettura, concorrenza per branch con annullamento delle esecuzioni obsolete e timeout del job.
+- README, contesto canonico, roadmap, piano tecnico, direzione artistica e checklist riallineati alle funzionalità effettivamente presenti e alle evidenze CI; corretta in particolare la descrizione del quarto movimento, già presente come conclusione interattiva prototipale.
+- La verifica headless non sostituisce rendering in finestra, test Android/Windows, ascolto audio o export.
+
 ## 2026-12-26 — Variazioni idle e vento ambientale non sincronizzato
 
 - `scripts/npc.gd`: aggiunti piccoli spostamenti laterali e rotazioni quasi impercettibili alle micro-animazioni idle, mantenendo fasi diverse tra barista, fotografa e Marta.
