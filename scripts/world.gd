@@ -40,6 +40,7 @@ var current_room := ""
 var autosave_elapsed := 0.0
 var progress_save_blocked := false
 var progress_recovered_from_backup := false
+var darkroom_art: Node2D
 
 const ROOM_ENTRIES := {
 	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
@@ -56,6 +57,7 @@ func _ready() -> void:
 	_build_player()
 	_build_npcs()
 	_build_props()
+	_build_darkroom_art()
 	_build_hud()
 	queue_redraw()
 	_update_nearby()
@@ -136,6 +138,15 @@ func _add_world_prop(kind: String, world_position: Vector2) -> void:
 	prop.add_to_group("world_props")
 	prop.position = world_position
 	add_child(prop)
+
+
+func _build_darkroom_art() -> void:
+	darkroom_art = Node2D.new()
+	darkroom_art.name = "DarkroomInteriorArt"
+	darkroom_art.set_script(preload("res://scripts/darkroom_art.gd"))
+	darkroom_art.position = Vector2(274, 244)
+	darkroom_art.set("photo_stage", photo_stage)
+	add_child(darkroom_art)
 
 
 func _build_hud() -> void:
@@ -511,9 +522,7 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 
 func _draw_room_details() -> void:
 	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.
-	draw_rect(Rect2(274,244,342,192),Color("#75695b"))
-	draw_rect(Rect2(310,270,120,54),Color("#a18b70"))
-	draw_rect(Rect2(450,270,130,54),Color("#a18b70"))
+
 	draw_rect(Rect2(1170,510,200,170),Color("#b39d7c"))
 	draw_rect(Rect2(1190,535,160,50),Color("#594a3d"))
 	draw_rect(Rect2(2428,250,250,155),Color("#858b82"))
@@ -527,27 +536,10 @@ func _draw_room_details() -> void:
 	draw_line(Vector2(655,1599),Vector2(675,1612),Color("#8c7960"),1.5)
 	draw_line(Vector2(695,1599),Vector2(675,1612),Color("#8c7960"),1.5)
 	draw_rect(Rect2(2430,1330,330,220),Color("#5e5352"))
-	_draw_photo_process()
+	# The darkroom interior is rendered by DarkroomInteriorArt.
 	for row in range(2):
 		for col in range(5):
 			draw_rect(Rect2(2450+col*58,1410+row*58,42,38),Color("#865d58"))
-
-func _draw_photo_process() -> void:
-	# The developing print changes visibly as the player completes each step.
-	draw_circle(Vector2(575, 250), 58, Color("#b64b42", 0.10))
-	draw_rect(Rect2(470, 274, 88, 46), Color("#514b40"))
-	draw_rect(Rect2(476, 279, 76, 36), Color("#9b8b72"))
-	if photo_stage >= 1:
-		draw_rect(Rect2(490, 281, 48, 32), Color("#d8d0bc"))
-	if photo_stage >= 2:
-		draw_rect(Rect2(494, 285, 40, 24), Color("#a6aa9b"))
-		draw_line(Vector2(496, 304), Vector2(531, 304), Color("#59635c"), 2.0)
-		draw_line(Vector2(499, 299), Vector2(510, 289), Color("#59635c"), 2.0)
-		draw_line(Vector2(510, 289), Vector2(519, 298), Color("#59635c"), 2.0)
-	if photo_stage >= 3:
-		draw_line(Vector2(496, 307), Vector2(532, 307), Color("#393f3b"), 2.0)
-		draw_circle(Vector2(525, 290), 2.0, Color("#3f4842"))
-
 
 func _draw_landmark_markers() -> void:
 	for item in HOTSPOTS:
@@ -648,6 +640,9 @@ func _advance_photo_process() -> void:
 			_refresh_notebook()
 		_:
 			current_hint = "La fotografia mostra una pensilina quasi vuota. Il bordo dell'immagine esclude qualcuno, ma non dice chi."
+	if is_instance_valid(darkroom_art):
+		darkroom_art.set("photo_stage", photo_stage)
+		darkroom_art.queue_redraw()
 	_save_progress()
 	queue_redraw()
 	_update_nearby()

@@ -152,6 +152,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("La sequenza fotografica non parte dallo stato iniziale.")
 		quit(1)
 		return
+	var darkroom_art: Node2D = world.get("darkroom_art")
+	if darkroom_art == null or int(darkroom_art.get("photo_stage")) != 0:
+		push_error("L'interno illustrato della camera oscura non viene inizializzato.")
+		quit(1)
+		return
 
 	world.call("_toggle_notebook")
 	var journal_panel: PanelContainer = world.get("notebook_panel")
@@ -180,6 +185,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	if saved_notes.size() != 1 or not str(saved_notes[0]).contains("corriera"):
 		push_error("L'indizio narrativo non è stato registrato una sola volta.")
+		quit(1)
+		return
+	if int(darkroom_art.get("photo_stage")) != 3:
+		push_error("La stampa illustrata non segue l'avanzamento della sequenza fotografica.")
 		quit(1)
 		return
 	var photo_archive_entries: Array = journal_panel.call("get_entry_ids")

@@ -1,0 +1,98 @@
+extends Node2D
+
+var photo_stage := 0
+var elapsed := 0.0
+
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	queue_redraw()
+
+
+func _draw() -> void:
+	# A compact, warm-dark room with worn plaster, tiled floor and used furniture.
+	draw_rect(Rect2(0, 0, 342, 192), Color("#5d5148"))
+	draw_rect(Rect2(0, 0, 342, 34), Color("#51463f"))
+	draw_rect(Rect2(0, 31, 342, 5), Color("#9a8067"))
+	for column in range(8):
+		for row in range(4):
+			var tile_color := Color("#786b5c") if (column + row) % 2 == 0 else Color("#716455")
+			draw_rect(Rect2(5 + column * 42, 39 + row * 38, 40, 36), tile_color)
+			draw_line(Vector2(7 + column * 42, 40 + row * 38), Vector2(43 + column * 42, 40 + row * 38), Color("#b4a28a", 0.12), 1)
+	for i in range(24):
+		var x := 8.0 + fposmod(float(i * 47 + 13), 326.0)
+		var y := 42.0 + fposmod(float(i * 31 + 9), 144.0)
+		draw_circle(Vector2(x, y), 0.8, Color("#d2bda0", 0.12))
+
+	# Wall-mounted contact prints and a narrow shelf.
+	draw_rect(Rect2(14, 8, 92, 24), Color("#332f2b"))
+	for index in range(3):
+		var print_x := 19.0 + index * 29.0
+		draw_rect(Rect2(print_x, 11, 24, 17), Color("#e0d4bd"))
+		draw_rect(Rect2(print_x + 2, 13, 20, 13), Color("#8b9487"))
+		draw_line(Vector2(print_x + 3, 24), Vector2(print_x + 20, 15), Color("#5e655c"), 1)
+	draw_rect(Rect2(118, 12, 72, 7), Color("#8b7258"))
+	draw_rect(Rect2(122, 19, 4, 10), Color("#51443a"))
+	draw_rect(Rect2(178, 19, 4, 10), Color("#51443a"))
+	draw_rect(Rect2(127, 7, 18, 5), Color("#b29b7a"))
+	draw_rect(Rect2(151, 6, 25, 6), Color("#6c7167"))
+
+	# Workbench, drawers and a worn wooden edge.
+	draw_rect(Rect2(13, 61, 150, 12), Color("#4b3b31"))
+	draw_rect(Rect2(10, 65, 156, 8), Color("#a17b59"))
+	draw_rect(Rect2(17, 73, 7, 38), Color("#514136"))
+	draw_rect(Rect2(151, 73, 7, 38), Color("#514136"))
+	draw_rect(Rect2(31, 78, 118, 20), Color("#6e5745"))
+	draw_line(Vector2(33, 86), Vector2(146, 86), Color("#b18a62", 0.5), 1)
+	for drawer_x in [39.0, 91.0]:
+		draw_rect(Rect2(drawer_x, 90, 34, 5), Color("#4e4036"))
+		draw_circle(Vector2(drawer_x + 17, 92), 1.5, Color("#c7b18b"))
+
+	# Enlarger column and lens, with a pool of red safelight.
+	var pulse := 0.08 + (sin(elapsed * 1.3) + 1.0) * 0.025
+	draw_circle(Vector2(299, 19), 40, Color("#b64b42", pulse))
+	draw_circle(Vector2(299, 19), 22, Color("#b64b42", pulse * 1.5))
+	draw_line(Vector2(226, 10), Vector2(226, 63), Color("#343a36"), 5)
+	draw_rect(Rect2(211, 7, 31, 17), Color("#303633"))
+	draw_rect(Rect2(216, 10, 21, 10), Color("#5e625a"))
+	draw_circle(Vector2(226, 26), 5, Color("#252c29"))
+	draw_rect(Rect2(218, 29, 16, 5), Color("#b4a38a"))
+	draw_rect(Rect2(205, 64, 43, 7), Color("#4d5149"))
+
+	# Developing tray and the print that emerges with the three-step process.
+	draw_rect(Rect2(187, 39, 93, 48), Color("#383b36"))
+	draw_rect(Rect2(191, 43, 85, 40), Color("#9a8b73"))
+	draw_rect(Rect2(196, 47, 75, 32), Color("#5c665e"))
+	if photo_stage >= 1:
+		draw_rect(Rect2(204, 49, 58, 28), Color("#e0d7c5"))
+	if photo_stage >= 2:
+		draw_rect(Rect2(208, 52, 50, 22), Color("#aeb6a7"))
+		draw_colored_polygon(PackedVector2Array([Vector2(210, 70), Vector2(218, 58), Vector2(227, 67), Vector2(238, 55), Vector2(255, 70)]), Color("#6e7c6d"))
+		draw_circle(Vector2(247, 56), 3, Color("#d0c3a9"))
+	if photo_stage >= 3:
+		draw_line(Vector2(211, 73), Vector2(256, 73), Color("#454d47"), 2)
+		draw_rect(Rect2(208, 51, 50, 22), Color("#d8d1c0", 0.10), false, 1.2)
+
+	# Three chemical baths, a sink and hanging tongs.
+	for index in range(3):
+		var bath_x := 18.0 + index * 49.0
+		draw_rect(Rect2(bath_x, 119, 43, 28), Color("#4a4138"))
+		var bath_color := [Color("#8e5a4d"), Color("#65766b"), Color("#7d887b")][index]
+		draw_rect(Rect2(bath_x + 3, 122, 37, 19), bath_color)
+		draw_line(Vector2(bath_x + 5, 125), Vector2(bath_x + 37, 125), Color("#d2c2a0", 0.35), 1)
+		draw_line(Vector2(bath_x + 10, 116), Vector2(bath_x + 10, 110), Color("#b7a88f"), 2)
+		draw_line(Vector2(bath_x + 33, 116), Vector2(bath_x + 33, 110), Color("#b7a88f"), 2)
+	draw_rect(Rect2(179, 112, 145, 42), Color("#5a5148"))
+	draw_rect(Rect2(184, 116, 135, 32), Color("#6e8580"))
+	draw_line(Vector2(188, 120), Vector2(314, 120), Color("#d0d5c6", 0.42), 1)
+	draw_rect(Rect2(190, 154, 7, 22), Color("#51463c"))
+	draw_rect(Rect2(306, 154, 7, 22), Color("#51463c"))
+	draw_line(Vector2(203, 108), Vector2(203, 100), Color("#c3b294"), 2)
+	draw_line(Vector2(212, 108), Vector2(212, 100), Color("#c3b294"), 2)
+
+	# A drying line, clips and a small handwritten note.
+	draw_line(Vector2(19, 45), Vector2(163, 45), Color("#b6a58a", 0.7), 1)
+	for clip_x in [42.0, 91.0, 140.0]:
+		draw_line(Vector2(clip_x, 45), Vector2(clip_x, 50), Color("#c9b999"), 1.5)
+	draw_rect(Rect2(18, 49, 44, 8), Color("#d9cfb9"))
+	draw_rect(Rect2(23, 52, 31, 1), Color("#887b67"))
