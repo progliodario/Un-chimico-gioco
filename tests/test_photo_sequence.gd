@@ -562,6 +562,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("La proiezione non produce un appunto consultabile.")
 		quit(1)
 		return
+	var cinema_dialogue_state: Dictionary = world.get("visited")
+	cinema_dialogue_state["house_memory"] = true
+	cinema_dialogue_state["photographer_choice"] = "kept"
+	world.set("visited", cinema_dialogue_state)
+	var cinema_talked_state: Dictionary = world.get("talked_to")
+	cinema_talked_state["station_clerk"] = true
+	cinema_talked_state["photographer"] = true
+	world.set("talked_to", cinema_talked_state)
 	world.call("_start_npc_dialogue", "station_clerk")
 	var marta_after_cinema: Array = world.get("dialogue_lines")
 	if marta_after_cinema.is_empty() or not str(marta_after_cinema[0]).contains("registro"):
