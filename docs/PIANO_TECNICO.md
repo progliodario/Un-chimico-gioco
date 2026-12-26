@@ -87,7 +87,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 
 ## CI e test
 
-Il workflow attuale usa Godot 4.4.1 e tre passaggi:
+Il workflow attuale usa Godot 4.4.1, limita i permessi a `contents: read`, annulla le esecuzioni obsolete sullo stesso ref, applica un timeout di 15 minuti e isola `user://` in una directory temporanea CI tramite `XDG_DATA_HOME`. Esegue tre passaggi:
 1. import del progetto e parsing script;
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
