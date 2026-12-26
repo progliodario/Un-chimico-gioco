@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Variazioni idle e vento ambientale non sincronizzato
+
+- `scripts/npc.gd`: aggiunti piccoli spostamenti laterali e rotazioni quasi impercettibili alle micro-animazioni idle, mantenendo fasi diverse tra barista, fotografa e Marta.
+- `scripts/world_prop.gd`: le oscillazioni di alberi, fioriere, tende e bucato partono da una fase deterministica derivata dalla posizione nel mondo; niente casualità runtime e nessuna influenza su collisioni o salvataggi.
+- `tests/test_photo_sequence.gd`: estesi i controlli su variazione delle pose NPC e differenze tra fasi dei props animati.
+- GitHub Actions run 415, commit `d9acba8430b373a6ce96a65950b304904d5fac0f`, completed/success. Import/parsing, smoke test e regressione gameplay superati.
+- La CI verifica la logica e le fasi, non il rendering in finestra o su Android.
+
 ## 2026-12-26 — Micro-animazioni dei personaggi e stati leggibili nell'archivio
 
 - `scripts/player.gd`: aggiunti un respiro idle molto contenuto, un piccolo rimbalzo legato alla fase del passo e una risposta minima della scala dell'ombra. Nessuna modifica a collisioni, velocità o input.
