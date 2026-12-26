@@ -1,3 +1,11 @@
+## 2026-12-26 — Verifica CI della correzione parser e della pavimentazione SVG
+
+- GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), associata al commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`, completata con esito `success`.
+- Il job `headless-validation` ha completato con successo: download Godot 4.4.1, import/parsing degli script, smoke test headless e regressione della sequenza fotografica/salvataggi.
+- La regressione include il caricamento di `art/plaza_paving.svg` come `Texture2D` e il controllo delle dimensioni 880×310; l'import Godot ha quindi accettato anche l'SVG con pattern, gradienti e clipPath.
+- La run non verifica il rendering in finestra, la qualità artistica percepita, il touch su Android, l'audio ascoltato o gli export.
+- La Fase 1 resta aperta e bloccante: serve ancora una prova grafica reale.
+
 # Changelog di sviluppo
 
 ## 2026-12-26 — Prima pavimentazione illustrata e correzione parser dei props
