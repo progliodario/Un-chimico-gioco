@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="62" viewBox="0 0 48 62">
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#b8c5b7"/>
+  <stop offset=".42" stop-color="#82968b"/>
+  <stop offset="1" stop-color="#526d68"/>
+ </linearGradient>
+ <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#f0e5c8" stop-opacity=".42"/>
+  <stop offset=".38" stop-color="#f0e5c8" stop-opacity=".04"/>
+  <stop offset="1" stop-color="#e0e5d6" stop-opacity=".16"/>
+ </linearGradient>
+</defs>
+<rect width="48" height="62" fill="url(#glass)"/>
+<rect width="48" height="62" fill="url(#reflection)"/>
+<path d="M5 5L18 5 5 29ZM29 4h13L29 19Z" fill="#e9e4d1" opacity=".12"/>
+<path d="M8 10l-2 17m7-12l-2 28m25-34l-2 19m7 5l-2 16" stroke="#e4e6d7" stroke-width="1" opacity=".19"/>
+<path d="M3 53Q13 49 23 53T45 51" fill="none" stroke="#d7d9c7" stroke-width="1" opacity=".22"/>
+<path d="M2 2H46V60H2Z" fill="none" stroke="#d5d4bd" stroke-width="1" opacity=".32"/>
+</svg>
