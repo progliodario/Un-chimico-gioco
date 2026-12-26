@@ -228,6 +228,8 @@ La situazione è un **prototipo tecnico ricco di sistemi**, non una vertical sli
 
 Baseline gameplay verificata prima della revisione documentale: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0` su `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
 
+La successiva revisione documentale della roadmap e dei documenti di handoff ha superato nuovamente import/parsing, smoke test e regressione nella GitHub Actions [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), completed/success sul commit `9632e102622e34321aa3d251ee21a8060bee9900`.
+
 La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
 
 **La CI headless non prova** resa grafica, giocabilità in finestra, qualità del mix, multitouch su telefono, sospensione/ripresa reale o build esportate. La checklist è la fonte per la cronologia dettagliata delle prove.
