@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Attraversamento fisico bidirezionale dei cinque vani
+
+- Estesa la regressione con `CharacterBody2D.test_move()` per attraversare ciascun ingresso dall'esterno verso l'interno e viceversa.
+- Verificato che il centro del vano sia percorribile e che gli stipiti impediscano l'attraversamento fuori asse in entrambe le direzioni; restano inclusi i controlli sulla soglia logica e sulle cinque transizioni complete.
+- GitHub Actions [run 568](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51950971724), completed/success sul commit `ded36b657795b0d5a6d270221f730ddd41293a7e`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Verifica headless, non sostituisce prove manuali in finestra o su Android.
+
+
 ## 2026-12-26 — Transizioni complete dei cinque interni
 
 - Estesa la regressione per entrare e uscire realmente dallo stato di ciascun locale: camera oscura, bar, stazione, casa e cinema.
