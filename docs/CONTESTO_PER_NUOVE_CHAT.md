@@ -49,9 +49,9 @@ Ultimo commit gameplay verificato: `31ea1d526bef66e6b0ac048789cf314e2623eb31` su
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
 - `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
-- `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
+- `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, ombra di contatto ellittica, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
-- `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.
+- `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e idle leggero.
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
@@ -73,7 +73,8 @@ Ultimo commit gameplay verificato: `31ea1d526bef66e6b0ac048789cf314e2623eb31` su
 - Mondo continuo 3200×2200 con sei punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
 - Primi interni e porte; due ponti e collisioni per edifici/acqua/confini.
 - 42 props ambientali originali separati e ordinati in profondità, in 14 famiglie.
-- Protagonista con quattro orientamenti e camminata procedurale.
+- Protagonista con quattro orientamenti, camminata procedurale e ombra ellittica al punto d'appoggio.
+- Tre NPC con ombre di contatto morbide e semi-trasparenti, disegnate sotto gli sprite.
 - Joystick virtuale con gestione del dito proprietario, multitouch, rilascio e perdita focus.
 - Tre NPC: barista, fotografa e Marta (ex addetta alla biglietteria), con dialoghi multi-battuta e stato persistente.
 - Movimento bloccato durante conversazioni.
@@ -101,6 +102,9 @@ Ultimo commit gameplay verificato: `31ea1d526bef66e6b0ac048789cf314e2623eb31` su
 - Non è ancora dimostrata l'esperienza visiva in finestra né quella touch su hardware reale.
 
 ## Verifica e CI
+
+La tranche delle ombre è stata implementata in player.gd e npc.gd; la regressione controlla poligono a 12 vertici e ordine ombra-prima-dello-sprite. Esito CI da aggiornare dopo il completamento del run relativo al commit di test.
+
 
 Ultimo run verificato:
 - GitHub Actions run [195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
