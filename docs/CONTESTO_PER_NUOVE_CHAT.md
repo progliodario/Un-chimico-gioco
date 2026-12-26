@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD verificato su `main` all'inizio della tranche: `ec1f62b45399be815657e6fba312341737ade2d8` (unico branch operativo: `main`). La run 504 (`51927466531`) è ora completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; include il caricamento e le dimensioni delle texture SVG di piazza e intonaco bar. Successivamente è stata aggiunta `art/bar_roof_tiles.svg` (384×48), integrata sul solo tetto del bar e aggiunta alla regressione; questa modifica è in attesa della CI sul commit più recente. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main` prima dell'ultima tranche: `4a1d0e8c50e497124bbf98213707681e27951306` (unico branch operativo: `main`). La run 51930048234 è completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; verifica il caricamento e le dimensioni di `bar_roof_tiles.svg` e la sua integrazione. Successivamente è stata aggiunta `art/bar_door_wood.svg` (108×164), integrata sulla porta del bar e aggiunta alla regressione; questa tranche è in attesa della CI sul commit più recente. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
