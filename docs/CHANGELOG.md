@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Indizi ambientali persistenti: stazione e casa
+
+- Aggiunto `scripts/station_timetable_art.gd`: tabellone con corse serali, riga delle 18:10 e annotazione marginale che compare dopo la scoperta della discrepanza.
+- Aggiunto `scripts/house_receipt_art.gd`: scrivania, busta macchiata e ricevuta che emerge dopo il ritrovamento del ricordo di Lidia.
+- Integrati entrambi in `world.gd`, ricostruendo lo stato dai dati persistenti e aggiornandolo nel momento in cui vengono registrati `station_clue` e `house_memory`. Gli elementi sono nodi visivi separati e non aggiungono collisioni.
+- Estesi i test per controllare stato iniziale, transizioni e collegamento con la progressione. GitHub Actions run 361 sul commit 4645a23f5af7f3ab1f689985f34b1e11b3e568f8 completed/success. [Apri la run 361](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51884343675).
+- La CI verifica la logica degli stati, non la resa grafica in finestra.
+
 ## 2026-12-26 — Rifinitura della proiezione cinematografica
 
 - Rafforzata la maschera dello schermo con fori di trascinamento laterali e una banda di scansione verticale in movimento.
