@@ -4,7 +4,7 @@
 
 - Il caricamento ora controlla che la posizione salvata sia compatibile con il locale interno registrato; dati fuori stanza o non validi riportano il protagonista al punto d'ingresso sicuro.
 - La regressione ha rilevato un conflitto reale tra punto di ripresa e sedute del cinema. È stato aperto un corridoio centrale allineato alla porta, sia nel disegno sia nelle collisioni.
-- La run 585 verifica recupero da posizione salvata esterna, ripresa in una nuova istanza e attraversamento del corridoio centrale: import/parsing, smoke test e gameplay headless completed/success su Godot 4.4.1. La run 586 ripete la pipeline completa con esito positivo sul commit che aggiorna questa documentazione.
+- La run 585 verifica recupero da posizione salvata esterna, ripresa in una nuova istanza e attraversamento del corridoio centrale: import/parsing, smoke test e gameplay headless completed/success su Godot 4.4.1. La run 590 estende la prova ai salvataggi con identificativo di stanza sconosciuto e conferma import/parsing, smoke test e regressione gameplay completed/success.
 
 ## 2026-12-26 — Verifica dell'azione di uscita nell'HUD
 
