@@ -379,6 +379,28 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il protagonista non collide con il layer del mondo e degli NPC.")
 		quit(1)
 		return
+	var player_collision := player.get_node_or_null("CollisionShape2D") as CollisionShape2D
+	var player_capsule := player_collision.shape as CapsuleShape2D if player_collision != null else null
+	if player_capsule == null or not is_equal_approx(player_capsule.radius, 11.0) or not is_equal_approx(player_capsule.height, 34.0):
+		push_error("La capsula del protagonista non mantiene dimensioni e forma previste.")
+		quit(1)
+		return
+	await physics_frame
+	var barista_body := idle_test_npcs[0]
+	player.global_position = barista_body.global_position + Vector2(-40, 0)
+	await physics_frame
+	if not player.test_move(player.global_transform, Vector2(40, 0)):
+		push_error("Il movimento di prova attraversa la collisione fisica del barista.")
+		quit(1)
+		return
+	player.global_position = Vector2(55, 1100)
+	await physics_frame
+	if not player.test_move(player.global_transform, Vector2(-40, 0)):
+		push_error("Il movimento di prova attraversa il limite fisico occidentale del mondo.")
+		quit(1)
+		return
+	player.position = Vector2(445, 530)
+	await physics_frame
 	player.velocity = Vector2(180, 0)
 	player.call("set_touch_direction", Vector2.RIGHT)
 	player.call("set_input_locked", true)
