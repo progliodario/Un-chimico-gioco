@@ -3,6 +3,9 @@ extends PanelContainer
 var notes_label: Label
 var entries_container: VBoxContainer
 var entry_ids: Array[String] = []
+var progress_label: Label
+var progress_bar: ProgressBar
+var progress_count := 0
 
 
 func _ready() -> void:
@@ -37,6 +40,26 @@ func _ready() -> void:
 	subheading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subheading.add_theme_color_override("font_color", Color("#c7b99f"))
 	content.add_child(subheading)
+	progress_label = Label.new()
+	progress_label.text = "TRACCE RICOMPOSTE  ·  0 / 6"
+	progress_label.add_theme_font_size_override("font_size", 11)
+	progress_label.add_theme_color_override("font_color", Color("#d9bd91"))
+	content.add_child(progress_label)
+	progress_bar = ProgressBar.new()
+	progress_bar.min_value = 0.0
+	progress_bar.max_value = 6.0
+	progress_bar.value = 0.0
+	progress_bar.show_percentage = false
+	progress_bar.custom_minimum_size = Vector2(0, 8)
+	var progress_track := StyleBoxFlat.new()
+	progress_track.bg_color = Color("#111b1a")
+	progress_track.set_corner_radius_all(4)
+	progress_bar.add_theme_stylebox_override("background", progress_track)
+	var progress_fill := StyleBoxFlat.new()
+	progress_fill.bg_color = Color("#b69a70")
+	progress_fill.set_corner_radius_all(4)
+	progress_bar.add_theme_stylebox_override("fill", progress_fill)
+	content.add_child(progress_bar)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -65,6 +88,21 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	if not is_instance_valid(entries_container):
 		return
 	entry_ids.clear()
+	progress_count = 0
+	if photo_stage >= 3:
+		progress_count += 1
+	if bool(visited.get("station_clue", false)):
+		progress_count += 1
+	if bool(visited.get("house_memory", false)):
+		progress_count += 1
+	if int(visited.get("cinema_reel_stage", 0)) >= 2:
+		progress_count += 1
+	if int(visited.get("river_reflection_stage", 0)) >= 2:
+		progress_count += 1
+	if not str(visited.get("archive_ending_choice", "")).is_empty():
+		progress_count += 1
+	progress_label.text = "TRACCE RICOMPOSTE  ·  %d / 6" % progress_count
+	progress_bar.value = progress_count
 	for child in entries_container.get_children():
 		entries_container.remove_child(child)
 		child.queue_free()
@@ -161,3 +199,7 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 
 func get_entry_ids() -> Array[String]:
 	return entry_ids.duplicate()
+
+
+func get_progress_count() -> int:
+	return progress_count
