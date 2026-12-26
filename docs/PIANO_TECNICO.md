@@ -92,7 +92,7 @@ Il workflow attuale usa Godot 4.4.1, limita i permessi a `contents: read`, annul
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
 
-Ultima verifica gameplay dedicata: GitHub Actions run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f`, completed/success, con import/parsing, smoke test e regressione dopo le micro-gestualità NPC e le fasi ambientali differenziate. Il successivo HEAD documentale `f7c250b1d36f91c20f2519e04f465964db099086` ha superato nuovamente tutti i tre passaggi nella run 421, completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
+Ultima verifica del repository: GitHub Actions run 434 sul commit `02df2dcb2026cb6f28d7d7ee2195176f5b7cea56`, completed/success; import/parsing, smoke test e regressione gameplay superati con fixture di salvataggio ripuliti e directory utente CI isolata. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay. La run 421 sul precedente HEAD documentale è completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 
