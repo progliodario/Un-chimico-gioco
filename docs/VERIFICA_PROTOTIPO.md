@@ -12,7 +12,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
-- [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra. Sono stati aggiunti scheggiature minute, aloni d'umidità e foglie cadute come dettagli statici; la resa resta da verificare in finestra.
+- [x] Pavimentazione illustrata della piazza davanti al bar: `art/plaza_paving.svg` usa pietre irregolari, fughe, variazioni tonali, usura e macchie d'umidità; `world.gd` la disegna nel perimetro trapezoidale esistente senza cambiare collisioni o percorsi. La regressione ora controlla caricamento e dimensioni 880×310 della texture, ma il nuovo controllo non è ancora stato eseguito in CI e la resa in finestra resta da verificare.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
@@ -47,6 +47,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [ ] Eseguire import/parsing, smoke test e regressione completa dopo la correzione del nome `draw_ellipse` e l'introduzione di `art/plaza_paving.svg`; i commit `f0f417a`–`bb3cbb3` non hanno ancora una run CI associata.
 
 - [x] Breakpoint HUD compatto portato a 760 px e geometrie di titolo/archivio, hint/joystick/azione e pannello dialogo verificate su 14 viewport: GitHub Actions run 473, commit `05876a77c460d37e67a297e880fcb40ca8b4b0df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923677583). La prova controlla geometrie e sovrapposizioni; non verifica rendering, leggibilità tipografica, touch reale o il percorso in finestra.
 - [x] Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107).
