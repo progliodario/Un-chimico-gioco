@@ -942,16 +942,27 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", resume_room)
 	player.position = resume_position
 	world.call("_save_progress")
+	var resume_check := ConfigFile.new()
+	if resume_check.load("user://world_progress.cfg") != OK or str(resume_check.get_value("world", "current_room", "")) != resume_room or resume_check.get_value("world", "visited", {}).get("player_position") != resume_position:
+		push_error("Il fixture di salvataggio non contiene la stanza e la posizione interne attese.")
+		quit(1)
+		return
+	# Prevent the original instance's periodic autosave from racing the fresh
+	# instance while both are alive during this restart simulation.
+	world.set_process(false)
 	var resumed_world = packed_scene.instantiate()
 	root.add_child(resumed_world)
 	await process_frame
 	var resumed_player := resumed_world.get("player") as CharacterBody2D
-	if str(resumed_world.get("current_room")) != resume_room or resumed_player == null or resumed_player.position != resume_position:
-		push_error("Un nuovo avvio non ripristina stanza interna e posizione coerenti.")
+	var resumed_room_id := str(resumed_world.get("current_room"))
+	var resumed_position := resumed_player.position if resumed_player != null else Vector2.INF
+	if resumed_room_id != resume_room or resumed_player == null or resumed_position != resume_position:
+		push_error("Un nuovo avvio non ripristina stanza e posizione: room=%s, position=%s." % [resumed_room_id, str(resumed_position)])
 		quit(1)
 		return
 	resumed_world.queue_free()
 	await process_frame
+	world.set_process(true)
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
