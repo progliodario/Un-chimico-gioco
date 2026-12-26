@@ -164,6 +164,16 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture illustrata del legno della porta del bar non è caricabile o ha proporzioni inattese.")
 		quit(1)
 		return
+	var bar_threshold_texture := load("res://art/bar_threshold_stone.svg") as Texture2D
+	if bar_threshold_texture == null or bar_threshold_texture.get_width() != 140 or bar_threshold_texture.get_height() != 14:
+		push_error("La texture illustrata della soglia in pietra del bar non è caricabile o ha proporzioni inattese.")
+		quit(1)
+		return
+	var bar_threshold_image := bar_threshold_texture.get_image()
+	if bar_threshold_image == null or bar_threshold_image.is_empty() or bar_threshold_image.get_pixel(70, 7).a < 0.9:
+		push_error("La texture della soglia in pietra del bar è vuota o non contiene il materiale al centro.")
+		quit(1)
+		return
 	var bar_window_texture := load("res://art/bar_window_glass.svg") as Texture2D
 	if bar_window_texture == null or bar_window_texture.get_width() != 48 or bar_window_texture.get_height() != 62:
 		push_error("La texture illustrata del vetro delle finestre del bar non è caricabile o ha proporzioni inattese.")
