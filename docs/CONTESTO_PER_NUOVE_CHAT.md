@@ -38,17 +38,17 @@ Pilastri:
 
 Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa, durata 2–4 ore. Niente combattimento, crafting esteso, multiplayer, simulazione scientifica complessa o open world enorme. Nessun contenuto protetto della canzone «Un chimico»: opera originale.
 
-**Priorità di prodotto corrente:** consolidare il prototipo e poi realizzare una vertical slice artistica di qualità. Non ampliare la mappa prima di aver fissato scala, stile e qualità della micro-area.
+**Priorità di prodotto corrente:** Fase 1 — verità visiva e usabilità. È stato corretto il breakpoint dell'HUD per i viewport compatti (hint sopra i controlli sotto 760 px) e la CI verifica ora 14 geometrie di viewport. Restano obbligatorie le prove in finestra del percorso completo, della resa e della leggibilità; il test headless non chiude il gate. Non ampliare la mappa: dopo la Fase 1, realizzare la vertical slice piazza/bar → esterno → camera oscura.
 
 ## Stato tecnico rilevato su main
 
-Ultima baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0` su `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Il test di salvataggio isola i fixture principale/temporaneo/backup e il workflow usa una directory utente temporanea. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` copre le micro-gestualità NPC e le fasi ambientali spazialmente differenziate. Nessuna prova grafica in finestra, touch su hardware, ascolto qualitativo o export è dimostrata dalla CI. Verificare sempre il vero HEAD prima di proseguire.
+Ultimo HEAD verificato su `main` in questa sessione: `05876a77c460d37e67a297e880fcb40ca8b4b0df` (unico branch: `main`). GitHub Actions [run 473](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923677583), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La regressione ora controlla la geometria dell'HUD su 14 viewport. Il test è geometrico e non verifica rendering, leggibilità, multitouch reale o giocabilità. La Fase 1 resta bloccante: non risultano prove grafiche in finestra, percorso manuale completo, touch su hardware, ascolto qualitativo o export. In questa sessione non erano disponibili un eseguibile Godot locale né accesso di rete per `git clone`; le modifiche sono state applicate tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
-- `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo per viewport stretti e landscape, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo con breakpoint compatto sotto 760 px, hint sopra i controlli touch sui viewport compatti, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, respiro idle e lieve rimbalzo durante il passo, ombra di contatto con risposta sottile al movimento, blocco input durante dialoghi. Run 404 verifica la logica, non il rendering.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e micro-animazioni idle con fasi sfalsate, piccolo spostamento laterale e rotazione quasi impercettibile. Run 406/415 verificano fasi e aggiornamento, non il rendering.
@@ -71,7 +71,7 @@ Ultima baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti. Indicatore a sei tracce narrative con barra di avanzamento, aggiornato a ogni refresh; run 383 copre stati parziali e completamento, non la resa grafica. Le schede adottano una colonna singola sotto 520 px; run 391 verifica la soglia responsive, non il rendering. Ogni scheda espone anche lo stato "traccia completata/in corso"; run 404 verifica il dato.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi.
-- `tests/test_photo_sequence.gd`: test headless integrato.
+- `tests/test_photo_sequence.gd`: regressione headless integrata; verifica anche le geometrie HUD su 14 viewport, senza sostituire i test in finestra.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
 ### Funzionalità presenti nel codice
