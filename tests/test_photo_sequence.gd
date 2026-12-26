@@ -432,7 +432,6 @@ func _run_photo_sequence_test() -> void:
 			return
 		world.set("current_room", str(doorway["id"]))
 		player.global_position = Vector2(doorway_center, doorway_y + 58.0)
-		await physics_frame
 		if not bool(world.call("_is_near_room_exit")):
 			push_error("La soglia di uscita di %s non viene riconosciuta." % str(doorway["id"]))
 			quit(1)
