@@ -10,7 +10,7 @@ Un 2D curato e leggibile, non una raccolta di schermate e non un blocco geometri
 - Illustrazione 2D dipinta, con texture leggere e bordi morbidi; evitare pixel art casuale o asset di stili incompatibili.
 - Palette naturale e contenuta: verdi polverosi, pietra calda, legno, intonaci consumati, acqua grigio-verde.
 - Accenti cromatici limitati per guidare lo sguardo: luce rossa della camera oscura, insegne, finestre illuminate.
-- Dettagli quotidiani: tende, vasi, panni stesi, cartelli, panchine, biciclette, cavi, foglie, crepe e manifesti.
+- Dettagli quotidiani: tende, vasi, panni stesi, cartelli, panchine, biciclette, cavi, foglie, crepe e manifesti. Gli elementi mossi dal vento usano fasi diverse determinate dalla loro posizione, per evitare un ambiente che oscilla all'unisono; run 415 verifica le fasi.
 - Ambienti leggibili anche su telefono: forme principali e porte devono essere riconoscibili a distanza.
 
 ## Costruzione degli ambienti
@@ -30,7 +30,7 @@ Usare sorting per asse Y per far passare il personaggio dietro o davanti a alber
 - Protagonista con sprite direzionale a 4 direzioni, animazioni idle e camminata.
 - NPC con silhouette e palette distinguibili; il foglio vettoriale corrente contiene regioni distinte per barista, fotografa e Marta.
 - Ombre di contatto ellittiche, morbide e semi-trasparenti, collocate al punto d'appoggio e disegnate prima degli sprite; non devono coprire piedi o silhouette. La regressione headless verifica geometria a 12 vertici e ordine di disegno delle ombre (run 215), avanzamento della fase delle tende animate (run 221) e sincronizzazione dello stato della traccia fisica sul banco (run 261), non la resa visiva.
-- Animazioni contenute ma espressive: respirazione, piccoli gesti, sguardi, attività quotidiane.
+- Animazioni contenute ma espressive: respirazione, piccoli gesti, sguardi, attività quotidiane. Le micro-oscillazioni idle dei tre NPC hanno fasi sfalsate e un movimento laterale/rotazionale quasi impercettibile; run 415 verifica la logica, non la resa.
 - Ombre leggere per ancorare i personaggi al terreno.
 
 ## Animazione ambientale
