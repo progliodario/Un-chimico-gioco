@@ -15,7 +15,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 
 - `project.godot`: configurazione, scena e input.
 - `scenes/main.tscn`: root Node2D e istanza del mondo.
-- `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, collisioni, hotspot, interni, HUD, dialoghi, progressione, taccuino e salvataggio.
+- `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, taccuino e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
 - `scripts/npc.gd`: sprite condiviso a regioni, idle leggero e identità per personaggio.
@@ -84,7 +84,7 @@ Il workflow attuale usa Godot 4.4.1 e tre passaggi:
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
 
-Ultimo run gameplay documentato: run 187, commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`, conclusione success; la regressione copre anche la fase dell'animazione delle increspature. Il kit di 42 props ambientali è verificato nella run 185. La CI non equivale a test visivo o su dispositivo.
+Ultimo run gameplay documentato: run 190, commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`, conclusione success; la run 189 copre il parsing e lo smoke test del nuovo renderer delle facciate, la run 187 la fase dell'animazione delle increspature. Il kit di 42 props ambientali è verificato nella run 185. La CI non equivale a test visivo o su dispositivo.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 

@@ -10,6 +10,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Camera2D con smoothing.
 - [x] Joystick virtuale touch e pulsante contestuale.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
+- [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.

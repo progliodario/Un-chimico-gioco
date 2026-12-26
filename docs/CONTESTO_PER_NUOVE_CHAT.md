@@ -42,13 +42,13 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `aaaf961a79c3e287fddbeed7bc01ae4567350fbf` su `main`. GitHub Actions [run 187](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875217994), commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8` su `main`. GitHub Actions [run 190](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875463874), commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
-- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.

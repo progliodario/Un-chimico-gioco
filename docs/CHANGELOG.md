@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Primo passaggio architettonico sulle facciate
+
+- Rifinito il renderer comune delle cinque facciate principali in `world.gd`: tetti con tracce di tegole, fasce di intonaco, insegne su supporto, finestre con vetri/cornici/montanti/persiane, porte pannellate, maniglie e soglie.
+- La geometria delle collisioni e gli ingressi non sono stati modificati; l'intervento è esclusivamente grafico.
+- Godot 4.4.1 ha superato import/parsing, smoke test e regressione gameplay nella run 189 (commit `ba155960642888131691fad45546c9b9fd311843`); run 190 (commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`) ha verificato la successiva pulizia delle primitive di disegno.
+- La resa non è stata osservata in finestra: resta un passaggio procedurale intermedio, non architettura finale.
+
 ## 2026-12-26 — Increspature animate al lungofiume
 
 - Aggiunto `scripts/river_water_art.gd`, un livello CanvasItem con riflessi mobili, piccoli punti luce e canne sulla riva.
