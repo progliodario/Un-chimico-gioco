@@ -42,6 +42,8 @@ var autosave_elapsed := 0.0
 var progress_save_blocked := false
 var progress_recovered_from_backup := false
 var darkroom_art: Node2D
+var soundscape_player: AudioStreamPlayer
+var active_soundscape := ""
 
 const ROOM_ENTRIES := {
 	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
@@ -60,6 +62,7 @@ func _ready() -> void:
 	_build_props()
 	_build_darkroom_art()
 	_build_hud()
+	_build_soundscape()
 	queue_redraw()
 	_update_nearby()
 
@@ -139,6 +142,43 @@ func _add_world_prop(kind: String, world_position: Vector2) -> void:
 	prop.add_to_group("world_props")
 	prop.position = world_position
 	add_child(prop)
+
+
+func _build_soundscape() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	soundscape_player = AudioStreamPlayer.new()
+	soundscape_player.name = "Soundscape"
+	soundscape_player.volume_db = -20.0
+	add_child(soundscape_player)
+	_update_soundscape(true)
+
+
+func _update_soundscape(force: bool = false) -> void:
+	if not is_instance_valid(soundscape_player):
+		return
+	var next_soundscape := "town"
+	if current_room == "darkroom":
+		next_soundscape = "darkroom"
+	elif current_room == "cinema":
+		next_soundscape = "cinema"
+	if not force and next_soundscape == active_soundscape:
+		return
+	var sound_paths := {
+		"town": "res://audio/town_ambience.wav",
+		"darkroom": "res://audio/darkroom_ambience.wav",
+		"cinema": "res://audio/cinema_projector.wav"
+	}
+	var stream := load(str(sound_paths[next_soundscape])) as AudioStreamWAV
+	if stream == null:
+		push_warning("Soundscape non disponibile: %s." % next_soundscape)
+		return
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = stream.data.size() / 2
+	soundscape_player.stream = stream
+	soundscape_player.play()
+	active_soundscape = next_soundscape
 
 
 func _build_darkroom_art() -> void:
@@ -536,6 +576,7 @@ func _process(delta: float) -> void:
 		autosave_elapsed = 0.0
 		_save_progress()
 	_update_nearby()
+	_update_soundscape()
 
 func _update_nearby() -> void:
 	if not is_instance_valid(player):

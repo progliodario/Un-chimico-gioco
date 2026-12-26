@@ -14,6 +14,12 @@ func _run_photo_sequence_test() -> void:
 	)
 	root.add_child(watchdog)
 	watchdog.start()
+	for audio_path in ["res://audio/town_ambience.wav", "res://audio/darkroom_ambience.wav", "res://audio/cinema_projector.wav"]:
+		var audio_stream := load(audio_path) as AudioStreamWAV
+		if audio_stream == null or audio_stream.data.size() < 10000 or audio_stream.mix_rate != 11025:
+			push_error("La risorsa audio ambientale non è caricabile: " + audio_path)
+			quit(1)
+			return
 	var dialogue_catalog = preload("res://scripts/dialogue_catalog.gd")
 	var marta_first: Dictionary = dialogue_catalog.get_dialogue("station_clerk", false, 3, {})
 	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
