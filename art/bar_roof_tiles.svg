@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="48" viewBox="0 0 384 48">
+<defs>
+ <linearGradient id="terracotta" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#9a6550"/><stop offset=".48" stop-color="#815344"/><stop offset="1" stop-color="#62453d"/>
+ </linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#e0b08a" stop-opacity=".48"/><stop offset=".55" stop-color="#c88e6b" stop-opacity=".12"/><stop offset="1" stop-color="#392e2b" stop-opacity=".3"/>
+ </linearGradient>
+ <pattern id="tilegrain" width="29" height="19" patternUnits="userSpaceOnUse">
+  <path d="M3 4l7-1m8 10l5-1" stroke="#e2b99a" stroke-width=".8" opacity=".22"/>
+  <circle cx="23" cy="5" r=".8" fill="#382e2a" opacity=".3"/>
+ </pattern>
+</defs>
+<rect width="384" height="48" fill="url(#terracotta)"/>
+<g stroke="#493832" stroke-width="2" opacity=".7">
+ <path d="M0 2H384M0 45H384"/>
+ <path d="M0 2Q16 8 32 2T64 2T96 2T128 2T160 2T192 2T224 2T256 2T288 2T320 2T352 2T384 2" fill="none" stroke="#d3a17e" stroke-width="1.5" opacity=".75"/>
+ <path d="M0 24H384M32 2V24M96 2V24M160 2V24M224 2V24M288 2V24M352 2V24M0 24V45M64 24V45M128 24V45M192 24V45M256 24V45M320 24V45" opacity=".62"/>
+</g>
+<g fill="none" stroke="#e3b18d" stroke-width="1.1" opacity=".3">
+ <path d="M7 8h20m39 0h20m42 0h20m43 0h20m42 0h20m43 0h20m42 0h20m43 0h20"/>
+ <path d="M39 31h18m45 0h18m45 0h18m45 0h18m45 0h18m45 0h18"/>
+</g>
+<rect width="384" height="48" fill="url(#sun)"/>
+<rect width="384" height="48" fill="url(#tilegrain)"/>
+<path d="M0 43Q60 39 121 44T246 42T384 44" fill="none" stroke="#332d29" stroke-width="4" opacity=".3"/>
+</svg>
