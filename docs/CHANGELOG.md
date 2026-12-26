@@ -1,3 +1,9 @@
+## 2026-12-26 — Ripresa interna sicura e corridoio libero nel cinema
+
+- Il caricamento ora controlla che la posizione salvata sia compatibile con il locale interno registrato; dati fuori stanza o non validi riportano il protagonista al punto d'ingresso sicuro.
+- La regressione ha rilevato un conflitto reale tra punto di ripresa e sedute del cinema. È stato aperto un corridoio centrale allineato alla porta, sia nel disegno sia nelle collisioni.
+- La run 585 verifica recupero da posizione salvata esterna, ripresa in una nuova istanza e attraversamento del corridoio centrale: import/parsing, smoke test e gameplay headless completed/success su Godot 4.4.1.
+
 ## 2026-12-26 — Verifica dell'azione di uscita nell'HUD
 
 - Rafforzata la regressione delle cinque porte: dopo aver raggiunto la soglia, il test verifica che il pulsante contestuale sia abilitato e mostri esattamente «ESCI».
