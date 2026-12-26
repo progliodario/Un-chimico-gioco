@@ -1,3 +1,10 @@
+## 2026-12-26 — Tende da sole animate dal vento
+
+- Estesa l'animazione ambientale dei props: le tende da sole ora oscillano con una deformazione minima e sfasata tra le fasce, senza modificare ingombri o posizione.
+- La regressione verifica che la fase delle tende avanzi; GitHub Actions run 221 sul commit d412661e4e154ea7bf8440d0beeb81e7cc507682 è completed/success.
+- Il primo tentativo di test delle ombre aveva usato un metodo inesistente per ottenere l'indice dei figli; il test è stato corretto usando Node.get_index(), e la run 215 è poi passata. La run 221 conferma anche la nuova animazione.
+- Nessuna verifica grafica in finestra: ampiezza, fluidità e leggibilità del movimento restano da osservare su viewport reale.
+
 ## 2026-12-26 — Ombre di contatto per protagonisti e NPC
 
 - Aggiunta un'ombra ellittica semi-trasparente al protagonista e a ciascuno dei tre NPC.
