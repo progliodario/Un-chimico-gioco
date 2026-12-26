@@ -93,6 +93,16 @@ func _draw() -> void:
 		draw_line(Vector2(211, 73), Vector2(256, 73), Color("#454d47"), 2)
 		draw_rect(Rect2(208, 51, 50, 22), Color("#d8d1c0", 0.10), false, 1.2)
 
+	# A few dust motes drift through the narrow red light, never obscuring the work surface.
+	for mote_index in range(7):
+		var mote_seed := float(mote_index)
+		var mote_position := Vector2(
+			248.0 + mote_seed * 10.0 + sin(ambience_phase * 0.32 + mote_seed * 1.7) * 5.0,
+			35.0 + fposmod(mote_seed * 23.0 + ambience_phase * (3.0 + mote_seed * 0.12), 66.0)
+		)
+		draw_circle(mote_position, 0.8 + float(mote_index % 2) * 0.35, Color("#e8c9a0", 0.20))
+		draw_circle(mote_position + Vector2(0.7, -0.5), 0.35, Color("#fff0d4", 0.22))
+
 	# Three chemical baths, a sink and hanging tongs.
 	for index in range(3):
 		var bath_x := 18.0 + index * 49.0
