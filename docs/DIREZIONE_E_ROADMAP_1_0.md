@@ -226,7 +226,7 @@ La situazione è un **prototipo tecnico ricco di sistemi**, non una vertical sli
 
 ### Evidenza automatizzata di riferimento
 
-Ultimo HEAD verificato al momento dell'aggiornamento: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, branch `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
+Baseline gameplay verificata prima della revisione documentale: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0` su `main`. GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
 
 La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
 
