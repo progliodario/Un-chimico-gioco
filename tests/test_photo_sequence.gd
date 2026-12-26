@@ -631,18 +631,20 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	world.call("_start_npc_dialogue", "station_clerk")
-	if not str(world.get("dialogue_lines", [])[0]).contains("fiume"):
+	var marta_river_lines: Array = world.get("dialogue_lines")
+	if marta_river_lines.is_empty() or not str(marta_river_lines[0]).contains("fiume"):
 		push_error("Marta non reagisce al terzo episodio fotografico.")
 		quit(1)
 		return
-	for _line in world.get("dialogue_lines"):
+	for _line in range(marta_river_lines.size()):
 		world.call("_advance_dialogue")
 	world.call("_start_npc_dialogue", "photographer")
-	if not str(world.get("dialogue_lines", [])[0]).contains("riflesso"):
+	var photographer_river_lines: Array = world.get("dialogue_lines")
+	if photographer_river_lines.is_empty() or not str(photographer_river_lines[0]).contains("riflesso"):
 		push_error("La fotografa non reagisce al terzo episodio fotografico.")
 		quit(1)
 		return
-	for _line in world.get("dialogue_lines"):
+	for _line in range(photographer_river_lines.size()):
 		world.call("_advance_dialogue")
 	world.call("_save_progress")
 	var river_save := ConfigFile.new()
