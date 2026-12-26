@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Verifica delle collisioni effettive del protagonista
+
+- Estesa la regressione con interrogazioni fisiche `CharacterBody2D.test_move()` contro il corpo statico del barista e contro il confine occidentale della mappa.
+- Verificata anche la capsula del protagonista e ripristinata la posizione di test prima di proseguire con la regressione narrativa.
+- Il primo tentativo di test sul confine non attraversava interamente il margine di collisione; la distanza di prova è stata corretta e la suite completa è passata.
+- GitHub Actions [run 555](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943648589), completed/success sul commit `0f7b824537eafaf1ccc46d8d8edb05f1f91cfd9a`. Import/parsing, smoke test headless e regressione gameplay superati. La verifica interroga il motore fisico ma non sostituisce un percorso manuale in finestra.
+
+
 ## 2026-12-26 — Arresto immediato del protagonista durante i dialoghi
 
 - `set_input_locked(true)` azzera ora anche la velocità fisica, non soltanto il vettore touch, evitando inerzia residua all'apertura di una conversazione.

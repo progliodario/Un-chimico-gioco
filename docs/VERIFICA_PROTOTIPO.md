@@ -48,6 +48,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
+- [x] Collisioni fisiche del protagonista contro NPC e confine della mappa: GitHub Actions [run 555](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943648589), completed/success sul commit `0f7b824537eafaf1ccc46d8d8edb05f1f91cfd9a`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; `test_move()` rileva il corpo statico del barista e il limite occidentale. Verificata anche la capsula del protagonista. Prova headless del motore fisico, non percorso manuale in finestra.
+
 - [x] Blocco del movimento durante i dialoghi e struttura collisioni NPC: GitHub Actions [run 550](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943219706), completed/success sul commit `627613018843fa2c654414c243be88f407a4a3f8`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Verificati collision shape circolari da raggio 12 sul layer del mondo, maschera collisioni del protagonista, azzeramento immediato della velocità e rifiuto dei nuovi input touch mentre il dialogo è attivo. Verifica headless/strutturale, non prova fisica in finestra.
 
 - [x] Proprietà del puntatore nel joystick virtuale: GitHub Actions [run 547](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51935657078), completed/success sul commit `051e6302509ce22a5e8c3af02f4997a3522ce605`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; testati dito proprietario, input secondario, rilascio, conflitto mouse/touch e perdita focus. Verifica headless, non prova su dispositivo.
