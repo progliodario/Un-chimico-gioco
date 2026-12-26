@@ -70,7 +70,7 @@ HEAD verificato su `main` prima di questo aggiornamento documentale: `47077302b6
 - `scripts/world_prop.gd`: kit di 42 props Y-sortable in 14 famiglie, con animazione discreta per alberi, aiuole, fili e tende da sole; il disegno ellittico interno usa il nome privato `_draw_ellipse_radii` per non entrare in conflitto con `CanvasItem.draw_ellipse`.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti. Indicatore a sei tracce narrative con barra di avanzamento, aggiornato a ogni refresh; run 383 copre stati parziali e completamento, non la resa grafica. Le schede adottano una colonna singola sotto 520 px; run 391 verifica la soglia responsive, non il rendering. Ogni scheda espone anche lo stato "traccia completata/in corso"; run 404 verifica il dato.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
-- `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi. `art/plaza_paving.svg`: prima texture vettoriale originale per il pavimento della piazza, caricata da `world.gd`.
+- `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi. `art/plaza_paving.svg`: texture vettoriale originale per il pavimento della piazza; `art/bar_facade_plaster.svg`: materiale illustrato per l'intonaco della facciata bar, entrambi caricati da `world.gd` e coperti dalla regressione.
 - `tests/test_photo_sequence.gd`: regressione headless integrata; verifica anche le geometrie HUD su 14 viewport, senza sostituire i test in finestra.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
