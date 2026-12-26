@@ -50,6 +50,20 @@ func _draw() -> void:
 	draw_rect(Rect2(127, 7, 18, 5), Color("#b29b7a"))
 	draw_rect(Rect2(151, 6, 25, 6), Color("#6c7167"))
 
+	# A small wall clock stopped at 18:10, the time that keeps returning in the archive.
+	draw_circle(Vector2(197, 22), 11.0, Color("#332f2b"))
+	draw_circle(Vector2(197, 22), 8.5, Color("#d6c9ad"))
+	draw_circle(Vector2(197, 22), 7.0, Color("#eee3cd"))
+	for tick_index in range(12):
+		var tick_angle := float(tick_index) * TAU / 12.0
+		var tick_start := Vector2(197, 22) + Vector2(cos(tick_angle), sin(tick_angle)) * 6.0
+		var tick_end := Vector2(197, 22) + Vector2(cos(tick_angle), sin(tick_angle)) * 7.2
+		draw_line(tick_start, tick_end, Color("#766a57"), 0.8)
+	# Minute hand at ten past; hour hand just past six.
+	draw_line(Vector2(197, 22), Vector2(203, 18.5), Color("#554b40"), 1.1)
+	draw_line(Vector2(197, 22), Vector2(195.8, 27.5), Color("#554b40"), 1.5)
+	draw_circle(Vector2(197, 22), 1.0, Color("#8b5949"))
+
 	# Workbench, drawers and a worn wooden edge.
 	draw_rect(Rect2(13, 61, 150, 12), Color("#4b3b31"))
 	draw_rect(Rect2(10, 65, 156, 8), Color("#a17b59"))
