@@ -48,7 +48,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
-- [x] Stato corrente della repository, incluso il test con fixture salvataggi isolati e workflow CI aggiornato: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. Import/parsing, smoke test e regressione gameplay superati. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107).
+- [x] Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107).
+- [x] Revisione documentale della roadmap e handoff, con nuova regressione completa: GitHub Actions run 464 sul commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745).
 - [x] Import/parsing, smoke test e regressione completa sul commit documentale `f7c250b1d36f91c20f2519e04f465964db099086`: GitHub Actions run 421, completed/success. La run verifica il contenuto della repository a quel commit, non aggiunge una prova visiva o hardware. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888538684).
 - [x] Micro-gesti idle NPC e fasi deterministiche non sincronizzate dei props ambientali: GitHub Actions run 415, commit `d9acba8430b373a6ce96a65950b304904d5fac0f`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888398088). La verifica controlla logica e fasi, non il rendering.
 - [x] Crossfade soundscape a due player: import/parsing, smoke test e regressione gameplay GitHub Actions run 289, commit `d28820b06661978d549708663daf360eb97f4c0b`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51881231810). Il test headless non verifica l'ascolto o il mix.
