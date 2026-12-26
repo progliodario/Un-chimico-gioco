@@ -10,6 +10,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Camera2D con smoothing.
 - [x] Joystick virtuale touch e pulsante contestuale.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
+- [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
@@ -40,6 +41,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
 - [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
 - [x] Test Y-sort, conteggio esatto dei 42 props e presenza delle 11 nuove tipologie ambientali; run 185, commit `5e94262846f09f5c681d4e99473402d20987a1f5`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776).
+- [x] Test di inizializzazione e avanzamento della fase delle increspature animate; run 187, commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`, completed/success. Il test headless non verifica il rendering delle onde. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875217994).
 - [x] Test archivio, indizi stazione/casa, Marta, dialoghi catalogati e persistenza.
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento, NPC interni e progressione del dialogo di Marta.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.

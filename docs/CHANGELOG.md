@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Increspature animate al lungofiume
+
+- Aggiunto `scripts/river_water_art.gd`, un livello CanvasItem con riflessi mobili, piccoli punti luce e canne sulla riva.
+- Le onde sono contenute nelle fasce d'acqua e lasciano liberi i due ponti; l'elemento viene ordinato dietro personaggi e props.
+- La regressione headless verifica la creazione del nodo e l'avanzamento della fase periodica, ma non il disegno su schermo.
+- GitHub Actions run 187 sul commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`: completed/success.
+
 ## 2026-12-26 — Kit ambientale originale: 42 props in 14 famiglie
 
 - Esteso `scripts/world_prop.gd` con 11 famiglie aggiuntive: fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.

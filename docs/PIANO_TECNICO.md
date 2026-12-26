@@ -24,6 +24,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura; creato solo in esecuzioni grafiche, non usato nei test headless.
 - `scripts/river_plate_art.gd`: prop CanvasItem della lastra fotografica sul lungofiume, sincronizzato con `visited.river_reflection_stage`.
+- `scripts/river_water_art.gd`: layer CanvasItem con fase animata periodica per increspature e riflessi; il rendering è escluso in headless, mentre la fase è coperta da test.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
 - `visited.river_reflection_stage`: progressione persistente del terzo episodio, con suggerimenti contestuali e aggiornamento della prop illustrata.
 - `audio/*.wav`: tre loop ambientali originali; `world.gd` seleziona il flusso town/darkroom/cinema in base a `current_room`.
@@ -83,7 +84,7 @@ Il workflow attuale usa Godot 4.4.1 e tre passaggi:
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
 
-Ultimo run gameplay documentato: run 185, commit `5e94262846f09f5c681d4e99473402d20987a1f5`, conclusione success; la regressione copre anche il kit di 42 props ambientali. La CI non equivale a test visivo o su dispositivo.
+Ultimo run gameplay documentato: run 187, commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`, conclusione success; la regressione copre anche la fase dell'animazione delle increspature. Il kit di 42 props ambientali è verificato nella run 185. La CI non equivale a test visivo o su dispositivo.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 

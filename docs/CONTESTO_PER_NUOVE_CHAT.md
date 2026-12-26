@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `5e94262846f09f5c681d4e99473402d20987a1f5` su `main`. GitHub Actions [run 185](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776), commit `5e94262846f09f5c681d4e99473402d20987a1f5`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `aaaf961a79c3e287fddbeed7bc01ae4567350fbf` su `main`. GitHub Actions [run 187](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875217994), commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -55,6 +55,8 @@ Ultimo commit gameplay verificato: `5e94262846f09f5c681d4e99473402d20987a1f5` su
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
+- `scripts/river_water_art.gd`: animazione procedurale di riflessi e increspature, dietro i personaggi e gli oggetti.
+- `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
