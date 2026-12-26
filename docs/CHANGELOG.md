@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Vetro delle finestre e soglia in pietra del bar
+
+- Aggiunta `art/bar_window_glass.svg` (48×62), vetro verde-grigio con riflessi e segni del tempo, integrato soltanto nelle finestre del bar sotto i listelli.
+- Centralizzata la geometria delle finestre in `_building_window_rect()` e aggiunto un test per posizione, dimensioni e rapporto d'aspetto del vetro.
+- Aggiunta `art/bar_threshold_stone.svg` (140×14), lastra in pietra consumata applicata alla soglia esistente senza cambiare percorso, apertura o collisioni.
+- Estesa la regressione per controllare caricamento, dimensioni e pixel centrali di entrambe le texture.
+- Run 528 sul commit `c0ba2a17aa923013cf4f0e130e5993829d0afd60` e run 533 sul commit `81d67559acbd71b6e38cb405d674f011dcf8c110`: entrambe completed/success con import/parsing, smoke test e regressione gameplay. Le verifiche sono headless e non dimostrano la resa grafica.
+
 ## 2026-12-26 — Legno della porta del bar e coerenza geometrica
 
 - Reso più leggibile il materiale originale `art/bar_door_wood.svg`: i pannelli della porta del bar conservano il dettaglio della venatura attraverso sovrapposizioni trasparenti, senza modificare sagoma, telaio o collisioni.

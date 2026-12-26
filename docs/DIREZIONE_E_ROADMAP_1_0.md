@@ -173,7 +173,7 @@ La micro-area fissa scala, prospettiva, palette, texture, line weight, illuminaz
 
 ### Stato degli asset
 
-Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. La piazza usa `art/plaza_paving.svg`; la facciata del bar usa `art/bar_facade_plaster.svg` e il tetto `art/bar_roof_tiles.svg`. Le tre texture originali sono integrate e la regressione ne controlla caricamento e dimensioni. La tranche intonaco è stata verificata dalla run 504, completed/success sul commit `ec1f62b`; la texture delle tegole è una modifica successiva e resta in attesa della propria CI. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
+Sono già presenti sprite vettoriali iniziali, 42 props in 14 famiglie, facciate procedurali, set dressing della camera oscura, acqua animata, elementi del cinema, tabellone e ricevuta. La piazza usa `art/plaza_paving.svg`; la facciata del bar usa `art/bar_facade_plaster.svg`, `art/bar_roof_tiles.svg`, `art/bar_door_wood.svg`, `art/bar_window_glass.svg` e `art/bar_threshold_stone.svg`. Le texture sono integrate e la regressione controlla caricamento e coerenza geometrica: run 504 per piazza/intonaco, run 51930048234 per tegole, run 51933201419 per porta, run 51933510091 e run 51933623595 per vetro, finestra e soglia. Questi elementi sono **base di prototipazione**, non prova di una direzione artistica finale. La loro presenza nel codice non autorizza a saltare la validazione in finestra.
 
 ### Audio
 
@@ -473,7 +473,7 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 
 **Stato al 2026-12-26:** prototipo tecnico con tre episodi fotografici e una prima conclusione interattiva. La Fase 0 è superata sul piano automatizzato; la Fase 1 non è ancora superata perché non risultano prove grafiche in finestra né test su hardware. Le Fasi 2–6 sono aperte. Non è vertical slice artistica, non è release candidate e non è 1.0.
 
-**Ultima baseline automatizzata verificata:** commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`, branch `main`; GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), completed/success. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati, inclusi caricamento e controllo geometrico del materiale della porta del bar. La verifica non copre rendering in finestra, input touch su hardware, ascolto audio o export.
+**Ultima baseline automatizzata verificata:** commit `81d67559acbd71b6e38cb405d674f011dcf8c110`, branch `main`; GitHub Actions [run 533](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933623595), completed/success. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati, inclusi caricamento e controlli geometrici dei materiali del bar. La verifica non copre rendering in finestra, input touch su hardware, ascolto audio o export.
 
 ### Prossimo incremento operativo
 

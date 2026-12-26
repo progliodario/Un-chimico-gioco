@@ -12,7 +12,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] HUD adattivo per viewport stretti e landscape: suggerimento separato dai controlli touch, pannelli dialogo e pulsanti ridimensionati; regressione headless run 278.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Tende da sole con leggero movimento al vento; fase animata verificata dalla regressione headless run 221. La resa grafica resta da verificare in finestra.
-- [x] Materiali illustrati iniziali della micro-area: pavimentazione `art/plaza_paving.svg` (880×310), intonaco bar `art/bar_facade_plaster.svg` (360×230), tegole `art/bar_roof_tiles.svg` (384×48) e legno porta `art/bar_door_wood.svg` (108×164). Run 504 valida piazza e intonaco; run 51930048234 valida tegole; run 51933201419 valida caricamento, pixel centrali, geometria dell'apertura e proporzioni della porta. La resa in finestra resta da verificare.
+- [x] Materiali illustrati iniziali della micro-area: pavimentazione `art/plaza_paving.svg` (880×310), intonaco bar `art/bar_facade_plaster.svg` (360×230), tegole `art/bar_roof_tiles.svg` (384×48), legno porta `art/bar_door_wood.svg` (108×164), vetro `art/bar_window_glass.svg` (48×62) e soglia `art/bar_threshold_stone.svg` (140×14). Run 504 valida piazza e intonaco; run 51930048234 valida tegole; run 51933201419 valida porta; run 51933510091 e run 51933623595 validano vetro, geometria della finestra e soglia. La resa in finestra resta da verificare.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
@@ -47,6 +47,9 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [x] Vetro e soglia in pietra del bar: GitHub Actions [run 533](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933623595), commit `81d67559acbd71b6e38cb405d674f011dcf8c110`, completed/success. Import/parsing Godot 4.4.1, smoke test e regressione completa; controllati caricamento e pixel centrali delle texture 48×62 e 140×14, geometria 48×62 della finestra e rapporto d'aspetto del vetro. Headless, non prova la resa visiva.
+- [x] Vetro invecchiato del bar: GitHub Actions [run 528](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933510091), commit `c0ba2a17aa923013cf4f0e130e5993829d0afd60`, completed/success. Import/parsing, smoke test e regressione; caricamento, dimensioni e pixel centrali del materiale. Headless, non prova la resa visiva.
 
 - [x] Materiale della porta del bar: import/parsing Godot 4.4.1, smoke test e regressione completa, inclusi caricamento SVG, pixel centrale opaco, rettangolo d'apertura (54×82 in posizione prevista) e rapporto d'aspetto non deformato; GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`, completed/success. La prova è headless e non dimostra la resa visiva.
 

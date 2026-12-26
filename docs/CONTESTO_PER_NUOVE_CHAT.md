@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD verificato su `main` prima dell'ultima tranche: `4a1d0e8c50e497124bbf98213707681e27951306` (unico branch operativo: `main`). La run 51930048234 è completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati; verifica il caricamento e le dimensioni di `bar_roof_tiles.svg` e la sua integrazione. Successivamente è stata aggiunta `art/bar_door_wood.svg` (108×164), integrata sulla porta del bar e aggiunta alla regressione; questa tranche è in attesa della CI sul commit più recente. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+HEAD verificato su `main`: `81d67559acbd71b6e38cb405d674f011dcf8c110`. Run 533 completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Il kit originale del bar comprende pavimentazione, intonaco, tegole, porta in legno, vetri invecchiati e soglia in pietra; i test controllano caricamento, pixel centrali e coerenza geometrica di porta e finestra. Nessuna prova grafica in finestra o su Android fisico è stata eseguita. La Fase 1 resta bloccante. Le modifiche sono state applicate direttamente su `main` tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
@@ -109,7 +109,7 @@ HEAD verificato su `main` prima dell'ultima tranche: `4a1d0e8c50e497124bbf982137
 
 ## Verifica e CI
 
-Ultima verifica automatizzata: GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), completed/success sul commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli sulla texture della porta del bar e sulla coerenza geometrica della sua apertura. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
+Ultima verifica automatizzata: GitHub Actions [run 533](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933623595), completed/success sul commit `81d67559acbd71b6e38cb405d674f011dcf8c110`. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli su vetro, finestra e soglia del bar. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
 
 La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 

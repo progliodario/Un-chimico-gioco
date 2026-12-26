@@ -40,7 +40,7 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main`. Ultima verifica automatizzata: GitHub Actions [run 524](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933201419), completed/success sul commit `4dceba6c4a8a0ea61aa3d6b1bafb52ce7284a310`; import/parsing Godot 4.4.1, smoke test e regressione gameplay superati, inclusi i controlli di caricamento e geometria del legno della porta del bar.
+Il branch operativo è `main`. Ultima verifica automatizzata: GitHub Actions [run 533](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51933623595), completed/success sul commit `81d67559acbd71b6e38cb405d674f011dcf8c110`; import/parsing Godot 4.4.1, smoke test e regressione gameplay superati, inclusi i controlli su vetri, soglia e geometria delle finestre del bar.
 
 La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup. La CI headless non dimostra resa grafica, giocabilità in finestra, touch su Android fisico, ascolto del mix o build esportate.
 
@@ -63,7 +63,7 @@ La regressione include controller e joystick, layout HUD, 42 props in 14 famigli
 - `scripts/virtual_joystick.gd`: input touch.
 - `scripts/npc.gd`, `scripts/world_prop.gd`: NPC e props ambientali.
 - `art/plaza_paving.svg`: texture vettoriale originale per la pavimentazione della piazza.
-- `art/bar_facade_plaster.svg`, `art/bar_roof_tiles.svg` e `art/bar_door_wood.svg`: materiali vettoriali originali per intonaco, tegole e porta del bar; caricamento e coerenza geometrica della porta sono coperti dalla run 524. Resa ancora da osservare e calibrare in finestra.
+- `art/bar_facade_plaster.svg`, `art/bar_roof_tiles.svg`, `art/bar_door_wood.svg`, `art/bar_window_glass.svg` e `art/bar_threshold_stone.svg`: materiali originali per intonaco, tegole, porta, vetri e soglia del bar. La run 533 copre caricamento e geometrie dei materiali più recenti. Resa ancora da osservare e calibrare in finestra.
 - `scripts/dialogue_catalog.gd`: contenuti dialogo e condizioni contestuali.
 - `scripts/photo_archive.gd`, `scripts/archive_artwork.gd`: archivio e miniature.
 - `scripts/darkroom_art.gd`: primo set dressing illustrato della camera oscura.
