@@ -26,6 +26,8 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura, con pulsazione della luce rossa, riflessi mobili nei bagni, pulviscolo animato e orologio fermo sulle 18:10; il nodo mantiene anche lo stato della traccia fisica del finale. Le regressioni verificano la fase, non il rendering.
 - `scripts/river_plate_art.gd`: prop CanvasItem della lastra fotografica sul lungofiume, sincronizzato con `visited.river_reflection_stage`.
 - `scripts/river_water_art.gd`: layer CanvasItem con fase animata periodica per increspature e riflessi; il rendering è escluso in headless, mentre la fase è coperta da test.
+- `scripts/cinema_beam_art.gd`: layer CanvasItem per il fascio del proiettore, con pulsazione, pulviscolo e bobine in rotazione; fase coperta da regressione, rendering da verificare.
+- `scripts/cinema_screen_art.gd`: CanvasItem per il fotogramma proiettato, con stati sincronizzati alla progressione narrativa e fase luminosa animata.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
 - `visited.river_reflection_stage`: progressione persistente del terzo episodio, con suggerimenti contestuali e aggiornamento della prop illustrata.
 - `visited.archive_ending_choice`: scelta persistente del quarto movimento (condividere, restituire o custodire), con scheda illustrata e blocco della ripetizione.
