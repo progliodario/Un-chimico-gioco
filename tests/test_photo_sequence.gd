@@ -86,7 +86,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var player_shadow := player.get_node_or_null("CharacterShadow") as Polygon2D
-	if player_shadow == null or player_shadow.polygon.size() != 12 or player.get_child_index(player_shadow) >= player.get_child_index(player_art):
+	if player_shadow == null or player_shadow.polygon.size() != 12 or player_shadow.get_index() >= player_art.get_index():
 		push_error("L'ombra del protagonista manca, è incompleta o viene disegnata sopra lo sprite.")
 		quit(1)
 		return
@@ -117,7 +117,7 @@ func _run_photo_sequence_test() -> void:
 	for npc in world_npcs:
 		var npc_shadow := npc.get_node_or_null("CharacterShadow") as Polygon2D
 		var npc_sprite := npc.get_node_or_null("CharacterSprite") as Sprite2D
-		if npc_shadow == null or npc_sprite == null or npc_shadow.polygon.size() != 12 or npc.get_child_index(npc_shadow) >= npc.get_child_index(npc_sprite):
+		if npc_shadow == null or npc_sprite == null or npc_shadow.polygon.size() != 12 or npc_shadow.get_index() >= npc_sprite.get_index():
 			push_error("Un NPC non ha un'ombra ellittica correttamente ordinata sotto lo sprite.")
 			quit(1)
 			return
