@@ -72,6 +72,7 @@ func _ready() -> void:
 	_build_river_water_art()
 	_build_darkroom_art()
 	_build_river_plate_art()
+	_build_cinema_beam_art()
 	_build_hud()
 	_build_soundscape()
 	queue_redraw()
@@ -270,6 +271,14 @@ func _build_river_plate_art() -> void:
 	plate.position = Vector2(2010, 1660)
 	plate.set("plate_stage", int(visited.get("river_reflection_stage", 0)))
 	add_child(plate)
+
+
+func _build_cinema_beam_art() -> void:
+	var beam := Node2D.new()
+	beam.name = "CinemaProjectorBeamArt"
+	beam.set_script(preload("res://scripts/cinema_beam_art.gd"))
+	beam.position = Vector2(2620, 1422)
+	add_child(beam)
 
 
 func _build_darkroom_art() -> void:
