@@ -430,6 +430,7 @@ func _run_photo_sequence_test() -> void:
 			push_error("Lo stipite del vano %s non blocca il passaggio fuori asse." % str(doorway["id"]))
 			quit(1)
 			return
+		world.set("current_room", str(doorway["id"]))
 		player.global_position = Vector2(doorway_center, doorway_y + 58.0)
 		await physics_frame
 		if not bool(world.call("_is_near_room_exit")):
@@ -442,6 +443,7 @@ func _run_photo_sequence_test() -> void:
 			push_error("L'uscita di %s si attiva fuori dalla larghezza utile del vano." % str(doorway["id"]))
 			quit(1)
 			return
+	world.set("current_room", "")
 	player.global_position = Vector2(445, 530)
 	await physics_frame
 	player.velocity = Vector2(180, 0)
