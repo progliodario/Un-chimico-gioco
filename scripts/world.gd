@@ -659,7 +659,7 @@ func _update_nearby() -> void:
 		interact_button.disabled = true
 		interact_button.text = "OSSERVA"
 	hint_label.text = current_hint
-	if current_room == "" and in_range and str(nearest.get("id", "")) == "river":
+	if current_room == "" and in_range and str(nearest.get("id", "")) == "river" and not (is_instance_valid(nearest_npc) and npc_distance <= 78.0):
 		hint_label.text = _river_action_hint()
 
 func _cinema_action_label() -> String:

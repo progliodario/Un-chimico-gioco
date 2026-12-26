@@ -657,6 +657,15 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il confronto sul fiume non produce un appunto consultabile.")
 		quit(1)
 		return
+	# A nearby character takes interaction priority over the overlapping river hotspot.
+	player.position = Vector2(2070, 1590)
+	world.call("_update_nearby")
+	if str(world.get("interact_button").text) != "PARLA" or str(world.get("hint_label").text) != str(world.get("current_hint")):
+		push_error("Il suggerimento del lungofiume prevale erroneamente sul dialogo della fotografa.")
+		quit(1)
+		return
+	player.position = Vector2(2010, 1660)
+	world.call("_update_nearby")
 	var river_note_count := (world.get("notes") as Array).size()
 	world.call("_interact")
 	if (world.get("notes") as Array).size() != river_note_count:
