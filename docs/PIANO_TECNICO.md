@@ -19,10 +19,10 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, facciate dettagliate con primitive, collisioni, hotspot, interni, HUD, dialoghi, progressione, scelta conclusiva dell'archivio, taccuino e salvataggio.
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, respiro idle, piccolo rimbalzo di camminata, risposta dell'ombra, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
-- `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto e micro-animazioni idle con fasi sfalsate per personaggio.
+- `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto e micro-animazioni idle con fasi sfalsate, lievi spostamenti laterali e rotazioni contenute.
 - `scripts/npc_accessory_art.gd`: accessori disegnati sopra lo sprite per differenziare visivamente i tre NPC; test headless su identità e fase, non sul rendering.
 - `scripts/town_lamp_glow_art.gd`: aloni animati e pulviscolo leggero per quattro lampioni; test headless su inizializzazione e fase.
-- `scripts/world_prop.gd`: props ambientali Y-sortable.
+- `scripts/world_prop.gd`: props ambientali Y-sortable; fase del vento deterministica in base alla posizione per alberi, fioriere, tende e bucato.
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali. L'archivio espone un indicatore a sei tappe calcolato dallo stato narrativo; test headless su progresso parziale e completo. Le schede usano layout verticale sotto 520 px, con test headless della soglia.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali, comprese le reazioni dei tre NPC alla scelta conclusiva.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura, con pulsazione della luce rossa, riflessi mobili nei bagni, pulviscolo animato e orologio fermo sulle 18:10; il nodo mantiene anche lo stato della traccia fisica del finale. Le regressioni verificano la fase, non il rendering.
