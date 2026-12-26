@@ -6,7 +6,7 @@ var sway_phase := 0.0
 
 
 func _process(delta: float) -> void:
-	if prop_kind in ["tree", "flowerbed", "clothesline"]:
+	if prop_kind in ["tree", "flowerbed", "clothesline", "awning"]:
 		sway_phase += delta
 		queue_redraw()
 
@@ -141,12 +141,14 @@ func _draw_trash_bin() -> void:
 
 
 func _draw_awning() -> void:
-	draw_polygon(PackedVector2Array([Vector2(-43, -8), Vector2(43, -8), Vector2(52, 13), Vector2(-52, 13)]), [Color("#4c4037")])
+	var flutter := sin(sway_phase * 1.15) * 1.1
+	draw_polygon(PackedVector2Array([Vector2(-43, -8), Vector2(43, -8), Vector2(52, 13 + flutter), Vector2(-52, 13 - flutter)]), [Color("#4c4037")])
 	for index in range(5):
 		var x := -40.0 + index * 20.0
 		var stripe := Color("#a65e50") if index % 2 == 0 else Color("#e0c9a6")
-		draw_colored_polygon(PackedVector2Array([Vector2(x, -8), Vector2(x + 18, -8), Vector2(x + 22, 12), Vector2(x + 2, 12)]), stripe)
-	draw_line(Vector2(-50, 13), Vector2(50, 13), Color("#5b4639"), 3)
+		var edge_flutter := sin(sway_phase * 1.15 + float(index) * 0.65) * 1.0
+		draw_colored_polygon(PackedVector2Array([Vector2(x, -8), Vector2(x + 18, -8), Vector2(x + 22, 12 + edge_flutter), Vector2(x + 2, 12 - edge_flutter)]), stripe)
+	draw_line(Vector2(-50, 13 - flutter), Vector2(50, 13 + flutter), Color("#5b4639"), 3)
 
 
 func _draw_flowerbed() -> void:
