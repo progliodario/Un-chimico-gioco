@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Atmosfera animata nella camera oscura
+
+- Aggiunta una pulsazione molto contenuta alla luce rossa di sicurezza, con una variazione lenta dell'alone.
+- I tre bagni di sviluppo ora mostrano riflessi e piccole increspature che si spostano fuori fase, senza alterare la sequenza fotografica o le collisioni.
+- Aggiunte tracce discrete di umidità e usura alle pareti per rendere meno uniforme l'interno.
+- La regressione avanza la fase ambientale e verifica che il nodo sia inizializzato; GitHub Actions run 301 sul commit b8794b5200cbb0677242cdb9b79a06e6c222685a completed/success. [Apri la run 301](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882306656).
+- La verifica headless non osserva la resa grafica, la leggibilità del contrasto o la qualità percepita dell'animazione in finestra.
+
 ## 2026-12-26 — Crossfade tra soundscape ambientali
 
 - Sostituito il cambio immediato del loop con una transizione incrociata di 1,6 secondi tra due AudioStreamPlayer: il nuovo ambiente entra gradualmente mentre quello precedente sfuma.
