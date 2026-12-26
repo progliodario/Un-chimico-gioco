@@ -76,6 +76,17 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il protagonista non carica lo spritesheet direzionale.")
 		quit(1)
 		return
+	var river_water_art := world.get_node_or_null("RiverWaterArt")
+	if river_water_art == null:
+		push_error("L'animazione ambientale del fiume non viene inizializzata.")
+		quit(1)
+		return
+	var initial_wave_phase := float(river_water_art.get("wave_phase"))
+	river_water_art.call("_process", 0.5)
+	if float(river_water_art.get("wave_phase")) <= initial_wave_phase:
+		push_error("Il moto delle increspature del fiume non avanza.")
+		quit(1)
+		return
 	var river_plate_art := world.get_node_or_null("RiverPlateArt")
 	if river_plate_art == null or int(river_plate_art.get("plate_stage")) != 0:
 		push_error("La lastra del lungofiume non viene inizializzata come elemento ambientale.")

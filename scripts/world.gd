@@ -60,6 +60,7 @@ func _ready() -> void:
 	_build_player()
 	_build_npcs()
 	_build_props()
+	_build_river_water_art()
 	_build_darkroom_art()
 	_build_river_plate_art()
 	_build_hud()
@@ -206,6 +207,13 @@ func _update_soundscape(force: bool = false) -> void:
 	soundscape_player.stream = stream
 	soundscape_player.play()
 	active_soundscape = next_soundscape
+
+
+func _build_river_water_art() -> void:
+	var water := Node2D.new()
+	water.name = "RiverWaterArt"
+	water.set_script(preload("res://scripts/river_water_art.gd"))
+	add_child(water)
 
 
 func _build_river_plate_art() -> void:
