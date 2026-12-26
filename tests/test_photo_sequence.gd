@@ -959,6 +959,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta conclusiva non compare nell'archivio illustrato.")
 		quit(1)
 		return
+	if int(archive_panel.call("get_progress_count")) != 6:
+		push_error("L'indicatore dell'archivio non riconosce tutte e sei le tracce della storia conclusa.")
+		quit(1)
+		return
 	for choice_case in [{"index": 1, "value": "returned"}, {"index": 2, "value": "preserved"}]:
 		var state_for_choice: Dictionary = world.get("visited")
 		state_for_choice.erase("archive_ending_choice")
