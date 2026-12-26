@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Roadmap 1.0 riscritta come piano di produzione
+
+- Riorganizzata la roadmap in fasi con dipendenze esplicite, deliverable e gate verificabili.
+- Separati baseline tecnica, audit visivo, vertical slice, completamento narrativo, produzione dei sei luoghi, rifinitura e release candidate.
+- Registrato lo stato reale: Fase 0 superata sul piano CI; audit visivo e fasi successive ancora aperti. La CI headless non viene presentata come prova grafica o hardware.
+- Aggiornati README, contesto canonico, checklist e piano tecnico per indicare il vero prossimo passo e la baseline CI run 452.
+
 ## 2026-12-26 — Verifica finale dell'audit repository
 
 - La regressione aggiornata e il workflow CI con directory utente isolata sono stati verificati insieme: GitHub Actions run 434 sul commit `02df2dcb2026cb6f28d7d7ee2195176f5b7cea56`, completed/success (import/parsing, smoke test e regressione gameplay).
