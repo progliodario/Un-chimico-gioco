@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `9dc5fd5969b946d7ef6f4dd7c6bfcfaa30acc4b2` su `main`. GitHub Actions [run 325](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883029886), commit `9dc5fd5969b946d7ef6f4dd7c6bfcfaa30acc4b2`, completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay dopo l'aggiunta del fascio animato del proiettore del cinema, con particelle di polvere e lieve pulsazione luminosa. La run 316 verifica l'orologio fermo sulle 18:10 nella camera oscura; la run 308 le particelle nella camera oscura; la run 301 la fase della luce di sicurezza e dei riflessi nei bagni; la run 289 il crossfade audio a due player; la run 278 il layout HUD compatto/landscape; la run 261 la traccia fisica del finale; la run 248 le nove reazioni contestuali e la run 235 gating e scelte persistenti. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `2e29c8e6dc442b19f7bb7ff9b4662fef4a5204cb` su `main`. GitHub Actions [run 332](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883148099), commit `2e29c8e6dc442b19f7bb7ff9b4662fef4a5204cb`, completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay dopo l'aggiunta della rotazione lenta delle due bobine del proiettore; la run 325 verifica il fascio animato e la sua fase. La run 316 verifica l'orologio fermo sulle 18:10 nella camera oscura; la run 308 le particelle nella camera oscura; la run 301 la fase della luce di sicurezza e dei riflessi nei bagni; la run 289 il crossfade audio a due player; la run 278 il layout HUD compatto/landscape; la run 261 la traccia fisica del finale; la run 248 le nove reazioni contestuali e la run 235 gating e scelte persistenti. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -54,7 +54,7 @@ Ultimo commit gameplay verificato: `9dc5fd5969b946d7ef6f4dd7c6bfcfaa30acc4b2` su
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e idle leggero.
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage` e con la traccia fisica della scelta conclusiva; fase ambientale animata per luce rossa, riflessi dei bagni e particelle di polvere, con fase verificata dalle run 301 e 308 (non come resa visiva); orologio a parete fermo sulle 18:10 aggiunto come richiamo ambientale.
-- `scripts/cinema_beam_art.gd`: fascio del proiettore del cinema con pulsazione lieve e pulviscolo animato; la fase è verificata dalla run 325, non il rendering.
+- `scripts/cinema_beam_art.gd`: fascio del proiettore del cinema con pulsazione lieve, pulviscolo animato e due bobine in rotazione lenta; la fase è verificata dalle run 325 e 332, non il rendering.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
