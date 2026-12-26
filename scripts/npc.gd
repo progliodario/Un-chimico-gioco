@@ -8,6 +8,7 @@ var idle_phase := 0.0
 var character_sprite: Sprite2D
 var character_shadow: Polygon2D
 var idle_breath_phase := 0.0
+var idle_gesture_phase := 0.0
 
 
 func _ready() -> void:
@@ -57,10 +58,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	idle_phase += delta
 	if is_instance_valid(character_sprite):
-		character_sprite.position.y = -41.0 + sin(idle_phase * 1.4) * 0.62
+		var breath := sin(idle_phase * 1.4)
 		idle_breath_phase = sin(idle_phase * 1.4 + 0.8)
+		# Tiny, slow weight shifts keep the three silhouettes from feeling like looping mannequins.
+		idle_gesture_phase = sin(idle_phase * 0.47 + float(character_id.length()))
+		character_sprite.position = Vector2(idle_gesture_phase * 0.32, -41.0 + breath * 0.62)
+		character_sprite.rotation = idle_gesture_phase * 0.012
 		if is_instance_valid(character_shadow):
 			character_shadow.scale.x = 1.0 + idle_breath_phase * 0.022
+			character_shadow.scale.y = 1.0 - idle_breath_phase * 0.012
 
 
 func _draw() -> void:
