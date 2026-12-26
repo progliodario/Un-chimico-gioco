@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `27e0b5fd435ae44e6ccc921e145a3f4f78331468` su `main`. GitHub Actions [run 172](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781), commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `85d954b121066bc7694677a7a35c023bc4a9eb96` su `main`. GitHub Actions [run 174](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873852156), commit `85d954b121066bc7694677a7a35c023bc4a9eb96`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -106,7 +106,7 @@ Ultimo run verificato:
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, schede archivio, dialoghi contestuali, persistenza di stato e scelte. Run 172 superata. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, schede archivio, dialoghi contestuali e persistenza. Run 174 superata. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
