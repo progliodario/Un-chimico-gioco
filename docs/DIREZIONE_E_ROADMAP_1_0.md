@@ -473,7 +473,7 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 
 **Stato al 2026-12-26:** prototipo tecnico con tre episodi fotografici e una prima conclusione interattiva. La Fase 0 è superata sul piano automatizzato; la Fase 1 non è ancora superata perché non risultano prove grafiche in finestra né test su hardware. Le Fasi 2–6 sono aperte. Non è vertical slice artistica, non è release candidate e non è 1.0.
 
-**Baseline verificata:** commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, branch `main`; GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success. Import/parsing, smoke test headless e regressione gameplay superati. La verifica non copre rendering, input touch su hardware, ascolto audio o export.
+**Ultima baseline automatizzata verificata:** commit `47077302b6232fef8dbd5ea248982b4ad3e531dd`, branch `main`; GitHub Actions [run 490](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51926221955), completed/success. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati, inclusa la verifica di caricamento della texture SVG della piazza. La verifica non copre rendering in finestra, input touch su hardware, ascolto audio o export.
 
 ### Prossimo incremento operativo
 
