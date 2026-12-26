@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Rifinitura della proiezione cinematografica
+
+- Rafforzata la maschera dello schermo con fori di trascinamento laterali e una banda di scansione verticale in movimento.
+- Il passaggio tra gli stati della bobina produce un lampo caldo e breve, con durata limitata a 0,22 secondi; la transizione non cambia progressione o salvataggio.
+- Estesi i test: dopo l'allineamento viene verificata l'attivazione e la diminuzione del lampo; dopo la proiezione viene verificata una nuova transizione.
+- GitHub Actions run 350 sul commit 29c7676a0103de022b72d279a728ce07b8136b60 completed/success. [Apri la run 350](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883931918).
+- La regressione conferma la logica temporale, non la resa grafica in finestra.
+
 ## 2026-12-26 — Schermo di proiezione sincronizzato con la bobina
 
 - Aggiunto `scripts/cinema_screen_art.gd`, un CanvasItem dedicato allo schermo del vecchio cinema.
