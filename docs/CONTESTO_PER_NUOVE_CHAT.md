@@ -109,9 +109,9 @@ Ultima baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e
 
 ## Verifica e CI
 
-Ultima verifica completa: GitHub Actions [run 446](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889774132), completed/success sul commit `a33c22b8e37f4047fa10561e74787fc77b4c627e`. Il workflow Godot 4.4.1 ha completato import/parsing, smoke test headless e regressione gameplay. Il test isola i propri fixture di salvataggio; il workflow imposta una directory utente temporanea per non contaminare dati locali.
+Ultima verifica completa prima dell'ultima sincronizzazione dei documenti: GitHub Actions [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), completed/success sul commit `9632e102622e34321aa3d251ee21a8060bee9900`. Il workflow Godot 4.4.1 ha completato import/parsing, smoke test headless e regressione gameplay. La baseline di gameplay è inoltre verificata dalla run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`. Il test isola i fixture dei salvataggi; il workflow usa una directory utente temporanea.
 
-La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche di micro-gesti NPC e fasi ambientali differenziate.
+La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
