@@ -23,7 +23,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/world_prop.gd`: props ambientali Y-sortable.
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali, comprese le reazioni dei tre NPC alla scelta conclusiva.
-- `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura, con pulsazione della luce rossa, riflessi mobili nei bagni e pulviscolo animato; il nodo mantiene anche lo stato della traccia fisica del finale. Le regressioni verificano la fase, non il rendering.
+- `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura, con pulsazione della luce rossa, riflessi mobili nei bagni, pulviscolo animato e orologio fermo sulle 18:10; il nodo mantiene anche lo stato della traccia fisica del finale. Le regressioni verificano la fase, non il rendering.
 - `scripts/river_plate_art.gd`: prop CanvasItem della lastra fotografica sul lungofiume, sincronizzato con `visited.river_reflection_stage`.
 - `scripts/river_water_art.gd`: layer CanvasItem con fase animata periodica per increspature e riflessi; il rendering è escluso in headless, mentre la fase è coperta da test.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
