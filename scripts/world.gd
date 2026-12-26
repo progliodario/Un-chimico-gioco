@@ -46,6 +46,8 @@ var progress_save_blocked := false
 var progress_recovered_from_backup := false
 var darkroom_art: Node2D
 var soundscape_player: AudioStreamPlayer
+var soundscape_secondary_player: AudioStreamPlayer
+var soundscape_tween: Tween
 var active_soundscape := ""
 var hud_top_panel: PanelContainer
 var hud_hint_panel: PanelContainer
@@ -183,14 +185,18 @@ func _build_soundscape() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	soundscape_player = AudioStreamPlayer.new()
-	soundscape_player.name = "Soundscape"
+	soundscape_player.name = "SoundscapePrimary"
 	soundscape_player.volume_db = -20.0
 	add_child(soundscape_player)
+	soundscape_secondary_player = AudioStreamPlayer.new()
+	soundscape_secondary_player.name = "SoundscapeSecondary"
+	soundscape_secondary_player.volume_db = -42.0
+	add_child(soundscape_secondary_player)
 	_update_soundscape(true)
 
 
 func _update_soundscape(force: bool = false) -> void:
-	if not is_instance_valid(soundscape_player):
+	if not is_instance_valid(soundscape_player) or not is_instance_valid(soundscape_secondary_player):
 		return
 	var next_soundscape := "town"
 	if current_room == "darkroom":
@@ -205,14 +211,48 @@ func _update_soundscape(force: bool = false) -> void:
 		"cinema": "res://audio/cinema_projector.wav"
 	}
 	var stream := load(str(sound_paths[next_soundscape])) as AudioStreamWAV
-	if stream == null:
+	if stream == null or stream.data.is_empty():
 		push_warning("Soundscape non disponibile: %s." % next_soundscape)
 		return
 	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	stream.loop_begin = 0
 	stream.loop_end = stream.data.size() / 2
-	soundscape_player.stream = stream
-	soundscape_player.play()
+	if force:
+		if is_instance_valid(soundscape_tween):
+			soundscape_tween.kill()
+		soundscape_player.stop()
+		soundscape_secondary_player.stop()
+		soundscape_player.stream = stream
+		soundscape_player.volume_db = -20.0
+		soundscape_player.play()
+		active_soundscape = next_soundscape
+		return
+
+	# If another transition begins mid-fade, keep the louder bed and replace
+	# the quieter player. This avoids stacking loops or leaving stale audio.
+	var source_player := soundscape_player
+	var target_player := soundscape_secondary_player
+	if target_player.playing and target_player.volume_db > source_player.volume_db:
+		var swap_player := source_player
+		source_player = target_player
+		target_player = swap_player
+	if is_instance_valid(soundscape_tween):
+		soundscape_tween.kill()
+	target_player.stop()
+	target_player.stream = stream
+	target_player.volume_db = -42.0
+	target_player.play()
+	var transition := create_tween()
+	transition.set_parallel(true)
+	transition.tween_property(target_player, "volume_db", -20.0, 1.6)
+	transition.tween_property(source_player, "volume_db", -42.0, 1.6)
+	transition.finished.connect(func() -> void:
+		if is_instance_valid(source_player):
+			source_player.stop()
+	)
+	soundscape_tween = transition
+	soundscape_player = target_player
+	soundscape_secondary_player = source_player
 	active_soundscape = next_soundscape
 
 
