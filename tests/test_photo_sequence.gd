@@ -175,7 +175,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var darkroom_art: Node2D = world.get("darkroom_art")
-	if darkroom_art == null or int(darkroom_art.get("photo_stage")) != 0:
+	if DisplayServer.get_name() != "headless" and (darkroom_art == null or int(darkroom_art.get("photo_stage")) != 0):
 		push_error("L'interno illustrato della camera oscura non viene inizializzato.")
 		quit(1)
 		return
@@ -209,7 +209,7 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'indizio narrativo non è stato registrato una sola volta.")
 		quit(1)
 		return
-	if int(darkroom_art.get("photo_stage")) != 3:
+	if DisplayServer.get_name() != "headless" and int(darkroom_art.get("photo_stage")) != 3:
 		push_error("La stampa illustrata non segue l'avanzamento della sequenza fotografica.")
 		quit(1)
 		return

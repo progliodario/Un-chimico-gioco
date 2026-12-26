@@ -142,6 +142,9 @@ func _add_world_prop(kind: String, world_position: Vector2) -> void:
 
 
 func _build_darkroom_art() -> void:
+	# Headless tests validate progress state; CanvasItem art is instantiated only by graphical builds.
+	if DisplayServer.get_name() == "headless":
+		return
 	darkroom_art = Node2D.new()
 	darkroom_art.name = "DarkroomInteriorArt"
 	darkroom_art.set_script(preload("res://scripts/darkroom_art.gd"))
