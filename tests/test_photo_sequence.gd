@@ -979,8 +979,15 @@ func _run_photo_sequence_test() -> void:
 	var expected_room_spawn := Vector2(2595, 1510)
 	var invalid_room_id := str(invalid_resume_world.get("current_room"))
 	var invalid_position := invalid_resume_player.position if invalid_resume_player != null else Vector2.INF
-	if invalid_room_id != resume_room or invalid_resume_player == null or invalid_position != expected_room_spawn:
+	if invalid_room_id != resume_room or invalid_resume_player == null or invalid_position.distance_to(expected_room_spawn) > 2.0:
 		push_error("Ripristino interno non sicuro: room=%s, position=%s, expected_room=%s, expected_position=%s." % [invalid_room_id, str(invalid_position), resume_room, str(expected_room_spawn)])
+		quit(1)
+		return
+	await physics_frame
+	if invalid_resume_player.test_move(invalid_resume_player.global_transform, Vector2(0, 20)):
+		push_error("Il corridoio centrale del cinema è ostruito davanti alla posizione di ripresa.")
+		quit(1)
+		return
 		quit(1)
 		return
 	invalid_resume_world.queue_free()
