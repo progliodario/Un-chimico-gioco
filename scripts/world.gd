@@ -247,17 +247,18 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 
-	var top := PanelContainer.new()
-	top.position = Vector2(18, 18)
-	top.custom_minimum_size = Vector2(260, 48)
-	top.add_theme_stylebox_override("panel", _panel_style())
+	hud_top_panel = PanelContainer.new()
+	hud_top_panel.name = "TopHudPanel"
+	hud_top_panel.position = Vector2(18, 18)
+	hud_top_panel.custom_minimum_size = Vector2(260, 48)
+	hud_top_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(hud_top_panel)
 	location_label = Label.new()
 	location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 	location_label.add_theme_font_size_override("font_size", 17)
 	location_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	location_label.add_theme_color_override("font_color", Color("#eee3d0"))
-	top.add_child(location_label)
+	hud_top_panel.add_child(location_label)
 
 	hud_notebook_button = Button.new()
 	hud_notebook_button.name = "ArchiveButton"
@@ -391,7 +392,7 @@ func _on_hud_viewport_resized() -> void:
 
 func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	var viewport_width := maxf(viewport_size.x, 280.0)
-		var compact := viewport_width < 520.0
+	var compact := viewport_width < 520.0
 	var narrow := viewport_width < 390.0
 
 	# Keep the title and archive action apart even on narrow portrait screens.
