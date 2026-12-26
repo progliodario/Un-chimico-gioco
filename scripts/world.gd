@@ -11,6 +11,7 @@ const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
 const BAR_DOOR_TEXTURE: Texture2D = preload("res://art/bar_door_wood.svg")
 const BAR_WINDOW_TEXTURE: Texture2D = preload("res://art/bar_window_glass.svg")
 const BAR_THRESHOLD_TEXTURE: Texture2D = preload("res://art/bar_threshold_stone.svg")
+const BAR_LINTEL_TEXTURE: Texture2D = preload("res://art/bar_lintel_stone.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -951,6 +952,11 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 
 	var door_rect := _building_door_rect(rect)
 	var door_position := door_rect.position
+	var lintel_rect := _building_door_lintel_rect(rect)
+	if sign_text == "BAR":
+		draw_texture_rect(BAR_LINTEL_TEXTURE, lintel_rect, false)
+	else:
+		draw_rect(lintel_rect, Color("#9a8871"))
 	draw_rect(door_rect.grow(5), Color("#514236"))
 	draw_rect(door_rect, Color("#66503e"))
 	if sign_text == "BAR":
@@ -979,6 +985,10 @@ func _building_door_rect(building_rect: Rect2) -> Rect2:
 		building_rect.position + Vector2(building_rect.size.x * 0.5 - 27, building_rect.size.y - 82),
 		Vector2(54, 82)
 	)
+
+func _building_door_lintel_rect(building_rect: Rect2) -> Rect2:
+	var door_rect := _building_door_rect(building_rect)
+	return Rect2(door_rect.position + Vector2(-8, -10), Vector2(70, 10))
 
 func _draw_room_details() -> void:
 	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.

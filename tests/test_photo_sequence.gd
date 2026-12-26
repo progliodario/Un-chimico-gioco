@@ -169,6 +169,29 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture illustrata della soglia in pietra del bar non è caricabile o ha proporzioni inattese.")
 		quit(1)
 		return
+	var bar_lintel_texture := load("res://art/bar_lintel_stone.svg") as Texture2D
+	if bar_lintel_texture == null or bar_lintel_texture.get_width() != 140 or bar_lintel_texture.get_height() != 20:
+		push_error("La texture dell'architrave in pietra del bar non è caricabile o ha proporzioni inattese.")
+		quit(1)
+		return
+	var bar_lintel_image := bar_lintel_texture.get_image()
+	if bar_lintel_image == null or bar_lintel_image.is_empty() or bar_lintel_image.get_pixel(70, 10).a < 0.9:
+		push_error("La texture dell'architrave in pietra del bar è vuota o non contiene materiale al centro.")
+		quit(1)
+		return
+	if not world.has_method("_building_door_lintel_rect"):
+		push_error("La geometria dell'architrave non è disponibile per il controllo.")
+		quit(1)
+		return
+	var bar_lintel_rect: Rect2 = world.call("_building_door_lintel_rect", Rect2(1090, 480, 360, 230))
+	if bar_lintel_rect.position != Vector2(1235, 618) or bar_lintel_rect.size != Vector2(70, 10):
+		push_error("L'architrave del bar non è allineato al vano porta esistente.")
+		quit(1)
+		return
+	if not is_equal_approx(bar_lintel_rect.size.x / bar_lintel_rect.size.y, float(bar_lintel_texture.get_width()) / float(bar_lintel_texture.get_height())):
+		push_error("La texture dell'architrave verrebbe deformata.")
+		quit(1)
+		return
 	var bar_threshold_image := bar_threshold_texture.get_image()
 	if bar_threshold_image == null or bar_threshold_image.is_empty() or bar_threshold_image.get_pixel(70, 7).a < 0.9:
 		push_error("La texture della soglia in pietra del bar è vuota o non contiene il materiale al centro.")
