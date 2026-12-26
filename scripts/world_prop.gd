@@ -158,9 +158,9 @@ func _draw_awning() -> void:
 
 
 func _draw_flowerbed() -> void:
-	draw_ellipse(Vector2(0, 8), Vector2(52, 17), Color("#344437", 0.22))
-	draw_ellipse(Vector2(0, 0), Vector2(52, 15), Color("#877b66"))
-	draw_ellipse(Vector2(0, -2), Vector2(47, 11), Color("#56694d"))
+	_draw_ellipse_radii(Vector2(0, 8), Vector2(52, 17), Color("#344437", 0.22))
+	_draw_ellipse_radii(Vector2(0, 0), Vector2(52, 15), Color("#877b66"))
+	_draw_ellipse_radii(Vector2(0, -2), Vector2(47, 11), Color("#56694d"))
 	for index in range(9):
 		var angle := TAU * float(index) / 9.0
 		var sway := sin(sway_phase * 1.3 + index) * 1.1
@@ -198,7 +198,7 @@ func _draw_street_sign() -> void:
 	draw_line(Vector2(-22, -41), Vector2(22, -41), Color("#817660"), 1)
 
 
-func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+func _draw_ellipse_radii(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
 	for index in range(20):
 		var angle := TAU * float(index) / 20.0
