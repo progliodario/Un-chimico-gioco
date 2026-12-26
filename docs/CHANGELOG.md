@@ -2,9 +2,10 @@
 
 ## 2026-12-26 — Fascio animato del proiettore al vecchio cinema
 
-- Aggiunto `scripts/cinema_beam_art.gd`: un layer dedicato sopra il fascio statico del blockout, con lieve variazione della luce e pulviscolo che attraversa il cono.
+- Aggiunto `scripts/cinema_beam_art.gd`: un layer dedicato sopra il fascio statico del blockout, con lieve variazione della luce, pulviscolo che attraversa il cono e rotazione lenta delle due bobine visibili sul proiettore.
 - La forma e la direzione riprendono il proiettore già presente; non sono stati modificati geometria della stanza, interazioni, collisioni o progressione della bobina.
 - La regressione verifica creazione del nodo e avanzamento della fase. GitHub Actions run 325 sul commit 9dc5fd5969b946d7ef6f4dd7c6bfcfaa30acc4b2 completed/success. [Apri la run 325](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883029886).
+- La rotazione condivide la fase del layer animato; run 332 sul commit 2e29c8e6dc442b19f7bb7ff9b4662fef4a5204cb completed/success. [Apri la run 332](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51883148099).
 - La verifica headless non osserva la resa, il contrasto o la profondità del fascio in finestra.
 
 ## 2026-12-26 — Orologio fermo sulle 18:10 nella camera oscura
