@@ -943,7 +943,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	# A restart inside an interior must restore both the room and player position.
 	var resume_room := "cinema"
-	var resume_position := Vector2(2700, 1350)
+	var resume_position := Vector2(2595, 1510)
 	world.set("current_room", resume_room)
 	player.position = resume_position
 	world.call("_save_progress")
@@ -986,8 +986,6 @@ func _run_photo_sequence_test() -> void:
 	await physics_frame
 	if invalid_resume_player.test_move(invalid_resume_player.global_transform, Vector2(0, 20)):
 		push_error("Il corridoio centrale del cinema è ostruito davanti alla posizione di ripresa.")
-		quit(1)
-		return
 		quit(1)
 		return
 	invalid_resume_world.queue_free()
