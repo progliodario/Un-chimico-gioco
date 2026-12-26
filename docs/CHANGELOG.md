@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-26 — Regressione fisica dei cinque vani porta
+
+- Estesa `tests/test_photo_sequence.gd` con interrogazioni `CharacterBody2D.test_move()` sui cinque ingressi (camera oscura, bar, stazione, casa e cinema).
+- Verificato che il passaggio centrale resti libero, che gli stipiti blocchino l'attraversamento fuori asse e che la soglia logica riconosca soltanto la larghezza utile del vano.
+- GitHub Actions [run 560](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51950455896), completed/success sul commit `1737e174b88fc05f76d06b3a6267b3c5238fcda1`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La verifica è headless e non sostituisce il percorso manuale in finestra o su Android.
+
+
 ## 2026-12-26 — Verifica delle collisioni effettive del protagonista
 
 - Estesa la regressione con interrogazioni fisiche `CharacterBody2D.test_move()` contro il corpo statico del barista e contro il confine occidentale della mappa.
