@@ -60,6 +60,16 @@ Il cinema introduce una grammatica diversa dalla camera oscura: il giocatore non
 
 Dopo la proiezione della bobina del cinema, il giocatore può esaminare una lastra nascosta tra le pietre del ponte. Il primo passaggio recupera la lastra e riconosce le tacche di registro; il secondo la allinea al riflesso dell'acqua. I suggerimenti contestuali seguono la fase attuale e il dialogo della fotografa mantiene la priorità quando il giocatore le è vicino. L'immagine restituisce due ombre, ma non i volti né la direzione del cammino. L'episodio aggiunge una nota e una scheda illustrata; Marta e la fotografa reagiscono in modo diverso, senza trasformare il riflesso in una prova conclusiva. Lo stato `visited.river_reflection_stage` è persistente e aggiorna anche l'illustrazione della lastra (`scripts/river_plate_art.gd`).
 
+## Quarto movimento: ciò che resta
+
+Dopo il completamento della prima fotografia, il riscontro alla stazione, la memoria nella casa, la bobina del cinema, la lastra del lungofiume e la scelta di mostrare o custodire la stampa con la fotografa, il banco della camera oscura rende disponibile l'ultima decisione. L'interazione apre una breve scena dialogata con tre opzioni:
+
+- **Condividi:** rendere le immagini consultabili nel paese, lasciando accanto anche i dubbi e i limiti delle fotografie.
+- **Restituisci:** preparare le immagini che potrebbero avere un destinatario e custodire anonime quelle senza un nome certo.
+- **Custodisci:** conservare le stampe senza attribuire loro una storia definitiva.
+
+La decisione viene registrata una sola volta in `visited.archive_ending_choice`, aggiunge un appunto persistente e una scheda illustrata nell'archivio. Il banco mostra poi un richiamo all'esito scelto; non è possibile riaprire la scena per cambiare decisione. La regressione copre prerequisiti, tre opzioni, aggiornamento dell'archivio, persistenza e blocco della ripetizione. La struttura narrativa è implementata ma non è ancora una scena finale rifinita: mancano verifica visiva, sound design conclusivo e validazione del ritmo in una partita completa.
+
 ## Salvataggio
 
 Il prototipo conserva localmente:
