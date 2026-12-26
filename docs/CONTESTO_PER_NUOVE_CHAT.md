@@ -42,13 +42,13 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8` su `main`. GitHub Actions [run 190](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875463874), commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `31ea1d526bef66e6b0ac048789cf314e2623eb31` su `main`. GitHub Actions [run 195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683), commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success: import/parsing, smoke test e regressione gameplay, inclusa la geometria della nuova pavimentazione della piazza. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
-- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.
@@ -119,7 +119,7 @@ Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
 1. Rendere disponibile un runtime grafico Godot e verificare in finestra il percorso già implementato, annotando problemi visivi e di usabilità.
 2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
 3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
-4. Rifinire il nuovo kit di props in una micro-area visiva completa, sostituendo progressivamente il blockout e verificando scala/sorting in finestra.
+4. Rifinire la pavimentazione della piazza e il nuovo kit di props in una micro-area visiva completa, sostituendo progressivamente il blockout e verificando scala/sorting in finestra.
 5. Integrare i tre episodi prototipali nella struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
 6. Definire gli archi del cast, il quarto movimento e il finale.
 7. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
