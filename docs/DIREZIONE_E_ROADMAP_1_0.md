@@ -230,7 +230,7 @@ Baseline gameplay verificata prima della revisione documentale: commit `8fd37813
 
 La successiva revisione documentale della roadmap e dei documenti di handoff ha superato nuovamente import/parsing, smoke test e regressione nella GitHub Actions [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), completed/success sul commit `9632e102622e34321aa3d251ee21a8060bee9900`.
 
-La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
+La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica la tranche delle micro-gestualità NPC e delle fasi ambientali non sincronizzate. La verifica automatizzata più recente è la run 473 sul commit `05876a77c460d37e67a297e880fcb40ca8b4b0df`: import/parsing, smoke test e regressione gameplay superati, inclusa la matrice geometrica HUD su 14 viewport. Le run precedenti coprono le rispettive tranche indicate in `VERIFICA_PROTOTIPO.md`.
 
 **La CI headless non prova** resa grafica, giocabilità in finestra, qualità del mix, multitouch su telefono, sospensione/ripresa reale o build esportate. La checklist è la fonte per la cronologia dettagliata delle prove.
 
@@ -257,7 +257,7 @@ Le fasi sono sequenziali per i gate; alcune attività di scrittura e preparazion
 
 ### Fase 1 — Verità visiva e usabilità del prototipo
 
-**Stato fase: PROSSIMA — BLOCCANTE.**
+**Stato fase: IN CORSO — BLOCCANTE (verifiche manuali in finestra e su hardware ancora da eseguire).**
 
 **Scopo:** vedere e provare il gioco reale prima di produrre altra grafica o aggiungere contenuti. La priorità non è aggiungere elementi, ma scoprire cosa non funziona nell'esperienza già implementata.
 
@@ -269,6 +269,8 @@ Le fasi sono sequenziali per i gate; alcune attività di scrittura e preparazion
 5. Verificare HUD e pannelli su almeno un viewport Android landscape compatto, uno 16:9 e una finestra desktop ridimensionabile.
 6. Se disponibile un dispositivo Android, provare joystick e azione in multitouch, rilascio, perdita focus, sospensione e ripresa. Se il dispositivo non è disponibile, lasciare il sotto-gate hardware esplicitamente aperto.
 7. Verificare il flusso di salvataggio in una sessione reale: salva, chiudi, riapri e controlla che posizione e progressione siano coerenti.
+
+**Copertura automatica integrativa, non sostitutiva:** la regressione headless controlla la geometria di titolo, archivio, suggerimento, joystick, azione e dialogo su 14 viewport, compresi Android landscape compatti, soglie del breakpoint, 16:9 e desktop ridimensionato. GitHub Actions run 473 sul commit `05876a77c460d37e67a297e880fcb40ca8b4b0df` è completed/success. Questo controllo rileva sovrapposizioni geometriche, ma non prova rendering, leggibilità tipografica, interazione touch o giocabilità.
 
 **Deliverable**
 - Registro dei problemi visivi/funzionali con gravità, riproduzione e file interessati.
