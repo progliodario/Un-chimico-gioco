@@ -5,6 +5,15 @@ func _initialize() -> void:
 
 
 func _run_photo_sequence_test() -> void:
+	var watchdog := Timer.new()
+	watchdog.wait_time = 45.0
+	watchdog.one_shot = true
+	watchdog.timeout.connect(func() -> void:
+		push_error("La regressione gameplay ha superato il limite di 45 secondi.")
+		quit(1)
+	)
+	root.add_child(watchdog)
+	watchdog.start()
 	var dialogue_catalog = preload("res://scripts/dialogue_catalog.gd")
 	var marta_first: Dictionary = dialogue_catalog.get_dialogue("station_clerk", false, 3, {})
 	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
@@ -24,6 +33,7 @@ func _run_photo_sequence_test() -> void:
 	var world = packed_scene.instantiate()
 	root.add_child(world)
 	await process_frame
+	print("Regression checkpoint: world and character assets initialized.")
 
 	if not bool(world.get("y_sort_enabled")):
 		push_error("Il mondo non applica il sorting verticale.")
@@ -295,6 +305,7 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ricordo di Marta non compare nell'archivio fotografico.")
 		quit(1)
 		return
+	print("Regression checkpoint: Marta's contextual conversations and archive entry passed.")
 
 	world.set("current_room", "station")
 	player.position = Vector2(2700, 450)
@@ -309,6 +320,7 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il passaggio fisico della porta non consente di uscire dalla stazione.")
 		quit(1)
 		return
+	print("Regression checkpoint: interior doorway traversal passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
@@ -511,5 +523,6 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un autosalvataggio dopo il recupero ha sovrascritto la copia di sicurezza valida.")
 		quit(1)
 		return
-	print("Gameplay regression passed: controls, Y-sort, photography, dialogue choices, versioned saves and safe backup recovery.")
+	watchdog.stop()
+	print("Gameplay regression passed: controls, Y-sort, photography, archive, dialogue catalog, Marta, physical doorways, versioned saves and safe backup recovery.")
 	quit(0)
