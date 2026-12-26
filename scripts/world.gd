@@ -6,6 +6,7 @@ const SAVE_TEMP_PATH := "user://world_progress.tmp.cfg"
 const SAVE_BACKUP_PATH := "user://world_progress.bak"
 const SAVE_SCHEMA_VERSION := 1
 const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
+const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -898,6 +899,10 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	# A consistent small-town facade kit: layered roof, worn plaster, framed windows and doors.
 	draw_rect(Rect2(rect.position + Vector2(14, 19), rect.size), Color("#29352d", 0.30))
 	draw_rect(rect, wall)
+	if sign_text == "BAR":
+		# Painted plaster gives the bar a distinct material while preserving all
+		# shared facade geometry, openings and collision coordinates.
+		draw_texture_rect(BAR_FACADE_TEXTURE, rect, false)
 	draw_rect(Rect2(rect.position + Vector2(0, rect.size.y - 20), Vector2(rect.size.x, 20)), Color("#756552", 0.32))
 	draw_line(rect.position + Vector2(0, rect.size.y - 20), rect.position + Vector2(rect.size.x, rect.size.y - 20), Color("#e0cba9", 0.38), 2)
 	var roof_rect := Rect2(rect.position - Vector2(12, 18), Vector2(rect.size.x + 24, 48))
