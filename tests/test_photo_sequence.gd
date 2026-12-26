@@ -933,7 +933,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	# A restart inside an interior must restore both the room and player position.
 	var resume_room := "cinema"
-	var resume_position := Vector2(2595, 1472)
+	var resume_position := Vector2(2700, 1350)
 	world.set("current_room", resume_room)
 	player.position = resume_position
 	world.call("_save_progress")
