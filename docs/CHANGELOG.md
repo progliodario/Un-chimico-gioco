@@ -1,5 +1,14 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Kit ambientale originale: 42 props in 14 famiglie
+
+- Esteso `scripts/world_prop.gd` con 11 famiglie aggiuntive: fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
+- Distribuiti i nuovi elementi tra piazza, casa, stazione, bar e cinema, mantenendoli come nodi separati Y-sortable.
+- Aggiunti dettagli vettoriali originali e leggere oscillazioni per vegetazione e panni; nessuna dipendenza esterna o asset di licenza.
+- Aggiornata la regressione: conteggio esatto di 42 props e presenza di tutte le nuove tipologie.
+- Durante la prima verifica CI sono emersi un'inferenza di tipo mancante per il colore dei panni e un conteggio atteso errato; entrambi corretti prima della verifica finale.
+- GitHub Actions run 185 sul commit `5e94262846f09f5c681d4e99473402d20987a1f5`: completed/success.
+
 ## 2026-12-26 — Suggerimenti contestuali e priorità delle interazioni al lungofiume
 
 - Il pulsante e il suggerimento descrivono le fasi del puzzle: lastra da osservare, tacche da allineare, confronto con il riflesso e risultato delle due ombre.

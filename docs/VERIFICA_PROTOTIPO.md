@@ -24,7 +24,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Dialoghi contestuali dopo la bobina del cinema e la lastra del lungofiume, senza chiudere l'interpretazione: run 172, commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
 - [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
-- [x] Y-sort e 23 props ambientali separati.
+- [x] Y-sort e 42 props ambientali separati, in 14 famiglie visive (alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica).
 - [x] Salvataggio locale ConfigFile e autosave periodico.
 - [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
 - [x] Salvataggio immediato su sospensione app, perdita focus, chiusura finestra e richiesta Android di ritorno/uscita; test headless di tutte e quattro le notifiche.
@@ -39,7 +39,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test automatico headless della sequenza fotografica e dei dati salvati.
 - [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
 - [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
-- [x] Test Y-sort e conteggio 23 props.
+- [x] Test Y-sort, conteggio esatto dei 42 props e presenza delle 11 nuove tipologie ambientali; run 185, commit `5e94262846f09f5c681d4e99473402d20987a1f5`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776).
 - [x] Test archivio, indizi stazione/casa, Marta, dialoghi catalogati e persistenza.
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento, NPC interni e progressione del dialogo di Marta.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
@@ -67,7 +67,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Non ancora presenti / limiti
 
-- Il mondo e gli edifici restano un blockout geometrico/procedurale, non la direzione artistica finale.
+- Il mondo e gli edifici restano un blockout geometrico/procedurale, non la direzione artistica finale; il nuovo kit di props aumenta la densità e la leggibilità, ma non sostituisce la produzione di fondali e architetture definitive.
 - È presente un primo kit vettoriale originale per protagonista e NPC; scala e resa vanno verificate visivamente.
 - L'archivio fotografico ha schede illustrate, ma non è ancora una raccolta di fotografie dipinte definitive.
 - Sono presenti tre NPC provvisori, non il cast definitivo.

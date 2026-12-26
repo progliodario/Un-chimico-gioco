@@ -83,7 +83,7 @@ Il workflow attuale usa Godot 4.4.1 e tre passaggi:
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
 
-Ultimo run documentato: run 128, commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, conclusione success. La CI non equivale a test visivo o su dispositivo.
+Ultimo run gameplay documentato: run 185, commit `5e94262846f09f5c681d4e99473402d20987a1f5`, conclusione success; la regressione copre anche il kit di 42 props ambientali. La CI non equivale a test visivo o su dispositivo.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 

@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923` su `main`. GitHub Actions [run 180](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51874328610), commit `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `5e94262846f09f5c681d4e99473402d20987a1f5` su `main`. GitHub Actions [run 185](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776), commit `5e94262846f09f5c681d4e99473402d20987a1f5`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -59,7 +59,7 @@ Ultimo commit gameplay verificato: `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923` su
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
-- `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
+- `scripts/world_prop.gd`: kit di 42 props Y-sortable con 14 famiglie: alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi.
@@ -101,13 +101,13 @@ Ultimo commit gameplay verificato: `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923` su
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [172](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873668781).
-- Commit: `27e0b5fd435ae44e6ccc921e145a3f4f78331468`.
+- GitHub Actions run [185](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776).
+- Commit: `5e94262846f09f5c681d4e99473402d20987a1f5`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, scheda archivio, dialoghi contestuali, persistenza, prop illustrato e sincronizzazione del suo stato. Run 176 superata; gating/replay verificati nella run 174. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, scheda archivio, dialoghi contestuali, persistenza, prop illustrato e sincronizzazione del suo stato. Run 185 superata; gating/replay verificati nella run 174, prop illustrata e sincronizzazione nella run 176, eventi di ciclo di vita nella run 178, suggerimenti e priorità NPC nella run 180. Ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
@@ -117,10 +117,11 @@ Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
 1. Rendere disponibile un runtime grafico Godot e verificare in finestra il percorso già implementato, annotando problemi visivi e di usabilità.
 2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
 3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
-4. Integrare i tre episodi prototipali nella struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
-5. Definire gli archi del cast, il quarto movimento e il finale.
-6. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
-7. Build Android/Windows e test reali prima della release.
+4. Rifinire il nuovo kit di props in una micro-area visiva completa, sostituendo progressivamente il blockout e verificando scala/sorting in finestra.
+5. Integrare i tre episodi prototipali nella struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
+6. Definire gli archi del cast, il quarto movimento e il finale.
+7. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
+8. Build Android/Windows e test reali prima della release.
 
 ## Documenti di riferimento
 
