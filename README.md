@@ -38,9 +38,9 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main`. Baseline gameplay verificata prima dell'aggiornamento documentale: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`; GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107) completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup.
+Il branch operativo è `main`. Baseline gameplay verificata: commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107), completed/success. La successiva revisione documentale ha superato nuovamente import/parsing Godot 4.4.1, smoke test headless e regressione gameplay nella [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success.
 
-La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica le micro-gestualità NPC e le fasi ambientali non sincronizzate. La CI headless non dimostra resa grafica, giocabilità in finestra, touch su Android fisico, ascolto del mix o build esportate.
+La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup. La CI headless non dimostra resa grafica, giocabilità in finestra, touch su Android fisico, ascolto del mix o build esportate.
 
 **Stato prodotto:** prototipo tecnico; non ancora vertical slice artistica, release candidate o 1.0. La prossima fase è l'audit visivo in finestra, poi la micro-area piazza/bar–camera oscura. La roadmap vincolante è in [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).
 
