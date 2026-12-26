@@ -26,6 +26,18 @@ func _ready() -> void:
 	collision_layer = 1
 	collision_mask = 1
 
+	var character_shadow := Polygon2D.new()
+	character_shadow.name = "CharacterShadow"
+	character_shadow.color = Color("#28312d", 0.26)
+	character_shadow.position = Vector2(0, 7)
+	character_shadow.polygon = PackedVector2Array([
+		Vector2(-13, 0), Vector2(-11, -3), Vector2(-7, -4),
+		Vector2(0, -4.5), Vector2(7, -4), Vector2(11, -3),
+		Vector2(13, 0), Vector2(11, 3), Vector2(7, 4),
+		Vector2(0, 4.5), Vector2(-7, 4), Vector2(-11, 3)
+	])
+	add_child(character_shadow)
+
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = true
 	camera.position_smoothing_speed = 5.0
