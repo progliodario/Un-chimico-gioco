@@ -2,6 +2,7 @@ extends Control
 
 signal direction_changed(value: Vector2)
 var active_touch := -1
+var mouse_active := false
 var direction := Vector2.ZERO
 var knob_position := Vector2.ZERO
 
@@ -11,7 +12,7 @@ func _ready() -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if event.pressed and active_touch == -1:
+		if event.pressed and active_touch == -1 and not mouse_active:
 			active_touch = event.index
 			_update_direction(event.position)
 		elif not event.pressed and event.index == active_touch:
@@ -20,13 +21,13 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag and event.index == active_touch:
 		_update_direction(event.position)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			active_touch = 0
+		if event.pressed and active_touch == -1 and not mouse_active:
+			mouse_active = true
 			_update_direction(event.position)
-		else:
-			active_touch = -1
+		elif not event.pressed and mouse_active:
+			mouse_active = false
 			_set_direction(Vector2.ZERO)
-	elif event is InputEventMouseMotion and active_touch == 0 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+	elif event is InputEventMouseMotion and mouse_active and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_update_direction(event.position)
 
 func _update_direction(position: Vector2) -> void:
@@ -59,4 +60,5 @@ func _draw() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		active_touch = -1
+		mouse_active = false
 		_set_direction(Vector2.ZERO)

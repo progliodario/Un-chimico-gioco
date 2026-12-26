@@ -123,8 +123,58 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il joystick non ripristina un vettore normalizzato dopo il layout.")
 		quit(1)
 		return
+	# A second finger must not steal or release the active joystick pointer.
+	var touch_press := InputEventScreenTouch.new()
+	touch_press.index = 4
+	touch_press.position = Vector2(144, 72)
+	touch_press.pressed = true
+	joystick_probe.call("_gui_input", touch_press)
+	if int(joystick_probe.get("active_touch")) != 4 or (joystick_probe.get("direction") as Vector2).x < 0.99:
+		push_error("Il joystick non acquisisce correttamente il primo dito.")
+		quit(1)
+		return
+	var other_press := InputEventScreenTouch.new()
+	other_press.index = 7
+	other_press.position = Vector2(72, 144)
+	other_press.pressed = true
+	joystick_probe.call("_gui_input", other_press)
+	var other_release := InputEventScreenTouch.new()
+	other_release.index = 7
+	other_release.position = Vector2(72, 144)
+	other_release.pressed = false
+	joystick_probe.call("_gui_input", other_release)
+	if int(joystick_probe.get("active_touch")) != 4 or (joystick_probe.get("direction") as Vector2).x < 0.99:
+		push_error("Un secondo dito può sottrarre o rilasciare il joystick al dito proprietario.")
+		quit(1)
+		return
+	var owner_release := InputEventScreenTouch.new()
+	owner_release.index = 4
+	owner_release.position = Vector2(144, 72)
+	owner_release.pressed = false
+	joystick_probe.call("_gui_input", owner_release)
+	if int(joystick_probe.get("active_touch")) != -1 or joystick_probe.get("direction") != Vector2.ZERO:
+		push_error("Il rilascio del dito proprietario non azzera il joystick.")
+		quit(1)
+		return
+	# A mouse press must not steal an active touch pointer; focus loss clears both.
+	touch_press.pressed = true
+	joystick_probe.call("_gui_input", touch_press)
+	var mouse_press := InputEventMouseButton.new()
+	mouse_press.button_index = MOUSE_BUTTON_LEFT
+	mouse_press.pressed = true
+	mouse_press.position = Vector2(72, 144)
+	joystick_probe.call("_gui_input", mouse_press)
+	if int(joystick_probe.get("active_touch")) != 4 or bool(joystick_probe.get("mouse_active")):
+		push_error("L'input mouse può sottrarre la proprietà al dito attivo.")
+		quit(1)
+		return
+	joystick_probe.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	if int(joystick_probe.get("active_touch")) != -1 or bool(joystick_probe.get("mouse_active")) or joystick_probe.get("direction") != Vector2.ZERO:
+		push_error("La perdita del focus non rilascia tutti gli input del joystick.")
+		quit(1)
+		return
 	joystick_probe.free()
-	print("Regression checkpoint: joystick zero-size and normal-size input validated.")
+	print("Regression checkpoint: joystick sizing, pointer ownership, secondary-touch isolation and focus reset validated.")
 
 	if not bool(world.get("y_sort_enabled")):
 		push_error("Il mondo non applica il sorting verticale.")
