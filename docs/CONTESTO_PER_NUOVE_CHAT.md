@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `4ccc4fc16756f0c6531b89cd477a77d132260404` su `main`. GitHub Actions [run 215](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879409077), commit `4ccc4fc16756f0c6531b89cd477a77d132260404`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi presenza, geometria e ordine di disegno delle ombre del protagonista e dei tre NPC. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `d412661e4e154ea7bf8440d0beeb81e7cc507682` su `main`. GitHub Actions [run 221](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879516236), commit `d412661e4e154ea7bf8440d0beeb81e7cc507682`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi geometria/ordine di disegno delle ombre e avanzamento della fase animata delle tende. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -61,7 +61,7 @@ Ultimo commit gameplay verificato: `4ccc4fc16756f0c6531b89cd477a77d132260404` su
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
-- `scripts/world_prop.gd`: kit di 42 props Y-sortable con 14 famiglie: alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
+- `scripts/world_prop.gd`: kit di 42 props Y-sortable con 14 famiglie, con animazione discreta per alberi, aiuole, fili e tende da sole: alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi.
@@ -72,7 +72,7 @@ Ultimo commit gameplay verificato: `4ccc4fc16756f0c6531b89cd477a77d132260404` su
 
 - Mondo continuo 3200×2200 con sei punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
 - Primi interni e porte; due ponti e collisioni per edifici/acqua/confini.
-- 42 props ambientali originali separati e ordinati in profondità, in 14 famiglie.
+- 42 props ambientali originali separati e ordinati in profondità, in 14 famiglie; alberi, aiuole, fili e tende hanno un movimento ambientale discreto.
 - Protagonista con quattro orientamenti, camminata procedurale e ombra ellittica al punto d'appoggio.
 - Tre NPC con ombre di contatto morbide e semi-trasparenti, disegnate sotto gli sprite.
 - Joystick virtuale con gestione del dito proprietario, multitouch, rilascio e perdita focus.
