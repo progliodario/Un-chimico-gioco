@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su `main`. GitHub Actions [run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964), commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi gating, flusso, tre scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su `main`. GitHub Actions [run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955), commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success: import/parsing, smoke test, regressione gameplay e sincronizzazione della traccia fisica del finale sulla camera oscura. La run 248 verifica le nove reazioni contestuali dei personaggi e la run 235 gating, tre scelte persistenti, scheda illustrata e blocco della ripetizione del quarto movimento. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
