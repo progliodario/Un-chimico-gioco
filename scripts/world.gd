@@ -47,6 +47,10 @@ var progress_recovered_from_backup := false
 var darkroom_art: Node2D
 var soundscape_player: AudioStreamPlayer
 var active_soundscape := ""
+var hud_top_panel: PanelContainer
+var hud_hint_panel: PanelContainer
+var hud_notebook_button: Button
+var hud_joystick: Control
 
 const ROOM_ENTRIES := {
 	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
@@ -247,35 +251,37 @@ func _build_hud() -> void:
 	top.position = Vector2(18, 18)
 	top.custom_minimum_size = Vector2(260, 48)
 	top.add_theme_stylebox_override("panel", _panel_style())
-	layer.add_child(top)
+	layer.add_child(hud_top_panel)
 	location_label = Label.new()
 	location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 	location_label.add_theme_font_size_override("font_size", 17)
 	location_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	top.add_child(location_label)
 
-	var notebook_button := Button.new()
-	notebook_button.text = "ARCHIVIO"
-	notebook_button.anchor_left = 1.0
-	notebook_button.anchor_right = 1.0
-	notebook_button.offset_left = -170
-	notebook_button.offset_top = 18
-	notebook_button.offset_right = -18
-	notebook_button.offset_bottom = 62
-	notebook_button.pressed.connect(_toggle_notebook)
-	layer.add_child(notebook_button)
+	hud_notebook_button = Button.new()
+	hud_notebook_button.name = "ArchiveButton"
+	hud_notebook_button.text = "ARCHIVIO"
+	hud_notebook_button.anchor_left = 1.0
+	hud_notebook_button.anchor_right = 1.0
+	hud_notebook_button.offset_left = -170
+	hud_notebook_button.offset_top = 18
+	hud_notebook_button.offset_right = -18
+	hud_notebook_button.offset_bottom = 62
+	hud_notebook_button.pressed.connect(_toggle_notebook)
+	layer.add_child(hud_notebook_button)
 
-	var bottom := PanelContainer.new()
-	bottom.anchor_left = 0.5
-	bottom.anchor_top = 1.0
-	bottom.anchor_right = 0.5
-	bottom.anchor_bottom = 1.0
-	bottom.offset_left = -220
-	bottom.offset_top = -88
-	bottom.offset_right = 220
-	bottom.offset_bottom = -14
-	bottom.add_theme_stylebox_override("panel", _panel_style())
-	layer.add_child(bottom)
+	hud_hint_panel = PanelContainer.new()
+	hud_hint_panel.name = "HintHudPanel"
+	hud_hint_panel.anchor_left = 0.5
+	hud_hint_panel.anchor_top = 1.0
+	hud_hint_panel.anchor_right = 0.5
+	hud_hint_panel.anchor_bottom = 1.0
+	hud_hint_panel.offset_left = -220
+	hud_hint_panel.offset_top = -88
+	hud_hint_panel.offset_right = 220
+	hud_hint_panel.offset_bottom = -14
+	hud_hint_panel.add_theme_stylebox_override("panel", _panel_style())
+	layer.add_child(hud_hint_panel)
 	hint_label = Label.new()
 	hint_label.text = current_hint
 	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -283,7 +289,7 @@ func _build_hud() -> void:
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.add_theme_font_size_override("font_size", 14)
 	hint_label.add_theme_color_override("font_color", Color("#eee3d0"))
-	bottom.add_child(hint_label)
+	hud_hint_panel.add_child(hint_label)
 
 	notebook_panel = PanelContainer.new()
 	notebook_panel.set_script(preload("res://scripts/photo_archive.gd"))
@@ -296,18 +302,19 @@ func _build_hud() -> void:
 	notebook_label = notebook_panel.get("notes_label")
 	_refresh_notebook()
 
-	var joystick := Control.new()
-	joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
-	joystick.anchor_left = 0.0
-	joystick.anchor_top = 1.0
-	joystick.anchor_right = 0.0
-	joystick.anchor_bottom = 1.0
-	joystick.offset_left = 16
-	joystick.offset_top = -184
-	joystick.offset_right = 174
-	joystick.offset_bottom = -16
-	joystick.connect("direction_changed", Callable(player, "set_touch_direction"))
-	layer.add_child(joystick)
+	hud_joystick = Control.new()
+	hud_joystick.name = "VirtualJoystick"
+	hud_joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
+	hud_joystick.anchor_left = 0.0
+	hud_joystick.anchor_top = 1.0
+	hud_joystick.anchor_right = 0.0
+	hud_joystick.anchor_bottom = 1.0
+	hud_joystick.offset_left = 16
+	hud_joystick.offset_top = -184
+	hud_joystick.offset_right = 174
+	hud_joystick.offset_bottom = -16
+	hud_joystick.connect("direction_changed", Callable(player, "set_touch_direction"))
+	layer.add_child(hud_joystick)
 
 	interact_button = Button.new()
 	interact_button.text = "OSSERVA"
@@ -373,6 +380,64 @@ func _build_hud() -> void:
 	dialogue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	dialogue_button.pressed.connect(_advance_dialogue)
 	dialogue_content.add_child(dialogue_button)
+	get_viewport().size_changed.connect(_on_hud_viewport_resized)
+	_layout_hud_for_viewport(get_viewport().get_visible_rect().size)
+
+
+func _on_hud_viewport_resized() -> void:
+	_layout_hud_for_viewport(get_viewport().get_visible_rect().size)
+
+
+func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
+	var viewport_width := maxf(viewport_size.x, 280.0)
+	var viewport_height := maxf(viewport_size.y, 240.0)
+	var compact := viewport_width < 520.0
+	var narrow := viewport_width < 390.0
+
+	# Keep the title and archive action apart even on narrow portrait screens.
+	hud_top_panel.position = Vector2(12, 12)
+	hud_top_panel.custom_minimum_size = Vector2(clampf(viewport_width - (160.0 if narrow else 184.0), 168.0, 260.0), 44.0)
+	location_label.add_theme_font_size_override("font_size", 13 if compact else 17)
+	hud_notebook_button.offset_left = -140 if narrow else (-148 if compact else -170)
+	hud_notebook_button.offset_top = 12
+	hud_notebook_button.offset_right = -12
+	hud_notebook_button.offset_bottom = 56
+	hud_notebook_button.add_theme_font_size_override("font_size", 13 if compact else 15)
+
+	var hint_width := minf(440.0, viewport_width - 28.0)
+	hud_hint_panel.offset_left = -hint_width * 0.5
+	hud_hint_panel.offset_right = hint_width * 0.5
+	if compact:
+		# In portrait, move the hint above the two touch controls instead of covering them.
+		hud_hint_panel.offset_top = -204
+		hud_hint_panel.offset_bottom = -132
+	else:
+		hud_hint_panel.offset_top = -88
+		hud_hint_panel.offset_bottom = -14
+	hint_label.add_theme_font_size_override("font_size", 12 if compact else 14)
+
+	hud_joystick.offset_left = 12
+	hud_joystick.offset_top = -156
+	hud_joystick.offset_right = 156
+	hud_joystick.offset_bottom = -12
+	interact_button.offset_left = -144
+	interact_button.offset_top = -108
+	interact_button.offset_right = -12
+	interact_button.offset_bottom = -20
+	interact_button.add_theme_font_size_override("font_size", 14 if compact else 17)
+
+	var dialogue_width := minf(460.0, viewport_width - 24.0)
+	dialogue_panel.offset_left = -dialogue_width * 0.5
+	dialogue_panel.offset_right = dialogue_width * 0.5
+	dialogue_panel.offset_top = -96 if compact else -105
+	dialogue_panel.offset_bottom = 96 if compact else 105
+	dialogue_text_label.custom_minimum_size = Vector2(maxf(240.0, dialogue_width - 40.0), 84.0 if compact else 92.0)
+	dialogue_speaker_label.add_theme_font_size_override("font_size", 15 if compact else 18)
+	dialogue_text_label.add_theme_font_size_override("font_size", 14 if compact else 16)
+	var choice_font_size := 11 if compact else 13
+	for choice_button in [dialogue_show_photo_button, dialogue_keep_photo_button, dialogue_archive_button]:
+		choice_button.add_theme_font_size_override("font_size", choice_font_size)
+
 
 func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_npc_id = npc_id
