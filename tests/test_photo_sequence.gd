@@ -963,6 +963,22 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'indicatore dell'archivio non riconosce tutte e sei le tracce della storia conclusa.")
 		quit(1)
 		return
+	var partial_archive_state := {
+		"station_clue": true,
+		"house_memory": true,
+		"cinema_reel_stage": 1,
+		"river_reflection_stage": 2
+	}
+	archive_panel.call("refresh", 2, partial_archive_state, [])
+	if int(archive_panel.call("get_progress_count")) != 3:
+		push_error("L'indicatore dell'archivio conta come completati episodi ancora incompleti.")
+		quit(1)
+		return
+	archive_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
+	if int(archive_panel.call("get_progress_count")) != 6:
+		push_error("L'archivio non ripristina il progresso completo dopo l'aggiornamento dei dati.")
+		quit(1)
+		return
 	for choice_case in [{"index": 1, "value": "returned"}, {"index": 2, "value": "preserved"}]:
 		var state_for_choice: Dictionary = world.get("visited")
 		state_for_choice.erase("archive_ending_choice")
