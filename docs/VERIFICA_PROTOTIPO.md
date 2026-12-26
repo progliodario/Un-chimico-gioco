@@ -18,7 +18,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
-- [x] Set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; aggiunte pulsazione della luce di sicurezza, increspature/riflessi dei bagni e particelle di polvere in movimento. Run 301 e run 308 verificano l'avanzamento della fase ambientale, non il rendering visivo.
+- [x] Set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; aggiunte pulsazione della luce di sicurezza, increspature/riflessi dei bagni e particelle di polvere in movimento e orologio fermo sulle 18:10. Run 301 e run 308 verificano l'avanzamento della fase ambientale; run 316 verifica import/parsing e regressione dopo l'aggiunta dell'orologio. Nessuna di queste run verifica il rendering visivo.
 - [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
 - [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.
