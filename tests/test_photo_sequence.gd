@@ -169,6 +169,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture illustrata del vetro delle finestre del bar non è caricabile o ha proporzioni inattese.")
 		quit(1)
 		return
+	if not world.has_method("_building_window_rect"):
+		push_error("La geometria delle finestre non è disponibile per verificare il materiale illustrato.")
+		quit(1)
+		return
+	var bar_window_rect: Rect2 = world.call("_building_window_rect", Rect2(1090, 480, 360, 230), 0.0)
+	if bar_window_rect.position != Vector2(1124, 568) or bar_window_rect.size != Vector2(48, 62):
+		push_error("La prima finestra del bar non mantiene la geometria prevista per il vetro illustrato.")
+		quit(1)
+		return
+	if not is_equal_approx(bar_window_rect.size.x / bar_window_rect.size.y, float(bar_window_texture.get_width()) / float(bar_window_texture.get_height())):
+		push_error("La texture del vetro delle finestre del bar verrebbe deformata.")
+		quit(1)
+		return
 	var bar_window_image := bar_window_texture.get_image()
 	if bar_window_image == null or bar_window_image.is_empty() or bar_window_image.get_pixel(24, 31).a < 0.9:
 		push_error("La texture del vetro delle finestre del bar è vuota o non contiene il materiale al centro.")
