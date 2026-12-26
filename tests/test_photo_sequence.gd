@@ -269,11 +269,16 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var darkroom_art: Node2D = world.get("darkroom_art")
-	if DisplayServer.get_name() != "headless":
-		if darkroom_art == null or darkroom_art.get("photo_stage") != 0:
-			push_error("L'interno illustrato della camera oscura non viene inizializzato.")
-			quit(1)
-			return
+	if darkroom_art == null or int(darkroom_art.get("photo_stage")) != 0:
+		push_error("L'interno illustrato della camera oscura non viene inizializzato.")
+		quit(1)
+		return
+	var initial_darkroom_ambience := float(darkroom_art.get("ambience_phase"))
+	darkroom_art.call("_process", 0.5)
+	if float(darkroom_art.get("ambience_phase")) <= initial_darkroom_ambience:
+		push_error("La luce di sicurezza e i riflessi dei bagni non aggiornano la loro fase ambientale.")
+		quit(1)
+		return
 
 	world.call("_toggle_notebook")
 	var journal_panel: PanelContainer = world.get("notebook_panel")
