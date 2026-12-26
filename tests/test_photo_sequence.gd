@@ -782,6 +782,74 @@ func _run_photo_sequence_test() -> void:
 		push_error("La richiesta Android di ritorno non salva la posizione più recente.")
 		quit(1)
 		return
+	# The fourth movement becomes available only after all three photo episodes and the prior sharing choice.
+	var ending_visited: Dictionary = world.get("visited")
+	world.set("photo_stage", 3)
+	ending_visited["station_clue"] = true
+	ending_visited.erase("house_memory")
+	ending_visited["cinema_reel_stage"] = 2
+	ending_visited["river_reflection_stage"] = 2
+	ending_visited["photographer_choice"] = "kept"
+	world.set("visited", ending_visited)
+	if bool(world.call("_can_close_archive")):
+		push_error("Il quarto movimento si sblocca senza il ricordo della casa.")
+		quit(1)
+		return
+	ending_visited["house_memory"] = true
+	world.set("visited", ending_visited)
+	world.set("current_room", "darkroom")
+	player.position = Vector2(445, 335)
+	world.call("_update_nearby")
+	if not bool(world.call("_can_close_archive")) or world.get("interact_button").text != "ARCHIVIA":
+		push_error("Il quarto movimento non si sblocca al banco dopo aver completato gli episodi.")
+		quit(1)
+		return
+	world.call("_interact")
+	var ending_lines: Array = world.get("dialogue_lines")
+	if not bool(world.get("dialogue_panel").visible) or str(world.get("dialogue_speaker_label").text) != "CIÒ CHE RESTA" or ending_lines.size() != 3:
+		push_error("La scena conclusiva non presenta il quarto movimento narrativo.")
+		quit(1)
+		return
+	for _line in range(3):
+		world.call("_advance_dialogue")
+	var ending_choices: HBoxContainer = world.get("dialogue_choice_container")
+	if not bool(ending_choices.visible) or ending_choices.get_child_count() != 3:
+		push_error("Il finale non presenta le tre decisioni previste per l'archivio.")
+		quit(1)
+		return
+	world.call("_on_dialogue_choice", 0)
+	if str((world.get("visited") as Dictionary).get("archive_ending_choice", "")) != "shared":
+		push_error("La scelta di condividere le immagini non viene registrata.")
+		quit(1)
+		return
+	world.call("_advance_dialogue")
+	var archive_panel = world.get("notebook_panel")
+	if not archive_panel.call("get_entry_ids").has("archive_ending"):
+		push_error("La scelta conclusiva non compare nell'archivio illustrato.")
+		quit(1)
+		return
+	for choice_case in [{"index": 1, "value": "returned"}, {"index": 2, "value": "preserved"}]:
+		var state_for_choice: Dictionary = world.get("visited")
+		state_for_choice.erase("archive_ending_choice")
+		world.set("visited", state_for_choice)
+		world.call("_start_archive_ending")
+		world.call("_on_dialogue_choice", int(choice_case["index"]))
+		if str((world.get("visited") as Dictionary).get("archive_ending_choice", "")) != str(choice_case["value"]):
+			push_error("Una delle tre scelte dell'archivio non viene registrata: " + str(choice_case["value"]))
+			quit(1)
+			return
+		world.call("_advance_dialogue")
+	var ending_save := ConfigFile.new()
+	if ending_save.load("user://world_progress.cfg") != OK or str(ending_save.get_value("world", "visited", {}).get("archive_ending_choice", "")) != "preserved":
+		push_error("La scelta del quarto movimento non sopravvive al salvataggio.")
+		quit(1)
+		return
+	world.call("_start_archive_ending")
+	if bool(world.get("dialogue_panel").visible):
+		push_error("Il finale può essere riaperto e modificato dopo la decisione conclusiva.")
+		quit(1)
+		return
+
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, versioned saves, safe backup recovery and lifecycle saves.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery and lifecycle saves.")
 	quit(0)
