@@ -967,11 +967,27 @@ func _run_photo_sequence_test() -> void:
 		return
 	resumed_world.queue_free()
 	await process_frame
+	# A malformed but syntactically valid save must not restore an interior
+	# room with a player position outside that building.
+	world.set("current_room", resume_room)
+	player.position = Vector2(100, 100)
+	world.call("_save_progress")
+	var invalid_resume_world = packed_scene.instantiate()
+	root.add_child(invalid_resume_world)
+	await process_frame
+	var invalid_resume_player := invalid_resume_world.get("player") as CharacterBody2D
+	var expected_room_spawn: Vector2 = invalid_resume_world.get("ROOM_ENTRIES")[resume_room]["inside"]
+	if str(invalid_resume_world.get("current_room")) != resume_room or invalid_resume_player == null or invalid_resume_player.position != expected_room_spawn:
+		push_error("Un salvataggio con posizione esterna non viene ricondotto all'ingresso interno sicuro.")
+		quit(1)
+		return
+	invalid_resume_world.queue_free()
+	await process_frame
 	world.set_process(true)
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
-	print("Regression checkpoint: all five interior entry/exit transitions and fresh-instance resume persistence passed.")
+	print("Regression checkpoint: five interior transitions, fresh-instance resume and invalid interior-position recovery passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
