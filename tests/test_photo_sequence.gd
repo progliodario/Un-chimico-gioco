@@ -570,8 +570,17 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	for npc in idle_test_npcs:
-		var npc_body := npc.get_node_or_null("StaticBody2D") as StaticBody2D
-		var npc_collision := npc_body.get_node_or_null("CollisionShape2D") as CollisionShape2D if npc_body != null else null
+		var npc_body: StaticBody2D
+		for npc_child in npc.get_children():
+			if npc_child is StaticBody2D:
+				npc_body = npc_child
+				break
+		var npc_collision: CollisionShape2D
+		if npc_body != null:
+			for body_child in npc_body.get_children():
+				if body_child is CollisionShape2D:
+					npc_collision = body_child
+					break
 		var npc_circle := npc_collision.shape as CircleShape2D if npc_collision != null else null
 		if npc_body == null or npc_collision == null or npc_circle == null or not is_equal_approx(npc_circle.radius, 12.0) or (npc_body.collision_layer & 1) == 0:
 			push_error("Un NPC non espone una collisione circolare valida sul layer del mondo.")
