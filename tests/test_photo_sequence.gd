@@ -386,7 +386,8 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	await physics_frame
-	var barista_body := idle_test_npcs[0]
+	var collision_test_npcs: Array = world.get("npcs")
+	var barista_body: Node2D = collision_test_npcs[0]
 	player.global_position = barista_body.global_position + Vector2(-40, 0)
 	await physics_frame
 	if not player.test_move(player.global_transform, Vector2(40, 0)):
