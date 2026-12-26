@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Lastra fotografica visibile nel mondo
+
+- Aggiunto `scripts/river_plate_art.gd`: un elemento ambientale illustrato sul bordo del fiume rende visibile il punto di interesse prima dell'interazione.
+- La lastra cambia stato grafico tra coperta, recuperata e allineata; la fase finale mostra due ombre indistinte, coerenti con il limite informativo del puzzle.
+- La regressione verifica creazione del nodo e sincronizzazione di `plate_stage`; non dichiara verificata la qualità della resa in finestra.
+- GitHub Actions run 176 sul commit `3fdb671a493dcd057b73ac932c1350566f525d4f`: completed/success.
+
 ## 2026-12-26 — Terzo episodio fotografico: le ombre sul lungofiume
 
 - Dopo aver completato la bobina del cinema, il giocatore può trovare una lastra fotografica presso il ponte sul fiume e allinearla al riflesso dell'acqua.

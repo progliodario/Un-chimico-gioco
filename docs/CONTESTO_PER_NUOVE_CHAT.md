@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `85d954b121066bc7694677a7a35c023bc4a9eb96` su `main`. GitHub Actions [run 174](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873852156), commit `85d954b121066bc7694677a7a35c023bc4a9eb96`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `3fdb671a493dcd057b73ac932c1350566f525d4f` su `main`. GitHub Actions [run 176](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51874010965), commit `3fdb671a493dcd057b73ac932c1350566f525d4f`, completed/success. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
@@ -54,6 +54,7 @@ Ultimo commit gameplay verificato: `85d954b121066bc7694677a7a35c023bc4a9eb96` su
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.
 - `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
+- `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
@@ -106,7 +107,7 @@ Ultimo run verificato:
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, schede archivio, dialoghi contestuali e persistenza. Run 174 superata. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodio del cinema, terzo episodio al lungofiume, blocco prima della bobina, riattivazione dopo il cinema, ripetizione senza duplicare appunti, scheda archivio, dialoghi contestuali, persistenza, prop illustrato e sincronizzazione del suo stato. Run 176 superata; gating/replay verificati nella run 174. Il salvataggio su notifiche di sospensione/perdita focus è coperto separatamente dalla run 167. Ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
