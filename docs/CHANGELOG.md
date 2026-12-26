@@ -1,3 +1,10 @@
+## 2026-12-26 — Ombre di contatto per protagonisti e NPC
+
+- Aggiunta un'ombra ellittica semi-trasparente al protagonista e a ciascuno dei tre NPC.
+- Le ombre sono nodi Polygon2D separati, con poligono a 12 vertici, collocati al punto d'appoggio e aggiunti prima degli sprite per rispettare l'ordine di disegno.
+- Movimento, collisioni, Y-sort, dialoghi e persistenza non sono stati modificati.
+- Estesa la regressione per controllare presenza, numero di vertici e ordine dei nodi. CI in corso sul commit di test; la verifica visiva resta da eseguire.
+
 # Changelog di sviluppo
 
 ## 2026-12-26 — Pavimentazione illustrata della piazza
