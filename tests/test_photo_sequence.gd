@@ -164,6 +164,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture illustrata del legno della porta del bar non è caricabile o ha proporzioni inattese.")
 		quit(1)
 		return
+	var bar_door_image := bar_door_texture.get_image()
+	if bar_door_image == null or bar_door_image.is_empty() or bar_door_image.get_pixel(54, 82).a < 0.9:
+		push_error("La texture del legno della porta del bar è vuota o non contiene il materiale al centro.")
+		quit(1)
+		return
 	var plaza_points: PackedVector2Array = world.call("_square_paving_points")
 	if plaza_points.size() != 4 or plaza_points[0] != Vector2(940, 720) or plaza_points[2] != Vector2(1780, 1030):
 		push_error("La superficie della piazza non mantiene il perimetro previsto.")
