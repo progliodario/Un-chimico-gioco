@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato su `main` in questa sessione: `05876a77c460d37e67a297e880fcb40ca8b4b0df` (unico branch: `main`). GitHub Actions [run 473](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923677583), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La regressione ora controlla la geometria dell'HUD su 14 viewport. Il test è geometrico e non verifica rendering, leggibilità, multitouch reale o giocabilità. La Fase 1 resta bloccante: non risultano prove grafiche in finestra, percorso manuale completo, touch su hardware, ascolto qualitativo o export. In questa sessione non erano disponibili un eseguibile Godot locale né accesso di rete per `git clone`; le modifiche sono state applicate tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
+Ultimo HEAD verificato su `main` in questa sessione: `caf225e84e59ae7cae11b74b2dabd37b414c3a7b` (unico branch operativo: `main`). Dopo la precedente run 473 è stata corretta la collisione di nome con `CanvasItem.draw_ellipse` in `world_prop.gd` e introdotta una texture SVG originale per la pavimentazione della piazza, integrata in `world.gd` e coperta da un controllo di caricamento/dimensioni nella regressione. **Non risulta ancora una run CI associata alla nuova tranche**: import/parsing, smoke test e regressione completa sono quindi pendenti. Nessuna verifica grafica in finestra o su Android è stata eseguita. La Fase 1 resta bloccante. In questa sessione non erano disponibili un eseguibile Godot locale né accesso di rete per `git clone`; le modifiche sono state applicate tramite integrazione GitHub. Ricontrollare sempre HEAD e CI prima di proseguire.
 
 ### File attivi
 
@@ -67,10 +67,10 @@ Ultimo HEAD verificato su `main` in questa sessione: `05876a77c460d37e67a297e880
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale e usa due `AudioStreamPlayer` con crossfade di 1,6 s. Se una transizione viene interrotta, conserva il player più udibile e riutilizza l'altro. Run 289 completed/success, ma il crossfade non è stato ascoltato su hardware.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
-- `scripts/world_prop.gd`: kit di 42 props Y-sortable con 14 famiglie, con animazione discreta per alberi, aiuole, fili e tende da sole: alberi, panchine, lampioni, fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
+- `scripts/world_prop.gd`: kit di 42 props Y-sortable in 14 famiglie, con animazione discreta per alberi, aiuole, fili e tende da sole; il disegno ellittico interno usa il nome privato `_draw_ellipse_radii` per non entrare in conflitto con `CanvasItem.draw_ellipse`.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti. Indicatore a sei tracce narrative con barra di avanzamento, aggiornato a ogni refresh; run 383 copre stati parziali e completamento, non la resa grafica. Le schede adottano una colonna singola sotto 520 px; run 391 verifica la soglia responsive, non il rendering. Ogni scheda espone anche lo stato "traccia completata/in corso"; run 404 verifica il dato.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
-- `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi.
+- `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi. `art/plaza_paving.svg`: prima texture vettoriale originale per il pavimento della piazza, caricata da `world.gd`.
 - `tests/test_photo_sequence.gd`: regressione headless integrata; verifica anche le geometrie HUD su 14 viewport, senza sostituire i test in finestra.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
@@ -97,7 +97,7 @@ Ultimo HEAD verificato su `main` in questa sessione: `05876a77c460d37e67a297e880
 
 ### Cosa NON è ancora completo
 
-- Il disegno geometrico/procedurale del mondo resta un blockout; la vertical slice artistica completa non è ancora stata realizzata né verificata in finestra.
+- Il disegno geometrico/procedurale del mondo resta in gran parte un blockout; la piazza ha ora una prima texture vettoriale disegnata a mano per il pavimento, ma la vertical slice artistica completa non è ancora stata realizzata né verificata in finestra.
 - Gli spritesheet vettoriali di protagonista e NPC sono un primo kit originale, non asset finali con animazioni e rifinitura definitive.
 - L'archivio fotografico illustrato è presente e progressivo, ma le miniature sono illustrazioni di supporto e non fotografie dipinte finali.
 - Sono presenti tre NPC provvisori (barista, fotografa, Marta), non ancora il cast e gli archi definitivi.
@@ -109,7 +109,7 @@ Ultimo HEAD verificato su `main` in questa sessione: `05876a77c460d37e67a297e880
 
 ## Verifica e CI
 
-Ultima verifica completa prima dell'ultima sincronizzazione dei documenti: GitHub Actions [run 464](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745), completed/success sul commit `9632e102622e34321aa3d251ee21a8060bee9900`. Il workflow Godot 4.4.1 ha completato import/parsing, smoke test headless e regressione gameplay. La baseline di gameplay è inoltre verificata dalla run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`. Il test isola i fixture dei salvataggi; il workflow usa una directory utente temporanea.
+Ultima verifica completa storicamente registrata prima delle modifiche più recenti: GitHub Actions [run 479](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923839911), completed/success sul precedente commit documentale. Questa evidenza non copre la correzione parser e la nuova texture introdotte nei commit `f0f417a`–`bb3cbb3` e successivi. La CI aggiornata è pendente; non riportare la run 479 come prova della nuova tranche. La regressione include ora anche il caricamento della texture SVG, ma tale controllo non è ancora stato eseguito da CI.
 
 La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 
