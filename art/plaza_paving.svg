@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="310" viewBox="0 0 880 310">
+<defs>
+ <linearGradient id="stone" x2=".12" y2="1"><stop stop-color="#b9ad96"/><stop offset=".48" stop-color="#a79b85"/><stop offset="1" stop-color="#8f8878"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#eee0c2" stop-opacity=".42"/><stop offset="1" stop-color="#5b594f" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#5b554b" stop-opacity=".3"/><stop offset=".16" stop-color="#f0e2c5" stop-opacity=".25"/><stop offset="1" stop-color="#4b4b42" stop-opacity=".18"/></linearGradient>
+ <pattern id="grain" width="37" height="29" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r="1" fill="#5c5b50" opacity=".18"/><circle cx="25" cy="19" r=".8" fill="#eee0c3" opacity=".34"/><path d="M12 25l4-1" stroke="#514e45" stroke-width=".7" opacity=".18"/></pattern>
+ <clipPath id="paving"><path d="M40 0H830L880 310H0Z"/></clipPath>
+</defs>
+<g clip-path="url(#paving)">
+ <rect width="880" height="310" fill="url(#stone)"/>
+ <rect width="880" height="310" fill="url(#grain)"/>
+ <path d="M0 48Q210 39 430 51T880 42M0 111Q220 101 445 116T880 103M0 180Q210 167 450 183T880 171M0 246Q220 235 445 249T880 236" fill="none" stroke="#5d594f" stroke-width="5" opacity=".25"/>
+ <g fill="#c4b79d" stroke="#776f61" stroke-width="2.4" stroke-linejoin="round">
+  <path d="M43 8L155 7L163 47L51 53Z"/><path d="M165 7L281 7L287 48L171 47Z"/><path d="M291 7L405 7L413 48L296 49Z"/><path d="M418 7L535 7L541 49L424 48Z"/><path d="M546 7L662 7L670 47L552 49Z"/><path d="M675 7L827 7L833 47L681 47Z"/>
+  <path d="M48 59L163 53L172 101L40 108Z"/><path d="M174 54L290 54L296 101L181 101Z"/><path d="M302 55L418 54L425 103L308 101Z"/><path d="M432 55L550 54L557 102L439 102Z"/><path d="M564 54L682 53L688 101L571 101Z"/><path d="M695 53L838 52L847 101L702 101Z"/>
+  <path d="M37 116L171 110L179 161L29 168Z"/><path d="M185 109L302 108L309 159L192 160Z"/><path d="M316 109L435 109L443 160L324 159Z"/><path d="M449 109L568 108L575 158L457 160Z"/><path d="M583 108L701 108L710 158L590 158Z"/><path d="M716 107L850 106L861 158L723 158Z"/>
+  <path d="M27 176L179 168L188 228L16 237Z"/><path d="M195 168L312 167L321 225L204 227Z"/><path d="M329 167L449 166L458 225L338 225Z"/><path d="M465 166L585 166L593 224L474 225Z"/><path d="M600 165L720 165L729 224L608 224Z"/><path d="M735 164L863 164L875 224L744 224Z"/>
+  <path d="M14 245L188 236L197 307H0Z"/><path d="M205 236L324 234L334 307H214Z"/><path d="M342 234L463 233L473 307H351Z"/><path d="M480 233L600 232L611 307H489Z"/><path d="M617 232L738 231L749 307H628Z"/><path d="M755 231L878 230L880 310H766Z"/>
+ </g>
+ <g fill="url(#light)" opacity=".8">
+  <path d="M43 8L155 7L163 47L51 53Z"/><path d="M302 55L418 54L425 103L308 101Z"/><path d="M583 108L701 108L710 158L590 158Z"/><path d="M195 168L312 167L321 225L204 227Z"/><path d="M480 233L600 232L611 307H489Z"/>
+ </g>
+ <g fill="none" stroke="#eee0c3" stroke-width="1.2" opacity=".42">
+  <path d="M52 14l90 1M178 14l92 0M304 14l90 0M431 14l92 0M559 14l90 0M688 14l125 0"/>
+  <path d="M58 66l91-5M188 62l92 0M316 62l91 0M445 62l91 0M577 61l91 0M708 60l115-1"/>
+  <path d="M48 123l108-6M197 117l92 0M329 117l94 0M463 117l94 0M597 116l94 0M731 115l107-1"/>
+  <path d="M40 185l126-7M207 177l93 0M342 176l96 0M478 176l96 0M614 175l96 0M749 174l105 0"/>
+ </g>
+ <g fill="none" stroke="#554f46" stroke-linecap="round" opacity=".38">
+  <path d="M93 27l-8 5 4 5m214 12l-7 5m-115 42l8 3m280 7l-6 7m-201 38l9-4m367 0l-5 5M71 207l7-3m246 15l-6 4m286-33l8 4m-117 86l-7 3m-267-18l8 2"/>
+  <path d="M146 80l-12 2m327 62l-8 2m286-65l-11 3M43 271l10-4m465-20l-7 4m282-13l-9 4"/>
+ </g>
+ <g fill="#536158" opacity=".16"><ellipse cx="113" cy="194" rx="33" ry="12"/><ellipse cx="646" cy="83" rx="25" ry="9"/><ellipse cx="430" cy="277" rx="48" ry="12"/></g>
+ <g fill="#e1d3b5" opacity=".48"><path d="M104 146l5-3 3 2-4 3zM265 202l7-2 2 3-7 2zM548 40l6-2 2 2-6 2zM773 190l6-3 3 2-6 3zM387 291l5-2 3 2-5 2z"/></g>
+ <rect width="880" height="310" fill="url(#edge)"/>
+</g>
+<path d="M40 1H830L880 310H0Z" fill="none" stroke="#d4c7aa" stroke-width="4" opacity=".42"/>
+</svg>
