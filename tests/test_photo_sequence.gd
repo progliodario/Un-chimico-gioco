@@ -537,6 +537,20 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un autosalvataggio dopo il recupero ha sovrascritto la copia di sicurezza valida.")
 		quit(1)
 		return
+	# The river plate must remain unavailable until the cinema reel is projected.
+	world.set("current_room", "")
+	player.position = Vector2(2010, 1660)
+	world.call("_update_nearby")
+	if str(world.get("interact_button").text) != "OSSERVA":
+		push_error("Il terzo episodio è accessibile prima della bobina del cinema.")
+		quit(1)
+		return
+	world.call("_interact")
+	if world.get("visited").has("river_reflection_stage"):
+		push_error("La visita anticipata al lungofiume sblocca erroneamente la lastra.")
+		quit(1)
+		return
+
 	world.set("current_room", "cinema")
 	player.position = Vector2(2620, 1450)
 	world.call("_update_nearby")
@@ -628,6 +642,12 @@ func _run_photo_sequence_test() -> void:
 			river_note_found = true
 	if not river_note_found:
 		push_error("Il confronto sul fiume non produce un appunto consultabile.")
+		quit(1)
+		return
+	var river_note_count := (world.get("notes") as Array).size()
+	world.call("_interact")
+	if (world.get("notes") as Array).size() != river_note_count:
+		push_error("Riguardare il riflesso duplica l'appunto del terzo episodio.")
 		quit(1)
 		return
 	world.call("_start_npc_dialogue", "station_clerk")
