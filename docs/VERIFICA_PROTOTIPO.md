@@ -16,6 +16,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Fascio del proiettore del cinema con pulsazione luminosa, pulviscolo animato e bobine in rotazione; run 325 e 332 verificano inizializzazione e avanzamento della fase, non il rendering in finestra.
+- [x] Schermo del cinema con tre stati narrativi (sfocato, allineamento, proiezione della banchina); run 342 verifica inizializzazione, pulsazione e sincronizzazione con la bobina, non il rendering in finestra.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
