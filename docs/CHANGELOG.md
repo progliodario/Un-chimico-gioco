@@ -1,3 +1,10 @@
+## 2026-12-26 — Traccia fisica della scelta finale
+
+- La camera oscura ora conserva una rappresentazione fisica della decisione conclusiva sul banco: stampe condivise, buste da restituire o scatola d'archivio.
+- Il valore viene ricostruito da visited.archive_ending_choice al caricamento e aggiornato immediatamente quando il giocatore sceglie; non viene introdotto un inventario o un sistema di oggetti separato.
+- La regressione verifica la sincronizzazione del valore salvato con lo stato dell'illustrazione. GitHub Actions run 261 sul commit d1589e98a9a220f084dcf721fdd54071ca0da47f completed/success. [Apri la run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955).
+- Il test headless non verifica il rendering: posizione, leggibilità e qualità grafica della traccia sul banco restano da osservare in finestra.
+
 # Changelog di sviluppo
 
 ## 2026-12-26 — Reazioni dei personaggi alla scelta conclusiva
