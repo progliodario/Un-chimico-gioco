@@ -698,6 +698,20 @@ func _run_photo_sequence_test() -> void:
 		push_error("La perdita del focus non salva la posizione più recente.")
 		quit(1)
 		return
+	player.position = Vector2(1020, 1120)
+	world.call("_notification", Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	var close_save := ConfigFile.new()
+	if close_save.load("user://world_progress.cfg") != OK or close_save.get_value("world", "visited", {}).get("player_position") != Vector2(1020, 1120):
+		push_error("La richiesta di chiusura non salva la posizione più recente.")
+		quit(1)
+		return
+	player.position = Vector2(1120, 1220)
+	world.call("_notification", Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	var back_save := ConfigFile.new()
+	if back_save.load("user://world_progress.cfg") != OK or back_save.get_value("world", "visited", {}).get("player_position") != Vector2(1120, 1220):
+		push_error("La richiesta Android di ritorno non salva la posizione più recente.")
+		quit(1)
+		return
 	watchdog.stop()
 	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, versioned saves, safe backup recovery and lifecycle saves.")
 	quit(0)
