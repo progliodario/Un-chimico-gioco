@@ -9,7 +9,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale.
 - [x] Camera2D con smoothing.
 - [x] Joystick virtuale touch e pulsante contestuale.
-- [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.\n- [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra.
+- [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
+- [x] Prima pavimentazione in pietra della piazza davanti al bar, con giunti, usura e canalette; perimetro verificato dalla regressione headless run 195. La resa grafica resta da verificare in finestra.
 - [x] Primo passaggio di dettaglio sulle cinque facciate: tetti stratificati, insegne, finestre con cornici/persiane, porte e soglie; implementato e importato in CI, resa visiva non ancora verificata.
 - [x] Increspature e riflessi animati del fiume, implementati con un CanvasItem dedicato; la resa grafica resta da verificare in finestra.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
@@ -36,7 +37,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
-- [x] Import/parsing Godot 4.4.1 in CI.\n- [x] Geometria della pavimentazione della piazza e presenza del passaggio di disegno: GitHub Actions run 195, commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
+- [x] Import/parsing Godot 4.4.1 in CI.
+- [x] Geometria della pavimentazione della piazza e presenza del passaggio di disegno: GitHub Actions run 195, commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
 - [x] Smoke test headless di avvio per 5 frame.
 - [x] Test automatico headless della sequenza fotografica e dei dati salvati.
 - [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
