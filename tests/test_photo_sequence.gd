@@ -260,6 +260,15 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ricordo di Marta non viene registrato come conseguenza narrativa.")
 		quit(1)
 		return
+	var marta_save := ConfigFile.new()
+	if marta_save.load("user://world_progress.cfg") != OK:
+		push_error("Il dialogo di Marta non viene salvato.")
+		quit(1)
+		return
+	if not bool(marta_save.get_value("world", "talked_to", {}).get("station_clerk", false)) or not bool(marta_save.get_value("world", "visited", {}).get("station_clerk_memory", false)):
+		push_error("Il nuovo personaggio o il suo ricordo non sopravvivono al salvataggio.")
+		quit(1)
+		return
 	var marta_archive_entries: Array = journal_panel.call("get_entry_ids")
 	if not marta_archive_entries.has("station_clerk_memory"):
 		push_error("Il ricordo di Marta non compare nell'archivio fotografico.")
@@ -276,7 +285,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var persisted_notes: Array = progress.get_value("world", "notes", [])
-	if persisted_notes.size() != 5 or not str(persisted_notes[3]).contains("Lidia"):
+	if persisted_notes.size() != 4 or not str(persisted_notes[2]).contains("Lidia"):
 		push_error("Le tre note della catena narrativa non sono state salvate.")
 		quit(1)
 		return
@@ -313,7 +322,7 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var notes_after_barista: Array = world.get("notes")
-	if notes_after_barista.size() != 6 or not str(notes_after_barista[5]).contains("18:10"):
+	if notes_after_barista.size() != 5 or not str(notes_after_barista[4]).contains("18:10"):
 		push_error("La conversazione del barista non aggiunge il suo appunto conclusivo.")
 		quit(1)
 		return
