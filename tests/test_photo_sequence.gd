@@ -203,7 +203,7 @@ func _run_photo_sequence_test() -> void:
 
 	var expected_npc_ids := ["barista", "photographer", "station_clerk"]
 	for index in range(world_npcs.size()):
-		var identity_art := world_npcs[index].get_node_or_null("CharacterSprite/IdentityAccessories")
+		var identity_art := world_npcs[index].get_node_or_null("CharacterSprite/IdentityAccessories") as Node2D
 		if identity_art == null or str(identity_art.get("character_id")) != str(expected_npc_ids[index]):
 			push_error("Un personaggio non riceve i propri dettagli illustrati distintivi.")
 			quit(1)
