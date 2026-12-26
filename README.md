@@ -38,7 +38,7 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main`. Ultimo HEAD verificato: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`; GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107) completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup.
+Il branch operativo è `main`. Baseline gameplay verificata prima dell'aggiornamento documentale: `8fd378132642de2460ebb64107a5ab7cf7e58cb0`; GitHub Actions [run 452](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107) completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. La regressione include controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio, dialoghi, episodi fotografici, tre esiti del quarto movimento, salvataggi e recupero backup.
 
 La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` verifica le micro-gestualità NPC e le fasi ambientali non sincronizzate. La CI headless non dimostra resa grafica, giocabilità in finestra, touch su Android fisico, ascolto del mix o build esportate.
 
