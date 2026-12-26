@@ -2,6 +2,9 @@ extends Node2D
 
 var photo_stage := 0
 func _draw() -> void:
+	# The headless regression validates state, not CanvasItem rendering.
+	if DisplayServer.get_name() == "headless":
+		return
 	# A compact, warm-dark room with worn plaster, tiled floor and used furniture.
 	draw_rect(Rect2(0, 0, 342, 192), Color("#5d5148"))
 	draw_rect(Rect2(0, 0, 342, 34), Color("#51463f"))
