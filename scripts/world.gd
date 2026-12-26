@@ -512,6 +512,7 @@ func _build_collisions() -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color("#68785e"))
 	_draw_grass()
+	_draw_square_paving()
 	_draw_roads()
 	_draw_water()
 	_draw_buildings()
@@ -522,6 +523,54 @@ func _draw_grass() -> void:
 		var x := fposmod(float(i * 173 + 61), WORLD_SIZE.x)
 		var y := fposmod(float(i * 97 + 31), WORLD_SIZE.y)
 		draw_circle(Vector2(x, y), 2.0 + float(i % 3), Color("#c1b68c", 0.16))
+
+
+func _square_paving_points() -> PackedVector2Array:
+	return PackedVector2Array([
+		Vector2(940, 720),
+		Vector2(1730, 720),
+		Vector2(1780, 1030),
+		Vector2(900, 1030)
+	])
+
+
+func _draw_square_paving() -> void:
+	# A compact stone apron gives the bar square a material identity without
+	# changing collision, navigation, hotspots or the road network.
+	var paving := _square_paving_points()
+	draw_colored_polygon(paving, Color("#9b927f"))
+	draw_polyline(
+		PackedVector2Array([paving[0], paving[1], paving[2], paving[3], paving[0]]),
+		Color("#d0c3a7", 0.62),
+		3.0,
+		true
+	)
+
+	# Horizontal joints follow the trapezoidal edge of the paved area.
+	for row in range(1, 11):
+		var amount := float(row) / 11.0
+		var y := lerpf(720.0, 1030.0, amount)
+		var left_x := lerpf(940.0, 900.0, amount)
+		var right_x := lerpf(1730.0, 1780.0, amount)
+		draw_line(Vector2(left_x, y), Vector2(right_x, y), Color("#5e6256", 0.22), 1.4)
+
+	# Slightly splayed joints keep the paving from reading as a rigid grid.
+	for column in range(1, 12):
+		var amount := float(column) / 12.0
+		var top := Vector2(940.0 + 790.0 * amount, 720.0)
+		var bottom := Vector2(900.0 + 880.0 * amount, 1030.0)
+		draw_line(top, bottom, Color("#5e6256", 0.19), 1.2)
+
+	# Worn patches and a pair of discreet drains add scale and lived-in detail.
+	for mark in range(18):
+		var x := 965.0 + fposmod(float(mark * 137 + 41), 760.0)
+		var y := 748.0 + fposmod(float(mark * 83 + 17), 255.0)
+		draw_line(Vector2(x, y), Vector2(x + 5.0 + float(mark % 3), y - 1.5), Color("#e0d2b5", 0.22), 1.5)
+	for drain_position in [Vector2(1015, 982), Vector2(1680, 980)]:
+		draw_rect(Rect2(drain_position, Vector2(28, 12)), Color("#686b60", 0.52))
+		for slot in range(4):
+			var slot_x := drain_position.x + 5.0 + float(slot) * 6.0
+			draw_line(Vector2(slot_x, drain_position.y + 2.0), Vector2(slot_x, drain_position.y + 10.0), Color("#d0c5ad", 0.58), 1.0)
 
 func _draw_roads() -> void:
 	var paths := [
