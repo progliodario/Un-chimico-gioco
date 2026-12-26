@@ -38,7 +38,9 @@ Nel progetto sono presenti mondo continuo procedurale, 42 props ambientali origi
 
 ## Verifica automatizzata e stato della repository
 
-Il branch operativo è `main` (nessun branch di lavoro aggiuntivo). Il commit gameplay più recente verificato è `d9acba8430b373a6ce96a65950b304904d5fac0f`: GitHub Actions [run 415](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888398088) ha superato import/parsing Godot 4.4.1, smoke test headless e regressione gameplay, inclusi micro-gesti NPC e fasi ambientali non sincronizzate. Il commit successivo `f7c250b1d36f91c20f2519e04f465964db099086` aggiorna documentazione; la [run 421](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888538684) ha nuovamente superato tutti e tre i passaggi sul contenuto della repository a quel commit.
+Il branch operativo è `main` (nessun branch di lavoro aggiuntivo). Ultimo HEAD verificato: `02df2dcb2026cb6f28d7d7ee2195176f5b7cea56`; GitHub Actions [run 434](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889529765) completed/success. La run ha superato import/parsing Godot 4.4.1, smoke test headless e regressione gameplay sullo stato corrente, inclusa la nuova pulizia dei fixture di salvataggio. Il commit di test `0271a512de7a2d1983a747e0c792df32e9d603b4` rende il test indipendente da file `user://` residui; la CI isola anche la directory utente con `XDG_DATA_HOME`. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay: micro-gesti NPC e fasi ambientali non sincronizzate.
+
+
 
 La regressione copre controller e joystick, layout HUD a 360×640 e 853×480, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione, dialoghi, interni e porte, episodi fotografici, tre esiti del quarto movimento, salvataggi, recupero backup e notifiche di ciclo di vita. La CI headless non dimostra la resa grafica, il touch su Android fisico, l'ascolto del mix o l'esecuzione di build esportate.
 
