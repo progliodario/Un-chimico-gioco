@@ -72,7 +72,7 @@ func _draw() -> void:
 	for index in range(3):
 		var bath_x := 18.0 + index * 49.0
 		draw_rect(Rect2(bath_x, 119, 43, 28), Color("#4a4138"))
-		var bath_color := [Color("#8e5a4d"), Color("#65766b"), Color("#7d887b")][index]
+		var bath_color: Color = [Color("#8e5a4d"), Color("#65766b"), Color("#7d887b")][index]
 		draw_rect(Rect2(bath_x + 3, 122, 37, 19), bath_color)
 		draw_line(Vector2(bath_x + 5, 125), Vector2(bath_x + 37, 125), Color("#d2c2a0", 0.35), 1)
 		draw_line(Vector2(bath_x + 10, 116), Vector2(bath_x + 10, 110), Color("#b7a88f"), 2)
