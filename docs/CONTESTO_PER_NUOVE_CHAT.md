@@ -42,13 +42,13 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su `main`. GitHub Actions [run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955), commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success: import/parsing, smoke test, regressione gameplay e sincronizzazione della traccia fisica del finale sulla camera oscura. La run 248 verifica le nove reazioni contestuali dei personaggi e la run 235 gating, tre scelte persistenti, scheda illustrata e blocco della ripetizione del quarto movimento. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
+Ultimo commit gameplay verificato: `02b72d6a0a8154b3c189679fc2af2b34d9a88c7d` su `main`. GitHub Actions [run 278](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880985457), commit `02b72d6a0a8154b3c189679fc2af2b34d9a88c7d`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi layout HUD adattivo compatto/landscape. La run 277 era fallita per un errore nell'inizializzazione del pannello superiore e un rientro errato; corretti entrambi prima della run 278. La run 261 verifica la traccia fisica del finale, la run 248 le nove reazioni contestuali e la run 235 gating, tre scelte persistenti e blocco della ripetizione. All'inizio di ogni nuova sessione verificare comunque il vero HEAD di `main`.
 
 ### File attivi
 
 - `project.godot`: progetto Godot e input WASD/frecce.
 - `scenes/main.tscn`: root Node2D, script mondo.
-- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/world.gd`: mondo continuo 3200×2200, HUD adattivo per viewport stretti e landscape, disegno procedurale, pavimentazione illustrata della piazza, facciate con tetti/insegne/finestre/persiane/porte, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, ombra di contatto ellittica, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale, ombra di contatto ellittica e idle leggero.
@@ -105,7 +105,7 @@ Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su
 
 Ultimo commit gameplay verificato: `d1589e98a9a220f084dcf721fdd54071ca0da47f` su `main`. GitHub Actions [run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955), commit `d1589e98a9a220f084dcf721fdd54071ca0da47f`, completed/success: import/parsing, smoke test, regressione gameplay e sincronizzazione della traccia fisica sul banco con la scelta conclusiva. La run 248 verifica le nove reazioni contestuali e la run 235 il gating e le tre scelte persistenti.
 
-La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento, run 248 le reazioni dei personaggi e run 261 la traccia fisica sul banco. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
+La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento, finali alternativi e nove reazioni contestuali dei personaggi (run 248). Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento, run 248 le reazioni dei personaggi, run 261 la traccia fisica sul banco e run 278 l'adattamento HUD. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
