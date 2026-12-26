@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Secondo episodio fotografico: la bobina del cinema
+
+- Aggiunta una nuova interazione nel vecchio cinema: il giocatore allinea i segni di registro della pellicola e avvia la proiezione.
+- La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma successivo è bruciato e non rivela chi torni a prenderlo.
+- La scoperta produce un appunto persistente e una scheda illustrata nell'archivio; lo stato della bobina è salvato nella progressione esistente.
+- Aggiunto un primo disegno del banco di proiezione e della luce sullo schermo.
+- GitHub Actions run 156 sul commit `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`: completed/success, inclusi allineamento, proiezione, archivio e salvataggio.
+
 ## 2026-12-26 — Camera oscura, porte fisiche e catalogo dialoghi
 
 - Aggiunto un primo set dressing illustrato della camera oscura: pavimento consumato, stampe appese, scaffale, banco, ingranditore, vasche chimiche, lavello e stampa fotografica che cambia con la progressione.

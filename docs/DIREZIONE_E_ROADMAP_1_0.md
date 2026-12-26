@@ -76,7 +76,7 @@ Il ritmo deve alternare esplorazione libera, incontri, lavoro fotografico e mome
 | III — La proiezione | Collegare immagini e persone; usare il vecchio cinema come luogo di memoria condivisa | Rileggere indizi precedenti e affrontare una scelta di condivisione |
 | IV — Ciò che resta | Tornare all'archivio e decidere cosa fare delle immagini | Conclusione emotiva coerente con le azioni, senza verità assoluta |
 
-La catena già prototipata (camera oscura → stazione → casa, fotografia della corsa delle 18:10 e riferimento a Lidia) è il primo seme giocabile. **Non è ancora la trama definitiva** e non va trattata come prova che l'intero arco narrativo sia implementato.
+La catena già prototipata (camera oscura → stazione → casa, fotografia della corsa delle 18:10 e riferimento a Lidia) è il primo seme giocabile. Nel vecchio cinema è stato aggiunto un secondo episodio: una bobina viene allineata e proiettata, mostrando una persona che lascia un pacco alla stazione ma non chi lo raccoglie. **Non è ancora la trama definitiva** e non va trattata come prova che l'intero arco narrativo sia implementato.
 
 ### Regole per ogni episodio fotografico
 
@@ -238,6 +238,6 @@ Non usare una categoria come sinonimo di un'altra.
 
 Già presenti nel codice: mondo continuo prototipale 3200×2200, sei hotspot/luoghi, primi interni, movimento tastiera/touch, joystick con gestione dito/focus, tre NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, archivio fotografico illustrato, catena camera oscura → stazione → casa, salvataggio ConfigFile con schema v1 e backup verificato automaticamente, e 23 props Y-sortable.
 
-Verifica automatica recente: GitHub Actions run **153**, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, conclusione `success`; workflow Godot 4.4.1 con import/parsing, avvio headless e regressione di interazioni, dialoghi, archivio, porte, personaggi e salvataggi. Questo non prova gameplay visivo, comportamento su touchscreen fisico o export.
+Verifica automatica recente: GitHub Actions run **156**, commit `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`, conclusione `success`; workflow Godot 4.4.1 con import/parsing, avvio headless e regressione di interazioni, dialoghi, archivio, porte, due episodi fotografici, personaggi e salvataggi. Questo non prova gameplay visivo, comportamento su touchscreen fisico o export.
 
 Principale divario: il progetto ha una base tecnica e una prima catena narrativa, ma non ha ancora una micro-area artistica completa, il cast e la storia definitivi, l'archivio visuale, l'audio, il finale e le build verificate. **La prossima priorità è consolidare il prototipo e costruire la vertical slice artistica**, non aggiungere altri quartieri o sistemi estesi.
