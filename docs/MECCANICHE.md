@@ -48,6 +48,10 @@ Gli oggetti e i luoghi offrono osservazioni contestuali. I dialoghi dei tre pers
 
 L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa e scelta di condividere o trattenere la fotografia. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
 
+## Soundscape ambientale
+
+Tre loop originali accompagnano la cittadina, la camera oscura e il vecchio cinema. Il sistema seleziona il file in base al locale attivo e mantiene il volume contenuto. I file sono WAV mono a 11.025 Hz generati proceduralmente, senza campioni esterni. La regressione ne verifica il caricamento, ma non sostituisce un ascolto qualitativo su speaker e cuffie.
+
 ## Vecchio cinema: secondo episodio fotografico
 
 Il cinema introduce una grammatica diversa dalla camera oscura: il giocatore non sviluppa un negativo, ma recupera una bobina incompleta. Nella sala di proiezione può allineare i segni di registro e avviare il proiettore. La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma successivo è bruciato e non mostra chi lo raccolga. Il completamento aggiunge un appunto e una scheda nell'archivio. Lo stato `visited.cinema_reel_stage` è persistente e usa il dizionario di progressione già salvato.

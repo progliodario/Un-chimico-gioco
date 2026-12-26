@@ -52,7 +52,7 @@ Non animare tutto. Dare movimento a pochi elementi significativi:
 
 ## Regola di produzione
 
-Il primo kit vettoriale originale è ora presente: protagonista a quattro direzioni con cicli di camminata e tre NPC differenziati. La camera oscura dispone anche di un set dressing dedicato con pavimento, stampe, banco, ingranditore, vasche e stampa di lavoro. Il vecchio cinema ha un primo banco di proiezione e un fascio luminoso disegnato nel blockout; il suo aspetto finale richiede ancora asset e verifica in finestra. È una base di pipeline, non la vertical slice finale: va osservato in finestra e su telefono, quindi calibrato in scala, ombre, silhouette e leggibilità. Il disegno geometrico/procedurale del mondo resta un blockout tecnico.
+Il primo kit vettoriale originale è ora presente: protagonista a quattro direzioni con cicli di camminata e tre NPC differenziati. La camera oscura dispone anche di un set dressing dedicato con pavimento, stampe, banco, ingranditore, vasche e stampa di lavoro. Il vecchio cinema ha un primo banco di proiezione e un fascio luminoso disegnato nel blockout; il suo aspetto finale richiede ancora asset e verifica in finestra. I loop audio per cittadina, camera oscura e cinema sono originali, ma i livelli e il timbro richiedono ascolto su dispositivi reali. È una base di pipeline, non la vertical slice finale: va osservato in finestra e su telefono, quindi calibrato in scala, ombre, silhouette e leggibilità. Il disegno geometrico/procedurale del mondo resta un blockout tecnico.
 
 
 ## Standard di produzione per la 1.0

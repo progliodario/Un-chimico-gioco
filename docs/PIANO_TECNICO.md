@@ -24,6 +24,7 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura; creato solo in esecuzioni grafiche, non usato nei test headless.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
+- `audio/*.wav`: tre loop ambientali originali; `world.gd` seleziona il flusso town/darkroom/cinema in base a `current_room`.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: sprite vettoriali; `player.gd` compone SpriteFrames/AtlasTexture a runtime.
 - `tests/test_photo_sequence.gd`: regressione headless.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione.

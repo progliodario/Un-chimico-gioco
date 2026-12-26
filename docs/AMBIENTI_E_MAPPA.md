@@ -8,12 +8,12 @@ La cittadina è un piccolo mondo coerente, non una raccolta di schermate. Il gio
 
 | Luogo | Funzione di gioco/narrativa | Identità sensoriale |
 |---|---|---|
-| Camera oscura | Meccanica fotografica centrale e archivio | Luce rossa, acqua, timer, carta |
+| Camera oscura | Meccanica fotografica centrale e archivio | Luce rossa, acqua, timer, carta; loop ambientale dedicato |
 | Piazza e bar | Orientamento e incontri quotidiani | Voci, tazzine, campane |
 | Vecchia stazione | Attese, partenze e tracce del passato; Marta conserva registri e ricordi della biglietteria | Annunci metallici, vento, orologio, carta dei registri |
 | Casa dimenticata | Oggetti e memoria privata | Legno, polvere, scricchiolii |
-| Lungofiume | Dialoghi, pause e attraversamento | Acqua, foglie, traffico distante |
-| Vecchio cinema | Immagini in movimento e memoria collettiva; secondo episodio fotografico con bobina incompleta | Proiettore, sedili, silenzio, pellicola che scorre |
+| Lungofiume | Dialoghi, pause e attraversamento | Acqua, foglie, traffico distante; loop cittadino |
+| Vecchio cinema | Immagini in movimento e memoria collettiva; secondo episodio fotografico con bobina incompleta | Motore del proiettore, sedili, pellicola che scorre; loop dedicato |
 
 ## Geografia prototipale
 
