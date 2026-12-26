@@ -11,6 +11,13 @@ var idle_breath_phase := 0.0
 
 
 func _ready() -> void:
+	match character_id:
+		"photographer":
+			idle_phase = 1.7
+		"station_clerk":
+			idle_phase = 3.2
+		_:
+			idle_phase = 0.0
 	var sheet := load("res://art/npc_sheet.svg") as Texture2D
 	if sheet == null:
 		push_warning("Spritesheet NPC non disponibile.")
