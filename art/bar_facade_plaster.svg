@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+<defs>
+ <linearGradient id="plaster" x1="0" y1="0" x2="0.08" y2="1">
+  <stop stop-color="#dfcfad"/>
+  <stop offset=".48" stop-color="#d0bd9b"/>
+  <stop offset="1" stop-color="#b39e7e"/>
+ </linearGradient>
+ <linearGradient id="sunwash" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#f4e3bf" stop-opacity=".38"/>
+  <stop offset=".55" stop-color="#f4e3bf" stop-opacity=".06"/>
+  <stop offset="1" stop-color="#6e6555" stop-opacity=".16"/>
+ </linearGradient>
+ <pattern id="grain" width="31" height="27" patternUnits="userSpaceOnUse">
+  <circle cx="4" cy="8" r="1" fill="#746b58" opacity=".14"/>
+  <circle cx="22" cy="19" r=".8" fill="#fff0d0" opacity=".32"/>
+  <path d="M11 23l5-1m8-17l3 1" stroke="#766c59" stroke-width=".7" opacity=".16"/>
+ </pattern>
+</defs>
+<rect width="360" height="230" fill="url(#plaster)"/>
+<rect width="360" height="230" fill="url(#sunwash)"/>
+<rect width="360" height="230" fill="url(#grain)"/>
+<path d="M0 54Q46 48 93 55T185 53T276 56T360 50M0 129Q55 123 109 131T219 126T360 132" fill="none" stroke="#8f8067" stroke-width="1.5" opacity=".18"/>
+<path d="M17 72l8 3-4 8m43 52l-7 5 2 7m74-99l-5 7 3 6m77 111l7-4 3 5m88-91l-6 7 2 5m29 80l-8 3" fill="none" stroke="#756a58" stroke-width="1.2" opacity=".25" stroke-linecap="round"/>
+<path d="M0 185Q53 180 104 187T211 184T360 188V230H0Z" fill="#8a765c" opacity=".18"/>
+<path d="M0 194Q76 190 144 196T280 194T360 198" fill="none" stroke="#eee0c2" stroke-width="2" opacity=".3"/>
+<g fill="#8b806b" opacity=".12">
+ <path d="M20 31q22-8 34 3t-5 11q-18-3-29 5z"/>
+ <path d="M244 80q18-11 38-1t4 15q-24-2-42 5z"/>
+ <path d="M119 160q17-7 31 2t-4 11q-19-3-27 4z"/>
+</g>
+<g fill="none" stroke="#eee1c5" stroke-width="1" opacity=".32">
+ <path d="M8 20h54m12 0h35m178 0h42M13 111h29m225 0h74M31 215h82m136 0h92"/>
+</g>
+</svg>
