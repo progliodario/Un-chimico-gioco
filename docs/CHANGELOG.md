@@ -1,3 +1,10 @@
+## 2026-12-26 — Tegole in terracotta per il tetto del bar
+
+- Aggiunta `art/bar_roof_tiles.svg`, texture vettoriale originale 384×48 con tegole sfalsate, variazioni calde, fughe e usura leggera.
+- Integrata soltanto nel rettangolo del tetto del bar in `scripts/world.gd`; silhouette, dimensioni, collisioni e geometria condivisa delle facciate restano invariate.
+- Estesa `tests/test_photo_sequence.gd` per verificare caricamento e dimensioni della texture.
+- La CI di questa tranche è ancora in attesa; la run 504 valida il commit precedente e non va attribuita a questa modifica. Nessuna verifica in finestra o su Android è dichiarata.
+
 ## 2026-12-26 — Materiale illustrato per la facciata del bar
 
 - Aggiunta `art/bar_facade_plaster.svg`, texture originale 360×230 di intonaco caldo con lavature, grana fine, abrasioni e variazioni tonali leggere.
