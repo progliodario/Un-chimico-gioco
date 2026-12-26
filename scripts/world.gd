@@ -801,6 +801,9 @@ func _build_collisions() -> void:
 	_add_obstacle(Rect2(650, 1500, 150, 22))
 	for row in range(2):
 		for col in range(5):
+			# The entrance aisle must remain physically clear between seat rows.
+			if col == 2:
+				continue
 			_add_obstacle(Rect2(2450 + col * 58, 1410 + row * 58, 42, 38))
 	# River banks have two deliberate gaps for the stone bridges.
 	_add_obstacle(Rect2(1080, 1120, 850, 44))
@@ -1022,6 +1025,9 @@ func _draw_room_details() -> void:
 	# The darkroom interior is rendered by DarkroomInteriorArt.
 	for row in range(2):
 		for col in range(5):
+			# Keep a clear central aisle aligned with the cinema entrance.
+			if col == 2:
+				continue
 			draw_rect(Rect2(2450+col*58,1410+row*58,42,38),Color("#865d58"))
 	# Old projection desk and a pale, unused beam aimed at the screen.
 	draw_rect(Rect2(2580, 1398, 82, 48), Color("#413d39"))
