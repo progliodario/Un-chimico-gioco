@@ -85,6 +85,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il protagonista non carica lo spritesheet direzionale.")
 		quit(1)
 		return
+	var player_shadow := player.get_node_or_null("CharacterShadow") as Polygon2D
+	if player_shadow == null or player_shadow.polygon.size() != 12 or player.get_child_index(player_shadow) >= player.get_child_index(player_art):
+		push_error("L'ombra del protagonista manca, è incompleta o viene disegnata sopra lo sprite.")
+		quit(1)
+		return
 	var river_water_art := world.get_node_or_null("RiverWaterArt")
 	if river_water_art == null:
 		push_error("L'animazione ambientale del fiume non viene inizializzata.")
@@ -109,6 +114,13 @@ func _run_photo_sequence_test() -> void:
 		push_error("Barista e fotografa non caricano sprite distinti dal foglio NPC.")
 		quit(1)
 		return
+	for npc in world_npcs:
+		var npc_shadow := npc.get_node_or_null("CharacterShadow") as Polygon2D
+		var npc_sprite := npc.get_node_or_null("CharacterSprite") as Sprite2D
+		if npc_shadow == null or npc_sprite == null or npc_shadow.polygon.size() != 12 or npc.get_child_index(npc_shadow) >= npc.get_child_index(npc_sprite):
+			push_error("Un NPC non ha un'ombra ellittica correttamente ordinata sotto lo sprite.")
+			quit(1)
+			return
 	player.call("set_touch_direction", Vector2.RIGHT)
 	if player.get("touch_direction") != Vector2.RIGHT:
 		push_error("Il joystick non trasferisce la direzione al controller.")
