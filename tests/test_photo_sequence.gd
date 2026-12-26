@@ -992,11 +992,26 @@ func _run_photo_sequence_test() -> void:
 		return
 	invalid_resume_world.queue_free()
 	await process_frame
+	# An unknown room identifier paired with an interior coordinate must not
+	# strand the player inside a building with no active room state.
+	world.set("current_room", "removed_room_id")
+	player.position = Vector2(2595, 1510)
+	world.call("_save_progress")
+	var unknown_room_world = packed_scene.instantiate()
+	root.add_child(unknown_room_world)
+	await process_frame
+	var unknown_room_player := unknown_room_world.get("player") as CharacterBody2D
+	if str(unknown_room_world.get("current_room")) != "" or unknown_room_player == null or unknown_room_player.position.distance_to(Vector2(445, 530)) > 2.0:
+		push_error("Un identificativo stanza sconosciuto non viene recuperato verso una posizione esterna sicura.")
+		quit(1)
+		return
+	unknown_room_world.queue_free()
+	await process_frame
 	world.set_process(true)
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
-	print("Regression checkpoint: five interior transitions, fresh-instance resume and invalid interior-position recovery passed.")
+	print("Regression checkpoint: five interior transitions, valid/invalid room resume and safe unknown-room recovery passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
