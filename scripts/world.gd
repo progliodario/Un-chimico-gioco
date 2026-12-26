@@ -10,6 +10,7 @@ const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg"
 const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
 const BAR_DOOR_TEXTURE: Texture2D = preload("res://art/bar_door_wood.svg")
 const BAR_WINDOW_TEXTURE: Texture2D = preload("res://art/bar_window_glass.svg")
+const BAR_THRESHOLD_TEXTURE: Texture2D = preload("res://art/bar_threshold_stone.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -960,6 +961,9 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a", 0.20 if sign_text == "BAR" else 1.0))
 	draw_circle(door_position + Vector2(43, 45), 2.4, Color("#d8bd8c"))
 	draw_rect(Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), Color("#9a8871"))
+	if sign_text == "BAR":
+		# The entrance sill uses a shallow stone slab, aligned to the existing step.
+		draw_texture_rect(BAR_THRESHOLD_TEXTURE, Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), false)
 	draw_line(door_position + Vector2(-8, 82), door_position + Vector2(62, 82), Color("#d5c4a5", 0.65), 1)
 
 
