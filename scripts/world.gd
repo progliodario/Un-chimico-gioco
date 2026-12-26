@@ -932,8 +932,8 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 		draw_string(ThemeDB.fallback_font, rect.position + Vector2(25, 30), sign_text, HORIZONTAL_ALIGNMENT_LEFT, sign_width - 12, 13, Color("#f0e4cf"))
 
 	for x in range(0, int(rect.size.x - 70), 100):
-		var window_position := rect.position + Vector2(34 + x, 88)
-		var window_rect := Rect2(window_position, Vector2(48, 62))
+		var window_rect := _building_window_rect(rect, float(x))
+		var window_position := window_rect.position
 		draw_rect(window_rect.grow(5), Color("#695847"))
 		draw_rect(window_rect, Color("#3d514d"))
 		draw_rect(window_rect.grow(-4), Color("#9eae9e", 0.82))
@@ -961,6 +961,13 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	draw_circle(door_position + Vector2(43, 45), 2.4, Color("#d8bd8c"))
 	draw_rect(Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), Color("#9a8871"))
 	draw_line(door_position + Vector2(-8, 82), door_position + Vector2(62, 82), Color("#d5c4a5", 0.65), 1)
+
+
+func _building_window_rect(building_rect: Rect2, horizontal_offset: float) -> Rect2:
+	return Rect2(
+		building_rect.position + Vector2(34.0 + horizontal_offset, 88.0),
+		Vector2(48.0, 62.0)
+	)
 
 
 func _building_door_rect(building_rect: Rect2) -> Rect2:
