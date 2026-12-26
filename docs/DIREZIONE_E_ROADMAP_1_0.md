@@ -234,10 +234,10 @@ Non usare una categoria come sinonimo di un'altra.
 
 ## 12. Stato iniziale della roadmap (2026-12-26)
 
-**Stato:** prototipo funzionale con archivio fotografico illustrato, primo kit vettoriale originale e tre personaggi interagibili. Non è ancora una vertical slice artistica completa e non è una release candidate: il mondo e gli interni restano blockout, e la resa va verificata in finestra. Il prossimo gate è completare una micro-area coerente e provarla visivamente.
+**Stato:** prototipo funzionale con archivio fotografico illustrato, kit vettoriale originale, tre personaggi, catalogo dialoghi e primo set dressing della camera oscura. Non è ancora una vertical slice artistica completa e non è una release candidate: mondo e interni restano in gran parte blockout e la resa non è stata verificata in finestra. Il prossimo gate è completare e provare visivamente una micro-area coerente.
 
 Già presenti nel codice: mondo continuo prototipale 3200×2200, sei hotspot/luoghi, primi interni, movimento tastiera/touch, joystick con gestione dito/focus, tre NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, archivio fotografico illustrato, catena camera oscura → stazione → casa, salvataggio ConfigFile con schema v1 e backup verificato automaticamente, e 23 props Y-sortable.
 
-Verifica automatica recente: GitHub Actions run **143**, commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`, conclusione `success`; workflow Godot 4.4.1 con import/parsing, avvio headless e regressione di interazioni, dialoghi, archivio, personaggi e salvataggi. Questo non prova gameplay visivo, comportamento su touchscreen fisico o export.
+Verifica automatica recente: GitHub Actions run **153**, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, conclusione `success`; workflow Godot 4.4.1 con import/parsing, avvio headless e regressione di interazioni, dialoghi, archivio, porte, personaggi e salvataggi. Questo non prova gameplay visivo, comportamento su touchscreen fisico o export.
 
 Principale divario: il progetto ha una base tecnica e una prima catena narrativa, ma non ha ancora una micro-area artistica completa, il cast e la storia definitivi, l'archivio visuale, l'audio, il finale e le build verificate. **La prossima priorità è consolidare il prototipo e costruire la vertical slice artistica**, non aggiungere altri quartieri o sistemi estesi.

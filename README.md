@@ -34,9 +34,9 @@ La mappa prototipale è continua e misura 3200×2200 unità. Questa dimensione �
 
 **Prototipo tecnico con una prima catena narrativa, non ancora vertical slice artistica e non release candidate.**
 
-Nel progetto sono presenti mondo continuo procedurale, movimento tastiera/touch, joystick virtuale, collisioni, primi interni, tre NPC con dialoghi contestuali e ricordi persistenti, una scelta persistente della fotografa, sequenza fotografica in tre fasi e archivio fotografico illustrato con schede progressive. Il protagonista usa uno spritesheet vettoriale originale a quattro direzioni; barista, fotografa e Marta hanno sprite distinti. Il salvataggio locale usa schema v1, scrittura temporanea, backup e recupero da file corrotto.
+Nel progetto sono presenti mondo continuo procedurale, movimento tastiera/touch, joystick virtuale, collisioni, primi interni, tre NPC con dialoghi contestuali e ricordi persistenti, una scelta persistente della fotografa, sequenza fotografica in tre fasi e archivio fotografico illustrato con schede progressive. Il protagonista usa uno spritesheet vettoriale originale a quattro direzioni; barista, fotografa e Marta hanno sprite distinti. I dialoghi sono raccolti in un catalogo riutilizzabile; gli NPC interni sono interagibili e le uscite richiedono di raggiungere fisicamente il vano porta. La camera oscura dispone di un primo set dressing illustrato con banco, vasche, ingranditore e stampa che segue la progressione. Il salvataggio locale usa schema v1, scrittura temporanea, backup e recupero da file corrotto.
 
-La CI GitHub Actions run [143](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903) sul commit `e2e6ae652ceac355b2aabd2a58445e166f660df2` è conclusa con successo: import/parsing, avvio headless e regressione di personaggi, interazione interna alla stazione, dialoghi contestuali, archivio e salvataggi. La CI non equivale a test visivo, test Android fisico o verifica di export.
+La CI GitHub Actions run [153](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653) sul commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b` è conclusa con successo: import/parsing, avvio headless e regressione di personaggi, archivio, dialoghi, transizioni dalle porte, progressione fotografica e salvataggi. La CI non equivale a test visivo, test Android fisico o verifica di export.
 
 ## Da dove ripartire
 
@@ -54,6 +54,9 @@ La CI GitHub Actions run [143](https://github.com/progliodario/Un-chimico-gioco/
 - `scripts/player.gd`: movimento, pose e camera.
 - `scripts/virtual_joystick.gd`: input touch.
 - `scripts/npc.gd`, `scripts/world_prop.gd`: NPC e props ambientali.
+- `scripts/dialogue_catalog.gd`: contenuti dialogo e condizioni contestuali.
+- `scripts/photo_archive.gd`, `scripts/archive_artwork.gd`: archivio e miniature.
+- `scripts/darkroom_art.gd`: primo set dressing illustrato della camera oscura.
 - `tests/test_photo_sequence.gd`: regressione headless del prototipo.
 - `.github/workflows/godot-validation.yml`: validazione con Godot 4.4.1.
 

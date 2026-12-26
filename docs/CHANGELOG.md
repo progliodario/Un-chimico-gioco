@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Camera oscura, porte fisiche e catalogo dialoghi
+
+- Aggiunto un primo set dressing illustrato della camera oscura: pavimento consumato, stampe appese, scaffale, banco, ingranditore, vasche chimiche, lavello e stampa fotografica che cambia con la progressione.
+- La grafica dell'interno viene istanziata nelle esecuzioni grafiche; la CI headless verifica parsing, avvio e sincronizzazione dello stato, non la resa visiva.
+- Le uscite dagli interni ora richiedono di raggiungere il vano porta: attraversare una parete laterale non fa più uscire dal locale; il pulsante contestuale segnala l'uscita solo vicino alla porta.
+- Estratti i dialoghi dei tre personaggi in `dialogue_catalog.gd`, con condizioni per primo incontro, incontri successivi e progressione della fotografia.
+- Regressione estesa con porte fisiche e catalogo. GitHub Actions run 153 sul commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`: completed/success.
+
 ## 2026-12-26 — Marta e la memoria della stazione
 
 - Introdotta Marta, ex addetta alla biglietteria, come terzo personaggio ricorrente e NPC fisicamente presente nella sala d'attesa.

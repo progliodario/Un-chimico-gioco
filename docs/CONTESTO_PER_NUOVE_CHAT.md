@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato prima dell'aggiornamento documentale: `e2e6ae652ceac355b2aabd2a58445e166f660df2`.
+Ultimo HEAD verificato prima dell'aggiornamento documentale: `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`.
 
 ### File attivi
 
@@ -52,6 +52,8 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `e2e6ae652ceac355b2
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
 - `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.
+- `scripts/dialogue_catalog.gd`: catalogo dialoghi state-aware per barista, fotografa e Marta.
+- `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
@@ -74,6 +76,8 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `e2e6ae652ceac355b2
 - Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta e scelta; appunti consultabili nella stessa interfaccia.
 - Protagonista con quattro direzioni e cicli di camminata; barista, fotografa e Marta con sprite distinti.
 - Marta è interagibile dentro la sala d'attesa; il suo secondo dialogo si apre dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda archivio persistente.
+- I dialoghi sono gestiti da `dialogue_catalog.gd`; gli interni consentono conversazioni e l'uscita avviene solo attraversando il vano porta.
+- La camera oscura ha un primo set dressing CanvasItem dedicato, con stampa che segue lo stato fotografico. Il set dressing non è stato ancora osservato in finestra.
 - Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico; la tranche corrente introduce schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi. Verificare il run CI del commit corrente.
 
 ### Cosa NON è ancora completo
@@ -90,13 +94,13 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `e2e6ae652ceac355b2
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [143](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
-- Commit: `e2e6ae652ceac355b2aabd2a58445e166f660df2`.
+- GitHub Actions run [153](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653).
+- Commit: `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, dialoghi, Marta dentro la stazione, memoria condizionale e persistenza di stato, scelte e salvataggi.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, persistenza di stato, scelte e salvataggi. Run 153 superata.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 

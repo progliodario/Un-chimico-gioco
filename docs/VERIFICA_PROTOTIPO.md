@@ -12,6 +12,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
+- [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
+- [x] Primo set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; non verificato visivamente.
 - [x] Tre NPC con sprite distinti, idle e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
@@ -33,12 +35,13 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
 - [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
 - [x] Test Y-sort e conteggio 23 props.
-- [x] Test taccuino, indizi stazione/casa e persistenza.
+- [x] Test archivio, indizi stazione/casa, Marta, dialoghi catalogati e persistenza.
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento, NPC interni e progressione del dialogo di Marta.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
 - [x] GitHub Actions run 138: commit `864709d766ddde9d9f64370666764e908da5a53b`, stato completed/success, workflow Godot 4.4.1, inclusi i test delle schede archivio. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869623773).
 - [x] Spritesheet protagonista/NPC, caricamento, animazione direzionale e sprite distinti: GitHub Actions run 139, commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
 - [x] Marta: interazione nella stazione, dialogo che cambia dopo la scoperta nella casa, scheda archivio e persistenza: run 143, commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
+- [x] Catalogo dialoghi, uscita da porte fisiche e regressione della sequenza fotografica: run 153, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653).
 
 ## Da verificare manualmente o su hardware
 
