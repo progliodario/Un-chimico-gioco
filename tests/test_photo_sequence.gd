@@ -25,7 +25,7 @@ func _run_photo_sequence_test() -> void:
 	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
 	var photographer_choice: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {})
 	var marta_after_river: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2})
-	var photographer_after_river: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2})
+	var photographer_after_river: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2, "photographer_choice": "kept"})
 	if str(marta_first.get("speaker", "")) != "MARTA" or not str(marta_first.get("lines", [])[1]).contains("18:10"):
 		push_error("Il catalogo dialoghi non restituisce il primo incontro di Marta.")
 		quit(1)
