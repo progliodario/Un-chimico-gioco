@@ -286,12 +286,12 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	player.call("_update_pose", Vector2.ZERO, 0.1)
-	var world_npcs: Array = world.get("npcs")
-	if world_npcs.size() != 3:
+	var idle_test_npcs: Array = world.get("npcs")
+	if idle_test_npcs.size() != 3:
 		push_error("Il cast principale non contiene i tre personaggi previsti.")
 		quit(1)
 		return
-	for npc in world_npcs:
+	for npc in idle_test_npcs:
 		var npc_sprite := npc.get_node_or_null("CharacterSprite") as Sprite2D
 		var npc_shadow := npc.get_node_or_null("CharacterShadow") as Polygon2D
 		var initial_npc_y := npc_sprite.position.y if npc_sprite != null else 0.0
