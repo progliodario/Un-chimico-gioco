@@ -2,6 +2,15 @@ extends Node2D
 
 var photo_stage := 0
 var archive_choice := ""
+var ambience_phase := 0.0
+
+
+func _process(delta: float) -> void:
+	ambience_phase = fposmod(ambience_phase + delta, TAU)
+	if DisplayServer.get_name() != "headless":
+		queue_redraw()
+
+
 func _draw() -> void:
 	# The headless regression validates state, not CanvasItem rendering.
 	if DisplayServer.get_name() == "headless":
@@ -19,6 +28,14 @@ func _draw() -> void:
 		var x := 8.0 + fposmod(float(i * 47 + 13), 326.0)
 		var y := 42.0 + fposmod(float(i * 31 + 9), 144.0)
 		draw_circle(Vector2(x, y), 0.8, Color("#d2bda0", 0.12))
+
+	# Damp plaster blooms and fine cracks make the room feel used, not sterile.
+	for stain in [Vector2(12, 38), Vector2(171, 33), Vector2(315, 91), Vector2(7, 151)]:
+		draw_arc(stain, 8.0, 0.1, 2.8, 12, Color("#302f2b", 0.22), 2.0, true)
+		draw_arc(stain + Vector2(2, 1), 12.0, 0.4, 3.2, 14, Color("#c0a88b", 0.10), 1.0, true)
+	for crack_index in range(5):
+		var crack_x := 34.0 + float(crack_index) * 67.0
+		draw_line(Vector2(crack_x, 34), Vector2(crack_x + 2.0, 38), Color("#302f2b", 0.22), 1.0)
 
 	# Wall-mounted contact prints and a narrow shelf.
 	draw_rect(Rect2(14, 8, 92, 24), Color("#332f2b"))
@@ -44,8 +61,8 @@ func _draw() -> void:
 		draw_rect(Rect2(drawer_x, 90, 34, 5), Color("#4e4036"))
 		draw_circle(Vector2(drawer_x + 17, 92), 1.5, Color("#c7b18b"))
 
-	# Enlarger column and lens, with a pool of red safelight.
-	var pulse := 0.10
+	# Enlarger column and lens, with a restrained breathing pool of red safelight.
+	var pulse := 0.075 + (sin(ambience_phase * 1.15) + 1.0) * 0.018
 	draw_circle(Vector2(299, 19), 40, Color("#b64b42", pulse))
 	draw_circle(Vector2(299, 19), 22, Color("#b64b42", pulse * 1.5))
 	draw_line(Vector2(226, 10), Vector2(226, 63), Color("#343a36"), 5)
@@ -54,6 +71,13 @@ func _draw() -> void:
 	draw_circle(Vector2(226, 26), 5, Color("#252c29"))
 	draw_rect(Rect2(218, 29, 16, 5), Color("#b4a38a"))
 	draw_rect(Rect2(205, 64, 43, 7), Color("#4d5149"))
+
+	# Reagent reflections drift slowly across the three baths.
+	for bath_index in range(3):
+		var bath_center_x := 39.5 + float(bath_index) * 49.0
+		var ripple_x := bath_center_x + sin(ambience_phase * 0.8 + float(bath_index)) * 8.0
+		draw_arc(Vector2(ripple_x, 132), 7.0, 0.12, 2.7, 12, Color("#e4d4b8", 0.18), 1.0, true)
+		draw_circle(Vector2(ripple_x + 8.0, 127.0 + cos(ambience_phase + float(bath_index)) * 2.0), 1.0, Color("#e4d4b8", 0.24))
 
 	# Developing tray and the print that emerges with the three-step process.
 	draw_rect(Rect2(187, 39, 93, 48), Color("#383b36"))
