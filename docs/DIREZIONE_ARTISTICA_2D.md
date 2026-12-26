@@ -29,7 +29,7 @@ Usare sorting per asse Y per far passare il personaggio dietro o davanti a alber
 
 - Protagonista con sprite direzionale a 4 direzioni, animazioni idle e camminata.
 - NPC con silhouette e palette distinguibili; il foglio vettoriale corrente contiene regioni distinte per barista, fotografa e Marta.
-- Ombre di contatto ellittiche, morbide e semi-trasparenti, collocate al punto d'appoggio e disegnate prima degli sprite; non devono coprire piedi o silhouette. La regressione headless verifica geometria a 12 vertici e ordine di disegno delle ombre (run 215) e avanzamento della fase delle tende animate (run 221), non la resa visiva.
+- Ombre di contatto ellittiche, morbide e semi-trasparenti, collocate al punto d'appoggio e disegnate prima degli sprite; non devono coprire piedi o silhouette. La regressione headless verifica geometria a 12 vertici e ordine di disegno delle ombre (run 215), avanzamento della fase delle tende animate (run 221) e sincronizzazione dello stato della traccia fisica sul banco (run 261), non la resa visiva.
 - Animazioni contenute ma espressive: respirazione, piccoli gesti, sguardi, attività quotidiane.
 - Ombre leggere per ancorare i personaggi al terreno.
 
