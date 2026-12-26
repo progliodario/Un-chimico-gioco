@@ -238,7 +238,7 @@ Le fasi sono sequenziali per i gate; alcune attività di scrittura e preparazion
 
 ### Fase 0 — Baseline tecnica e controllo del perimetro
 
-<badge>COMPLETATA — prototipo consolidato</badge>
+**Stato fase: COMPLETATA sul piano automatizzato.**
 
 **Scopo:** avere una base ripetibile, salvabile e verificabile prima di investire in contenuti e arte.
 
@@ -255,7 +255,7 @@ Le fasi sono sequenziali per i gate; alcune attività di scrittura e preparazion
 
 ### Fase 1 — Verità visiva e usabilità del prototipo
 
-<badge color="warning">PROSSIMA FASE — BLOCCANTE</badge>
+**Stato fase: PROSSIMA — BLOCCANTE.**
 
 **Scopo:** vedere e provare il gioco reale prima di produrre altra grafica o aggiungere contenuti. La priorità non è aggiungere elementi, ma scoprire cosa non funziona nell'esperienza già implementata.
 
