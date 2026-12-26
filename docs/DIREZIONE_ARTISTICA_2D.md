@@ -38,7 +38,7 @@ Usare sorting per asse Y per far passare il personaggio dietro o davanti a alber
 Non animare tutto. Dare movimento a pochi elementi significativi:
 - acqua e riflessi;
 - luce del proiettore e pulviscolo nel cinema;
-- schermo di proiezione con tre stati visivi legati alla progressione della bobina;
+- schermo di proiezione con tre stati visivi legati alla progressione della bobina, banda di scansione e lampo breve di transizione;
 - luce rossa, superfici liquide e pulviscolo in sospensione nella camera oscura;
 - foglie e rami;
 - tende e panni;
