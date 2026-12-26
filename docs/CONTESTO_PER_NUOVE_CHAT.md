@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato: `4842e074996357d2a46a6f87618cd15b241031c8`. La run 161 di validazione documentale è in corso; l'ultimo run di gameplay confermato è la run 159.
+Ultimo HEAD verificato prima dell'aggiornamento documentale: `9faea246816a5ee769c593d52c33720dae7c64fd`. Ultimo run di gameplay confermato: run 164, completed/success.
 
 ### File attivi
 
@@ -56,6 +56,7 @@ Ultimo HEAD verificato: `4842e074996357d2a46a6f87618cd15b241031c8`. La run 161 d
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
+- Dopo la bobina del cinema, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le due reazioni.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
@@ -96,8 +97,8 @@ Ultimo HEAD verificato: `4842e074996357d2a46a6f87618cd15b241031c8`. La run 161 d
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [159](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871681948).
-- Commit: `4e697b559f5fe2054d2035d270df43251006b92e`.
+- GitHub Actions run [164](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51872118719).
+- Commit: `9faea246816a5ee769c593d52c33720dae7c64fd`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.

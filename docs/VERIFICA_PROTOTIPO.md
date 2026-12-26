@@ -20,6 +20,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
 - [x] Secondo episodio nel cinema: allineamento della pellicola, proiezione, appunto persistente e scheda archivio; test headless superato.
 - [x] Tre loop audio originali caricabili, uno per cittadina/camera oscura/cinema; test headless su WAV, sample rate e dimensione superato. Ascolto qualitativo e livelli su dispositivi reali ancora da verificare.
+- [x] Dialoghi di Marta e fotografa aggiornati dopo la bobina del cinema, senza chiudere l'interpretazione: run 164, commit `9faea246816a5ee769c593d52c33720dae7c64fd`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51872118719).
 - [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 23 props ambientali separati.

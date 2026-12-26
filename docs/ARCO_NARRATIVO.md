@@ -40,7 +40,7 @@ Questi profili sono una base di lavoro per il cast definitivo, non ancora una sc
 - **Dettaglio quotidiano:** ricorda di aver comprato due panini durante una sera di attesa, senza sapere perché quel particolare sia rimasto.
 - **Funzione narrativa:** dopo la scoperta della busta di Lidia, suggerisce che la stazione potesse essere un luogo d'attesa per qualcuno in arrivo, non necessariamente un luogo di partenza. Non identifica la persona e non chiude il significato della fotografia.
 
-Marta è ora presente nel prototipo nella sala d'attesa. Il primo incontro introduce la sua voce; il secondo, dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda nell'archivio. Il suo dialogo è gestito dal catalogo state-aware e il personaggio è coperto da CI, ma il suo arco definitivo resta da scrivere.
+Marta è ora presente nel prototipo nella sala d'attesa. Il primo incontro introduce la sua voce; il secondo, dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda nell'archivio. Dopo la proiezione del cinema, torna ai registri e nota che il pacco non risulta preso in carico. Il suo dialogo è gestito dal catalogo state-aware e il personaggio è coperto da CI, ma il suo arco definitivo resta da scrivere.
 
 ## Scelte e conseguenze
 
