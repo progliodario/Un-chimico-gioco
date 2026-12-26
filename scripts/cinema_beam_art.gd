@@ -33,6 +33,20 @@ func _draw() -> void:
 		Color("#f2e8d1", breath * 0.72)
 	)
 
+	# The two visible reel hubs turn slowly while the film advances.
+	for reel_index in range(2):
+		var reel_center := Vector2(-20.0, -7.0 + float(reel_index) * 14.0)
+		draw_circle(reel_center, 5.2, Color("#292d2a"))
+		draw_circle(reel_center, 3.8, Color("#a99a7c", 0.88))
+		for spoke_index in range(4):
+			var spoke_angle := beam_phase * (1.0 if reel_index == 0 else -0.82) + float(spoke_index) * TAU / 4.0
+			var spoke_end := reel_center + Vector2(cos(spoke_angle), sin(spoke_angle)) * 3.0
+			draw_line(reel_center, spoke_end, Color("#4c4a40"), 0.9)
+		draw_circle(reel_center, 0.9, Color("#514b3e"))
+	# A short loop of film catches the projector's warm internal light.
+	draw_line(Vector2(-14, -4), Vector2(-7, -2), Color("#c8b997", 0.52), 1.0)
+	draw_line(Vector2(-14, 4), Vector2(-7, 2), Color("#c8b997", 0.52), 1.0)
+
 	# Dust drifts through the cone at slightly different speeds.
 	for mote_index in range(9):
 		var seed := float(mote_index)
