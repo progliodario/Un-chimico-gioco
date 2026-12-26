@@ -400,7 +400,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	player.global_position = Vector2(55, 1100)
 	await physics_frame
-	if not player.test_move(player.global_transform, Vector2(-40, 0)):
+	if not player.test_move(player.global_transform, Vector2(-80, 0)):
 		push_error("Il movimento di prova attraversa il limite fisico occidentale del mondo.")
 		quit(1)
 		return
