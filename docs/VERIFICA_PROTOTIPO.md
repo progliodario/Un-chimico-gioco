@@ -17,7 +17,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Sei punti d'interesse e primi interni.
 - [x] Interazione con NPC negli interni e uscita vincolata al vano porta, coperta da regressione headless.
 - [x] Primo set dressing illustrato della camera oscura e stampa sincronizzata con la sequenza; non verificato visivamente.
-- [x] Tre NPC con sprite distinti, idle e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
+- [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
+- [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
@@ -49,6 +50,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento, NPC interni e progressione del dialogo di Marta.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
 - [x] GitHub Actions run 138: commit `864709d766ddde9d9f64370666764e908da5a53b`, stato completed/success, workflow Godot 4.4.1, inclusi i test delle schede archivio. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869623773).
+- [ ] Ombre di contatto: il test di geometria e ordine di disegno è stato aggiunto alla regressione, in attesa dell'esito CI.
 - [x] Spritesheet protagonista/NPC, caricamento, animazione direzionale e sprite distinti: GitHub Actions run 139, commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
 - [x] Marta: interazione nella stazione, dialogo che cambia dopo la scoperta nella casa, scheda archivio e persistenza: run 143, commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
 - [x] Catalogo dialoghi, uscita da porte fisiche e regressione della sequenza fotografica: run 153, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653).
