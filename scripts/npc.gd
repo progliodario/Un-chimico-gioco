@@ -13,6 +13,18 @@ func _ready() -> void:
 	if sheet == null:
 		push_warning("Spritesheet NPC non disponibile.")
 		return
+	var character_shadow := Polygon2D.new()
+	character_shadow.name = "CharacterShadow"
+	character_shadow.color = Color("#28312d", 0.26)
+	character_shadow.position = Vector2(0, 7)
+	character_shadow.polygon = PackedVector2Array([
+		Vector2(-13, 0), Vector2(-11, -3), Vector2(-7, -4),
+		Vector2(0, -4.5), Vector2(7, -4), Vector2(11, -3),
+		Vector2(13, 0), Vector2(11, 3), Vector2(7, 4),
+		Vector2(0, 4.5), Vector2(-7, 4), Vector2(-11, 3)
+	])
+	add_child(character_shadow)
+
 	character_sprite = Sprite2D.new()
 	character_sprite.name = "CharacterSprite"
 	character_sprite.texture = sheet
