@@ -12,11 +12,11 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
 - [x] Collisioni per confini, edifici, arredi e corso d'acqua.
 - [x] Sei punti d'interesse e primi interni.
-- [x] Due NPC con idle e dialoghi multi-battuta.
+- [x] Tre NPC con sprite distinti, idle e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
 - [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
-- [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta e scelta; appunti consultabili nella stessa interfaccia.
+- [x] Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta, scelta e ricordo di Marta; appunti consultabili nella stessa interfaccia.
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
@@ -34,10 +34,11 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
 - [x] Test Y-sort e conteggio 23 props.
 - [x] Test taccuino, indizi stazione/casa e persistenza.
-- [x] Test dialoghi multi-battuta, blocco/sblocco movimento.
+- [x] Test dialoghi multi-battuta, blocco/sblocco movimento, NPC interni e progressione del dialogo di Marta.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
 - [x] GitHub Actions run 138: commit `864709d766ddde9d9f64370666764e908da5a53b`, stato completed/success, workflow Godot 4.4.1, inclusi i test delle schede archivio. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869623773).
 - [x] Spritesheet protagonista/NPC, caricamento, animazione direzionale e sprite distinti: GitHub Actions run 139, commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
+- [x] Marta: interazione nella stazione, dialogo che cambia dopo la scoperta nella casa, scheda archivio e persistenza: run 143, commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
 
 ## Da verificare manualmente o su hardware
 
@@ -59,7 +60,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - Il mondo e gli edifici restano un blockout geometrico/procedurale, non la direzione artistica finale.
 - È presente un primo kit vettoriale originale per protagonista e NPC; scala e resa vanno verificate visivamente.
 - L'archivio fotografico ha schede illustrate, ma non è ancora una raccolta di fotografie dipinte definitive.
-- Sono presenti due NPC provvisori, non il cast definitivo.
+- Sono presenti tre NPC provvisori, non il cast definitivo.
 - La catena 18:10/Lidia è una prima progressione prototipale, non la storia completa.
 - Non è implementato un arco completo nei sei luoghi né il finale.
 - Mancano ulteriori puzzle fotografici, contenuti definitivi del cinema, audio/musica, opzioni e rifinitura.

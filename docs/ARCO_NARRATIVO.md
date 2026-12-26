@@ -28,6 +28,20 @@ Il cast deve rimanere ristretto (3–5 personaggi ricorrenti). Ognuno deve avere
 - almeno un dettaglio quotidiano non collegato al mistero;
 - una voce riconoscibile e dialoghi brevi.
 
+## Personaggi introdotti nel prototipo
+
+Questi profili sono una base di lavoro per il cast definitivo, non ancora una sceneggiatura completa.
+
+### Marta — ex addetta alla biglietteria
+
+- **Desiderio concreto:** tenere in ordine i vecchi registri della stazione prima che il locale venga svuotato.
+- **Rapporto con la memoria:** ricorda procedure, orari e piccoli gesti con più precisione dei volti.
+- **Contraddizione:** ha annotato soltanto ciò che vedeva, ma sa che un registro non può raccontare chi stava aspettando.
+- **Dettaglio quotidiano:** ricorda di aver comprato due panini durante una sera di attesa, senza sapere perché quel particolare sia rimasto.
+- **Funzione narrativa:** dopo la scoperta della busta di Lidia, suggerisce che la stazione potesse essere un luogo d'attesa per qualcuno in arrivo, non necessariamente un luogo di partenza. Non identifica la persona e non chiude il significato della fotografia.
+
+Marta è ora presente nel prototipo nella sala d'attesa. Il primo incontro introduce la sua voce; il secondo, dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda nell'archivio. Il personaggio è implementato e coperto da CI, ma il suo arco definitivo resta da scrivere.
+
 ## Scelte e conseguenze
 
 Le scelte non devono generare enormi rami narrativi. Devono cambiare:

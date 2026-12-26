@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato prima dell'aggiornamento documentale: `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
+Ultimo HEAD verificato prima dell'aggiornamento documentale: `e2e6ae652ceac355b2aabd2a58445e166f660df2`.
 
 ### File attivi
 
@@ -51,7 +51,7 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `b6fa3d880e9a9f9a65
 - `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
 - `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
 - `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
-- `scripts/npc.gd`: NPC con disegno e idle procedurale.
+- `scripts/npc.gd`: NPC con sprite da foglio vettoriale e idle leggero.
 - `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
 - `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
@@ -66,13 +66,14 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `b6fa3d880e9a9f9a65
 - 23 props ambientali separati e ordinati in profondità.
 - Protagonista con quattro orientamenti e camminata procedurale.
 - Joystick virtuale con gestione del dito proprietario, multitouch, rilascio e perdita focus.
-- Due NPC: barista e fotografa, dialoghi multi-battuta.
+- Tre NPC: barista, fotografa e Marta (ex addetta alla biglietteria), con dialoghi multi-battuta e stato persistente.
 - Movimento bloccato durante conversazioni.
 - Secondo incontro con fotografa: mostrare o tenere la fotografia; stato persistente, appunti differenti e conseguenza testuale nella stazione.
 - Sequenza camera oscura in tre fasi: preparazione, sviluppo, fissaggio; stampa che cambia e indizio sulla corsa delle 18:10.
 - Catena narrativa camera oscura → stazione → casa; riferimento a Lidia.
 - Archivio fotografico illustrato con schede progressive per fotografia, stazione, busta e scelta; appunti consultabili nella stessa interfaccia.
-- Protagonista con quattro direzioni e cicli di camminata; barista e fotografa con sprite distinti.
+- Protagonista con quattro direzioni e cicli di camminata; barista, fotografa e Marta con sprite distinti.
+- Marta è interagibile dentro la sala d'attesa; il suo secondo dialogo si apre dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda archivio persistente.
 - Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico; la tranche corrente introduce schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi. Verificare il run CI del commit corrente.
 
 ### Cosa NON è ancora completo
@@ -89,14 +90,13 @@ Ultimo HEAD verificato prima dell'aggiornamento documentale: `b6fa3d880e9a9f9a65
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [139](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
-- Commit: `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
-- Stato: `completed`, conclusione: `success`.
+- GitHub Actions run [143](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
+- Commit: `e2e6ae652ceac355b2aabd2a58445e166f660df2`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, dialoghi, scelte, salvataggi e conseguenze.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, dialoghi, Marta dentro la stazione, memoria condizionale e persistenza di stato, scelte e salvataggi.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 

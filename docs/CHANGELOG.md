@@ -1,5 +1,14 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Marta e la memoria della stazione
+
+- Introdotta Marta, ex addetta alla biglietteria, come terzo personaggio ricorrente e NPC fisicamente presente nella sala d'attesa.
+- Gli NPC interni sono ora interagibili senza uscire dall'edificio; la priorità dell'interazione distingue la persona dal tabellone della stazione.
+- Il dialogo di Marta evolve dopo la scoperta della busta: un dettaglio quotidiano (due panini) amplia il ricordo di Lidia senza trasformarlo in una spiegazione definitiva.
+- La seconda conversazione produce una scheda nell'archivio; il nuovo flag e il primo incontro sono persistenti.
+- La regressione ha individuato e corretto una sovrapposizione tra raggio d'interazione di Marta e tabellone: il personaggio è stato riposizionato per mantenere entrambi gli hotspot raggiungibili.
+- GitHub Actions run 143 sul commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`: completed/success, inclusi i test di accesso, dialoghi, conseguenze e salvataggio.
+
 ## 2026-12-26 — Kit vettoriale originale per i personaggi
 
 - Aggiunti `art/player_sheet.svg` e `art/npc_sheet.svg`: sprite originali con palette e proporzioni coordinate.
