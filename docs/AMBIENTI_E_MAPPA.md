@@ -2,38 +2,43 @@
 
 ## Principio
 
-La cittadina deve essere un piccolo mondo coerente, non una raccolta di schermate. Il giocatore si muove liberamente nello spazio 2D; strade, piazza, ponti, edifici e accessi interni sono fisicamente collegati. La mappa deve essere compatta, leggibile e interessante da attraversare.
+La cittadina è un piccolo mondo coerente, non una raccolta di schermate. Il giocatore attraversa strade, piazza, ponti e accessi agli edifici in uno spazio continuo. La mappa deve essere compatta, leggibile e interessante da attraversare. Le decisioni di scope e i gate sono in `DIREZIONE_E_ROADMAP_1_0.md`.
 
-## Luoghi
+## Luoghi e funzione
 
-| Luogo | Funzione | Identità sensoriale |
+| Luogo | Funzione di gioco/narrativa | Identità sensoriale |
 |---|---|---|
-| Camera oscura | Meccanica centrale: sviluppare e restaurare immagini | Luce rossa, acqua, timer, carta |
-| Piazza e bar | Orientamento e incontri quotidiani | Voci lontane, tazzine, campane |
-| Vecchia stazione | Attese, partenze, tracce del passato | Annunci metallici, vento, orologio |
-| Casa dimenticata | Esplorazione di oggetti e memoria privata | Legno, polvere, scricchiolii |
-| Lungofiume | Dialoghi, pause e riflessione | Acqua, foglie, traffico distante |
+| Camera oscura | Meccanica fotografica centrale e archivio | Luce rossa, acqua, timer, carta |
+| Piazza e bar | Orientamento e incontri quotidiani | Voci, tazzine, campane |
+| Vecchia stazione | Attese, partenze e tracce del passato | Annunci metallici, vento, orologio |
+| Casa dimenticata | Oggetti e memoria privata | Legno, polvere, scricchiolii |
+| Lungofiume | Dialoghi, pause e attraversamento | Acqua, foglie, traffico distante |
 | Vecchio cinema | Immagini in movimento e memoria collettiva | Proiettore, sedili, silenzio |
 
 ## Geografia prototipale
 
-Il mondo attuale usa una mappa 3200×2200 unità. La piazza è il nodo centrale; la camera oscura è a ovest, la stazione a nord-est, la casa a sud-ovest, il cinema a sud-est e il lungofiume attraversa la parte meridionale. Due ponti attraversano il corso d'acqua. Le strade collegano i punti d'interesse e sono previsti percorsi alternativi.
+Il mondo attuale usa una mappa 3200×2200 unità. La piazza è il nodo centrale; la camera oscura è a ovest, la stazione a nord-est, la casa a sud-ovest, il cinema a sud-est e il lungofiume attraversa la parte meridionale. Due ponti attraversano il corso d'acqua.
+
+Questa disposizione è un blockout tecnico. Dimensioni, distanze e percorsi possono essere corretti dopo aver verificato la scala del personaggio e la leggibilità in finestra e su telefono. Non aggiungere superficie per il solo gusto di ingrandire la mappa.
 
 ## Regole di progettazione
 
 - Niente menu di destinazioni come struttura primaria.
 - Movimento libero e collisioni su terreno, edifici e acqua.
 - Porte e passaggi fisici per accedere agli interni.
-- Ogni luogo ha una silhouette, una palette, suoni e dettagli riconoscibili.
-- Gli ambienti devono contenere punti d'interazione, ma anche elementi non interattivi che li rendono credibili.
-- Evitare backtracking obbligatorio eccessivo; i percorsi devono essere leggibili.
-- La telecamera segue il personaggio con movimento morbido.
-- UI e controlli devono restare leggibili su Android in orizzontale.
+- Ogni luogo deve avere silhouette, palette, suoni e dettagli riconoscibili.
+- Ogni area deve offrire una ragione narrativa o ambientale per essere visitata.
+- Percorsi leggibili, backtracking contenuto e orientamento naturale.
+- La telecamera segue il personaggio senza ritardi eccessivi.
+- UI e controlli leggibili su Android in orizzontale.
+- Non tutti gli oggetti devono essere interattivi: i dettagli passivi danno credibilità e ritmo.
 
-## Evoluzione
+## Evoluzione degli ambienti
 
-I luoghi cambiano con la storia: luci che si accendono, porte che si aprono, personaggi che si spostano, nuovi oggetti e dettagli dopo certe scoperte. Queste variazioni devono essere mirate, non una simulazione complessa.
+I luoghi possono cambiare con la storia: luci che si accendono, porte che si aprono, personaggi che si spostano, oggetti che compaiono o vengono rimossi. Preferire variazioni mirate a simulazioni complesse.
 
 ## Stato del prototipo
 
-Il nuovo prototipo introduce un mondo continuo top-down, movimento libero, telecamera, collisioni, sei punti d'interesse, primi interni raggiungibili tramite interazione e joystick virtuale. La grafica è ancora geometrica/procedurale e serve a verificare la struttura spaziale; non è l'art direction finale. Il codice non è ancora stato eseguito in Godot.
+Nel codice sono presenti mondo continuo top-down, sei punti d'interesse, primi interni, ponti e collisioni procedurali. La grafica è geometrica/procedurale e serve a verificare la struttura spaziale; non è l'art direction finale.
+
+La CI headless ha superato import/parsing, smoke test e regressione nel run 128 (commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`). Questo non verifica visivamente la navigazione, la leggibilità della mappa, l'attraversamento percepito dei ponti o la giocabilità su hardware. Consultare `VERIFICA_PROTOTIPO.md` per lo stato delle prove.

@@ -1,51 +1,67 @@
 # Verifica del prototipo
 
-Questa checklist separa il codice presente dai test effettivamente eseguiti. Le voci non sono considerate verificate finché non vengono provate con Godot o su una build.
+Questa checklist distingue ciò che è presente nel codice da ciò che è stato eseguito. Una casella non va spuntata sulla base della sola implementazione.
 
 ## Presente nel repository
 
-- [x] Progetto Godot 4.x con scena principale Node2D.
-- [x] Mondo top-down continuo 3200×2200.
-- [x] Personaggio CharacterBody2D con movimento libero, orientamento in quattro direzioni e ciclo di camminata procedurale.
-- [x] Camera2D con smoothing e limiti del mondo.
-- [x] Input WASD e frecce configurato.
+- [x] Progetto Godot 4.x e scena principale Node2D.
+- [x] Mondo top-down continuo prototipale 3200×2200.
+- [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale.
+- [x] Camera2D con smoothing.
 - [x] Joystick virtuale touch e pulsante contestuale.
 - [x] Fondale procedurale con strade, edifici, vegetazione, acqua e ponti.
-- [x] Collisioni per confini, edifici e corso d'acqua.
-- [x] Sei punti d'interesse e primi interni raggiungibili.
-- [x] Due NPC con animazione idle, pannello conversazione multi-battuta e dialogo contestuale alla progressione fotografica.
-- [x] Scelta narrativa della fotografa: mostrare la fotografia oppure tenerla per sé, con appunti e conseguenze persistenti nel successivo esame della stazione.
-- [x] Movimento del protagonista sospeso durante i dialoghi e riabilitato alla chiusura.
-- [x] Prima sequenza fotografica interattiva in camera oscura: preparazione, sviluppo, fissaggio e indizio persistente.
-- [x] Taccuino consultabile in gioco con appunti raccolti da NPC e fotografia.
-- [x] Catena narrativa tra camera oscura, stazione e casa, con due riscontri sbloccati in sequenza dall'indizio fotografico.
-- [x] Sorting Y abilitato per personaggio, NPC e 23 props ambientali separati (alberi, panchine e lampioni).
-- [x] Workflow GitHub Actions aggiunto per import/parsing, avvio headless e test di regressione gameplay con Godot 4.4.1.
-- [x] Test automatico scritto per direzioni cardinali, diagonale, idle/camminata e joystick multitouch; verifica sorting Y, 23 props, progressione fotografica, taccuino, indizi tra tre luoghi, persistenza e recupero dopo perdita di focus.
-- [x] Salvataggio periodico locale della posizione e dello stato.
+- [x] Collisioni per confini, edifici, arredi e corso d'acqua.
+- [x] Sei punti d'interesse e primi interni.
+- [x] Due NPC con idle e dialoghi multi-battuta.
+- [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
+- [x] Blocco del movimento durante le conversazioni.
+- [x] Sequenza fotografica in tre fasi: preparazione, sviluppo, fissaggio.
+- [x] Taccuino testuale con appunti da fotografia e incontri.
+- [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
+- [x] Y-sort e 23 props ambientali separati.
+- [x] Salvataggio locale ConfigFile e autosave periodico.
+- [x] Workflow GitHub Actions con Godot 4.4.1.
+- [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
-## Da verificare nel motore
+## Verifiche effettivamente eseguite
 
-- [x] Workflow GitHub Actions Godot 4.4.1 completato: import/parsing e avvio headless per 5 frame superati (commit `b687676`).
-- [x] Workflow aggiornato: import/parsing, smoke test e regressione gameplay superati (run 64, commit `ceed7df`).
-- [x] Workflow controller e joystick: import/parsing, smoke test e regressione gameplay superati (run 102, commit `39a6c8e`).
-- [x] Workflow dialoghi e scelte narrative: import/parsing, smoke test e regressione gameplay superati (run 123, commit `0f2ece9`).
-- [x] Aprire/importare il progetto con Godot 4.4.1 in modalità headless CI.
-- [ ] Provare il gioco in una finestra grafica e verificare visivamente il mondo.
-- [ ] Correggere eventuali errori di parsing o warning.
-- [ ] Verificare movimento diagonale, collisioni e velocità.
-- [ ] Verificare limiti della camera e ridimensionamento.
-- [ ] Verificare tutti gli ingressi/uscite degli interni.
-- [ ] Verificare che i due ponti siano attraversabili e l'acqua bloccante.
-- [ ] Verificare che gli NPC blocchino correttamente il passaggio e che il giocatore possa interagire da vicino.
-- [ ] Provare joystick touch su dispositivo Android.
-- [ ] Verificare che il joystick supporti correttamente il multitouch con il pulsante azione.
-- [ ] Verificare salvataggio e ripristino posizione in una sessione runtime interattiva.
-- [ ] Verificare visivamente e con input reale la sequenza fotografica in camera oscura.
-- [ ] Provare viewport 16:9, 20:9 e finestra desktop ridimensionata.
-- [ ] Esportare e provare una build Windows.
-- [ ] Esportare e provare una build Android fisica.
+- [x] Import/parsing Godot 4.4.1 in CI.
+- [x] Smoke test headless di avvio per 5 frame.
+- [x] Test automatico headless della sequenza fotografica e dei dati salvati.
+- [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
+- [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
+- [x] Test Y-sort e conteggio 23 props.
+- [x] Test taccuino, indizi stazione/casa e persistenza.
+- [x] Test dialoghi multi-battuta, blocco/sblocco movimento.
+- [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
+- [x] GitHub Actions run 128: commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, stato completed/success, workflow Godot 4.4.1. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867206635).
 
-## Limiti attuali
+## Da verificare manualmente o su hardware
 
-La grafica è geometrica e procedurale, non la versione artistica finale. Il personaggio usa pose direzionali e un ciclo di camminata disegnati proceduralmente; resta da produrre uno spritesheet originale definitivo. Sono presenti due NPC provvisori con battute iniziali e idle procedurale; mancano cast completo, dialoghi ramificati, audio, animazioni ambientali, ulteriori puzzle fotografici, inventario/archivio completo e contenuto narrativo definitivo. Il progetto ha superato import/parsing, smoke test e test automatico di regressione con Godot 4.4.1 nel run 64 sul commit `ceed7df`. Questo non verifica ancora gameplay visivo, collisioni percepite, input touch su hardware o export. Il test automatizzato del controller, del multitouch e del recupero focus è stato superato in CI (run 102, commit `39a6c8e`). Anche il test dei dialoghi multi-battuta è stato superato in CI (run 105, commit `d1ba2ab`); la run 123 (commit `0f2ece9`) ha verificato entrambe le scelte della fotografa, la loro persistenza e l'effetto sul successivo esame della stazione. Non sono ancora stati verificati gameplay visivo, input touch su hardware, collisioni percepite, export o build su dispositivi reali.
+- [ ] Aprire il progetto in finestra grafica e osservare il gameplay.
+- [ ] Verificare collisioni percepite, velocità, diagonali e navigazione.
+- [ ] Verificare porte, ingressi/uscite e attraversamento dei due ponti.
+- [ ] Verificare NPC, distanze di interazione e blocchi di movimento.
+- [ ] Verificare layout UI su 16:9, 20:9 e finestre ridimensionate.
+- [ ] Verificare joystick e pulsante azione in multitouch su Android fisico.
+- [ ] Verificare sospensione/ripresa dell'app e recupero input.
+- [ ] Verificare salvataggio e ripristino in una sessione reale, inclusi dati assenti/corrotti.
+- [ ] Verificare resa visiva della sequenza fotografica e dei dialoghi.
+- [ ] Generare ed eseguire una build Windows.
+- [ ] Generare, installare ed eseguire una build Android.
+- [ ] Misurare prestazioni su un dispositivo Android di fascia media scelto come riferimento.
+
+## Non ancora presenti / limiti
+
+- La grafica è un blockout geometrico/procedurale, non la direzione artistica finale.
+- Protagonista e NPC non hanno spritesheet definitivi.
+- Il taccuino è testuale, non un archivio illustrato.
+- Sono presenti due NPC provvisori, non il cast definitivo.
+- La catena 18:10/Lidia è una prima progressione prototipale, non la storia completa.
+- Non è implementato un arco completo nei sei luoghi né il finale.
+- Mancano ulteriori puzzle fotografici, contenuti definitivi del cinema, audio/musica, opzioni e rifinitura.
+- Non risultano prove visive in finestra, test Android fisico o export Windows/Android.
+
+## Regola per aggiornare la checklist
+
+Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit per headless, procedura e dispositivo per test manuali, nome/versione dell'artefatto per export. Non trasformare una voce in [x] perché il codice sembra corretto. La roadmap e i gate di fase sono in `DIREZIONE_E_ROADMAP_1_0.md`.

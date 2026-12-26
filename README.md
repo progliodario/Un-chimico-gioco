@@ -1,50 +1,71 @@
 # La luce latente
 
-Un'avventura narrativa 2D top-down, esplorabile e touch-first, ispirata ai temi della trasformazione, della memoria, del controllo e dell'imprevedibilità umana.
+**La luce latente** è un'avventura narrativa 2D top-down ambientata in una cittadina italiana di provincia. Il protagonista riordina l'archivio di una camera oscura prossima alla chiusura e, attraverso fotografie, oggetti e incontri, scopre frammenti di vite e ricordi.
 
-## Visione
+> Posso riportare alla luce un'immagine, ma non posso decidere cosa significhi per chi la guarda.
 
-Non è un adattamento di "Un chimico" e non ne riprende trama, personaggi o testi. Racconta una storia autonoma in una cittadina italiana di provincia, dove il giocatore riordina l'archivio di una camera oscura e scopre frammenti di vite attraverso fotografie, oggetti e incontri.
+Non è un adattamento della canzone «Un chimico»: trama, personaggi, dialoghi, scene e contenuti sono originali. La chimica fotografica è una grammatica interattiva e una metafora, non un simulatore scientifico.
 
-La chimica fotografica è una grammatica interattiva, non un esame di scienze. Il tema centrale è il limite tra ciò che possiamo trasformare o controllare e ciò che possiamo soltanto comprendere con attenzione.
+## Direzione del prodotto
 
-## Esperienza e ambito
-
+- Avventura narrativa/esplorativa 2D, top-down leggermente inclinata.
+- Cittadina compatta semi-open-world: strade, piazza, lungofiume e interni sono collegati fisicamente.
+- Android prioritaria; Windows supportata.
 - Durata obiettivo: 2–4 ore.
-- Android è la piattaforma primaria; Windows è supportato.
-- Gioco 2D top-down con movimento libero, telecamera che segue il personaggio e luoghi fisicamente collegati.
-- Mondo compatto semi-open-world: una cittadina esplorabile senza selezione di schermate tra le aree.
-- Interazioni contestuali, enigmi fotografici, pochi personaggi memorabili e scelte narrative contenute.
-- Direzione artistica 2D curata, con ambienti leggibili, animazioni, atmosfera e sound design; non si punta al fotorealismo.
-- Nessun combattimento, crafting esteso o mondo aperto enorme.
+- Tono poetico e malinconico, ma concreto e quotidiano.
+- Fotografia come meccanica centrale; esplorazione, dialoghi e scelte come sostegno.
+- Cast ristretto, scelte limitate ma persistenti, finale preparato dalle azioni.
+- Nessun combattimento, crafting esteso, multiplayer o mondo enorme.
 
-## Ambienti previsti
+**La direzione vincolante, il perimetro 1.0, la roadmap a fasi e i criteri di completamento sono in [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).** Quel documento è il riferimento di prodotto; il contesto canonico è il riferimento per riprendere il lavoro tecnico.
 
-- Camera oscura e laboratorio fotografico.
-- Piazza e bar.
-- Vecchia stazione.
-- Casa dimenticata.
-- Lungofiume e ponti.
-- Vecchio cinema.
+## Luoghi
 
-Gli ambienti sono quartieri e interni dello stesso mondo. Gli edifici devono essere accessibili da porte e passaggi, non rappresentati come destinazioni di un menu.
+1. Camera oscura e laboratorio fotografico.
+2. Piazza e bar.
+3. Vecchia stazione.
+4. Casa dimenticata.
+5. Lungofiume e ponti.
+6. Vecchio cinema.
 
-## Controlli
+La mappa prototipale è continua e misura 3200×2200 unità. Questa dimensione è un dato tecnico provvisorio, non una promessa sulla scala finale.
 
-- Android: joystick virtuale e pulsante contestuale.
-- Windows: WASD o frecce per muoversi, E per interagire.
-- La stessa esperienza e le stesse regole di gioco su entrambe le piattaforme.
+## Stato reale
 
-## Stato del progetto
+**Prototipo tecnico con una prima catena narrativa, non ancora vertical slice artistica e non release candidate.**
 
-È stato avviato il passaggio dal vecchio prototipo a schermate a un mondo continuo: mappa 2D top-down, movimento del personaggio, camera, collisioni, joystick touch, punti d'interesse, primi interni accessibili e due NPC con dialoghi contestuali. La camera oscura ora contiene una prima sequenza fotografica giocabile in tre passaggi (preparazione, sviluppo e fissaggio), con un indizio narrativo salvato e consultabile nel taccuino di gioco. L'indizio conduce poi a una breve catena di scoperte nella stazione e nella casa dimenticata. Alberi, panchine e lampioni sono ora nodi separati ordinati in profondità rispetto al personaggio e agli NPC. Il protagonista ha pose procedurali distinte nelle quattro direzioni e un primo ciclo di camminata con movimento degli arti e oscillazione del corpo. Il disegno geometrico è ancora un blockout tecnico, non la grafica finale. Il workflow GitHub Actions Godot 4.4.1 aveva superato import/parsing e avvio headless per 5 frame sul commit `b687676`; il workflow aggiornato ha superato import/parsing, avvio headless e test automatico della catena narrativa nel run 64 (commit `ceed7df`); il test del controller, del multitouch e del recupero dopo perdita di focus è superato in CI (run 102); anche i dialoghi multi-battuta sono superati (run 105). La nuova scelta narrativa della fotografa, entrambe le alternative, le conseguenze nella stazione e il blocco del movimento durante le conversazioni sono superati nella run 123 (commit `0f2ece9`). Restano da verificare il gameplay in finestra, i controlli su hardware e le build Android/Windows.
+Nel progetto sono presenti mondo continuo procedurale, movimento tastiera/touch, joystick virtuale, collisioni, primi interni, due NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, taccuino testuale, progressione camera oscura → stazione → casa, salvataggio locale e props con sorting Y.
 
-**Per riprendere il lavoro in una nuova chat:** leggere prima [Contesto canonico](docs/CONTESTO_PER_NUOVE_CHAT.md), poi [Changelog](docs/CHANGELOG.md), [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md) e [Checklist di verifica](docs/VERIFICA_PROTOTIPO.md).
+La CI GitHub Actions run [128](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867206635) sul commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205` è conclusa con successo: import/parsing, avvio headless e test automatico di regressione. Non equivale a test visivo, test Android fisico o verifica di export.
+
+## Da dove ripartire
+
+1. Leggere [Contesto canonico per nuove chat](docs/CONTESTO_PER_NUOVE_CHAT.md).
+2. Leggere [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).
+3. Consultare [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md), [Arco narrativo](docs/ARCO_NARRATIVO.md), [Meccaniche](docs/MECCANICHE.md) e [Ambienti e mappa](docs/AMBIENTI_E_MAPPA.md) secondo il lavoro da svolgere.
+4. Consultare [Checklist di verifica](docs/VERIFICA_PROTOTIPO.md) e [Changelog](docs/CHANGELOG.md).
+5. Verificare sempre lo stato attuale di `main` prima di intervenire.
+
+## Struttura tecnica
+
+- `project.godot`: configurazione Godot 4.x.
+- `scenes/main.tscn`: scena principale.
+- `scripts/world.gd`: mondo, collisioni, hotspot, interni, UI, dialoghi, progressione e salvataggio.
+- `scripts/player.gd`: movimento, pose e camera.
+- `scripts/virtual_joystick.gd`: input touch.
+- `scripts/npc.gd`, `scripts/world_prop.gd`: NPC e props ambientali.
+- `tests/test_photo_sequence.gd`: regressione headless del prototipo.
+- `.github/workflows/godot-validation.yml`: validazione con Godot 4.4.1.
+
+## Regole di sviluppo
+
+- Lavorare direttamente su `main`; niente branch o PR per questo flusso.
+- Procedere autonomamente con scelte tecniche ragionate.
+- Non inventare test, prove visive, build o risultati.
+- Test mirati per cambiamenti a basso rischio; CI completa ai gate importanti.
+- Ogni tranche significativa aggiorna changelog, checklist e contesto canonico.
+- Il codice presente non è automaticamente una funzionalità verificata in gioco.
 
 ## Motore
 
-Godot 4.x con GDScript. La scelta è motivata da un progetto 2D contenuto e dalla necessità di esportare su Android e Windows. La compatibilità deve essere dimostrata con test reali prima di dichiarare una build funzionante.
-
-## Regola di sviluppo
-
-Ogni modifica deve aggiornare il codice e la documentazione di progetto, in particolare il contesto per le sessioni future. Non dichiarare test, esportazioni o funzionalità verificate se non sono state realmente eseguite.
+Godot 4.x / GDScript. La CI attuale usa Godot 4.4.1. Android e Windows restano piattaforme da verificare con export e test reali.

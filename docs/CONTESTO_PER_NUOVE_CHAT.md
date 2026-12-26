@@ -1,136 +1,119 @@
 # Contesto canonico per nuove chat — La luce latente
 
-> Leggere questo documento prima di modificare il progetto. È la fonte rapida e autorevole per riprendere il lavoro senza dover ricostruire tutta la cronologia della repository.
+> **Handoff operativo.** Questo file descrive lo stato effettivo conosciuto e le regole per riprendere il lavoro. Per la visione di prodotto e le decisioni di scope leggere anche [Direzione e roadmap 1.0](DIREZIONE_E_ROADMAP_1_0.md).
 
-## Istruzioni operative per l'assistente
+## Istruzioni operative
 
-L'utente ha chiesto autonomia: prendere le decisioni tecniche e progettuali, implementare, verificare e proseguire senza chiedere approvazioni per ogni dettaglio. Non inventare risultati o test. L'utente vuole che ogni modifica aggiorni anche la repository e la documentazione, così una nuova chat possa riprendere senza perdere decisioni o stato.
+L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione tecnica migliore, implementarla, testarla e continuare senza chiedere approvazioni per ogni dettaglio. Non inventare risultati o prove.
 
-Prima di lavorare:
-1. Leggere questo file e il README.
-2. Consultare il documento di design specifico solo quando serve.
-3. Controllare lo stato reale del branch main e dei file prima di modificarli.
-4. Non reintrodurre la vecchia struttura a schermate/menu come gameplay principale.
-5. Dopo ogni incremento significativo aggiornare questo file, `docs/CHANGELOG.md` e la checklist di verifica.
-6. Dichiarare separatamente codice scritto, controlli statici, test runtime ed export. Non dire che un test è passato se non è stato eseguito.
+- Repository: https://github.com/progliodario/Un-chimico-gioco
+- Branch: `main` soltanto. Non creare branch o PR.
+- Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
+- Piattaforme: Android prioritaria, Windows supportata.
+- Durata obiettivo: 2–4 ore.
+- Nome: **La luce latente**.
 
-Repository: https://github.com/progliodario/Un-chimico-gioco
-Branch di lavoro: `main`
-Nome progetto: **La luce latente**
-Motore scelto: Godot 4.x, GDScript (da validare eseguendo il progetto).
-Piattaforme: Android prioritaria, Windows supportata.
-Durata obiettivo: 2–4 ore.
+### Procedura obbligatoria per ogni sessione
 
-## Visione approvata dall'utente
+1. Controllare branch, HEAD, working tree remoto e CI recenti; non assumere che il commit riportato qui sia ancora l'ultimo.
+2. Leggere [Direzione e roadmap 1.0](DIREZIONE_E_ROADMAP_1_0.md) prima di proporre nuovi sistemi o contenuti.
+3. Leggere il documento specialistico pertinente.
+4. Implementare direttamente su `main`, mantenendo le modifiche piccole e coerenti.
+5. Eseguire test mirati; usare CI completa ai gate significativi o quando il rischio lo richiede.
+6. Aggiornare changelog, checklist e questo handoff per ogni tranche significativa.
+7. Dichiarare sempre separatamente implementazione, test statici/headless, verifica visiva, test su hardware ed export.
 
-Il gioco deve essere originale, non una trasposizione della canzone "Un chimico" e non una riproduzione della relazione interpretativa fornita dall'utente. La canzone è solo un punto di partenza tematico remoto: trasformazione, memoria, controllo, imprevedibilità e limite della comprensione razionale delle persone. Non usare testi, melodie, personaggi o sequenze narrative dell'opera.
+## Direzione vincolante
 
-L'utente ha scelto:
-- esperienza coinvolgente e rifinita, ma non un progetto eccessivamente ambizioso;
-- concept originale;
-- tono poetico/malinconico e realistico;
-- chimica soprattutto come metafora, non come simulatore scientifico;
-- relazioni presenti ma non dominanti;
-- finale originale;
-- 2–4 ore;
-- Android soprattutto, almeno Windows;
-- 2D va bene, ma deve essere un vero 2D ben realizzato, non una sequenza di schermate;
-- mondo semi-open-world: compatto, esplorabile liberamente, non enorme;
-- ogni ambiente deve appartenere a uno spazio continuo, con strade, edifici, passaggi e interni.
+Avventura narrativa 2D top-down leggermente inclinata, in una cittadina italiana di provincia. Una camera oscura sta per chiudere; il protagonista riordina un archivio di negativi, fotografie e appunti, incontrando persone e scoprendo ricordi parziali. La fotografia è pratica e metafora: sviluppare una stampa non significa possedere tutta la verità.
 
-## Concept narrativo attuale
+Pilastri:
+- mondo compatto e fisicamente continuo, non menu di schermate;
+- esplorazione curiosa e interazioni contestuali;
+- puzzle fotografici brevi, accessibili e narrativamente motivati;
+- persone credibili, cast ristretto, dialoghi naturali;
+- poche scelte con conseguenze persistenti e leggibili;
+- atmosfera attraverso arte, luce, suono e dettagli;
+- qualità e densità sopra la quantità.
 
-In una cittadina italiana di provincia, una camera oscura sta per chiudere. Il protagonista riordina un archivio di negativi, fotografie e bobine dimenticate. Le immagini e gli incontri con poche persone rivelano frammenti di vite e ricordi che non coincidono sempre. Il tema non è risolvere un mistero poliziesco, ma capire cosa può e non può raccontare un'immagine.
+Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa, durata 2–4 ore. Niente combattimento, crafting esteso, multiplayer, simulazione scientifica complessa o open world enorme. Nessun contenuto protetto della canzone «Un chimico»: opera originale.
 
-La camera oscura è una meccanica centrale, non l'unico ambiente. Il mondo deve essere vissuto camminando, osservando e incontrando persone.
+**Priorità di prodotto corrente:** consolidare il prototipo e poi realizzare una vertical slice artistica di qualità. Non ampliare la mappa prima di aver fissato scala, stile e qualità della micro-area.
 
-## Forma di gioco e requisiti
+## Stato tecnico rilevato su main
 
-- 2D top-down.
-- Movimento libero del personaggio.
-- Telecamera che segue il personaggio con smoothing.
-- Collisioni credibili su edifici, confini e acqua.
-- Cittadina compatta con percorsi alternativi, piazza, strade, ponti, cortili e interni.
-- Nessun menu di selezione luoghi come struttura primaria.
-- Interazioni contestuali quando il giocatore si avvicina agli oggetti/luoghi.
-- Android: joystick virtuale e pulsante contestuale, orientamento orizzontale, UI leggibile.
-- Windows: WASD/frecce e tasto E; mouse per la UI.
-- Puzzle fotografici brevi e accessibili.
-- Pochi personaggi ricorrenti e scelte con conseguenze narrative contenute.
-- Priorità alla cura visiva 2D, all'atmosfera, alle animazioni e al sound design, non al fotorealismo.
-- Nessun combattimento, crafting esteso o mondo enorme.
+Ultimo HEAD verificato in questa sessione di aggiornamento: `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`. Verificare di nuovo prima di lavorare.
 
-## Ambienti pianificati
+### File attivi
 
-1. Camera oscura / laboratorio fotografico.
-2. Piazza e bar.
-3. Vecchia stazione.
-4. Casa dimenticata.
-5. Lungofiume e ponti.
-6. Vecchio cinema.
+- `project.godot`: progetto Godot e input WASD/frecce.
+- `scenes/main.tscn`: root Node2D, script mondo.
+- `scripts/world.gd`: mondo continuo 3200×2200, disegno procedurale, collisioni, hotspot, interni, NPC, HUD, dialoghi, sequenza fotografica, taccuino, progressione e ConfigFile.
+- `scripts/player.gd`: CharacterBody2D, movimento tastiera/touch, camera, pose direzionali, ciclo camminata, blocco input durante dialoghi.
+- `scripts/virtual_joystick.gd`: joystick touch, proprietà del dito, rilascio e reset perdita focus.
+- `scripts/npc.gd`: NPC con disegno e idle procedurale.
+- `scripts/world_prop.gd`: alberi, panchine e lampioni come nodi Y-sortable.
+- `tests/test_photo_sequence.gd`: test headless integrato.
+- `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
-Gli edifici devono essere accessibili e avere piccoli interni esplorabili. Questi sono luoghi dello stesso mondo, non schermate distinte.
+### Funzionalità presenti nel codice
 
-## Direzione artistica
+- Mondo continuo 3200×2200 con sei punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
+- Primi interni e porte; due ponti e collisioni per edifici/acqua/confini.
+- 23 props ambientali separati e ordinati in profondità.
+- Protagonista con quattro orientamenti e camminata procedurale.
+- Joystick virtuale con gestione del dito proprietario, multitouch, rilascio e perdita focus.
+- Due NPC: barista e fotografa, dialoghi multi-battuta.
+- Movimento bloccato durante conversazioni.
+- Secondo incontro con fotografa: mostrare o tenere la fotografia; stato persistente, appunti differenti e conseguenza testuale nella stazione.
+- Sequenza camera oscura in tre fasi: preparazione, sviluppo, fissaggio; stampa che cambia e indizio sulla corsa delle 18:10.
+- Catena narrativa camera oscura → stazione → casa; riferimento a Lidia.
+- Taccuino consultabile, attualmente essenziale e testuale.
+- Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico.
 
-Il 2D deve essere illustrato e stratificato, non una raccolta di schermate né un blockout geometrico permanente. La direzione è top-down leggermente inclinata, illustrazione dipinta con texture leggere, palette naturale/malinconica, props quotidiani, sorting Y, livelli di profondità, personaggi con animazioni direzionali e dettagli ambientali animati con parsimonia. Leggere `docs/DIREZIONE_ARTISTICA_2D.md`. Le forme geometriche attuali sono soltanto un blockout per scala, percorsi e collisioni.
+### Cosa NON è ancora completo
 
-## Stato tecnico effettivo nella repository
+- Il disegno geometrico/procedurale è blockout, non art direction finale.
+- Il protagonista e gli NPC non hanno ancora spritesheet artistici definitivi.
+- Il taccuino non è ancora archivio fotografico illustrato.
+- Sono presenti solo due NPC provvisori e una scelta narrativa; cast e dialoghi definitivi non esistono ancora.
+- La catena 18:10/Lidia è una prima sequenza prototipale, non la storia completa.
+- Cinema e altri luoghi non hanno ancora contenuto narrativo/meccanico definitivo.
+- Mancano puzzle fotografici completi oltre al primo, finale, audio/musica, opzioni e rifinitura.
+- Non è ancora dimostrata l'esperienza visiva e touch su hardware reale.
 
-La precedente implementazione basata su Control, pulsanti e schermate è stata sostituita nella scena principale da un primo prototipo top-down.
+## Verifica e CI
 
-File attivi:
-- `project.godot`: configurazione Godot, scena principale e azioni input WASD/frecce.
-- `scenes/main.tscn`: root Node2D che usa `scripts/world.gd`.
-- `scripts/world.gd`: mondo 3200×2200, disegno procedurale di terreno/strade/acqua/edifici/alberi, collisioni, camera/player setup, hotspot, HUD, porte/interiori, sequenza fotografica, dialoghi multi-battuta e scelta narrativa della fotografa con conseguenze persistenti.
-- `scripts/player.gd`: CharacterBody2D, movimento keyboard/touch, camera, pose procedurali per quattro direzioni, ciclo di camminata e blocco input durante i dialoghi.
-- `scripts/virtual_joystick.gd`: joystick virtuale touch.
-- `scripts/npc.gd`: attore NPC con disegno e animazione idle procedurale.
-- `scripts/world_prop.gd`: props ambientali autonomi e Y-sortable (alberi, panchine e lampioni).
-- `.github/workflows/godot-validation.yml`: workflow CI per import/parsing, smoke test e test headless di gameplay: controller, joystick, sorting, fotografia, taccuino e progressione narrativa con Godot 4.4.1.
-- `tests/test_photo_sequence.gd`: test headless per controller direzionale, joystick multitouch e recupero focus, dialoghi multi-battuta, sorting Y, sequenza fotografica, taccuino, catena narrativa e persistenza.
-- `docs/AMBIENTI_E_MAPPA.md`: geografia e principi degli ambienti.
-- `docs/DIREZIONE_CREATIVA.md`: direzione narrativa e design.
-- `docs/PIANO_TECNICO.md`: architettura e piattaforme.
-- `docs/VERIFICA_PROTOTIPO.md`: checklist di test.
-- `docs/CHANGELOG.md`: cronologia incrementale.
+Ultimo run verificato:
+- GitHub Actions run [128](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867206635).
+- Commit: `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`.
+- Evento: push su `main`.
+- Stato: `completed`, conclusione: `success`.
+- Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Dimensione del mondo: 3200×2200 unità.
-Punti d'interesse: camera oscura, piazza/bar, stazione, casa, lungofiume, cinema.
-Il prototipo include movimento, camera, collisioni, fondali geometrici, punti d'interazione, joystick touch, pulsante contestuale, primi interni raggiungibili, due NPC con dialoghi contestuali, 23 props ambientali ordinati in profondità, protagonista con pose direzionali e camminata procedurale e salvataggio periodico locale. Nella camera oscura è presente una prima sequenza giocabile di preparazione, sviluppo e fissaggio; la stampa cambia aspetto a ogni fase e il fissaggio aggiunge un indizio al taccuino consultabile dal pulsante HUD. Anche le prime conversazioni NPC aggiungono appunti. L'indizio fotografico sblocca un riscontro nella sala d'attesa della stazione; questo consente di esaminare una busta nella casa dimenticata, dove una ricevuta e un messaggio per Lidia completano la prima catena narrativa tra tre ambienti. Il test automatico controlla i 23 props Y-sortable, progressione, taccuino, riscontri in stazione e casa, persistenza e prevenzione dei duplicati. GitHub Actions run 64 sul commit `ceed7df` ha superato tutti e tre gli step; run 102 sul commit `39a6c8e` ha superato anche controller, multitouch e recupero dopo perdita di focus. È stato aggiunto un pannello per dialoghi multi-battuta, con test headless superato in CI (run 105, commit `d1ba2ab`). Il vecchio menu a schermate e i suoi script sono stati rimossi dalla struttura attiva.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, sequenza fotografica, taccuino, indizi stazione/casa, dialoghi, blocco input, entrambe le scelte della fotografa, salvataggi e conseguenze.
 
-### Limiti e verifiche mancanti
+**Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
-**Verifica eseguita:** GitHub Actions run 64 (commit `ceed7df`) e run 102 (commit `39a6c8e`) hanno completato con successo import/parsing, avvio headless e regressione gameplay su Godot 4.4.1. La seconda esecuzione include controller direzionale, multitouch e recupero dopo perdita di focus. Il test aggiuntivo dei dialoghi multi-battuta è stato superato in CI (run 105, commit `d1ba2ab`). I test headless non verificano la giocabilità visiva, collisioni percepite, multitouch reale su hardware o export su dispositivi. Il disegno è procedurale/geometrico e non è ancora l'art direction finale.
+## Prossimo lavoro raccomandato
 
-Mancano:
-- test visivi/interattivi in finestra e su dispositivi reali;
-- verifica effettiva di porte, collisioni e attraversamento ponti;
-- test multitouch su Android;
-- export e test su Windows e Android;
-- sprite/art originali, animazioni direzionali, profondità e sorting;
-- NPC aggiuntivi e una rete più ampia di dialoghi ramificati e comportamenti; sono presenti due NPC con idle, conversazioni multi-battuta e una prima scelta narrativa persistente;
-- interni rifiniti e interazioni ambientali;
-- ulteriori puzzle fotografici integrati nel mondo;
-- audio, musica, opzioni e accessibilità;
-- progressione narrativa e finale completo.
+Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
+1. Audit mirato di `world.gd`: responsabilità, stati, salvataggio, input, transizioni e bug reali. Refactor solo se riduce rischio/complessità, senza riscrittura gratuita.
+2. Rafforzare test per i casi limite emersi e mantenere CI verde.
+3. Verificare il prototipo in una finestra grafica appena disponibile un runtime Godot utilizzabile.
+4. Costruire micro-area verticale artistica: tratto esterno + interno + protagonista/NPC + interazione + puzzle + audio.
+5. Solo dopo estendere il kit visivo e i contenuti ai sei luoghi.
+6. Sviluppare archivio illustrato, cast definitivo, trama completa, audio e finale.
+7. Build Android/Windows e test reali prima della release.
 
-## Priorità di sviluppo raccomandate
+## Documenti di riferimento
 
-1. **Validare il progetto nel motore:** aprire con Godot 4.x, correggere sintassi/runtime; provare movement, camera, collisioni, ingressi, ponti e salvataggi.
-2. **Consolidare il controller:** movimento fluido, animazioni direzionali, sorting, input touch multipoint e UI che non copra il personaggio.
-3. **Vertical slice:** una piccola porzione rifinita della cittadina, ingresso nella camera oscura, un personaggio, un enigma fotografico e una scelta narrativa.
-4. **Art direction 2D:** tile/props coerenti, palette, dettagli, illuminazione, animazioni ambientali e sprite del protagonista.
-5. **Interazioni e NPC:** parlare, osservare, raccogliere, porte, dialoghi e stato del mondo.
-6. **Espandere i sei ambienti** e la storia solo dopo che la vertical slice è divertente e stabile.
-7. **Build Android e Windows** e test su dispositivi reali prima di dichiarare release.
-
-## Regole di qualità
-
-- Non trasformare il progetto in un enorme open world.
-- Non tornare a un gioco di schermate/menu.
-- Ogni area deve essere attraversabile, riconoscibile e avere una ragione narrativa.
-- Non usare contenuti della canzone protetti da copyright.
-- Preferire pochi sistemi solidi a molti sistemi incompleti.
-- Ogni modifica significativa va accompagnata da documentazione aggiornata.
-- Non confondere “file scritto su GitHub” con “gioco eseguito e testato”.
+- `DIREZIONE_E_ROADMAP_1_0.md`: fonte di prodotto, scope, priorità e gate.
+- `DIREZIONE_CREATIVA.md`: concept e tono.
+- `DIREZIONE_ARTISTICA_2D.md`: linguaggio visivo e produzione asset.
+- `ARCO_NARRATIVO.md`: struttura narrativa.
+- `AMBIENTI_E_MAPPA.md`: geografia e identità dei luoghi.
+- `MECCANICHE.md`: regole di gioco.
+- `PIANO_TECNICO.md`: architettura e processo tecnico.
+- `VERIFICA_PROTOTIPO.md`: checklist delle evidenze.
+- `CHANGELOG.md`: cronologia delle tranche.

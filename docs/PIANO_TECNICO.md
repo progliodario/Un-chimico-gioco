@@ -1,50 +1,90 @@
 # Piano tecnico
 
-## Motore
+## Scelte di base
 
-Godot 4.x, 2D, GDScript. Il motore è adatto a un'avventura top-down contenuta, con esportazione prevista per Android e Windows. La scelta resta subordinata a test reali di progetto ed export.
+- Motore: Godot 4.x, GDScript; workflow CI attuale con Godot 4.4.1.
+- Piattaforme: Android prioritaria, Windows supportata.
+- Orientamento di riferimento Android: orizzontale.
+- Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI.
+- Salvataggio locale: ConfigFile in `user://world_progress.cfg` (schema da rendere versionabile prima della release).
+- Branch operativo: `main` soltanto.
 
-## Struttura
+La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_ROADMAP_1_0.md`. Non introdurre tecnologie o sistemi non richiesti dal perimetro.
 
-- `scenes/main.tscn`: scena principale del mondo.
-- `scripts/world.gd`: mappa continua, disegno dei fondali, collisioni, hotspot, interni, UI e salvataggio.
-- `scripts/player.gd`: movimento, posa direzionale su quattro orientamenti, ciclo di camminata procedurale, collisioni e camera. Non è ancora uno spritesheet artistico definitivo.
-- `scripts/world_prop.gd`: props ambientali autonomi (alberi, panchine, lampioni) con disegno e ordinamento Y rispetto agli attori.
-- `scripts/virtual_joystick.gd`: joystick touch per Android.
-- `docs/CONTESTO_PER_NUOVE_CHAT.md`: fonte canonica per riprendere il lavoro in nuove sessioni.
+## Architettura attuale (non ideale per sempre, ma funzionale al prototipo)
 
-## Input
+- `project.godot`: configurazione, scena e input.
+- `scenes/main.tscn`: root Node2D e istanza del mondo.
+- `scripts/world.gd`: attualmente concentra mondo, disegno procedurale, collisioni, hotspot, interni, HUD, dialoghi, progressione, taccuino e salvataggio.
+- `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
+- `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
+- `scripts/npc.gd`: rappresentazione e idle NPC.
+- `scripts/world_prop.gd`: props ambientali Y-sortable.
+- `tests/test_photo_sequence.gd`: regressione headless.
+- `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione.
 
-- Azioni `move_up/down/left/right` mappate su WASD e frecce.
-- Tasto E per interagire.
-- Joystick virtuale e pulsante contestuale su touchscreen.
-- Stesse regole di gioco su tutte le piattaforme.
+**Debito noto:** `world.gd` è cresciuto e contiene responsabilità diverse. Non dividerlo per estetica: estrarre moduli quando una responsabilità ha confini chiari, riduce duplicazione o consente test più affidabili. Prima mappare funzioni e dipendenze, poi intervenire in piccoli passi.
 
-## Mondo
+## Regole tecniche
 
-- Coordinate di mondo 3200×2200.
-- Camera2D segue il personaggio con smoothing. Il nodo mondo usa Y-sort per ordinare attori e props ambientali collocati come nodi figli.
-- CharacterBody2D con collisione.
-- StaticBody2D/CollisionShape2D per confini, edifici e acqua.
-- Interazioni contestuali in prossimità di hotspot.
-- Interni integrati nello stesso spazio, raggiungibili da porte.
-- Salvataggio locale con ConfigFile in user://.
+1. Mantenere un'unica simulazione del mondo; interni e esterni non devono diventare una sequenza di schermate.
+2. Separare stato di gioco e presentazione quando si estendono taccuino, dialoghi e progressione.
+3. Evitare stringhe di stato fragili e condizioni duplicate; introdurre identificatori e strutture dati solo quando servono a più contenuti.
+4. Non salvare riferimenti a nodi o dati transitori; persistere ID, flag, appunti e posizione in forma stabile.
+5. Gestire salvataggi corrotti/assenti e prevedere una versione dello schema prima della release.
+6. Input touch: un solo dito proprietario per joystick, rilascio sempre garantito, reset su perdita focus; il pulsante azione deve poter essere usato contemporaneamente.
+7. UI in CanvasLayer, adattiva, leggibile e separata dal sorting del mondo.
+8. Collisioni e interazioni devono essere verificabili con test mirati, senza affidarsi solo alla percezione visiva.
+9. Nessuna dipendenza esterna senza motivazione, licenza e compatibilità documentate.
+10. Non dichiarare supporto Android/Windows finché export e avvio non sono stati provati.
 
-## UI e accessibilità
+## Percorso di implementazione
 
-- CanvasLayer separato dal mondo.
-- UI minimale per luogo, suggerimento contestuale, joystick e interazione.
-- Layout touch-first, con controlli non sovrapposti alle aree centrali.
-- Da verificare su viewport 16:9, 20:9 e finestre desktop ridimensionate.
+### 1. Stabilità del prototipo
+- Audit di `world.gd`, transizioni dentro/fuori, collisioni, input e salvataggi.
+- Individuare bug riproducibili prima di refactor.
+- Aggiungere test a ogni regressione.
+- Rendere ripetibile il test pulendo o isolando i dati utente.
 
-## Processo
+### 2. Vertical slice
+- Definire una micro-area artistica completa.
+- Stabilire scala, camera, palette, sprite, sorting e pipeline asset.
+- Integrare un personaggio, un interno, un puzzle, un dialogo e una scelta.
+- Provare il risultato in finestra grafica e su viewport mobile.
 
-1. Validare il prototipo in Godot 4.x e correggere errori.
-2. Completare collisioni, porte e percorsi.
-3. Realizzare una vertical slice con un interno, un personaggio, un enigma e un salvataggio.
-4. Migliorare art direction, animazioni e audio.
-5. Espandere la storia e gli altri ambienti.
-6. Verificare export e prestazioni su Android e Windows.
-7. Test di release.
+### 3. Sistemi estendibili
+- Archivio fotografico e note con dati strutturati.
+- Dialoghi e scelte con schema chiaro e conseguenze persistenti.
+- Salvataggio con versione, fallback e test di caricamento.
+- Opzioni e feedback di interazione.
 
-Non dichiarare superati test o export finché non sono stati realmente eseguiti.
+### 4. Contenuto e produzione
+- Espandere i luoghi solo con kit visivo validato.
+- Aggiungere puzzle e archi narrativi riutilizzando sistemi già collaudati.
+- Audio, animazioni ambientali e ottimizzazione.
+
+### 5. Release
+- Export Android e Windows con template e configurazioni documentati.
+- Test su dispositivi reali, salvataggio, ripresa, sospensione e risoluzioni.
+- Regressione completa, licenze, crediti, build e checklist release.
+
+## CI e test
+
+Il workflow attuale usa Godot 4.4.1 e tre passaggi:
+1. import del progetto e parsing script;
+2. avvio headless per 5 frame;
+3. test headless `tests/test_photo_sequence.gd`.
+
+Ultimo run documentato: run 128, commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, conclusione success. La CI non equivale a test visivo o su dispositivo.
+
+Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
+
+## Definition of Done tecnico
+
+- Nessun errore di parsing/import.
+- Avvio headless e/o test pertinenti superati.
+- Input e stati limite coperti per la feature.
+- Persistenza verificata se la feature modifica progressione.
+- Nessuna regressione nota in funzionalità già presenti.
+- Documentazione e checklist aggiornate.
+- Livello di verifica dichiarato con precisione.
