@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      XDG_DATA_HOME: ${{ runner.temp }}/godot-user-data
+      XDG_DATA_HOME: /tmp/godot-user-data
     steps:
       - name: Checkout
         uses: actions/checkout@v4
