@@ -44,7 +44,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Spritesheet protagonista/NPC, caricamento, animazione direzionale e sprite distinti: GitHub Actions run 139, commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51869793108).
 - [x] Marta: interazione nella stazione, dialogo che cambia dopo la scoperta nella casa, scheda archivio e persistenza: run 143, commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51870069903).
 - [x] Catalogo dialoghi, uscita da porte fisiche e regressione della sequenza fotografica: run 153, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653).
-- [x] Secondo episodio fotografico nel cinema, sblocco archivio e persistenza: run 156, commit `54b8f79cf3e034aa48becc930ae0ad8b8d8d4cb2ab`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871351802).
+- [x] Secondo episodio fotografico nel cinema, sblocco archivio e persistenza: run 156, commit `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871351802).
 - [x] Risorse audio ambientali e selezione contestuale: run 159, commit `4e697b559f5fe2054d2035d270df43251006b92e`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871681948).
 
 ## Da verificare manualmente o su hardware
