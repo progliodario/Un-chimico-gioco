@@ -92,7 +92,7 @@ Il workflow attuale usa Godot 4.4.1 e tre passaggi:
 2. avvio headless per 5 frame;
 3. test headless `tests/test_photo_sequence.gd`.
 
-Ultimo run gameplay documentato: run 190, commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`, conclusione success; la run 189 copre il parsing e lo smoke test del nuovo renderer delle facciate, la run 187 la fase dell'animazione delle increspature. Il kit di 42 props ambientali è verificato nella run 185. La CI non equivale a test visivo o su dispositivo.
+Ultima verifica gameplay dedicata: GitHub Actions run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f`, completed/success, con import/parsing, smoke test e regressione dopo le micro-gestualità NPC e le fasi ambientali differenziate. Il successivo HEAD documentale `f7c250b1d36f91c20f2519e04f465964db099086` ha superato nuovamente tutti i tre passaggi nella run 421, completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 
