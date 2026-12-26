@@ -3,9 +3,9 @@
 ## 2026-12-26 — Atmosfera animata nella camera oscura
 
 - Aggiunta una pulsazione molto contenuta alla luce rossa di sicurezza, con una variazione lenta dell'alone.
-- I tre bagni di sviluppo ora mostrano riflessi e piccole increspature che si spostano fuori fase, senza alterare la sequenza fotografica o le collisioni.
+- I tre bagni di sviluppo ora mostrano riflessi e piccole increspature che si spostano fuori fase; alcune particelle di polvere attraversano lentamente il fascio della luce rossa, senza alterare la sequenza fotografica o le collisioni.
 - Aggiunte tracce discrete di umidità e usura alle pareti per rendere meno uniforme l'interno.
-- La regressione avanza la fase ambientale e verifica che il nodo sia inizializzato; GitHub Actions run 301 sul commit b8794b5200cbb0677242cdb9b79a06e6c222685a completed/success. [Apri la run 301](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882306656).
+- La regressione avanza la fase ambientale e verifica che il nodo sia inizializzato: GitHub Actions run 301 sul commit b8794b5200cbb0677242cdb9b79a06e6c222685a completed/success. [Apri la run 301](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882306656). L'aggiunta delle particelle è stata verificata nella run 308 sul commit 71b62d9ceb1916360c3951d1fe6c695c91fa8dc2, completed/success. [Apri la run 308](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51882429721).
 - La verifica headless non osserva la resa grafica, la leggibilità del contrasto o la qualità percepita dell'animazione in finestra.
 
 ## 2026-12-26 — Crossfade tra soundscape ambientali
