@@ -833,6 +833,12 @@ func _run_photo_sequence_test() -> void:
 		state_for_choice.erase("archive_ending_choice")
 		world.set("visited", state_for_choice)
 		world.call("_start_archive_ending")
+		for _line in range(3):
+			world.call("_advance_dialogue")
+		if not bool(ending_choices.visible):
+			push_error("Le opzioni del finale non si aprono prima della scelta: " + str(choice_case["value"]))
+			quit(1)
+			return
 		world.call("_on_dialogue_choice", int(choice_case["index"]))
 		if str((world.get("visited") as Dictionary).get("archive_ending_choice", "")) != str(choice_case["value"]):
 			push_error("Una delle tre scelte dell'archivio non viene registrata: " + str(choice_case["value"]))
