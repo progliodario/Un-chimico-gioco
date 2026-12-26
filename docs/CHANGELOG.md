@@ -1,3 +1,10 @@
+## 2026-12-26 — Materiale illustrato per la facciata del bar
+
+- Aggiunta `art/bar_facade_plaster.svg`, texture originale 360×230 di intonaco caldo con lavature, grana fine, abrasioni e variazioni tonali leggere.
+- Integrata in `world.gd` esclusivamente per la facciata con insegna `BAR`; finestre, porta, tetto, dimensioni, collisioni e percorsi mantengono le geometrie esistenti.
+- Estesa la regressione per verificare caricamento e dimensioni della nuova texture.
+- Verifica automatizzata della tranche in attesa della nuova run GitHub Actions; nessuna verifica in finestra o su Android viene dichiarata.
+
 # Changelog di sviluppo
 
 ## 2026-12-26 — Verifica CI della correzione parser e della pavimentazione SVG
