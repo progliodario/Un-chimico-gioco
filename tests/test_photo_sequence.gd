@@ -51,6 +51,15 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il mondo non applica il sorting verticale.")
 		quit(1)
 		return
+	if not world.has_method("_draw_square_paving"):
+		push_error("La piazza non inizializza il proprio passaggio di pavimentazione.")
+		quit(1)
+		return
+	var plaza_points: PackedVector2Array = world.call("_square_paving_points")
+	if plaza_points.size() != 4 or plaza_points[0] != Vector2(940, 720) or plaza_points[2] != Vector2(1780, 1030):
+		push_error("La superficie della piazza non mantiene il perimetro previsto.")
+		quit(1)
+		return
 	var prop_count := 0
 	for child in world.get_children():
 		if child.is_in_group("world_props"):
