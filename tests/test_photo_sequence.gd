@@ -192,6 +192,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("La texture dell'architrave verrebbe deformata.")
 		quit(1)
 		return
+	if not world.has_method("_building_door_threshold_rect"):
+		push_error("La geometria della soglia non è disponibile per il controllo.")
+		quit(1)
+		return
+	var bar_threshold_rect: Rect2 = world.call("_building_door_threshold_rect", Rect2(1090, 480, 360, 230))
+	if bar_threshold_rect.position != Vector2(1235, 710) or bar_threshold_rect.size != Vector2(70, 7):
+		push_error("La soglia del bar non è allineata al vano porta esistente.")
+		quit(1)
+		return
+	if not is_equal_approx(bar_threshold_rect.size.x / bar_threshold_rect.size.y, float(bar_threshold_texture.get_width()) / float(bar_threshold_texture.get_height())):
+		push_error("La texture della soglia verrebbe deformata.")
+		quit(1)
+		return
 	var bar_threshold_image := bar_threshold_texture.get_image()
 	if bar_threshold_image == null or bar_threshold_image.is_empty() or bar_threshold_image.get_pixel(70, 7).a < 0.9:
 		push_error("La texture della soglia in pietra del bar è vuota o non contiene il materiale al centro.")

@@ -966,11 +966,12 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 	draw_rect(Rect2(door_position + Vector2(11, 13), Vector2(32, 25)), Color("#53635e", 0.85))
 	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a", 0.20 if sign_text == "BAR" else 1.0))
 	draw_circle(door_position + Vector2(43, 45), 2.4, Color("#d8bd8c"))
-	draw_rect(Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), Color("#9a8871"))
+	var threshold_rect := _building_door_threshold_rect(rect)
+	draw_rect(threshold_rect, Color("#9a8871"))
 	if sign_text == "BAR":
 		# The entrance sill uses a shallow stone slab, aligned to the existing step.
-		draw_texture_rect(BAR_THRESHOLD_TEXTURE, Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), false)
-	draw_line(door_position + Vector2(-8, 82), door_position + Vector2(62, 82), Color("#d5c4a5", 0.65), 1)
+		draw_texture_rect(BAR_THRESHOLD_TEXTURE, threshold_rect, false)
+	draw_line(threshold_rect.position, threshold_rect.position + Vector2(threshold_rect.size.x, 0), Color("#d5c4a5", 0.65), 1)
 
 
 func _building_window_rect(building_rect: Rect2, horizontal_offset: float) -> Rect2:
@@ -989,6 +990,10 @@ func _building_door_rect(building_rect: Rect2) -> Rect2:
 func _building_door_lintel_rect(building_rect: Rect2) -> Rect2:
 	var door_rect := _building_door_rect(building_rect)
 	return Rect2(door_rect.position + Vector2(-8, -10), Vector2(70, 10))
+
+func _building_door_threshold_rect(building_rect: Rect2) -> Rect2:
+	var door_rect := _building_door_rect(building_rect)
+	return Rect2(door_rect.position + Vector2(-8, 82), Vector2(70, 7))
 
 func _draw_room_details() -> void:
 	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.
