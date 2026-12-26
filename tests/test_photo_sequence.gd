@@ -931,7 +931,21 @@ func _run_photo_sequence_test() -> void:
 		push_error("La transizione d'uscita non viene persistita come stato esterno.")
 		quit(1)
 		return
-	print("Regression checkpoint: all five interior entry/exit transitions passed.")
+	# A restart inside an interior must restore both the room and player position.
+	var resume_room := "cinema"
+	var resume_position := Vector2(2595, 1472)
+	world.set("current_room", resume_room)
+	player.position = resume_position
+	world.call("_save_progress")
+	world.call("_load_progress")
+	if str(world.get("current_room")) != resume_room or player.position != resume_position:
+		push_error("Il salvataggio non ripristina stanza interna e posizione coerenti.")
+		quit(1)
+		return
+	world.set("current_room", "")
+	player.position = Vector2(445, 530)
+	world.call("_save_progress")
+	print("Regression checkpoint: all five interior entry/exit transitions and interior resume persistence passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
