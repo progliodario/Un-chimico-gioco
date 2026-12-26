@@ -72,6 +72,7 @@ func _ready() -> void:
 	_build_river_water_art()
 	_build_darkroom_art()
 	_build_river_plate_art()
+	_build_cinema_screen_art()
 	_build_cinema_beam_art()
 	_build_hud()
 	_build_soundscape()
@@ -271,6 +272,15 @@ func _build_river_plate_art() -> void:
 	plate.position = Vector2(2010, 1660)
 	plate.set("plate_stage", int(visited.get("river_reflection_stage", 0)))
 	add_child(plate)
+
+
+func _build_cinema_screen_art() -> void:
+	var screen := Node2D.new()
+	screen.name = "CinemaProjectionScreenArt"
+	screen.set_script(preload("res://scripts/cinema_screen_art.gd"))
+	screen.position = Vector2(2740, 1422)
+	screen.call("set_reel_stage", int(visited.get("cinema_reel_stage", 0)))
+	add_child(screen)
 
 
 func _build_cinema_beam_art() -> void:
@@ -1043,6 +1053,9 @@ func _advance_cinema_reel() -> void:
 			notes.append(cinema_note)
 	else:
 		current_hint = "La bobina si ferma sul fotogramma bruciato. La proiezione non mostra chi abbia raccolto il pacco."
+	var projection_screen := get_node_or_null("CinemaProjectionScreenArt")
+	if projection_screen != null:
+		projection_screen.call("set_reel_stage", int(visited.get("cinema_reel_stage", 0)))
 	_refresh_notebook()
 	_save_progress()
 	_update_nearby()
