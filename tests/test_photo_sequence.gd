@@ -60,7 +60,7 @@ func _run_photo_sequence_test() -> void:
 		if child.is_in_group("world_props"):
 			var kind := str(child.get("prop_kind"))
 			prop_kinds[kind] = int(prop_kinds.get(kind, 0)) + 1
-	if prop_count != 41:
+	if prop_count != 42:
 		push_error("Numero di props Y-sortable inatteso: %d." % prop_count)
 		quit(1)
 		return
