@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Salvataggio sugli eventi di ciclo di vita
+
+- Il mondo forza il salvataggio quando l'app viene sospesa, perde il focus, riceve una richiesta di chiusura della finestra o una richiesta Android di ritorno/uscita.
+- Il salvataggio usa il percorso atomico già esistente (file temporaneo e backup), senza introdurre un secondo formato o un nuovo sistema parallelo.
+- La regressione headless imposta posizioni nuove e invia le notifiche di sospensione e perdita del focus, poi rilegge il ConfigFile per verificare che la posizione sia stata effettivamente scritta.
+- GitHub Actions run 167 sul commit `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`: completed/success. La copertura headless non equivale ancora a una prova su Android fisico.
+
 ## 2026-12-26 — Reazioni narrative alla bobina del cinema
 
 - Dopo la proiezione, Marta rilegge il registro e osserva che il pacco non risulta preso in carico; la fotografa commenta il fotogramma bruciato senza colmare ciò che non è visibile.

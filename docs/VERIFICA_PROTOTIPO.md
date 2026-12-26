@@ -26,6 +26,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
 - [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
+- [x] Salvataggio immediato su sospensione app, perdita focus, chiusura finestra e richiesta Android di ritorno/uscita; test headless di sospensione e perdita focus.
 - [x] Scrittura temporanea, copia `.bak`, recupero da salvataggio corrotto e conservazione del backup dopo una nuova scrittura: test headless superato nella run 132.
 - [x] Workflow GitHub Actions con Godot 4.4.1.
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
@@ -56,7 +57,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [ ] Verificare NPC, distanze di interazione e blocchi di movimento.
 - [ ] Verificare layout UI su 16:9, 20:9 e finestre ridimensionate.
 - [ ] Verificare joystick e pulsante azione in multitouch su Android fisico.
-- [ ] Verificare sospensione/ripresa dell'app e recupero input.
+- [ ] Verificare sospensione/ripresa dell'app e recupero input su Android fisico (la copertura headless delle notifiche non sostituisce questa prova).
 - [ ] Verificare salvataggio e ripristino in una sessione reale, inclusi dati assenti/corrotti.
 - [ ] Verificare resa visiva della sequenza fotografica e dei dialoghi.
 - [ ] Generare ed eseguire una build Windows.
@@ -71,7 +72,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - Sono presenti tre NPC provvisori, non il cast definitivo.
 - La catena 18:10/Lidia è una prima progressione prototipale, non la storia completa.
 - Non è implementato un arco completo nei sei luoghi né il finale.
-- Mancano ulteriori puzzle fotografici, contenuti definitivi del cinema, audio/musica, opzioni e rifinitura.
+- Mancano ulteriori puzzle fotografici e la storia completa; i tre soundscape originali esistono ma non sono stati ascoltati/mixati su hardware. Mancano musica, opzioni e rifinitura.
 - Non risultano prove visive in finestra, test Android fisico o export Windows/Android.
 
 ## Regola per aggiornare la checklist

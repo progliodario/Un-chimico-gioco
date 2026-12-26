@@ -42,7 +42,7 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-Ultimo HEAD verificato: `1c400d8f2fa78952188c3c584eef34f2facecf4f`. Ultimo run CI verificato: run 165, commit `1c400d8f2fa78952188c3c584eef34f2facecf4f`, completed/success; ultimo incremento gameplay coperto: run 164.
+Ultimo HEAD verificato: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb` su `main`. Ultimo run CI verificato: [run 167](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873122407), commit `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`, completed/success.
 
 ### File attivi
 
@@ -81,41 +81,43 @@ Ultimo HEAD verificato: `1c400d8f2fa78952188c3c584eef34f2facecf4f`. Ultimo run C
 - Marta è interagibile dentro la sala d'attesa; il suo secondo dialogo si apre dopo la scoperta nella casa, aggiunge il ricordo dei due panini e sblocca una scheda archivio persistente.
 - I dialoghi sono gestiti da `dialogue_catalog.gd`; gli interni consentono conversazioni e l'uscita avviene solo attraversando il vano porta.
 - La camera oscura ha un primo set dressing CanvasItem dedicato, con stampa che segue lo stato fotografico. Il vecchio cinema ha un banco di proiezione e un episodio giocabile; entrambe le rese grafiche non sono state ancora osservate in finestra.
-- Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico; la tranche corrente introduce schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi. Verificare il run CI del commit corrente.
+- Salvataggio locale `user://world_progress.cfg` con ConfigFile, autosave periodico, schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi.
+- Il mondo forza un salvataggio quando riceve notifiche di sospensione dell'app, perdita del focus, chiusura della finestra o richiesta Android di ritorno/uscita. Il test headless verifica le notifiche di sospensione e perdita del focus.
 
 ### Cosa NON è ancora completo
 
-- Il disegno geometrico/procedurale è blockout, non art direction finale.
-- Il protagonista e gli NPC non hanno ancora spritesheet artistici definitivi.
-- Il taccuino non è ancora archivio fotografico illustrato.
-- Sono presenti solo due NPC provvisori e una scelta narrativa; cast e dialoghi definitivi non esistono ancora.
-- La catena 18:10/Lidia è una prima sequenza prototipale, non la storia completa.
-- Cinema e altri luoghi non hanno ancora contenuto narrativo/meccanico definitivo.
-- Mancano puzzle fotografici completi oltre al primo, finale, audio/musica, opzioni e rifinitura.
-- Non è ancora dimostrata l'esperienza visiva e touch su hardware reale.
+- Il disegno geometrico/procedurale del mondo resta un blockout; la vertical slice artistica completa non è ancora stata realizzata né verificata in finestra.
+- Gli spritesheet vettoriali di protagonista e NPC sono un primo kit originale, non asset finali con animazioni e rifinitura definitive.
+- L'archivio fotografico illustrato è presente e progressivo, ma le miniature sono illustrazioni di supporto e non fotografie dipinte finali.
+- Sono presenti tre NPC provvisori (barista, fotografa, Marta), non ancora il cast e gli archi definitivi.
+- La catena 18:10/Lidia e la bobina del cinema sono due episodi prototipali, non la storia completa.
+- Mancano il terzo e gli eventuali ulteriori episodi definitivi, il quarto movimento narrativo e il finale.
+- I tre soundscape originali sono implementati e caricabili; mancano ascolto qualitativo su hardware, mix finale e musica.
+- Mancano opzioni complete, verifica UI su diversi rapporti d'aspetto, test Android/Windows e build esportate.
+- Non è ancora dimostrata l'esperienza visiva in finestra né quella touch su hardware reale.
 
 ## Verifica e CI
 
 Ultimo run verificato:
-- GitHub Actions run [164](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51872118719).
-- Commit: `9faea246816a5ee769c593d52c33720dae7c64fd`.
+- GitHub Actions run [167](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51873122407).
+- Commit: `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`.
 - Evento: push su `main`.
 - Stato: `completed`, conclusione: `success`.
 - Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`.
 
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, secondo episodio fotografico nel cinema, caricamento delle tre risorse audio, persistenza di stato, scelte e salvataggi. Run 159 superata; ascolto su dispositivo non eseguito.
+Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 23 props, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, secondo episodio fotografico nel cinema, caricamento delle tre risorse audio, persistenza di stato, scelte, recupero backup e salvataggio su notifiche di sospensione/perdita focus. Run 167 superata; ascolto su dispositivo non eseguito.
 
 **Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
 
 ## Prossimo lavoro raccomandato
 
 Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
-1. Audit mirato di `world.gd`: responsabilità, stati, salvataggio, input, transizioni e bug reali. Refactor solo se riduce rischio/complessità, senza riscrittura gratuita.
-2. Rafforzare test per i casi limite emersi e mantenere CI verde.
-3. Verificare il prototipo in una finestra grafica appena disponibile un runtime Godot utilizzabile.
-4. Costruire micro-area verticale artistica: tratto esterno + interno + protagonista/NPC + interazione + puzzle + audio.
-5. Solo dopo estendere il kit visivo e i contenuti ai sei luoghi.
-6. Sviluppare archivio illustrato, cast definitivo, trama completa, audio e finale.
+1. Rendere disponibile un runtime grafico Godot e verificare in finestra il percorso già implementato, annotando problemi visivi e di usabilità.
+2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
+3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
+4. Sviluppare il terzo episodio fotografico e la struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
+5. Definire gli archi del cast, il quarto movimento e il finale.
+6. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
 7. Build Android/Windows e test reali prima della release.
 
 ## Documenti di riferimento
