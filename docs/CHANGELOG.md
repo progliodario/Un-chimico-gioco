@@ -1,3 +1,9 @@
+## 2026-12-26 — Ripristino della stanza interna dopo il riavvio
+
+- Estesa la regressione di persistenza: dopo aver salvato il protagonista all'interno del cinema, viene istanziata una nuova scena mondo e si verifica il ripristino sia di `current_room` sia della posizione interna del protagonista.
+- La prova usa uno spazio libero della stanza, evitando arredi e collisioni che renderebbero ambiguo il controllo della posizione.
+- GitHub Actions [run 572](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51964936837), completed/success sul commit `d8a12127980c84a6acf1f5f5e103965a912d641b`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. Verifica headless; non sostituisce test manuali in finestra o su Android.
+
 # Changelog — La luce latente
 
 ## 2026-12-26 — Attraversamento fisico bidirezionale dei cinque vani
