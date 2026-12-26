@@ -1,5 +1,13 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Identità dei personaggi e luce urbana
+
+- Aggiunto `scripts/npc_accessory_art.gd`: dettagli sovrapposti ai tre sprite NPC per rendere leggibili grembiule e spilla del barista, tracolla/fotocamera della fotografa e sciarpa/punzonatrice di Marta.
+- Integrato lo strato accessori in `scripts/npc.gd`, mantenendo invariati spritesheet, ombre e collisioni.
+- Aggiunto `scripts/town_lamp_glow_art.gd` e integrati quattro aloni caldi a bassa intensità in corrispondenza dei lampioni principali, con pulsazione lieve e pochi punti luminosi.
+- Estesa la regressione per controllare identità, presenza e avanzamento delle fasi. GitHub Actions run 373 sul commit 6f48266dcd73cb67d2112f24008550555ff0ab03 completed/success. [Apri la run 373](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51885250177).
+- La CI non verifica la resa grafica in finestra né la leggibilità su dispositivo.
+
 ## 2026-12-26 — Indizi ambientali persistenti: stazione e casa
 
 - Aggiunto `scripts/station_timetable_art.gd`: tabellone con corse serali, riga delle 18:10 e annotazione marginale che compare dopo la scoperta della discrepanza.
