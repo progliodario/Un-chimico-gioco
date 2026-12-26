@@ -1,5 +1,15 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Prima pavimentazione illustrata e correzione parser dei props
+
+- Corretto il conflitto GDScript in `scripts/world_prop.gd`: la funzione privata che disegna ellissi è ora `_draw_ellipse_radii`, evitando di ridefinire il metodo nativo `CanvasItem.draw_ellipse`. Aggiornati tutti e tre i richiami.
+- Aggiunta `art/plaza_paving.svg`, una texture vettoriale originale con pietre irregolari, variazioni tonali, fughe, usura e umidità, disegnata nella piazza con la stessa estensione trapezoidale del passaggio precedente.
+- `scripts/world.gd` usa la texture al posto del reticolo geometrico uniforme; restano invariati perimetro, collisioni e percorsi.
+- `tests/test_photo_sequence.gd` verifica che la risorsa SVG venga caricata come texture e mantenga le dimensioni 880×310.
+- Commit: parser `f0f417a`; texture `7b67f52`; integrazione `b522888`; regressione `bb3cbb3`.
+- **Verifica pendente:** non è disponibile un risultato CI associato a questi commit e non è stata osservata la resa in finestra o su Android. Non dichiarare superata la correzione finché il workflow Godot 4.4.1 non viene eseguito.
+
+
 ## 2026-12-26 — Breakpoint HUD compatto e regressione multi-viewport
 
 - Corretto il breakpoint del layout HUD: il suggerimento contestuale passa alla posizione sopra i controlli touch sotto 760 px di larghezza, evitando la sovrapposizione nella fascia landscape compatta precedentemente non coperta.
