@@ -300,6 +300,13 @@ func _run_photo_sequence_test() -> void:
 			push_error("Un personaggio non aggiorna il movimento idle o l'ombra di contatto.")
 			quit(1)
 			return
+	var npc_idle_positions: Array[float] = []
+	for npc in idle_test_npcs:
+		npc_idle_positions.append((npc.get_node("CharacterSprite") as Sprite2D).position.y)
+	if absf(npc_idle_positions[0] - npc_idle_positions[1]) < 0.05 or absf(npc_idle_positions[1] - npc_idle_positions[2]) < 0.05:
+		push_error("I tre NPC respirano in sincronia: le micro-animazioni devono avere fasi indipendenti.")
+		quit(1)
+		return
 
 	var joystick := Control.new()
 	joystick.set_script(preload("res://scripts/virtual_joystick.gd"))
