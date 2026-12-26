@@ -5,7 +5,7 @@
 - Motore: Godot 4.x, GDScript; workflow CI attuale con Godot 4.4.1.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Orientamento di riferimento Android: orizzontale.
-- Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI. HUD ridimensionato in base alla larghezza del viewport; breakpoint compatto sotto 520 px, con hint sopra i controlli touch e dialoghi ridotti.
+- Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI. HUD ridimensionato in base alla larghezza del viewport; breakpoint compatto sotto 760 px, con hint sopra i controlli touch e dialoghi ridotti. La regressione headless verifica le geometrie principali su 14 viewport, incluse le soglie 390/760 px; non sostituisce la verifica visiva.
 - Audio ambientale: due AudioStreamPlayer e Tween per crossfade di 1,6 s tra i tre WAV originali; se una transizione viene interrotta, viene riutilizzato il player meno udibile. Verificare ascolto e livelli su hardware prima del gate audio 1.0.
 - Salvataggio locale: ConfigFile in `user://world_progress.cfg`, schema v1, scrittura temporanea e copia `user://world_progress.bak`; caricamento con fallback e validazione. Le migrazioni successive devono essere esplicite; schemi futuri non supportati bloccano le scritture per evitare perdita dati.
 - Branch operativo: `main` soltanto.
@@ -90,9 +90,9 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 Il workflow attuale usa Godot 4.4.1, limita i permessi a `contents: read`, annulla le esecuzioni obsolete sullo stesso ref, applica un timeout di 15 minuti e isola `user://` in una directory temporanea CI tramite `XDG_DATA_HOME`. Esegue tre passaggi:
 1. import del progetto e parsing script;
 2. avvio headless per 5 frame;
-3. test headless `tests/test_photo_sequence.gd`.
+3. test headless `tests/test_photo_sequence.gd`, che include regressione gameplay, salvataggi, input e geometria HUD su 14 viewport compatti, landscape e desktop.
 
-Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. La revisione della roadmap e dell'handoff è stata nuovamente verificata dalla run 464 sul commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success; import/parsing, smoke test e regressione gameplay superati con fixture di salvataggio ripuliti e directory utente CI isolata. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay. La run 421 sul precedente HEAD documentale è completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
+Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. La revisione della roadmap e dell'handoff è stata nuovamente verificata dalla run 464 sul commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success; import/parsing, smoke test e regressione gameplay superati con fixture di salvataggio ripuliti e directory utente CI isolata. La run 473 sul commit `05876a77c460d37e67a297e880fcb40ca8b4b0df` ha verificato anche la matrice geometrica HUD su 14 viewport; il controllo non equivale a osservazione visiva o test hardware. La run 415 sul commit `d9acba8430b373a6ce96a65950b304904d5fac0f` resta l'ultima tranche di nuove animazioni gameplay. La run 421 sul precedente HEAD documentale è completed/success. Le run 406/404 coprono animazioni e archivio; 391 il layout archivio responsive; 383 il conteggio progressi; 278 l'HUD mobile/landscape; 261 la traccia fisica del finale. La CI headless non equivale a test visivo, audio ascoltato, prova su dispositivo o export.
 
 Usare test mirati per modifiche isolate e low-risk; eseguire regressione completa ai gate di fase, per modifiche a input/salvataggi/progressione e prima di release.
 
