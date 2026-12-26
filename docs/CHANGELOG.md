@@ -1,5 +1,11 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Verifica finale dell'audit repository
+
+- La regressione aggiornata e il workflow CI con directory utente isolata sono stati verificati insieme: GitHub Actions run 434 sul commit `02df2dcb2026cb6f28d7d7ee2195176f5b7cea56`, completed/success (import/parsing, smoke test e regressione gameplay).
+- Una prima configurazione dell'ambiente XDG ha prodotto la run 433 failed senza job eseguibili; la configurazione è stata corretta usando una directory temporanea Linux esplicita e la run 434 è verde.
+- README, contesto canonico, checklist, roadmap e piano tecnico riportano ora la verifica aggiornata. La CI resta headless: rendering, hardware, ascolto e export non sono verificati.
+
 ## 2026-12-26 — Audit di coerenza repository e isolamento dei fixture di test
 
 - `tests/test_photo_sequence.gd`: la regressione rimuove all'avvio salvataggio principale, temporaneo e backup residui, evitando che un'esecuzione precedente interrotta alteri lo stato iniziale del test.
