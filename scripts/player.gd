@@ -84,6 +84,9 @@ func _build_sprite_frames() -> SpriteFrames:
 
 
 func set_touch_direction(value: Vector2) -> void:
+	if input_locked:
+		touch_direction = Vector2.ZERO
+		return
 	touch_direction = value.limit_length(1.0)
 
 
@@ -91,6 +94,7 @@ func set_input_locked(value: bool) -> void:
 	input_locked = value
 	if input_locked:
 		touch_direction = Vector2.ZERO
+		velocity = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:

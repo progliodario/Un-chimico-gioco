@@ -375,6 +375,24 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	var player: CharacterBody2D = world.get("player")
+	if player == null or (player.collision_mask & 1) == 0:
+		push_error("Il protagonista non collide con il layer del mondo e degli NPC.")
+		quit(1)
+		return
+	player.velocity = Vector2(180, 0)
+	player.call("set_touch_direction", Vector2.RIGHT)
+	player.call("set_input_locked", true)
+	if player.velocity != Vector2.ZERO or player.get("touch_direction") != Vector2.ZERO:
+		push_error("Il blocco del dialogo non azzera immediatamente velocità e input touch residui.")
+		quit(1)
+		return
+	player.call("set_touch_direction", Vector2.LEFT)
+	if player.get("touch_direction") != Vector2.ZERO:
+		push_error("Il joystick può accumulare movimento mentre il dialogo blocca il protagonista.")
+		quit(1)
+		return
+	player.call("set_input_locked", false)
+	player.call("set_touch_direction", Vector2.ZERO)
 	var player_art := player.get_node_or_null("CharacterSprite") as AnimatedSprite2D
 	if player_art == null or player_art.sprite_frames.get_frame_count("walk_down") != 4:
 		push_error("Il protagonista non carica lo spritesheet direzionale.")
@@ -552,6 +570,13 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	for npc in idle_test_npcs:
+		var npc_body := npc.get_node_or_null("StaticBody2D") as StaticBody2D
+		var npc_collision := npc_body.get_node_or_null("CollisionShape2D") as CollisionShape2D if npc_body != null else null
+		var npc_circle := npc_collision.shape as CircleShape2D if npc_collision != null else null
+		if npc_body == null or npc_collision == null or npc_circle == null or not is_equal_approx(npc_circle.radius, 12.0) or (npc_body.collision_layer & 1) == 0:
+			push_error("Un NPC non espone una collisione circolare valida sul layer del mondo.")
+			quit(1)
+			return
 		var npc_sprite := npc.get_node_or_null("CharacterSprite") as Sprite2D
 		var npc_shadow := npc.get_node_or_null("CharacterShadow") as Polygon2D
 		var initial_npc_y := npc_sprite.position.y if npc_sprite != null else 0.0
