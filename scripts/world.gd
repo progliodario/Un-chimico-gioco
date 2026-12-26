@@ -861,6 +861,25 @@ func _draw_square_paving() -> void:
 			var slot_x: float = drain_position.x + 5.0 + float(slot) * 6.0
 			draw_line(Vector2(slot_x, drain_position.y + 2.0), Vector2(slot_x, drain_position.y + 10.0), Color("#d0c5ad", 0.58), 1.0)
 
+	# Fine chips, softened damp edges and fallen leaves give the stone a human scale.
+	for chip_index in range(28):
+		var chip_x := 952.0 + fposmod(float(chip_index * 113 + 29), 816.0)
+		var chip_y := 733.0 + fposmod(float(chip_index * 71 + 43), 286.0)
+		var chip_width := 1.5 + float(chip_index % 3)
+		draw_line(Vector2(chip_x, chip_y), Vector2(chip_x + chip_width, chip_y + 0.8), Color("#e5d8bd", 0.16), 1.0)
+	for damp_patch in [Vector2(1072, 957), Vector2(1602, 1000), Vector2(1438, 756)]:
+		draw_arc(damp_patch, 13.0, 0.15, 2.85, 18, Color("#58665f", 0.16), 2.0, true)
+		draw_arc(damp_patch + Vector2(2, 1), 8.0, 0.3, 2.65, 14, Color("#d4c6a9", 0.16), 1.0, true)
+	for leaf_position in [Vector2(1182, 904), Vector2(1544, 824), Vector2(1002, 862), Vector2(1668, 945)]:
+		var leaf := PackedVector2Array([
+			leaf_position + Vector2(-4, 0),
+			leaf_position + Vector2(0, -2.2),
+			leaf_position + Vector2(5, 0),
+			leaf_position + Vector2(0, 2.0)
+		])
+		draw_colored_polygon(leaf, Color("#a27d55", 0.72))
+		draw_line(leaf_position + Vector2(-3, 0), leaf_position + Vector2(4, 0), Color("#d0b58a", 0.58), 0.8)
+
 func _draw_roads() -> void:
 	var paths := [
 		PackedVector2Array([Vector2(0,650),Vector2(500,650),Vector2(920,790),Vector2(1320,790),Vector2(1800,790),Vector2(2200,560),Vector2(3200,560)]),
