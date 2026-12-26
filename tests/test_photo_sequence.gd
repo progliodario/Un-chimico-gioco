@@ -105,6 +105,27 @@ func _run_photo_sequence_test() -> void:
 	await process_frame
 	print("Regression checkpoint: world and character assets initialized.")
 
+	# A transient zero-sized touch control can occur before the first layout pass.
+	# It must release movement cleanly rather than divide by a zero radius.
+	var joystick_script = load("res://scripts/virtual_joystick.gd")
+	var joystick_probe = joystick_script.new()
+	joystick_probe.size = Vector2.ZERO
+	joystick_probe.call("_update_direction", Vector2(12, 12))
+	var zero_size_direction: Vector2 = joystick_probe.get("direction")
+	if zero_size_direction != Vector2.ZERO or not is_finite(zero_size_direction.x) or not is_finite(zero_size_direction.y):
+		push_error("Il joystick non gestisce in sicurezza un controllo temporaneamente privo di dimensioni.")
+		quit(1)
+		return
+	joystick_probe.size = Vector2(144, 144)
+	joystick_probe.call("_update_direction", Vector2(144, 72))
+	var normal_size_direction: Vector2 = joystick_probe.get("direction")
+	if not is_finite(normal_size_direction.x) or not is_finite(normal_size_direction.y) or not is_equal_approx(normal_size_direction.length(), 1.0):
+		push_error("Il joystick non ripristina un vettore normalizzato dopo il layout.")
+		quit(1)
+		return
+	joystick_probe.free()
+	print("Regression checkpoint: joystick zero-size and normal-size input validated.")
+
 	if not bool(world.get("y_sort_enabled")):
 		push_error("Il mondo non applica il sorting verticale.")
 		quit(1)

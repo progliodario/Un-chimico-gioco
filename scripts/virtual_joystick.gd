@@ -33,6 +33,9 @@ func _update_direction(position: Vector2) -> void:
 	var center := size * 0.5
 	var offset := position - center
 	var max_radius := minf(size.x, size.y) * 0.34
+	if max_radius <= 0.0:
+		_set_direction(Vector2.ZERO)
+		return
 	knob_position = offset.limit_length(max_radius)
 	_set_direction(knob_position / max_radius)
 	queue_redraw()
