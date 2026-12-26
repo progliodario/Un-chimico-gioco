@@ -569,7 +569,7 @@ func _draw_square_paving() -> void:
 	for drain_position in [Vector2(1015, 982), Vector2(1680, 980)]:
 		draw_rect(Rect2(drain_position, Vector2(28, 12)), Color("#686b60", 0.52))
 		for slot in range(4):
-			var slot_x := drain_position.x + 5.0 + float(slot) * 6.0
+			var slot_x: float = drain_position.x + 5.0 + float(slot) * 6.0
 			draw_line(Vector2(slot_x, drain_position.y + 2.0), Vector2(slot_x, drain_position.y + 10.0), Color("#d0c5ad", 0.58), 1.0)
 
 func _draw_roads() -> void:
