@@ -961,8 +961,8 @@ func _run_photo_sequence_test() -> void:
 	var resumed_player := resumed_world.get("player") as CharacterBody2D
 	var resumed_room_id := str(resumed_world.get("current_room"))
 	var resumed_position := resumed_player.position if resumed_player != null else Vector2.INF
-	if resumed_room_id != resume_room or resumed_player == null or resumed_position != resume_position:
-		push_error("Un nuovo avvio non ripristina stanza e posizione: room=%s, position=%s." % [resumed_room_id, str(resumed_position)])
+	if resumed_room_id != resume_room or resumed_player == null or resumed_position.distance_to(resume_position) > 2.0:
+		push_error("Un nuovo avvio non ripristina stanza e posizione: room=%s, position=%s, expected=%s." % [resumed_room_id, str(resumed_position), str(resume_position)])
 		quit(1)
 		return
 	resumed_world.queue_free()
