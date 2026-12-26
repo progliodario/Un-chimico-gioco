@@ -20,6 +20,8 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/player.gd`: CharacterBody2D, movimento, pose, animazione procedurale, input lock e Camera2D.
 - `scripts/virtual_joystick.gd`: controllo touch con proprietà del dito, rilascio e recupero focus.
 - `scripts/npc.gd`: sprite condiviso a regioni, ombra ellittica di contatto, idle leggero e identità per personaggio.
+- `scripts/npc_accessory_art.gd`: accessori disegnati sopra lo sprite per differenziare visivamente i tre NPC; test headless su identità e fase, non sul rendering.
+- `scripts/town_lamp_glow_art.gd`: aloni animati e pulviscolo leggero per quattro lampioni; test headless su inizializzazione e fase.
 - `scripts/world_prop.gd`: props ambientali Y-sortable.
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali, comprese le reazioni dei tre NPC alla scelta conclusiva.
