@@ -56,7 +56,8 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 - `scripts/darkroom_art.gd`: set dressing illustrato del laboratorio fotografico, sincronizzato con `photo_stage`.
 - `scripts/river_plate_art.gd`: lastra fotografica illustrata nel mondo, sincronizzata con `river_reflection_stage`.
 - `scripts/river_water_art.gd`: increspature e riflessi animati nel corso d'acqua, con fase periodica e disegno escluso in headless.
-- Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.\n- Il quarto movimento si conclude al banco della camera oscura con una scelta tra condividere, restituire o custodire l'archivio; lo stato `visited.archive_ending_choice` è persistente e sblocca la scheda illustrata `archive_ending`.
+- Il vecchio cinema contiene il secondo episodio fotografico: allineamento e proiezione di una bobina, con stato `visited.cinema_reel_stage` e scheda `cinema_reel` nell'archivio.
+- Il quarto movimento si conclude al banco della camera oscura con una scelta tra condividere, restituire o custodire l'archivio; lo stato `visited.archive_ending_choice` è persistente e sblocca la scheda illustrata `archive_ending`.
 - Il lungofiume contiene il terzo episodio fotografico, sbloccato dopo la bobina: recupero e allineamento di una lastra al riflesso dell'acqua, con stato `visited.river_reflection_stage`, appunto persistente e scheda `river_reflection`.
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
@@ -102,19 +103,11 @@ Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su
 
 ## Verifica e CI
 
-La tranche delle ombre è stata implementata in player.gd e npc.gd; la regressione controlla poligono a 12 vertici e ordine ombra-prima-dello-sprite. Esito CI da aggiornare dopo il completamento del run relativo al commit di test.
+Ultimo commit gameplay verificato: `3477747c601f1aa119606b4a7e7f8ae5e78261df` su `main`. GitHub Actions [run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964), commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success: import/parsing, smoke test e regressione gameplay, inclusi gating, dialogo, tutte e tre le scelte, scheda illustrata, persistenza e blocco della ripetizione del quarto movimento.
 
+La regressione copre controller e joystick, Y-sort e 42 props in 14 famiglie, pavimentazione della piazza, ombre del protagonista e degli NPC, spritesheet, archivio, progressione fotografica, dialoghi contestuali, NPC interni, porte fisiche, bobina del cinema, lastra del lungofiume, tende animate, salvataggi e recupero backup, notifiche di ciclo di vita, quarto movimento e finali alternativi. Run 215 verifica le ombre, run 221 le tende, run 235 il quarto movimento. Le run 185, 189, 190 e 195 coprono rispettivamente props, facciate, regressione gameplay e pavimentazione.
 
-Ultimo run verificato:
-- GitHub Actions run [195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
-- Commit: `31ea1d526bef66e6b0ac048789cf314e2623eb31`.
-- Evento: push su `main`.
-- Stato: `completed`, conclusione: `success`.
-- Workflow Godot 4.4.1: import/parsing, avvio headless per 5 frame e test `tests/test_photo_sequence.gd`, inclusa la geometria della pavimentazione della piazza.
-
-Il test include controller direzionale, idle/camminata, joystick multitouch e recupero focus, sorting Y e 42 props in 14 famiglie, geometria e presenza del disegno della pavimentazione, spritesheet e animazioni dei personaggi, archivio e sblocco progressivo delle schede, sequenza fotografica, indizi stazione/casa, catalogo dialoghi, Marta dentro la stazione, memoria condizionale, uscita da porte fisiche, episodi del cinema e del lungofiume, gating/replay senza duplicati, scheda archivio, dialoghi contestuali, persistenza, lastra illustrata, suggerimenti dinamici, priorità NPC e avanzamento della fase delle increspature animate. Run 190 superata per import/parsing e regressione gameplay; run 195 copre anche la pavimentazione della piazza; run 215 verifica le ombre dei personaggi. Run 185 verifica il kit di props, run 189 il renderer architettonico e run 178 le quattro notifiche di ciclo di vita. L'audio non è stato ascoltato su dispositivo e la grafica non è stata verificata in finestra.
-
-**Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico o export Android/Windows. Non dichiararli verificati.
+**Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
 
 ## Prossimo lavoro raccomandato
 
@@ -123,8 +116,8 @@ Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`. Ordine:
 2. Costruire la vertical slice artistica: tratto esterno + camera oscura + protagonista/NPC + interazione + puzzle + soundscape, con scala e palette coerenti.
 3. Rafforzare la UI responsive e le opzioni essenziali per Android e Windows.
 4. Rifinire la pavimentazione della piazza e il nuovo kit di props in una micro-area visiva completa, sostituendo progressivamente il blockout e verificando scala/sorting in finestra.
-5. Integrare i tre episodi prototipali nella struttura narrativa completa nei sei luoghi, senza ampliare la mappa.
-6. Definire gli archi del cast, il quarto movimento e il finale.
+5. Integrare i tre episodi e la scelta conclusiva in un arco coerente nei sei luoghi, senza ampliare la mappa.
+6. Sviluppare gli archi del cast e trasformare il quarto movimento prototipale in una scena finale completa, con conseguenze e ritmo verificati.
 7. Ascolto e mix dei tre soundscape, poi musica originale/licenziata.
 8. Build Android/Windows e test reali prima della release.
 
