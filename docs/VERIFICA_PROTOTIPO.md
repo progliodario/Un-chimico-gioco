@@ -48,6 +48,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
+- [x] Breakpoint HUD compatto portato a 760 px e geometrie di titolo/archivio, hint/joystick/azione e pannello dialogo verificate su 14 viewport: GitHub Actions run 473, commit `05876a77c460d37e67a297e880fcb40ca8b4b0df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51923677583). La prova controlla geometrie e sovrapposizioni; non verifica rendering, leggibilità tipografica, touch reale o il percorso in finestra.
 - [x] Baseline gameplay: GitHub Actions run 452 sul commit `8fd378132642de2460ebb64107a5ab7cf7e58cb0`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51889896107).
 - [x] Revisione documentale della roadmap e handoff, con nuova regressione completa: GitHub Actions run 464 sul commit `9632e102622e34321aa3d251ee21a8060bee9900`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51890493745).
 - [x] Import/parsing, smoke test e regressione completa sul commit documentale `f7c250b1d36f91c20f2519e04f465964db099086`: GitHub Actions run 421, completed/success. La run verifica il contenuto della repository a quel commit, non aggiunge una prova visiva o hardware. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51888538684).
