@@ -640,7 +640,10 @@ func _update_nearby() -> void:
 	elif in_range:
 		location_label.text = "LA LUCE LATENTE  •  " + str(nearest["name"]).to_upper()
 		interact_button.disabled = false
-		interact_button.text = "ENTRA" if ROOM_ENTRIES.has(str(nearest["id"])) else "OSSERVA"
+		if str(nearest["id"]) == "river":
+			interact_button.text = _river_action_label()
+		else:
+			interact_button.text = "ENTRA" if ROOM_ENTRIES.has(str(nearest["id"])) else "OSSERVA"
 	else:
 		location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 		interact_button.disabled = true
@@ -670,6 +673,36 @@ func _advance_cinema_reel() -> void:
 			notes.append(cinema_note)
 	else:
 		current_hint = "La bobina si ferma sul fotogramma bruciato. La proiezione non mostra chi abbia raccolto il pacco."
+	_refresh_notebook()
+	_save_progress()
+	_update_nearby()
+
+
+func _river_action_label() -> String:
+	if int(visited.get("cinema_reel_stage", 0)) < 2:
+		return "OSSERVA"
+	match int(visited.get("river_reflection_stage", 0)):
+		0:
+			return "ALLINEA"
+		1:
+			return "CONFRONTA"
+		_:
+			return "RIGUARDA"
+
+
+func _advance_river_reflection() -> void:
+	var stage := int(visited.get("river_reflection_stage", 0))
+	if stage == 0:
+		visited["river_reflection_stage"] = 1
+		current_hint = "Tra le pietre del ponte trovi una lastra fotografica. Due tacche sul vetro sembrano combaciare con i segni della bobina del cinema."
+	elif stage == 1:
+		visited["river_reflection_stage"] = 2
+		current_hint = "Allinei la lastra al riflesso dell'acqua. Appaiono due ombre sul ponte, una vicina all'altra. La corrente le spezza prima che si possano distinguere i volti o la direzione."
+		var river_note := "Lungofiume: una lastra allineata al riflesso mostra due ombre sul ponte. Potrebbero essere le persone della bobina, ma l'acqua non conserva i loro volti né la direzione del cammino."
+		if not notes.has(river_note):
+			notes.append(river_note)
+	else:
+		current_hint = "Nel riflesso restano due ombre, ma l'acqua continua a muoversi. La lastra non può dire se siano le stesse persone della bobina."
 	_refresh_notebook()
 	_save_progress()
 	_update_nearby()
@@ -805,6 +838,15 @@ func _interact() -> void:
 	if nearest.is_empty() or nearest_distance > float(nearest["radius"]):
 		return
 	var place_id: String = nearest["id"]
+	if place_id == "river":
+		visited["river"] = true
+		if int(visited.get("cinema_reel_stage", 0)) >= 2:
+			_advance_river_reflection()
+		else:
+			current_hint = "Il fiume porta via foglie e piccoli oggetti. Sotto il ponte c'è una lastra, ma i suoi segni non hanno ancora un riferimento."
+			_save_progress()
+			_update_nearby()
+		return
 	visited[place_id] = true
 	if ROOM_ENTRIES.has(place_id):
 		current_room = place_id

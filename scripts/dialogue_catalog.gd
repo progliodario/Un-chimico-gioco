@@ -18,7 +18,14 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 				]
 		"station_clerk":
 			speaker = "MARTA"
-			if already_met and int(visited.get("cinema_reel_stage", 0)) >= 2:
+			if already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
+				lines = [
+					"Marta osserva le due ombre riflesse. «Nei registri non c'è il fiume. Non saprei nemmeno da quale parte cominciare a cercare».",
+					"«Se erano in due, forse uno aspettava l'altro. Ma non posso scriverlo in un registro come se l'avessi visto»."
+				]
+			elif already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
+				lines = ["La fotografa inclina la lastra verso la luce. «Due ombre non sono due identità. E un riflesso non ci dice se qualcuno stesse arrivando o andando via»."]
+			elif already_met and int(visited.get("cinema_reel_stage", 0)) >= 2:
 				lines = [
 					"Marta cerca una riga nel registro. «Quel pacco non compare. Non era una spedizione, o nessuno lo ha mai preso in carico».",
 					"«Non so se fosse stato lasciato per chi doveva arrivare o per chi stava per partire».",

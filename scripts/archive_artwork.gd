@@ -20,6 +20,8 @@ func _draw() -> void:
 			_draw_kept_photo()
 		"cinema_reel":
 			_draw_cinema_reel()
+		"river_reflection":
+			_draw_river_reflection()
 	for i in range(12):
 		var px := 13.0 + fposmod(float(i * 29 + 7), maxf(size.x - 26.0, 1.0))
 		var py := 12.0 + fposmod(float(i * 17 + 3), maxf(size.y - 24.0, 1.0))
@@ -90,3 +92,20 @@ func _draw_kept_photo() -> void:
 	_draw_bus_stop()
 	draw_rect(Rect2(9, 9, size.x - 18, size.y - 18), Color("#52615a", 0.12), false, 2)
 	draw_circle(Vector2(size.x * 0.5, size.y * 0.5), 18, Color("#d9c9a9", 0.12))
+
+
+func _draw_river_reflection() -> void:
+	draw_rect(Rect2(10, 10, size.x - 20, size.y - 20), Color("#9ba99e"))
+	for band in range(5):
+		var y := 18.0 + band * 12.0
+		draw_line(Vector2(14, y), Vector2(size.x - 14, y + 3.0), Color("#647d78", 0.62), 2.0)
+		draw_line(Vector2(20, y + 5.0), Vector2(size.x - 24, y + 8.0), Color("#d4d0b9", 0.48), 1.0)
+	draw_line(Vector2(12, 31), Vector2(size.x - 12, 31), Color("#514f45"), 5.0)
+	draw_line(Vector2(18, 27), Vector2(18, 47), Color("#655e50"), 3.0)
+	draw_line(Vector2(size.x - 18, 27), Vector2(size.x - 18, 47), Color("#655e50"), 3.0)
+	draw_line(Vector2(44, 32), Vector2(40, 55), Color("#3d4945", 0.82), 3.0)
+	draw_line(Vector2(78, 32), Vector2(84, 55), Color("#3d4945", 0.82), 3.0)
+	draw_circle(Vector2(44, 28), 4, Color("#3d4945"))
+	draw_circle(Vector2(78, 28), 4, Color("#3d4945"))
+	draw_line(Vector2(35, 62), Vector2(52, 62), Color("#e1d5bc", 0.75), 1.5)
+	draw_line(Vector2(72, 67), Vector2(91, 67), Color("#e1d5bc", 0.75), 1.5)

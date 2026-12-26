@@ -24,12 +24,18 @@ func _run_photo_sequence_test() -> void:
 	var marta_first: Dictionary = dialogue_catalog.get_dialogue("station_clerk", false, 3, {})
 	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
 	var photographer_choice: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {})
+	var marta_after_river: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2})
+	var photographer_after_river: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2})
 	if str(marta_first.get("speaker", "")) != "MARTA" or not str(marta_first.get("lines", [])[1]).contains("18:10"):
 		push_error("Il catalogo dialoghi non restituisce il primo incontro di Marta.")
 		quit(1)
 		return
 	if not str(marta_after_house.get("lines", [])[0]).contains("Lidia") or not bool(photographer_choice.get("choice_available", false)):
 		push_error("Il catalogo dialoghi non gestisce i contesti e la scelta della fotografa.")
+		quit(1)
+		return
+	if not str(marta_after_river.get("lines", [])[0]).contains("fiume") or not str(photographer_after_river.get("lines", [])[0]).contains("riflesso"):
+		push_error("Il catalogo dialoghi non reagisce al terzo episodio fotografico.")
 		quit(1)
 		return
 	var save_path := ProjectSettings.globalize_path("user://world_progress.cfg")
@@ -592,6 +598,59 @@ func _run_photo_sequence_test() -> void:
 		push_error("La progressione del cinema non sopravvive al salvataggio.")
 		quit(1)
 		return
+	# Third photographic episode: the river reflection remains suggestive, not conclusive.
+	world.set("current_room", "")
+	player.position = Vector2(2010, 1660)
+	world.call("_update_nearby")
+	if str(world.get("interact_button").text) != "ALLINEA":
+		push_error("Il lungofiume non sblocca il puzzle dopo la proiezione del cinema.")
+		quit(1)
+		return
+	world.call("_interact")
+	if int(world.get("visited").get("river_reflection_stage", 0)) != 1 or str(world.get("interact_button").text) != "CONFRONTA":
+		push_error("La scoperta della lastra sul fiume non prepara il confronto.")
+		quit(1)
+		return
+	world.call("_interact")
+	var river_state: Dictionary = world.get("visited")
+	if int(river_state.get("river_reflection_stage", 0)) != 2:
+		push_error("L'allineamento della lastra sul fiume non completa il terzo episodio.")
+		quit(1)
+		return
+	var river_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not river_archive_entries.has("river_reflection"):
+		push_error("Le due ombre sul ponte non vengono aggiunte all'archivio.")
+		quit(1)
+		return
+	var river_note_found := false
+	for note in world.get("notes"):
+		if str(note).contains("due ombre sul ponte"):
+			river_note_found = true
+	if not river_note_found:
+		push_error("Il confronto sul fiume non produce un appunto consultabile.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "station_clerk")
+	if not str(world.get("dialogue_lines", [])[0]).contains("fiume"):
+		push_error("Marta non reagisce al terzo episodio fotografico.")
+		quit(1)
+		return
+	for _line in world.get("dialogue_lines"):
+		world.call("_advance_dialogue")
+	world.call("_start_npc_dialogue", "photographer")
+	if not str(world.get("dialogue_lines", [])[0]).contains("riflesso"):
+		push_error("La fotografa non reagisce al terzo episodio fotografico.")
+		quit(1)
+		return
+	for _line in world.get("dialogue_lines"):
+		world.call("_advance_dialogue")
+	world.call("_save_progress")
+	var river_save := ConfigFile.new()
+	if river_save.load("user://world_progress.cfg") != OK or int(river_save.get_value("world", "visited", {}).get("river_reflection_stage", 0)) != 2:
+		push_error("La progressione del terzo episodio non sopravvive al salvataggio.")
+		quit(1)
+		return
+
 	# Android may suspend the process before the five-second autosave interval.
 	player.position = Vector2(812, 904)
 	world.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)

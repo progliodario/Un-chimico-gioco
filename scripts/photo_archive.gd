@@ -83,6 +83,8 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MARTA", "Un dettaglio quotidiano rimasto nella memoria di chi teneva aperta la stazione. Non chiarisce chi sia arrivato.", "station_board")
 	if int(visited.get("cinema_reel_stage", 0)) >= 2:
 		_add_entry("cinema_reel", "Il fotogramma bruciato", "VECCHIO CINEMA", "Una persona lascia un pacco alla stazione. Il fotogramma successivo non conserva abbastanza luce per mostrare chi torna.", "cinema_reel")
+	if int(visited.get("river_reflection_stage", 0)) >= 2:
+		_add_entry("river_reflection", "Due ombre sul ponte", "LUNGOFIUME", "Una lastra allineata al riflesso mostra due sagome. Non permette di riconoscere i volti né di stabilire se siano le persone della bobina.", "river_reflection")
 	var choice := str(visited.get("photographer_choice", ""))
 	if choice == "shown":
 		_add_entry("photographer_choice", "Una fotografia condivisa", "SCELTA", "La fotografa ha riconosciuto il cestino di vimini. Il dettaglio cambia ciò che si può immaginare, non ciò che si può sapere.", "shared_photo")
