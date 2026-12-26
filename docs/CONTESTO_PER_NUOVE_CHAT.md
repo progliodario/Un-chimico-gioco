@@ -69,7 +69,7 @@ Ultimo HEAD verificato in questa sessione di aggiornamento: `ccb23c95ba7f0332492
 - Sequenza camera oscura in tre fasi: preparazione, sviluppo, fissaggio; stampa che cambia e indizio sulla corsa delle 18:10.
 - Catena narrativa camera oscura → stazione → casa; riferimento a Lidia.
 - Taccuino consultabile, attualmente essenziale e testuale.
-- Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico.
+- Salvataggio locale `user://world_progress.cfg` con ConfigFile e autosave periodico; la tranche corrente introduce schema v1, file temporaneo, backup `.bak`, recupero da file corrotto e validazione dei campi. Verificare il run CI del commit corrente.
 
 ### Cosa NON è ancora completo
 

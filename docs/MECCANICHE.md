@@ -54,7 +54,7 @@ Il prototipo conserva localmente:
 - note raccolte;
 - avanzamento della prima sequenza fotografica.
 
-Il sistema dovrà diventare versionato prima della release, per consentire aggiornamenti senza perdere i progressi.
+Il salvataggio usa lo schema v1, scrive prima su un file temporaneo e conserva una copia `.bak` dell’ultimo stato valido. Se il file principale non è leggibile, il caricamento tenta il backup; se entrambi non sono validi, le scritture vengono bloccate per non sovrascrivere dati potenzialmente recuperabili. I valori caricati vengono limitati a intervalli coerenti. Le future modifiche allo schema richiederanno migrazioni esplicite e test dedicati.
 
 ## Prossimo incremento di gameplay
 

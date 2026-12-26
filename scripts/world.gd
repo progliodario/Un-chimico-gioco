@@ -1,6 +1,10 @@
 extends Node2D
 
 const WORLD_SIZE := Vector2(3200, 2200)
+const SAVE_PATH := "user://world_progress.cfg"
+const SAVE_TEMP_PATH := "user://world_progress.tmp.cfg"
+const SAVE_BACKUP_PATH := "user://world_progress.bak"
+const SAVE_SCHEMA_VERSION := 1
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
 	{"id":"square","name":"Piazza del paese","position":Vector2(1320, 790),"hint":"Il bar è aperto. La piazza sembra il posto giusto per chiedere notizie.","radius":100},
@@ -34,6 +38,7 @@ var talked_to: Dictionary = {}
 var npcs: Array[Node2D] = []
 var current_room := ""
 var autosave_elapsed := 0.0
+var progress_save_blocked := false
 
 const ROOM_ENTRIES := {
 	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
@@ -728,32 +733,95 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			_interact()
 
 func _save_progress() -> void:
+	if progress_save_blocked:
+		return
 	if is_instance_valid(player):
 		visited["player_position"] = player.position
 	var config := ConfigFile.new()
-	config.set_value("world","visited",visited)
-	config.set_value("world","current_room",current_room)
-	config.set_value("world","talked_to",talked_to)
-	config.set_value("world","notes",notes)
-	config.set_value("world","photo_stage",photo_stage)
-	config.save("user://world_progress.cfg")
+	config.set_value("world", "schema_version", SAVE_SCHEMA_VERSION)
+	config.set_value("world", "visited", visited)
+	config.set_value("world", "current_room", current_room)
+	config.set_value("world", "talked_to", talked_to)
+	config.set_value("world", "notes", notes)
+	config.set_value("world", "photo_stage", photo_stage)
+	var save_error := config.save(SAVE_TEMP_PATH)
+	if save_error != OK:
+		push_warning("Impossibile preparare il salvataggio: %s." % error_string(save_error))
+		return
+	var main_path := ProjectSettings.globalize_path(SAVE_PATH)
+	var temp_path := ProjectSettings.globalize_path(SAVE_TEMP_PATH)
+	var backup_path := ProjectSettings.globalize_path(SAVE_BACKUP_PATH)
+	if FileAccess.file_exists(SAVE_BACKUP_PATH):
+		var remove_error := DirAccess.remove_absolute(backup_path)
+		if remove_error != OK:
+			DirAccess.remove_absolute(temp_path)
+			push_warning("Impossibile sostituire la copia di sicurezza: %s." % error_string(remove_error))
+			return
+	if FileAccess.file_exists(SAVE_PATH):
+		var backup_error := DirAccess.rename_absolute(main_path, backup_path)
+		if backup_error != OK:
+			DirAccess.remove_absolute(temp_path)
+			push_warning("Impossibile creare la copia di sicurezza: %s." % error_string(backup_error))
+			return
+	var replace_error := DirAccess.rename_absolute(temp_path, main_path)
+	if replace_error != OK:
+		if FileAccess.file_exists(SAVE_BACKUP_PATH):
+			DirAccess.rename_absolute(backup_path, main_path)
+		DirAccess.remove_absolute(temp_path)
+		push_warning("Impossibile completare il salvataggio: %s." % error_string(replace_error))
+
 
 func _load_progress() -> void:
 	var config := ConfigFile.new()
-	if config.load("user://world_progress.cfg") != OK:
+	var load_error := config.load(SAVE_PATH)
+	if load_error != OK:
+		if FileAccess.file_exists(SAVE_PATH):
+			var backup_config := ConfigFile.new()
+			if backup_config.load(SAVE_BACKUP_PATH) == OK:
+				config = backup_config
+				push_warning("Salvataggio principale illeggibile: recuperata la copia di sicurezza.")
+			else:
+				progress_save_blocked = true
+				push_warning("Salvataggio illeggibile e backup assente/non valido: scritture bloccate per preservare i dati.")
+				return
+		elif FileAccess.file_exists(SAVE_BACKUP_PATH):
+			if config.load(SAVE_BACKUP_PATH) != OK:
+				progress_save_blocked = true
+				push_warning("Copia di sicurezza illeggibile: scritture bloccate per preservare i dati.")
+				return
+		else:
+			return
+	var schema_version := int(config.get_value("world", "schema_version", 0))
+	if schema_version > SAVE_SCHEMA_VERSION or schema_version < 0:
+		progress_save_blocked = true
+		push_warning("Versione del salvataggio non supportata (%d): file preservato." % schema_version)
 		return
-	var saved_visited = config.get_value("world","visited",{})
+	var saved_visited = config.get_value("world", "visited", {})
 	if saved_visited is Dictionary:
-		visited = saved_visited
-	current_room = str(config.get_value("world","current_room",""))
+		visited = saved_visited.duplicate(true)
+		var saved_position = visited.get("player_position", Vector2(445, 530))
+		if saved_position is Vector2 and is_finite(saved_position.x) and is_finite(saved_position.y):
+			visited["player_position"] = Vector2(clampf(saved_position.x, 24.0, WORLD_SIZE.x - 24.0), clampf(saved_position.y, 24.0, WORLD_SIZE.y - 24.0))
+		else:
+			visited.erase("player_position")
+	else:
+		visited = {}
+	current_room = str(config.get_value("world", "current_room", ""))
 	if not ROOM_ENTRIES.has(current_room):
 		current_room = ""
-	var saved_talked = config.get_value("world","talked_to",{})
+	var saved_talked = config.get_value("world", "talked_to", {})
+	talked_to = {}
 	if saved_talked is Dictionary:
-		talked_to = saved_talked
-	var saved_notes = config.get_value("world","notes",[])
+		for character_id in ["barista", "photographer"]:
+			if bool(saved_talked.get(character_id, false)):
+				talked_to[character_id] = true
+	var saved_notes = config.get_value("world", "notes", [])
+	notes.clear()
 	if saved_notes is Array:
-		notes.clear()
 		for note in saved_notes:
-			notes.append(str(note))
-	photo_stage = int(config.get_value("world","photo_stage",0))
+			if notes.size() >= 100:
+				break
+			var note_text := str(note).strip_edges()
+			if not note_text.is_empty():
+				notes.append(note_text.left(2000))
+	photo_stage = clampi(int(config.get_value("world", "photo_stage", 0)), 0, 3)

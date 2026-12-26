@@ -6,7 +6,7 @@
 - Piattaforme: Android prioritaria, Windows supportata.
 - Orientamento di riferimento Android: orizzontale.
 - Rendering: 2D, mondo continuo, Camera2D, CanvasLayer per UI.
-- Salvataggio locale: ConfigFile in `user://world_progress.cfg` (schema da rendere versionabile prima della release).
+- Salvataggio locale: ConfigFile in `user://world_progress.cfg`, schema v1, scrittura temporanea e copia `user://world_progress.bak`; caricamento con fallback e validazione. Le migrazioni successive devono essere esplicite; schemi futuri non supportati bloccano le scritture per evitare perdita dati.
 - Branch operativo: `main` soltanto.
 
 La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_ROADMAP_1_0.md`. Non introdurre tecnologie o sistemi non richiesti dal perimetro.

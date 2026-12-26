@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Salvataggio versionato e recuperabile
+
+- Introdotto schema di progressione v1 con validazione di posizione, conversazioni, note e avanzamento fotografico.
+- Scrittura tramite file temporaneo e copia `.bak` del precedente salvataggio valido; ripristino del backup se la sostituzione fallisce.
+- Recupero dal backup quando il file principale è corrotto; scritture bloccate se i dati esistenti sono illeggibili o appartengono a uno schema futuro non supportato.
+- Estesa la regressione headless per verificare schema v1 e recupero da file corrotto. Esito CI da registrare dopo l’esecuzione.
+
 ## 2026-12-26 — Direzione di prodotto e roadmap 1.0
 
 - Eseguito audit documentale della repository: README, direzione creativa e artistica, arco narrativo, ambienti, meccaniche, piano tecnico, checklist, handoff, workflow, scene e script principali.

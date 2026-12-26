@@ -351,5 +351,39 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta alternativa non sopravvive al salvataggio.")
 		quit(1)
 		return
-	print("Gameplay regression passed: four-way movement, touch joystick ownership/release/focus recovery, Y-sorted props, photo, station, house, notebook persistent clues and multi-line NPC dialogue and both persistent dialogue choices.")
+	var versioned_save := ConfigFile.new()
+	if versioned_save.load("user://world_progress.cfg") != OK or int(versioned_save.get_value("world", "schema_version", -1)) != 1:
+		push_error("Il salvataggio non contiene uno schema v1 leggibile.")
+		quit(1)
+		return
+	var backup := ConfigFile.new()
+	backup.set_value("world", "schema_version", 1)
+	backup.set_value("world", "visited", {"player_position": Vector2(700, 800), "backup_marker": true})
+	backup.set_value("world", "current_room", "")
+	backup.set_value("world", "talked_to", {"barista": true})
+	backup.set_value("world", "notes", ["backup recovery marker"])
+	backup.set_value("world", "photo_stage", 2)
+	if backup.save("user://world_progress.bak") != OK:
+		push_error("Impossibile preparare il fixture della copia di sicurezza.")
+		quit(1)
+		return
+	var corrupt_file := FileAccess.open("user://world_progress.cfg", FileAccess.WRITE)
+	if corrupt_file == null:
+		push_error("Impossibile preparare il fixture del salvataggio corrotto.")
+		quit(1)
+		return
+	corrupt_file.store_string("[invalid")
+	corrupt_file.close()
+	world.call("_load_progress")
+	var recovered_visited: Dictionary = world.get("visited")
+	var recovered_notes: Array = world.get("notes")
+	if not bool(recovered_visited.get("backup_marker", false)) or recovered_notes != ["backup recovery marker"]:
+		push_error("Il caricamento non recupera il backup quando il file principale è corrotto.")
+		quit(1)
+		return
+	if int(world.get("photo_stage")) != 2 or not bool(world.get("talked_to").get("barista", false)):
+		push_error("Il recupero del backup perde dati di progressione.")
+		quit(1)
+		return
+	print("Gameplay regression passed: controls, Y-sort, photography, dialogue choices, versioned saves and backup recovery.")
 	quit(0)

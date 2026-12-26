@@ -34,9 +34,9 @@ La mappa prototipale è continua e misura 3200×2200 unità. Questa dimensione �
 
 **Prototipo tecnico con una prima catena narrativa, non ancora vertical slice artistica e non release candidate.**
 
-Nel progetto sono presenti mondo continuo procedurale, movimento tastiera/touch, joystick virtuale, collisioni, primi interni, due NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, taccuino testuale, progressione camera oscura → stazione → casa, salvataggio locale e props con sorting Y.
+Nel progetto sono presenti mondo continuo procedurale, movimento tastiera/touch, joystick virtuale, collisioni, primi interni, due NPC, dialoghi multi-battuta, una scelta persistente della fotografa, sequenza fotografica in tre fasi, taccuino testuale e progressione camera oscura → stazione → casa. Il salvataggio locale usa uno schema v1, scrittura temporanea, copia di sicurezza e recupero da file principale corrotto.
 
-La CI GitHub Actions run [128](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867206635) sul commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205` è conclusa con successo: import/parsing, avvio headless e test automatico di regressione. Non equivale a test visivo, test Android fisico o verifica di export.
+La CI GitHub Actions run [130](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867822262) sul commit `ea2f802c1332c674132e3631468a2410a8412034` è conclusa con successo: import/parsing, avvio headless e regressione automatica. La nuova regressione estende i controlli al salvataggio versionato e al recupero da file corrotto; il relativo esito sarà riportato dopo la CI. La CI non equivale a test visivo, test Android fisico o verifica di export.
 
 ## Da dove ripartire
 

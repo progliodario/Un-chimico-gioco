@@ -20,6 +20,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Catena camera oscura → stazione → casa, con riferimento a Lidia.
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
+- [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
+- [x] Scrittura temporanea, copia `.bak` e recupero da salvataggio corrotto (test aggiunto; esito CI da confermare).
 - [x] Workflow GitHub Actions con Godot 4.4.1.
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
