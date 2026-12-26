@@ -255,6 +255,7 @@ func _build_hud() -> void:
 	location_label = Label.new()
 	location_label.text = "LA LUCE LATENTE  •  IL PAESE"
 	location_label.add_theme_font_size_override("font_size", 17)
+	location_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	location_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	top.add_child(location_label)
 
@@ -390,13 +391,12 @@ func _on_hud_viewport_resized() -> void:
 
 func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	var viewport_width := maxf(viewport_size.x, 280.0)
-	var viewport_height := maxf(viewport_size.y, 240.0)
-	var compact := viewport_width < 520.0
+		var compact := viewport_width < 520.0
 	var narrow := viewport_width < 390.0
 
 	# Keep the title and archive action apart even on narrow portrait screens.
 	hud_top_panel.position = Vector2(12, 12)
-	hud_top_panel.custom_minimum_size = Vector2(clampf(viewport_width - (160.0 if narrow else 184.0), 168.0, 260.0), 44.0)
+	hud_top_panel.custom_minimum_size = Vector2(clampf(viewport_width - (160.0 if narrow else 184.0), 112.0 if narrow else 168.0, 260.0), 44.0)
 	location_label.add_theme_font_size_override("font_size", 13 if compact else 17)
 	hud_notebook_button.offset_left = -140 if narrow else (-148 if compact else -170)
 	hud_notebook_button.offset_top = 12
@@ -409,32 +409,33 @@ func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	hud_hint_panel.offset_right = hint_width * 0.5
 	if compact:
 		# In portrait, move the hint above the two touch controls instead of covering them.
-		hud_hint_panel.offset_top = -204
-		hud_hint_panel.offset_bottom = -132
+		hud_hint_panel.offset_top = -236
+		hud_hint_panel.offset_bottom = -164
 	else:
 		hud_hint_panel.offset_top = -88
 		hud_hint_panel.offset_bottom = -14
 	hint_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 
+	var touch_control_size := minf(144.0, (viewport_width - 60.0) * 0.46)
 	hud_joystick.offset_left = 12
-	hud_joystick.offset_top = -156
-	hud_joystick.offset_right = 156
+	hud_joystick.offset_top = -(touch_control_size + 12.0)
+	hud_joystick.offset_right = 12.0 + touch_control_size
 	hud_joystick.offset_bottom = -12
-	interact_button.offset_left = -144
+	interact_button.offset_left = -(touch_control_size + 12.0)
 	interact_button.offset_top = -108
 	interact_button.offset_right = -12
 	interact_button.offset_bottom = -20
-	interact_button.add_theme_font_size_override("font_size", 14 if compact else 17)
+	interact_button.add_theme_font_size_override("font_size", 11 if narrow else (14 if compact else 17))
 
 	var dialogue_width := minf(460.0, viewport_width - 24.0)
 	dialogue_panel.offset_left = -dialogue_width * 0.5
 	dialogue_panel.offset_right = dialogue_width * 0.5
 	dialogue_panel.offset_top = -96 if compact else -105
 	dialogue_panel.offset_bottom = 96 if compact else 105
-	dialogue_text_label.custom_minimum_size = Vector2(maxf(240.0, dialogue_width - 40.0), 84.0 if compact else 92.0)
+	dialogue_text_label.custom_minimum_size = Vector2(maxf(200.0, dialogue_width - 40.0), 84.0 if compact else 92.0)
 	dialogue_speaker_label.add_theme_font_size_override("font_size", 15 if compact else 18)
 	dialogue_text_label.add_theme_font_size_override("font_size", 14 if compact else 16)
-	var choice_font_size := 11 if compact else 13
+	var choice_font_size := 10 if narrow else (11 if compact else 13)
 	for choice_button in [dialogue_show_photo_button, dialogue_keep_photo_button, dialogue_archive_button]:
 		choice_button.add_theme_font_size_override("font_size", choice_font_size)
 
