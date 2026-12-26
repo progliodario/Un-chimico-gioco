@@ -8,7 +8,15 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 	match npc_id:
 		"barista":
 			speaker = "IL BARISTA"
-			if already_met:
+			if already_met and visited.has("archive_ending_choice"):
+				match str(visited.get("archive_ending_choice", "")):
+					"shared":
+						lines = ["Il barista indica la bacheca. «La gente si ferma a guardare. Alcuni riconoscono un posto, altri ci vedono una storia diversa. Hai fatto bene a lasciare anche gli appunti»."]
+					"returned":
+						lines = ["Il barista asciuga un bicchiere. «Le buste sono partite? Allora qualcuno forse saprà riconoscere una fotografia senza dover spiegare tutto il resto»."]
+					"preserved":
+						lines = ["Il barista guarda la porta della camera oscura. «Le scatole sono ancora lì, ma almeno adesso sai cosa contengono. Non tutto deve stare in vetrina»."]
+			elif already_met:
 				lines = ["Il barista posa il bicchiere sul banco. «Se trovi altre fotografie, non avere fretta di decidere cosa raccontano»."]
 			else:
 				lines = [
@@ -18,7 +26,15 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 				]
 		"station_clerk":
 			speaker = "MARTA"
-			if already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
+			if already_met and visited.has("archive_ending_choice"):
+				match str(visited.get("archive_ending_choice", "")):
+					"shared":
+						lines = ["Marta ha visto le fotografie sulla bacheca. «Hai lasciato anche quello che non sai. È una cosa rara: di solito si scrive una didascalia come se bastasse a chiudere una storia»."]
+					"returned":
+						lines = ["Marta osserva le buste rimaste sul tavolo. «Hai restituito quelle che potevano avere un destinatario. Per le altre non hai inventato un nome. I registri dovrebbero imparare da te»."]
+					"preserved":
+						lines = ["Marta sfiora il bordo di una scatola. «Custodire non vuol dire dimenticare. Vuol dire anche sapere quando non si ha il diritto di completare una frase»."]
+			elif already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
 				lines = [
 					"Marta osserva le due ombre riflesse. «Nei registri non c'è il fiume. Non saprei nemmeno da quale parte cominciare a cercare».",
 					"«Se erano in due, forse uno aspettava l'altro. Ma non posso scriverlo in un registro come se l'avessi visto»."
@@ -46,7 +62,15 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 				]
 		"photographer":
 			speaker = "LA FOTOGRAFA"
-			if already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
+			if already_met and visited.has("archive_ending_choice"):
+				match str(visited.get("archive_ending_choice", "")):
+					"shared":
+						lines = ["La fotografa osserva la bacheca. «Hai condiviso le immagini senza nascondere i margini. Ora ognuno potrà guardarle, ma nessuno potrà dire che raccontino tutto»."]
+					"returned":
+						lines = ["La fotografa sistema una busta. «Hai lasciato che fossero le persone a riconoscersi, quando potevano. È diverso dal decidere al posto loro»."]
+					"preserved":
+						lines = ["La fotografa guarda le scatole chiuse. «Hai scelto di custodirle. Non è una risposta per sempre, ma per adesso può bastare»."]
+			elif already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
 				choice_available = true
 				lines = [
 					"La fotografa guarda la stampa che hai sviluppato. «Hai deciso cosa farne?».",
