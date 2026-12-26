@@ -9,6 +9,7 @@ const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
 const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg")
 const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
 const BAR_DOOR_TEXTURE: Texture2D = preload("res://art/bar_door_wood.svg")
+const BAR_WINDOW_TEXTURE: Texture2D = preload("res://art/bar_window_glass.svg")
 const DIALOGUE_CATALOG = preload("res://scripts/dialogue_catalog.gd")
 const HOTSPOTS := [
 	{"id":"darkroom","name":"Camera oscura","position":Vector2(445, 510),"hint":"Una luce rossa filtra dalla porta. Qui comincia il lavoro sulle fotografie.","radius":76},
@@ -937,6 +938,9 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 		draw_rect(window_rect, Color("#3d514d"))
 		draw_rect(window_rect.grow(-4), Color("#9eae9e", 0.82))
 		draw_rect(Rect2(window_position + Vector2(5, 5), Vector2(16, 49)), Color("#d5d0b6", 0.24))
+		if sign_text == "BAR":
+			# Soft reflections and aged green glass remain below the wooden muntins.
+			draw_texture_rect(BAR_WINDOW_TEXTURE, window_rect, false)
 		draw_line(window_position + Vector2(24, 2), window_position + Vector2(24, 60), Color("#5d665c", 0.86), 2)
 		draw_line(window_position + Vector2(2, 31), window_position + Vector2(46, 31), Color("#5d665c", 0.86), 2)
 		draw_rect(Rect2(window_position + Vector2(-7, 5), Vector2(5, 52)), Color("#86664e"))
