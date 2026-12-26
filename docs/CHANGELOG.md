@@ -1,3 +1,9 @@
+## 2026-12-26 — Stabilizzazione della prova di ripresa interna
+
+- Resa deterministica la regressione di ripresa: prima di avviare una seconda istanza del mondo, il test verifica il contenuto effettivo del file di salvataggio e sospende l'autosave periodico della prima istanza, evitando interferenze temporali tra due mondi simultanei.
+- La nuova istanza deve ripristinare sia l'identificativo del locale sia la posizione interna in un'area libera da arredi.
+- GitHub Actions [run 576](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51965377789), completed/success sul commit `008bd105b707552d1f49b9acad3500b84489213f`: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati.
+
 ## 2026-12-26 — Uscita dagli interni tramite comando esplicito
 
 - Rimossa la transizione automatica all'esterno quando il protagonista raggiunge la soglia: ora il comportamento corrisponde al suggerimento «premi E o usa il pulsante ESCI».
