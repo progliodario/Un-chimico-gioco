@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Archivio adattivo per schermi stretti
+
+- Le schede di `scripts/photo_archive.gd` ora usano una disposizione verticale sotto 520 px e mantengono la disposizione affiancata su viewport più larghi; le miniature restano sopra il testo sui telefoni stretti.
+- Aggiunto un helper deterministico per la soglia responsive, coperto da test a 360 px e 853 px.
+- GitHub Actions run 391 sul commit `830d781a220e5ee790e9a79d7c939dc521aa98cb` completed/success: import/parsing, smoke test e regressione gameplay.
+- La regressione verifica la scelta del layout, non la resa grafica effettiva o l'interazione touch su hardware.
+
 ## 2026-12-26 — Archivio leggibile e micro-dettagli della piazza
 
 - Esteso `scripts/photo_archive.gd` con un indicatore di avanzamento su sei tracce narrative: stampa fissata, indizio della stazione, ricordo della casa, bobina del cinema, lastra del fiume e scelta conclusiva. La barra distingue il completamento effettivo degli episodi dalle fasi intermedie.
