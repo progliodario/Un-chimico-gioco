@@ -850,6 +850,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta del quarto movimento non sopravvive al salvataggio.")
 		quit(1)
 		return
+	var darkroom_ending_art := world.get_node_or_null("DarkroomInteriorArt")
+	if darkroom_ending_art == null or str(darkroom_ending_art.get("archive_choice")) != "preserved":
+		push_error("La scelta conclusiva non aggiorna l'elemento fisico della camera oscura.")
+		quit(1)
+		return
 	world.call("_start_archive_ending")
 	if bool(world.get("dialogue_panel").visible):
 		push_error("Il finale può essere riaperto e modificato dopo la decisione conclusiva.")
