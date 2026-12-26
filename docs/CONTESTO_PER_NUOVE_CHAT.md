@@ -109,7 +109,7 @@ HEAD verificato su `main`: `9ec560aa73a96f2c068fda89e3ef80304b32807e`. Run 539 c
 
 ## Verifica e CI
 
-Ultima verifica automatizzata: GitHub Actions [run 536](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934125360), completed/success sul commit `7ebc7832025aabaa2cade281d5c6b9043f85fd71`. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli su architrave, vetro, finestra e soglia del bar. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
+Ultima verifica automatizzata: GitHub Actions [run 539](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51934489248), completed/success sul commit `9ec560aa73a96f2c068fda89e3ef80304b32807e`. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli su architrave, vetro, finestra e soglia del bar, con geometria della soglia derivata dal rettangolo porta condiviso. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
 
 La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, quarto movimento, tre esiti e reazioni contestuali.
 
