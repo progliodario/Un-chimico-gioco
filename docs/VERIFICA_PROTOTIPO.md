@@ -42,7 +42,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 
 ## Verifiche effettivamente eseguite
 
-- [x] Crossfade soundscape a due player: import/parsing, smoke test e regressione gameplay GitHub Actions run 289, commit `d28820b06661978d549708663daf360eb97f4c0b`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51881231810). Il test headless non verifica l'ascolto o il mix.\n- [x] Import/parsing Godot 4.4.1 in CI.
+- [x] Crossfade soundscape a due player: import/parsing, smoke test e regressione gameplay GitHub Actions run 289, commit `d28820b06661978d549708663daf360eb97f4c0b`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51881231810). Il test headless non verifica l'ascolto o il mix.
+- [x] Import/parsing Godot 4.4.1 in CI.
 - [x] Layout HUD compatto e landscape: test delle distanze tra titolo/archivio e suggerimento/controlli touch; GitHub Actions run 278, commit `02b72d6a0a8154b3c189679fc2af2b34d9a88c7d`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880985457). La run 277 precedente è fallita per un difetto introdotto nel refactoring, poi corretto.
 - [x] Quarto movimento: gating, flusso dialogo, tre esiti, scheda archivio, persistenza e blocco della ripetizione; GitHub Actions run 235, commit `3477747c601f1aa119606b4a7e7f8ae5e78261df`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
 - [x] Reazioni contestuali di barista, Marta e fotografa a ciascuno dei tre esiti finali: nove combinazioni verificate nella GitHub Actions run 248, commit `2481cc18ff228d8f6131b6563de143de7c8ffdd2`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
