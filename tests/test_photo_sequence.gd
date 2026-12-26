@@ -229,7 +229,7 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	world.set("current_room", "station")
-	player.position = Vector2(2590, 370)
+	player.position = Vector2(2640, 420)
 	world.call("_update_nearby")
 	if str(world.get("interact_button").text) != "PARLA":
 		push_error("Marta non è interagibile all'interno della stazione.")

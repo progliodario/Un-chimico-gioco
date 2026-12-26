@@ -100,7 +100,7 @@ func _build_npcs() -> void:
 	station_clerk.set("character_id", "station_clerk")
 	station_clerk.set("character_name", "Marta")
 	station_clerk.set("coat_color", Color("#66716c"))
-	station_clerk.position = Vector2(2590, 370)
+	station_clerk.position = Vector2(2640, 420)
 	add_child(station_clerk)
 	_add_npc_collision(station_clerk)
 	npcs.append(station_clerk)
@@ -369,9 +369,9 @@ func _advance_dialogue() -> void:
 		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
 		if not notes.has(closing_note):
 			notes.append(closing_note)
-		if dialogue_npc_id == "station_clerk" and visited.has("house_memory"):
-			visited["station_clerk_memory"] = true
-		_refresh_notebook()
+	if dialogue_npc_id == "station_clerk" and visited.has("house_memory"):
+		visited["station_clerk_memory"] = true
+	_refresh_notebook()
 	_save_progress()
 	_update_nearby()
 
