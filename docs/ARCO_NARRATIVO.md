@@ -18,7 +18,9 @@ La stazione, la casa e il lungofiume presentano prospettive diverse su persone e
 Il vecchio cinema conserva una bobina incompleta. Una persona lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga. Al lungofiume, una lastra allineata al riflesso restituisce due ombre sul ponte, senza volti né direzione leggibile. I due frammenti si richiamano, ma non dimostrano che siano le stesse persone. Il giocatore può ricostruire l'ordine delle immagini, non ottenere una spiegazione definitiva di ogni gesto.
 
 ### IV. Ciò che resta
-Il protagonista deve decidere come completare l'archivio: rendere pubbliche tutte le immagini, restituirle a chi potrebbe riconoscersi, oppure conservare alcune fotografie senza attribuirle a nessuno. Il finale riflette il modo in cui il giocatore ha trattato le storie incontrate.
+Il protagonista deve decidere come completare l'archivio: rendere pubbliche le immagini lasciando visibili anche i dubbi, restituire le fotografie a chi potrebbe riconoscersi custodendo anonime quelle senza destinatario certo, oppure conservare tutto senza attribuire una storia definitiva. Il finale riflette il modo in cui il giocatore ha trattato le storie incontrate.
+
+**Prima implementazione interattiva:** il banco della camera oscura sblocca il quarto movimento solo dopo la fotografia delle 18:10, il riscontro alla stazione, la memoria della casa, la bobina del cinema, la lastra del lungofiume e la scelta precedente con la fotografa. La scena propone tre decisioni — condividere, restituire, custodire — che vengono salvate in `visited.archive_ending_choice` e aggiungono una scheda illustrata all'archivio. La regressione headless copre gating, flusso di dialogo, tutte e tre le scelte, persistenza e impossibilità di riaprire/modificare la decisione. È una prima struttura giocabile del movimento IV, non ancora un finale completo rifinito con scena, audio, animazioni e test visivo.
 
 ## Personaggi: linee guida
 
