@@ -144,10 +144,10 @@ func _build_hud() -> void:
 	top.add_child(location_label)
 
 	var notebook_button := Button.new()
-	notebook_button.text = "TACCUINO"
+	notebook_button.text = "ARCHIVIO"
 	notebook_button.anchor_left = 1.0
 	notebook_button.anchor_right = 1.0
-	notebook_button.offset_left = -158
+	notebook_button.offset_left = -170
 	notebook_button.offset_top = 18
 	notebook_button.offset_right = -18
 	notebook_button.offset_bottom = 62
@@ -175,32 +175,14 @@ func _build_hud() -> void:
 	bottom.add_child(hint_label)
 
 	notebook_panel = PanelContainer.new()
-	notebook_panel.anchor_left = 0.5
-	notebook_panel.anchor_top = 0.5
-	notebook_panel.anchor_right = 0.5
-	notebook_panel.anchor_bottom = 0.5
-	notebook_panel.offset_left = -210
-	notebook_panel.offset_top = -145
-	notebook_panel.offset_right = 210
-	notebook_panel.offset_bottom = 145
+	notebook_panel.set_script(preload("res://scripts/photo_archive.gd"))
+	notebook_panel.anchor_left = 0.08
+	notebook_panel.anchor_top = 0.12
+	notebook_panel.anchor_right = 0.92
+	notebook_panel.anchor_bottom = 0.88
 	notebook_panel.visible = false
-	notebook_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(notebook_panel)
-	var notebook_content := VBoxContainer.new()
-	notebook_content.add_theme_constant_override("separation", 12)
-	notebook_panel.add_child(notebook_content)
-	var notebook_title := Label.new()
-	notebook_title.text = "TACCUINO  •  APPUNTI"
-	notebook_title.add_theme_font_size_override("font_size", 18)
-	notebook_title.add_theme_color_override("font_color", Color("#eee3d0"))
-	notebook_content.add_child(notebook_title)
-	notebook_label = Label.new()
-	notebook_label.custom_minimum_size = Vector2(380, 210)
-	notebook_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	notebook_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	notebook_label.add_theme_font_size_override("font_size", 15)
-	notebook_label.add_theme_color_override("font_color", Color("#eee3d0"))
-	notebook_content.add_child(notebook_label)
+	notebook_label = notebook_panel.get("notes_label")
 	_refresh_notebook()
 
 	var joystick := Control.new()
@@ -384,15 +366,10 @@ func _toggle_notebook() -> void:
 
 
 func _refresh_notebook() -> void:
-	if not is_instance_valid(notebook_label):
+	if not is_instance_valid(notebook_panel):
 		return
-	if notes.is_empty():
-		notebook_label.text = "Per ora il taccuino è vuoto. Parla con le persone e osserva i luoghi per raccogliere appunti."
-		return
-	var entries := PackedStringArray()
-	for note in notes:
-		entries.append("• " + note)
-	notebook_label.text = "\n\n".join(entries)
+	notebook_panel.call("refresh", photo_stage, visited, notes)
+	notebook_label = notebook_panel.get("notes_label")
 
 
 func _add_obstacle(rect: Rect2) -> void:

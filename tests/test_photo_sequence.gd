@@ -143,7 +143,12 @@ func _run_photo_sequence_test() -> void:
 	world.call("_toggle_notebook")
 	var journal_panel: PanelContainer = world.get("notebook_panel")
 	if not journal_panel.visible:
-		push_error("Il taccuino non si apre.")
+		push_error("L'archivio fotografico non si apre.")
+		quit(1)
+		return
+	var initial_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not initial_archive_entries.is_empty():
+		push_error("L'archivio mostra fotografie non ancora scoperte.")
 		quit(1)
 		return
 
@@ -162,6 +167,11 @@ func _run_photo_sequence_test() -> void:
 		return
 	if saved_notes.size() != 1 or not str(saved_notes[0]).contains("corriera"):
 		push_error("L'indizio narrativo non è stato registrato una sola volta.")
+		quit(1)
+		return
+	var photo_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not photo_archive_entries.has("photo_18_10"):
+		push_error("La fotografia sviluppata non compare nell'archivio illustrato.")
 		quit(1)
 		return
 
@@ -185,6 +195,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il riscontro della stazione non viene registrato come scoperto.")
 		quit(1)
 		return
+	var station_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not station_archive_entries.has("station_board"):
+		push_error("Il riscontro della stazione non compare nell'archivio.")
+		quit(1)
+		return
 
 	world.set("current_room", "house")
 	player.position = Vector2(675, 1615)
@@ -192,6 +207,11 @@ func _run_photo_sequence_test() -> void:
 	var complete_notes: Array = world.get("notes")
 	if complete_notes.size() != 3 or not str(complete_notes[2]).contains("Lidia"):
 		push_error("La scoperta nella casa non collega correttamente la ricevuta a Lidia.")
+		quit(1)
+		return
+	var house_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not house_archive_entries.has("house_envelope"):
+		push_error("La busta della casa non compare nell'archivio.")
 		quit(1)
 		return
 
@@ -286,6 +306,11 @@ func _run_photo_sequence_test() -> void:
 			choice_note_found = true
 	if not choice_note_found:
 		push_error("La scelta narrativa non produce un appunto consultabile.")
+		quit(1)
+		return
+	var choice_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not choice_archive_entries.has("photographer_choice"):
+		push_error("La decisione sulla fotografia non compare nell'archivio.")
 		quit(1)
 		return
 	world.call("_advance_dialogue")

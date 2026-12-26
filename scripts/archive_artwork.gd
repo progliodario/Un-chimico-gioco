@@ -1,0 +1,76 @@
+extends Control
+
+var artwork_kind := "bus_stop"
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#e7dcc2"))
+	draw_rect(Rect2(4, 4, size.x - 8, size.y - 8), Color("#f3ead7"))
+	draw_rect(Rect2(9, 9, size.x - 18, size.y - 18), Color("#b8c2b2"))
+	match artwork_kind:
+		"bus_stop":
+			_draw_bus_stop()
+		"station_board":
+			_draw_station_board()
+		"envelope":
+			_draw_envelope()
+		"shared_photo":
+			_draw_shared_photo()
+		"kept_photo":
+			_draw_kept_photo()
+	for i in range(12):
+		var px := 13.0 + fposmod(float(i * 29 + 7), maxf(size.x - 26.0, 1.0))
+		var py := 12.0 + fposmod(float(i * 17 + 3), maxf(size.y - 24.0, 1.0))
+		draw_circle(Vector2(px, py), 0.65, Color("#f7f0df", 0.35))
+
+
+func _draw_bus_stop() -> void:
+	draw_rect(Rect2(10, 10, size.x - 20, 32), Color("#a9b8b0"))
+	draw_colored_polygon(PackedVector2Array([Vector2(10, 42), Vector2(size.x - 10, 42), Vector2(size.x - 10, size.y - 10), Vector2(10, size.y - 10)]), Color("#c1b69d"))
+	draw_colored_polygon(PackedVector2Array([Vector2(14, 53), Vector2(size.x - 14, 53), Vector2(size.x - 14, 63), Vector2(14, 63)]), Color("#87917e"))
+	draw_rect(Rect2(27, 35, 4, 39), Color("#665f51"))
+	draw_rect(Rect2(size.x - 30, 35, 4, 39), Color("#665f51"))
+	draw_line(Vector2(24, 35), Vector2(size.x - 24, 35), Color("#655d50"), 4)
+	draw_line(Vector2(24, 40), Vector2(size.x - 24, 40), Color("#e0d5bd", 0.7), 1)
+	draw_circle(Vector2(48, 65), 10, Color("#394641"), false, 1.6)
+	draw_circle(Vector2(91, 65), 10, Color("#394641"), false, 1.6)
+	draw_line(Vector2(48, 65), Vector2(66, 51), Color("#4b5148"), 2)
+	draw_line(Vector2(66, 51), Vector2(91, 65), Color("#4b5148"), 2)
+	draw_line(Vector2(48, 65), Vector2(72, 65), Color("#4b5148"), 2)
+	draw_line(Vector2(66, 51), Vector2(70, 65), Color("#4b5148"), 2)
+	draw_rect(Rect2(42, 42, 12, 7), Color("#a77d52"))
+	draw_rect(Rect2(size.x - 17, 47, 8, 24), Color("#57544b"))
+	draw_circle(Vector2(size.x - 13, 43), 5, Color("#b28f72"))
+
+
+func _draw_station_board() -> void:
+	draw_rect(Rect2(17, 15, size.x - 34, 55), Color("#46534f"))
+	draw_rect(Rect2(21, 19, size.x - 42, 47), Color("#d5c6a6"))
+	draw_line(Vector2(26, 31), Vector2(size.x - 25, 31), Color("#796d58"), 2)
+	draw_line(Vector2(26, 43), Vector2(size.x - 25, 43), Color("#796d58"), 2)
+	draw_line(Vector2(26, 55), Vector2(size.x - 25, 55), Color("#796d58"), 2)
+	draw_rect(Rect2(28, 48, 34, 5), Color("#a35c4c"))
+	draw_rect(Rect2(70, 48, 28, 5), Color("#65766d"))
+	draw_line(Vector2(95, 14), Vector2(95, 71), Color("#b6a58a", 0.6), 1)
+
+
+func _draw_envelope() -> void:
+	draw_rect(Rect2(12, 12, size.x - 24, size.y - 24), Color("#8d826e"))
+	draw_rect(Rect2(20, 18, size.x - 40, size.y - 36), Color("#e5d7b8"))
+	draw_colored_polygon(PackedVector2Array([Vector2(20, 18), Vector2(size.x * 0.5, 53), Vector2(size.x - 20, 18)]), Color("#c4b28f"))
+	draw_line(Vector2(20, size.y - 18), Vector2(size.x * 0.5, 48), Color("#9d896b"), 1.5)
+	draw_line(Vector2(size.x - 20, size.y - 18), Vector2(size.x * 0.5, 48), Color("#9d896b"), 1.5)
+	draw_rect(Rect2(49, 59, 27, 3), Color("#8a765e"))
+	draw_rect(Rect2(49, 65, 38, 2), Color("#9b886c"))
+
+
+func _draw_shared_photo() -> void:
+	_draw_bus_stop()
+	draw_rect(Rect2(8, 8, size.x - 16, 5), Color("#d0bfa0", 0.8))
+	draw_line(Vector2(13, size.y - 11), Vector2(size.x - 13, size.y - 11), Color("#a58e6d"), 1)
+
+
+func _draw_kept_photo() -> void:
+	_draw_bus_stop()
+	draw_rect(Rect2(9, 9, size.x - 18, size.y - 18), Color("#52615a", 0.12), false, 2)
+	draw_circle(Vector2(size.x * 0.5, size.y * 0.5), 18, Color("#d9c9a9", 0.12))
