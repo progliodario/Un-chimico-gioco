@@ -297,7 +297,7 @@ func _build_station_timetable_art() -> void:
 	var timetable := Node2D.new()
 	timetable.name = "StationTimetableArt"
 	timetable.set_script(preload("res://scripts/station_timetable_art.gd"))
-	timetable.position = Vector2(2530, 330)
+	timetable.position = Vector2(2530, 300)
 	timetable.call("set_clue_found", bool(visited.get("station_clue", false)))
 	add_child(timetable)
 
@@ -306,7 +306,7 @@ func _build_house_receipt_art() -> void:
 	var receipt := Node2D.new()
 	receipt.name = "HouseReceiptArt"
 	receipt.set_script(preload("res://scripts/house_receipt_art.gd"))
-	receipt.position = Vector2(675, 1615)
+	receipt.position = Vector2(675, 1580)
 	receipt.call("set_memory_revealed", bool(visited.get("house_memory", false)))
 	add_child(receipt)
 
