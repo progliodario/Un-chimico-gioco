@@ -74,6 +74,8 @@ func _ready() -> void:
 	_build_river_plate_art()
 	_build_cinema_screen_art()
 	_build_cinema_beam_art()
+	_build_station_timetable_art()
+	_build_house_receipt_art()
 	_build_hud()
 	_build_soundscape()
 	queue_redraw()
@@ -289,6 +291,24 @@ func _build_cinema_beam_art() -> void:
 	beam.set_script(preload("res://scripts/cinema_beam_art.gd"))
 	beam.position = Vector2(2620, 1422)
 	add_child(beam)
+
+
+func _build_station_timetable_art() -> void:
+	var timetable := Node2D.new()
+	timetable.name = "StationTimetableArt"
+	timetable.set_script(preload("res://scripts/station_timetable_art.gd"))
+	timetable.position = Vector2(2530, 330)
+	timetable.call("set_clue_found", bool(visited.get("station_clue", false)))
+	add_child(timetable)
+
+
+func _build_house_receipt_art() -> void:
+	var receipt := Node2D.new()
+	receipt.name = "HouseReceiptArt"
+	receipt.set_script(preload("res://scripts/house_receipt_art.gd"))
+	receipt.position = Vector2(675, 1615)
+	receipt.call("set_memory_revealed", bool(visited.get("house_memory", false)))
+	add_child(receipt)
 
 
 func _build_darkroom_art() -> void:
@@ -1180,6 +1200,9 @@ func _interact() -> void:
 				if not visited.has("station_clue"):
 					visited["station_clue"] = true
 					notes.append(station_note)
+					var timetable_art := get_node_or_null("StationTimetableArt")
+					if timetable_art != null:
+						timetable_art.call("set_clue_found", true)
 					current_hint = "La corsa delle 18:10 risulta ancora in servizio, ma qualcuno ha inciso il contrario sul tabellone. La discrepanza è stata annotata."
 				else:
 					current_hint = "La scritta incisa accanto alla corsa delle 18:10 contraddice gli orari ufficiali."
@@ -1201,6 +1224,9 @@ func _interact() -> void:
 				if not visited.has("house_memory"):
 					visited["house_memory"] = true
 					notes.append("Casa: nella busta c'è una ricevuta per riparare una bicicletta, datata proprio il giorno della corsa delle 18:10. Sul retro: «Lidia, ti aspetto alla pensilina»." )
+					var receipt_art := get_node_or_null("HouseReceiptArt")
+					if receipt_art != null:
+						receipt_art.call("set_memory_revealed", true)
 					current_hint = "La ricevuta collega la bicicletta alla corsa delle 18:10. Sul retro qualcuno ha lasciato un messaggio per Lidia."
 				else:
 					current_hint = "La busta contiene la ricevuta della bicicletta e il messaggio per Lidia."
