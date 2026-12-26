@@ -107,6 +107,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("La piazza non contiene una tenda da sole animabile.")
 		quit(1)
 		return
+	var animated_prop_phases: Array[float] = []
+	for child in world.get_children():
+		if child.is_in_group("world_props") and str(child.get("prop_kind")) in ["tree", "flowerbed", "clothesline", "awning"]:
+			animated_prop_phases.append(float(child.get("sway_phase")))
+	if animated_prop_phases.size() < 4:
+		push_error("Non sono presenti abbastanza props ambientali animati per una verifica delle fasi.")
+		quit(1)
+		return
+	for phase_index in range(1, animated_prop_phases.size()):
+		if is_equal_approx(animated_prop_phases[0], animated_prop_phases[phase_index]):
+			push_error("Le animazioni ambientali partono tutte sincronizzate invece di avere fasi spaziali distinte.")
+			quit(1)
+			return
 	var initial_awning_phase := float(awning_prop.get("sway_phase"))
 	awning_prop.call("_process", 0.5)
 	if float(awning_prop.get("sway_phase")) <= initial_awning_phase:
@@ -295,9 +308,11 @@ func _run_photo_sequence_test() -> void:
 		var npc_sprite := npc.get_node_or_null("CharacterSprite") as Sprite2D
 		var npc_shadow := npc.get_node_or_null("CharacterShadow") as Polygon2D
 		var initial_npc_y := npc_sprite.position.y if npc_sprite != null else 0.0
+		var initial_npc_x := npc_sprite.position.x if npc_sprite != null else 0.0
+		var initial_npc_rotation := npc_sprite.rotation if npc_sprite != null else 0.0
 		npc.call("_process", 0.35)
-		if npc_sprite == null or npc_shadow == null or is_equal_approx(npc_sprite.position.y, initial_npc_y):
-			push_error("Un personaggio non aggiorna il movimento idle o l'ombra di contatto.")
+		if npc_sprite == null or npc_shadow == null or is_equal_approx(npc_sprite.position.y, initial_npc_y) or is_equal_approx(npc_sprite.position.x, initial_npc_x) or is_equal_approx(npc_sprite.rotation, initial_npc_rotation):
+			push_error("Un personaggio non aggiorna respirazione, spostamento o gesto idle.")
 			quit(1)
 			return
 	var npc_idle_positions: Array[float] = []
