@@ -944,19 +944,26 @@ func _building(rect: Rect2, wall: Color, roof: Color, sign_text: String) -> void
 		draw_rect(Rect2(window_position + Vector2(-7, 61), Vector2(62, 5)), Color("#b49a76"))
 		draw_line(window_position + Vector2(0, 65), window_position + Vector2(48, 65), Color("#e2c9a4", 0.6), 1)
 
-	var door_position := rect.position + Vector2(rect.size.x * 0.5 - 27, rect.size.y - 82)
-	var door_rect := Rect2(door_position, Vector2(54, 82))
+	var door_rect := _building_door_rect(rect)
+	var door_position := door_rect.position
 	draw_rect(door_rect.grow(5), Color("#514236"))
 	draw_rect(door_rect, Color("#66503e"))
 	if sign_text == "BAR":
 		# Keep the timber grain inside the existing door opening and preserve its frame.
 		draw_texture_rect(BAR_DOOR_TEXTURE, door_rect, false)
-	draw_rect(Rect2(door_position + Vector2(6, 8), Vector2(42, 68)), Color("#82684d"))
+	draw_rect(Rect2(door_position + Vector2(6, 8), Vector2(42, 68)), Color("#82684d", 0.20 if sign_text == "BAR" else 1.0))
 	draw_rect(Rect2(door_position + Vector2(11, 13), Vector2(32, 25)), Color("#53635e", 0.85))
-	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a"))
+	draw_rect(Rect2(door_position + Vector2(11, 44), Vector2(32, 27)), Color("#5d493a", 0.20 if sign_text == "BAR" else 1.0))
 	draw_circle(door_position + Vector2(43, 45), 2.4, Color("#d8bd8c"))
 	draw_rect(Rect2(door_position + Vector2(-8, 82), Vector2(70, 7)), Color("#9a8871"))
 	draw_line(door_position + Vector2(-8, 82), door_position + Vector2(62, 82), Color("#d5c4a5", 0.65), 1)
+
+
+func _building_door_rect(building_rect: Rect2) -> Rect2:
+	return Rect2(
+		building_rect.position + Vector2(building_rect.size.x * 0.5 - 27, building_rect.size.y - 82),
+		Vector2(54, 82)
+	)
 
 func _draw_room_details() -> void:
 	# Interiors are drawn inside the same continuous world, behind the roofless cutaway walls.
