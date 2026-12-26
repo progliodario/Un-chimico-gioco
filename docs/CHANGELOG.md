@@ -1,5 +1,12 @@
 # Changelog di sviluppo
 
+## 2026-12-26 — Crossfade tra soundscape ambientali
+
+- Sostituito il cambio immediato del loop con una transizione incrociata di 1,6 secondi tra due AudioStreamPlayer: il nuovo ambiente entra gradualmente mentre quello precedente sfuma.
+- Gestito anche il cambio rapido di ambiente durante una transizione: viene mantenuto il player più udibile e riutilizzato quello più attenuato, evitando di accumulare loop.
+- La run 289 sul commit d28820b06661978d549708663daf360eb97f4c0b ha superato import/parsing Godot 4.4.1, smoke test e regressione gameplay. [Apri la run 289](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51881231810).
+- La CI non ascolta l'audio: durata percepita, livelli, click e qualità del mix devono ancora essere verificati su dispositivo reale.
+
 ## 2026-12-26 — HUD adattivo per schermi mobili
 
 - Riorganizzato il layout dell'interfaccia in base alla larghezza del viewport: pannello titolo e archivio non si sovrappongono, i controlli touch mantengono una distanza minima, il suggerimento si sposta sopra joystick e pulsante d'interazione sui viewport stretti, mentre i dialoghi si ridimensionano.
