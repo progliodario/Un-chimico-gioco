@@ -1,6 +1,202 @@
+# Changelog di sviluppo
+
 ## 2026-12-26 — HUD adattivo per schermi mobili
 
 - Riorganizzato il layout dell'interfaccia in base alla larghezza del viewport: pannello titolo e archivio non si sovrappongono, i controlli touch mantengono una distanza minima, il suggerimento si sposta sopra joystick e pulsante d'interazione sui viewport stretti, mentre i dialoghi si ridimensionano.
 - Aggiunta una regressione headless che esercita viewport 360×640 e 853×480 e verifica la separazione dei pannelli e dei controlli.
 - La prima run 277 ha individuato due difetti introdotti nel refactoring (inizializzazione del pannello superiore e rientro del blocco responsive); corretti entrambi. Run 278 sul commit 02b72d6a0a8154b3c189679fc2af2b34d9a88c7d completed/success. [Apri la run 278](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880985457).
 - La verifica headless controlla gli offset e la logica di layout, non l'aspetto finale o la risposta al tocco su un dispositivo fisico.
+
+## 2026-12-26 — Traccia fisica della scelta finale
+
+- La camera oscura ora conserva una rappresentazione fisica della decisione conclusiva sul banco: stampe condivise, buste da restituire o scatola d'archivio.
+- Il valore viene ricostruito da visited.archive_ending_choice al caricamento e aggiornato immediatamente quando il giocatore sceglie; non viene introdotto un inventario o un sistema di oggetti separato.
+- La regressione verifica la sincronizzazione del valore salvato con lo stato dell'illustrazione. GitHub Actions run 261 sul commit d1589e98a9a220f084dcf721fdd54071ca0da47f completed/success. [Apri la run 261](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880325955).
+- Il test headless non verifica il rendering: posizione, leggibilità e qualità grafica della traccia sul banco restano da osservare in finestra.
+
+
+## 2026-12-26 — Reazioni dei personaggi alla scelta conclusiva
+
+- Aggiunte al catalogo dialoghi nove reazioni contestuali: barista, Marta e fotografa reagiscono a ciascuna delle tre decisioni sull'archivio (condividere, restituire, custodire).
+- Le battute riconoscono le conseguenze pratiche della decisione senza risolvere il mistero o dichiarare una versione definitiva degli eventi.
+- Regressione estesa per verificare tutte le combinazioni personaggio/esito. GitHub Actions run 248 sul commit 2481cc18ff228d8f6131b6563de143de7c8ffdd2 completed/success. [Apri la run 248](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51880141554).
+
+## 2026-12-26 — Quarto movimento: ciò che resta
+
+- Implementata una prima conclusione interattiva al banco della camera oscura, accessibile solo dopo il completamento della fotografia 18:10, della stazione, della memoria della casa, della bobina del cinema, della lastra del lungofiume e della scelta con la fotografa.
+- Il giocatore sceglie una sola volta tra condividere le immagini con i dubbi, restituirle a chi potrebbe riconoscersi custodendo anonime le altre, oppure conservare l'archivio senza attribuzioni definitive.
+- La decisione è salvata in visited.archive_ending_choice, aggiunge un appunto e una scheda illustrata; la scena non può essere riaperta per cambiare esito.
+- Estesi i controlli headless per prerequisiti, dialogo a tre battute, visibilità delle tre opzioni, tutti e tre gli esiti, aggiornamento dell'archivio, persistenza e blocco della ripetizione.
+- Il primo test ha individuato un difetto nel test stesso: le due scelte di prova successive non attraversavano tutte le battute del dialogo e lasciavano la finestra aperta. Il test è stato corretto per seguire il flusso reale; run 235 sul commit 3477747c601f1aa119606b4a7e7f8ae5e78261df è completed/success. [Apri la run 235](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879889964).
+- Il movimento IV è ora prototipato, ma non costituisce ancora il finale 1.0: mancano rifinitura narrativa, scena/animazioni conclusive, audio, verifica in finestra e prova in una partita completa.
+
+## 2026-12-26 — Tende da sole animate dal vento
+
+- Estesa l'animazione ambientale dei props: le tende da sole ora oscillano con una deformazione minima e sfasata tra le fasce, senza modificare ingombri o posizione.
+- La regressione verifica che la fase delle tende avanzi; GitHub Actions run 221 sul commit d412661e4e154ea7bf8440d0beeb81e7cc507682 è completed/success.
+- Il primo tentativo di test delle ombre aveva usato un metodo inesistente per ottenere l'indice dei figli; il test è stato corretto usando Node.get_index(), e la run 215 è poi passata. La run 221 conferma anche la nuova animazione.
+- Nessuna verifica grafica in finestra: ampiezza, fluidità e leggibilità del movimento restano da osservare su viewport reale.
+
+## 2026-12-26 — Ombre di contatto per protagonisti e NPC
+
+- Aggiunta un'ombra ellittica semi-trasparente al protagonista e a ciascuno dei tre NPC.
+- Le ombre sono nodi Polygon2D separati, con poligono a 12 vertici, collocati al punto d'appoggio e aggiunti prima degli sprite per rispettare l'ordine di disegno.
+- Movimento, collisioni, Y-sort, dialoghi e persistenza non sono stati modificati.
+- Estesa la regressione per controllare presenza, numero di vertici e ordine dei nodi. GitHub Actions run 215 sul commit `4ccc4fc16756f0c6531b89cd477a77d132260404` è completed/success: import/parsing, smoke test e regressione gameplay. La verifica visiva resta da eseguire.
+
+## 2026-12-26 — Pavimentazione illustrata della piazza
+
+- Aggiunta in `world.gd` una superficie in pietra a perimetro trapezoidale per lo spazio aperto davanti al bar: giunti orizzontali e leggermente svasati, segni d'usura e due canalette di drenaggio.
+- La superficie viene disegnata dopo il terreno e prima delle strade: i percorsi restano visivamente prioritari. Non sono state modificate collisioni, hotspot, porte, posizioni dei props o navigazione.
+- Aggiunta regressione per la presenza del passaggio di disegno e per i quattro vertici del perimetro.
+- La prima CI (run 194) ha rilevato un'inferenza di tipo mancante nella coordinata delle scanalature; il tipo è stato esplicitato. La run 195 sul commit `31ea1d526bef66e6b0ac048789cf314e2623eb31` è completed/success: import/parsing, smoke test e regressione gameplay. [Apri la run 195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
+- Il test verifica la geometria dichiarata, non la resa visiva: la piazza deve ancora essere osservata in finestra e su viewport mobile.
+
+
+## 2026-12-26 — Primo passaggio architettonico sulle facciate
+
+- Rifinito il renderer comune delle cinque facciate principali in `world.gd`: tetti con tracce di tegole, fasce di intonaco, insegne su supporto, finestre con vetri/cornici/montanti/persiane, porte pannellate, maniglie e soglie.
+- La geometria delle collisioni e gli ingressi non sono stati modificati; l'intervento è esclusivamente grafico.
+- Godot 4.4.1 ha superato import/parsing, smoke test e regressione gameplay nella run 189 (commit `ba155960642888131691fad45546c9b9fd311843`); run 190 (commit `cbaf80f7e7f075f72b3bd4cee2c72acdb79476a8`) ha verificato la successiva pulizia delle primitive di disegno.
+- La resa non è stata osservata in finestra: resta un passaggio procedurale intermedio, non architettura finale.
+
+## 2026-12-26 — Increspature animate al lungofiume
+
+- Aggiunto `scripts/river_water_art.gd`, un livello CanvasItem con riflessi mobili, piccoli punti luce e canne sulla riva.
+- Le onde sono contenute nelle fasce d'acqua e lasciano liberi i due ponti; l'elemento viene ordinato dietro personaggi e props.
+- La regressione headless verifica la creazione del nodo e l'avanzamento della fase periodica, ma non il disegno su schermo.
+- GitHub Actions run 187 sul commit `aaaf961a79c3e287fddbeed7bc01ae4567350fbf`: completed/success.
+
+## 2026-12-26 — Kit ambientale originale: 42 props in 14 famiglie
+
+- Esteso `scripts/world_prop.gd` con 11 famiglie aggiuntive: fioriere, biciclette, bacheche, cassette postali, casse, cestini, tende, aiuole, staccionate, fili per il bucato e segnaletica.
+- Distribuiti i nuovi elementi tra piazza, casa, stazione, bar e cinema, mantenendoli come nodi separati Y-sortable.
+- Aggiunti dettagli vettoriali originali e leggere oscillazioni per vegetazione e panni; nessuna dipendenza esterna o asset di licenza.
+- Aggiornata la regressione: conteggio esatto di 42 props e presenza di tutte le nuove tipologie.
+- Durante la prima verifica CI sono emersi un'inferenza di tipo mancante per il colore dei panni e un conteggio atteso errato; entrambi corretti prima della verifica finale.
+- GitHub Actions run 185 sul commit `5e94262846f09f5c681d4e99473402d20987a1f5`: completed/success.
+
+## 2026-12-26 — Suggerimenti contestuali e priorità delle interazioni al lungofiume
+
+- Il pulsante e il suggerimento descrivono le fasi del puzzle: lastra da osservare, tacche da allineare, confronto con il riflesso e risultato delle due ombre.
+- La presenza della fotografa entro il raggio di dialogo mantiene la priorità sull'hotspot del fiume; il suggerimento del puzzle non sovrascrive quello della conversazione.
+- Aggiunta regressione per i suggerimenti e la sovrapposizione dei raggi d'interazione. GitHub Actions run 179 sul commit `93b305c369edc89dcf90224480fdbd76a40e7efc` e run 180 sul commit `6b7d01fc8f76d83ac79ac35a1c35bc0619b85923`: completed/success.
+
+## 2026-12-26 — Lastra fotografica visibile nel mondo
+
+- Aggiunto `scripts/river_plate_art.gd`: un elemento ambientale illustrato sul bordo del fiume rende visibile il punto di interesse prima dell'interazione.
+- La lastra cambia stato grafico tra coperta, recuperata e allineata; la fase finale mostra due ombre indistinte, coerenti con il limite informativo del puzzle.
+- La regressione verifica creazione del nodo e sincronizzazione di `plate_stage`; non dichiara verificata la qualità della resa in finestra.
+- GitHub Actions run 176 sul commit `3fdb671a493dcd057b73ac932c1350566f525d4f`: completed/success.
+
+## 2026-12-26 — Terzo episodio fotografico: le ombre sul lungofiume
+
+- Dopo aver completato la bobina del cinema, il giocatore può trovare una lastra fotografica presso il ponte sul fiume e allinearla al riflesso dell'acqua.
+- Il confronto mostra due ombre senza volti né direzione leggibile: aggiunge un indizio, non una soluzione certa sull'identità delle persone o sul pacco della stazione.
+- Aggiunti appunto persistente, scheda illustrata dedicata, azioni contestuali a due passaggi e reazioni di Marta e della fotografa.
+- La regressione copre lo sblocco condizionale, il puzzle, archivio, appunto, dialoghi e salvataggio. Le prime esecuzioni hanno evidenziato un fixture incompleto e un ramo di dialogo collocato nel personaggio sbagliato; entrambi corretti prima della verifica finale.
+- La regressione successiva verifica anche che la lastra resti non disponibile prima della bobina e che riguardare l'immagine non duplichi l'appunto. GitHub Actions run 172 sul commit `27e0b5fd435ae44e6ccc921e145a3f4f78331468` e run 174 sul commit `85d954b121066bc7694677a7a35c023bc4a9eb96`: entrambe completed/success.
+
+## 2026-12-26 — Salvataggio sugli eventi di ciclo di vita
+
+- Il mondo forza il salvataggio quando l'app viene sospesa, perde il focus, riceve una richiesta di chiusura della finestra o una richiesta Android di ritorno/uscita.
+- Il salvataggio usa il percorso atomico già esistente (file temporaneo e backup), senza introdurre un secondo formato o un nuovo sistema parallelo.
+- La regressione headless imposta posizioni nuove e invia le notifiche di sospensione, perdita del focus, chiusura finestra e richiesta Android di ritorno, poi rilegge il ConfigFile per verificare che la posizione sia stata effettivamente scritta.
+- GitHub Actions run 178 sul commit `1e9025f36fdeddf6ecfdd280d159bcf3e15163a0`: completed/success.
+- GitHub Actions run 167 sul commit `65dbb5c2656e8f580568c7e5ceaa22cfc0e877bb`: completed/success. La copertura headless non equivale ancora a una prova su Android fisico.
+
+## 2026-12-26 — Reazioni narrative alla bobina del cinema
+
+- Dopo la proiezione, Marta rilegge il registro e osserva che il pacco non risulta preso in carico; la fotografa commenta il fotogramma bruciato senza colmare ciò che non è visibile.
+- Le reazioni sono condizionali allo stato del secondo episodio e agli incontri precedenti; nessuna delle due offre una soluzione definitiva.
+- Aggiunta regressione per i dialoghi successivi al cinema. La prima esecuzione ha evidenziato che il fixture di recupero del salvataggio non conteneva i flag narrativi necessari al test successivo; il fixture è stato corretto senza cambiare la progressione di gioco. GitHub Actions run 164 sul commit `9faea246816a5ee769c593d52c33720dae7c64fd`: completed/success.
+
+## 2026-12-26 — Primo soundscape originale e adattivo
+
+- Creati tre loop WAV originali senza campioni esterni: ambiente della cittadina (acqua, vento e richiami lontani), camera oscura (ventilazione e gocce) e proiettore del cinema (motore e trascinamento della pellicola).
+- Il soundscape cambia in base all'ambiente interno/esterno e usa un livello di volume prudente.
+- La regressione carica tutte e tre le risorse e verifica formato, sample rate e contenuto. Non è stato eseguito un ascolto su speaker o dispositivo fisico.
+- GitHub Actions run 159 sul commit `4e697b559f5fe2054d2035d270df43251006b92e`: completed/success.
+
+## 2026-12-26 — Secondo episodio fotografico: la bobina del cinema
+
+- Aggiunta una nuova interazione nel vecchio cinema: il giocatore allinea i segni di registro della pellicola e avvia la proiezione.
+- La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma successivo è bruciato e non rivela chi torni a prenderlo.
+- La scoperta produce un appunto persistente e una scheda illustrata nell'archivio; lo stato della bobina è salvato nella progressione esistente.
+- Aggiunto un primo disegno del banco di proiezione e della luce sullo schermo.
+- GitHub Actions run 156 sul commit `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`: completed/success, inclusi allineamento, proiezione, archivio e salvataggio.
+
+## 2026-12-26 — Camera oscura, porte fisiche e catalogo dialoghi
+
+- Aggiunto un primo set dressing illustrato della camera oscura: pavimento consumato, stampe appese, scaffale, banco, ingranditore, vasche chimiche, lavello e stampa fotografica che cambia con la progressione.
+- La grafica dell'interno viene istanziata nelle esecuzioni grafiche; la CI headless verifica parsing, avvio e sincronizzazione dello stato, non la resa visiva.
+- Le uscite dagli interni ora richiedono di raggiungere il vano porta: attraversare una parete laterale non fa più uscire dal locale; il pulsante contestuale segnala l'uscita solo vicino alla porta.
+- Estratti i dialoghi dei tre personaggi in `dialogue_catalog.gd`, con condizioni per primo incontro, incontri successivi e progressione della fotografia.
+- Regressione estesa con porte fisiche e catalogo. GitHub Actions run 153 sul commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`: completed/success.
+
+## 2026-12-26 — Marta e la memoria della stazione
+
+- Introdotta Marta, ex addetta alla biglietteria, come terzo personaggio ricorrente e NPC fisicamente presente nella sala d'attesa.
+- Gli NPC interni sono ora interagibili senza uscire dall'edificio; la priorità dell'interazione distingue la persona dal tabellone della stazione.
+- Il dialogo di Marta evolve dopo la scoperta della busta: un dettaglio quotidiano (due panini) amplia il ricordo di Lidia senza trasformarlo in una spiegazione definitiva.
+- La seconda conversazione produce una scheda nell'archivio; il nuovo flag e il primo incontro sono persistenti.
+- La regressione ha individuato e corretto una sovrapposizione tra raggio d'interazione di Marta e tabellone: il personaggio è stato riposizionato per mantenere entrambi gli hotspot raggiungibili.
+- GitHub Actions run 143 sul commit `e2e6ae652ceac355b2aabd2a58445e166f660df2`: completed/success, inclusi i test di accesso, dialoghi, conseguenze e salvataggio.
+
+## 2026-12-26 — Kit vettoriale originale per i personaggi
+
+- Aggiunti `art/player_sheet.svg` e `art/npc_sheet.svg`: sprite originali con palette e proporzioni coordinate.
+- Il protagonista usa quattro orientamenti e quattro frame di camminata per direzione, composti in `SpriteFrames` tramite `AtlasTexture`.
+- Barista e fotografa condividono il foglio NPC ma occupano regioni distinte e hanno silhouette/accessori differenziati.
+- Test headless superati nella GitHub Actions run 139 sul commit `b6fa3d880e9a9f9a65c7b4cbe9f38dd7978e5d99`.
+
+## 2026-12-26 — Archivio fotografico illustrato
+
+- Sostituito il taccuino essenziale con un archivio adattivo: schede progressive per fotografia, riscontro alla stazione, busta della casa e scelta di condivisione.
+- Gli appunti completi restano leggibili; i reperti compaiono solo dopo la relativa scoperta.
+- Miniature originali disegnate dal motore, senza asset esterni o dipendenze aggiuntive.
+- GitHub Actions run 138 sul commit `864709d766ddde9d9f64370666764e908da5a53b`: completed/success, inclusi i test di progressione dell'archivio.
+
+## 2026-12-26 — Salvataggio versionato e recuperabile
+
+- Introdotto schema di progressione v1 con validazione di posizione, conversazioni, note e avanzamento fotografico.
+- Scrittura tramite file temporaneo e copia `.bak` del precedente salvataggio valido; ripristino del backup se la sostituzione fallisce.
+- Recupero dal backup quando il file principale è corrotto; scritture bloccate se i dati esistenti sono illeggibili o appartengono a uno schema futuro non supportato.
+- Estesa la regressione headless per verificare schema v1 e recupero da file corrotto. GitHub Actions run 132 sul commit `3f7cf3015d4650f09ae479919c642d466068c81b`: completed/success, tutti e tre gli step di validazione superati, inclusa la regressione che garantisce la conservazione del backup valido dopo il recupero.
+- Corretto il caso limite in cui un autosalvataggio dopo il recupero avrebbe potuto sostituire il backup valido con il file corrotto: il backup recuperato resta protetto fino al completamento di una nuova scrittura.
+
+## 2026-12-26 — Direzione di prodotto e roadmap 1.0
+
+- Eseguito audit documentale della repository: README, direzione creativa e artistica, arco narrativo, ambienti, meccaniche, piano tecnico, checklist, handoff, workflow, scene e script principali.
+- Aggiunto `DIREZIONE_E_ROADMAP_1_0.md` come fonte vincolante per identità, pilastri, perimetro, non-obiettivi, struttura dell'esperienza, direzione audiovisiva, fasi e gate di release.
+- Riscritti README, contesto canonico, piano tecnico e checklist per eliminare riferimenti CI superati e separare implementazione da verifiche reali.
+- Confermato lo stato CI: run 128 sul commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, completed/success.
+- Nessuna modifica al gameplay in questa tranche: intervento focalizzato su coerenza, direzione e handoff; nessuna nuova verifica di gioco è stata eseguita.
+
+## 2026-12-26 — Scelta narrativa e dialoghi senza movimento involontario
+
+- Aggiunta alla seconda conversazione della fotografa una scelta: mostrare la fotografia oppure tenerla per sé.
+- Le due opzioni producono appunti differenti, uno stato persistente e una conseguenza leggibile al successivo esame della stazione.
+- Il protagonista resta fermo durante le conversazioni; il movimento viene riabilitato alla chiusura del pannello.
+- Il test headless copre entrambe le scelte, gli appunti, il salvataggio e il riscontro successivo in stazione. La CI run 123 sul commit `0f2ece9` ha superato import/parsing, smoke test e regressione gameplay.
+
+## 2026-12-26 — Dialoghi contestuali in-world
+
+- Aggiunto pannello conversazione con sequenze multi-battuta per barista e fotografa.
+- Il dialogo della fotografa cambia in base al completamento della fotografia.
+- Avanzamento tramite pulsante o E; il primo incontro aggiunge un appunto al taccuino.
+- Test headless dei dialoghi; run 105 sul commit `d1ba2ab` superata.
+
+## 2026-12-26 — Recupero input dopo perdita di focus
+
+- Il joystick azzera direzione e dito proprietario quando finestra o applicazione perdono il focus.
+- Test di multitouch, rilascio e recupero focus; run 102 sul commit `39a6c8e` superata.
+
+## 2026-12-26 — Controller direzionale del protagonista
+
+- Quattro pose leggibili, orientamento stabile in diagonale e ciclo di camminata procedurale.
+- Test automatici di direzioni, idle e camminata.
+
+## Nota sulla cronologia
+
+Le run 64, 102, 105 e 123 sono milestone storiche. La verifica più recente registrata al momento dell'aggiornamento documentale è la run 128 sul commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`. Per lo stato attuale consultare sempre GitHub Actions e il commit HEAD di `main`; non dedurre che una run storica verifichi modifiche successive.
