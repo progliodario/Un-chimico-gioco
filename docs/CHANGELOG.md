@@ -6,6 +6,7 @@
 - Separati baseline tecnica, audit visivo, vertical slice, completamento narrativo, produzione dei sei luoghi, rifinitura e release candidate.
 - Registrato lo stato reale: Fase 0 superata sul piano CI; audit visivo e fasi successive ancora aperti. La CI headless non viene presentata come prova grafica o hardware.
 - Aggiornati README, contesto canonico, checklist e piano tecnico per indicare il vero prossimo passo e la baseline CI run 452.
+- La baseline gameplay run 452 precede le modifiche esclusivamente documentali della roadmap; la nuova CI viene eseguita sul commit aggiornato.
 
 ## 2026-12-26 — Verifica finale dell'audit repository
 
