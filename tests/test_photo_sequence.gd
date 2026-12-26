@@ -141,6 +141,17 @@ func _run_photo_sequence_test() -> void:
 		push_error("La lastra del lungofiume non viene inizializzata come elemento ambientale.")
 		quit(1)
 		return
+	var cinema_beam_art := world.get_node_or_null("CinemaProjectorBeamArt")
+	if cinema_beam_art == null:
+		push_error("Il fascio animato del proiettore non viene inizializzato nel cinema.")
+		quit(1)
+		return
+	var initial_beam_phase := float(cinema_beam_art.get("beam_phase"))
+	cinema_beam_art.call("_process", 0.5)
+	if float(cinema_beam_art.get("beam_phase")) <= initial_beam_phase:
+		push_error("La fase del fascio luminoso del cinema non avanza.")
+		quit(1)
+		return
 	var world_npcs: Array = world.get("npcs")
 	var barista_art := world_npcs[0].get_node_or_null("CharacterSprite") as Sprite2D
 	var photographer_art := world_npcs[1].get_node_or_null("CharacterSprite") as Sprite2D
