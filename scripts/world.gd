@@ -504,6 +504,12 @@ func _draw_room_details() -> void:
 	for row in range(2):
 		for col in range(5):
 			draw_rect(Rect2(2450+col*58,1410+row*58,42,38),Color("#865d58"))
+	# Old projection desk and a pale, unused beam aimed at the screen.
+	draw_rect(Rect2(2580, 1398, 82, 48), Color("#413d39"))
+	draw_rect(Rect2(2587, 1405, 68, 34), Color("#6f746c"))
+	draw_circle(Vector2(2620, 1422), 10, Color("#292f2c"))
+	draw_circle(Vector2(2620, 1422), 5, Color("#c6b99b", 0.75))
+	draw_colored_polygon(PackedVector2Array([Vector2(2630, 1413), Vector2(2740, 1360), Vector2(2740, 1480), Vector2(2630, 1431)]), Color("#e0d4b8", 0.055))
 
 func _draw_landmark_markers() -> void:
 	for item in HOTSPOTS:
@@ -560,6 +566,7 @@ func _update_nearby() -> void:
 		var at_darkroom_table := current_room == "darkroom" and player.global_position.distance_to(Vector2(445, 335)) <= 92.0
 		var at_station_board := current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0
 		var at_house_envelope := current_room == "house" and player.global_position.distance_to(Vector2(675, 1615)) <= 85.0
+		var at_cinema_projector := current_room == "cinema" and player.global_position.distance_to(Vector2(2620, 1450)) <= 90.0
 		if at_darkroom_table:
 			interact_button.disabled = false
 			interact_button.text = _photo_action_label()
@@ -569,6 +576,9 @@ func _update_nearby() -> void:
 		elif at_house_envelope:
 			interact_button.disabled = false
 			interact_button.text = "ESAMINA"
+		elif at_cinema_projector:
+			interact_button.disabled = false
+			interact_button.text = _cinema_action_label()
 		elif _is_near_room_exit():
 			interact_button.disabled = false
 			interact_button.text = "ESCI"
@@ -588,6 +598,34 @@ func _update_nearby() -> void:
 		interact_button.disabled = true
 		interact_button.text = "OSSERVA"
 	hint_label.text = current_hint
+
+func _cinema_action_label() -> String:
+	match int(visited.get("cinema_reel_stage", 0)):
+		0:
+			return "ALLINEA"
+		1:
+			return "PROIETTA"
+		_:
+			return "RIGUARDA"
+
+
+func _advance_cinema_reel() -> void:
+	var stage := int(visited.get("cinema_reel_stage", 0))
+	if stage == 0:
+		visited["cinema_reel_stage"] = 1
+		current_hint = "Allinei i segni sui tre fotogrammi. La giunta scompare: la pellicola può scorrere senza saltare."
+	elif stage == 1:
+		visited["cinema_reel_stage"] = 2
+		current_hint = "Sul telo appare una banchina vuota. Una persona lascia un pacco sotto la panchina e si allontana fuori campo. Non si vede chi lo raccolga."
+		var cinema_note := "Cinema: la bobina mostra una persona che lascia un pacco sotto la panchina della stazione. Il fotogramma successivo è bruciato; non si vede chi torni a prenderlo."
+		if not notes.has(cinema_note):
+			notes.append(cinema_note)
+	else:
+		current_hint = "La bobina si ferma sul fotogramma bruciato. La proiezione non mostra chi abbia raccolto il pacco."
+	_refresh_notebook()
+	_save_progress()
+	_update_nearby()
+
 
 func _photo_action_label() -> String:
 	match photo_stage:
@@ -668,6 +706,9 @@ func _interact() -> void:
 			_refresh_notebook()
 			_save_progress()
 			_update_nearby()
+			return
+		if current_room == "cinema" and player.global_position.distance_to(Vector2(2620, 1450)) <= 90.0:
+			_advance_cinema_reel()
 			return
 		if current_room == "house" and player.global_position.distance_to(Vector2(675, 1615)) <= 85.0:
 			if visited.has("station_clue"):

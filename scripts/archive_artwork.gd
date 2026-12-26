@@ -18,6 +18,8 @@ func _draw() -> void:
 			_draw_shared_photo()
 		"kept_photo":
 			_draw_kept_photo()
+		"cinema_reel":
+			_draw_cinema_reel()
 	for i in range(12):
 		var px := 13.0 + fposmod(float(i * 29 + 7), maxf(size.x - 26.0, 1.0))
 		var py := 12.0 + fposmod(float(i * 17 + 3), maxf(size.y - 24.0, 1.0))
@@ -68,6 +70,20 @@ func _draw_shared_photo() -> void:
 	_draw_bus_stop()
 	draw_rect(Rect2(8, 8, size.x - 16, 5), Color("#d0bfa0", 0.8))
 	draw_line(Vector2(13, size.y - 11), Vector2(size.x - 13, size.y - 11), Color("#a58e6d"), 1)
+
+
+func _draw_cinema_reel() -> void:
+	draw_rect(Rect2(12, 16, size.x - 24, 52), Color("#303735"))
+	for frame_index in range(3):
+		var frame_x := 19.0 + frame_index * 31.0
+		draw_rect(Rect2(frame_x, 22, 26, 40), Color("#c9bea6"))
+		draw_rect(Rect2(frame_x + 2, 24, 22, 36), Color("#79857b"))
+		draw_rect(Rect2(frame_x + 4, 27, 18, 12), Color("#a7ad9f"))
+		draw_line(Vector2(frame_x + 4, 55), Vector2(frame_x + 22, 43), Color("#59635c"), 1.2)
+		draw_rect(Rect2(frame_x + 4, 42, 18, 12), Color("#4a514b"))
+	draw_rect(Rect2(81, 24, 25, 34), Color("#f0e5d1", 0.92))
+	draw_colored_polygon(PackedVector2Array([Vector2(81, 24), Vector2(106, 24), Vector2(106, 58), Vector2(81, 58)]), Color("#e9e2d4", 0.8))
+	draw_line(Vector2(84, 28), Vector2(102, 54), Color("#a89d89", 0.7), 2)
 
 
 func _draw_kept_photo() -> void:

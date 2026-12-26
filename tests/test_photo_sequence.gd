@@ -525,6 +525,43 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un autosalvataggio dopo il recupero ha sovrascritto la copia di sicurezza valida.")
 		quit(1)
 		return
+	world.set("current_room", "cinema")
+	player.position = Vector2(2620, 1450)
+	world.call("_update_nearby")
+	if str(world.get("interact_button").text) != "ALLINEA":
+		push_error("Il proiettore del cinema non espone l'azione di allineamento.")
+		quit(1)
+		return
+	world.call("_interact")
+	if int(world.get("visited").get("cinema_reel_stage", -1)) != 1 or str(world.get("interact_button").text) != "PROIETTA":
+		push_error("L'allineamento della pellicola non prepara la proiezione.")
+		quit(1)
+		return
+	world.call("_interact")
+	var cinema_state: Dictionary = world.get("visited")
+	if int(cinema_state.get("cinema_reel_stage", -1)) != 2:
+		push_error("La proiezione del cinema non completa il secondo episodio fotografico.")
+		quit(1)
+		return
+	var cinema_archive_entries: Array = journal_panel.call("get_entry_ids")
+	if not cinema_archive_entries.has("cinema_reel"):
+		push_error("Il fotogramma bruciato non viene aggiunto all'archivio.")
+		quit(1)
+		return
+	var cinema_note_found := false
+	for note in world.get("notes"):
+		if str(note).contains("fotogramma successivo è bruciato"):
+			cinema_note_found = true
+	if not cinema_note_found:
+		push_error("La proiezione non produce un appunto consultabile.")
+		quit(1)
+		return
+	world.call("_save_progress")
+	var cinema_save := ConfigFile.new()
+	if cinema_save.load("user://world_progress.cfg") != OK or int(cinema_save.get_value("world", "visited", {}).get("cinema_reel_stage", 0)) != 2:
+		push_error("La progressione del cinema non sopravvive al salvataggio.")
+		quit(1)
+		return
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, archive, dialogue catalog, Marta, physical doorways, versioned saves and safe backup recovery.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, versioned saves and safe backup recovery.")
 	quit(0)
