@@ -1,3 +1,5 @@
+# Changelog di sviluppo
+
 ## 2026-12-26 — Pavimentazione illustrata della piazza
 
 - Aggiunta in `world.gd` una superficie in pietra a perimetro trapezoidale per lo spazio aperto davanti al bar: giunti orizzontali e leggermente svasati, segni d'usura e due canalette di drenaggio.
@@ -6,7 +8,6 @@
 - La prima CI (run 194) ha rilevato un'inferenza di tipo mancante nella coordinata delle scanalature; il tipo è stato esplicitato. La run 195 sul commit `31ea1d526bef66e6b0ac048789cf314e2623eb31` è completed/success: import/parsing, smoke test e regressione gameplay. [Apri la run 195](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
 - Il test verifica la geometria dichiarata, non la resa visiva: la piazza deve ancora essere osservata in finestra e su viewport mobile.
 
-# Changelog di sviluppo
 
 ## 2026-12-26 — Primo passaggio architettonico sulle facciate
 
