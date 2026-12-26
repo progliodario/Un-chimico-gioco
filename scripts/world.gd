@@ -229,14 +229,13 @@ func _build_river_plate_art() -> void:
 
 
 func _build_darkroom_art() -> void:
-	# Headless tests validate progress state; CanvasItem art is instantiated only by graphical builds.
-	if DisplayServer.get_name() == "headless":
-		return
+	# The node also carries persistent presentation state in headless tests; drawing itself stays disabled there.
 	darkroom_art = Node2D.new()
 	darkroom_art.name = "DarkroomInteriorArt"
 	darkroom_art.set_script(preload("res://scripts/darkroom_art.gd"))
 	darkroom_art.position = Vector2(274, 244)
 	darkroom_art.set("photo_stage", photo_stage)
+	darkroom_art.set("archive_choice", str(visited.get("archive_ending_choice", "")))
 	add_child(darkroom_art)
 
 
@@ -527,6 +526,9 @@ func _resolve_archive_choice(choice: String) -> void:
 			archive_note = "Archivio: hai scelto di custodire le fotografie senza attribuire loro una storia definitiva."
 	dialogue_text_label.text = epilogue
 	current_hint = _archive_ending_hint()
+	if is_instance_valid(darkroom_art):
+		darkroom_art.set("archive_choice", choice)
+		darkroom_art.queue_redraw()
 	if not notes.has(archive_note):
 		notes.append(archive_note)
 	_refresh_notebook()
