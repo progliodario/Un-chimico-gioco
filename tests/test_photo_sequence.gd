@@ -1000,11 +1000,23 @@ func _run_photo_sequence_test() -> void:
 		"river_reflection_stage": 2
 	}
 	archive_panel.call("refresh", 2, partial_archive_state, [])
+	if bool(archive_panel.call("is_entry_complete", "photo_18_10")):
+		push_error("L'archivio marca come completata una stampa non ancora fissata.")
+		quit(1)
+		return
+	if not bool(archive_panel.call("is_entry_complete", "station_board")):
+		push_error("L'archivio non marca come completato l'indizio della stazione raccolto.")
+		quit(1)
+		return
 	if int(archive_panel.call("get_progress_count")) != 3:
 		push_error("L'indicatore dell'archivio conta come completati episodi ancora incompleti.")
 		quit(1)
 		return
 	archive_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
+	if not bool(archive_panel.call("is_entry_complete", "photo_18_10")):
+		push_error("L'archivio non marca come completata la stampa fissata.")
+		quit(1)
+		return
 	if int(archive_panel.call("get_progress_count")) != 6:
 		push_error("L'archivio non ripristina il progresso completo dopo l'aggiornamento dei dati.")
 		quit(1)
