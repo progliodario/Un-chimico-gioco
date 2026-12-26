@@ -23,7 +23,9 @@ La direzione di prodotto, il perimetro e i gate sono definiti in `DIREZIONE_E_RO
 - `scripts/photo_archive.gd` e `scripts/archive_artwork.gd`: archivio visuale e miniature originali.
 - `scripts/dialogue_catalog.gd`: catalogo riutilizzabile dei dialoghi condizionali.
 - `scripts/darkroom_art.gd`: disegno CanvasItem dell'interno della camera oscura; creato solo in esecuzioni grafiche, non usato nei test headless.
+- `scripts/river_plate_art.gd`: prop CanvasItem della lastra fotografica sul lungofiume, sincronizzato con `visited.river_reflection_stage`.
 - `visited.cinema_reel_stage`: progressione persistente del secondo episodio fotografico, conservata nel dizionario già serializzato.
+- `visited.river_reflection_stage`: progressione persistente del terzo episodio, con suggerimenti contestuali e aggiornamento della prop illustrata.
 - `audio/*.wav`: tre loop ambientali originali; `world.gd` seleziona il flusso town/darkroom/cinema in base a `current_room`.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: sprite vettoriali; `player.gd` compone SpriteFrames/AtlasTexture a runtime.
 - `tests/test_photo_sequence.gd`: regressione headless.
