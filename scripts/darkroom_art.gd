@@ -1,6 +1,7 @@
 extends Node2D
 
 var photo_stage := 0
+var archive_choice := ""
 func _draw() -> void:
 	# The headless regression validates state, not CanvasItem rendering.
 	if DisplayServer.get_name() == "headless":
@@ -91,3 +92,32 @@ func _draw() -> void:
 		draw_line(Vector2(clip_x, 45), Vector2(clip_x, 50), Color("#c9b999"), 1.5)
 	draw_rect(Rect2(18, 49, 44, 8), Color("#d9cfb9"))
 	draw_rect(Rect2(23, 52, 31, 1), Color("#887b67"))
+	if not archive_choice.is_empty():
+		_draw_archive_outcome()
+
+
+func _draw_archive_outcome() -> void:
+	# The last decision leaves a small, physical trace on the workbench.
+	draw_rect(Rect2(17, 154, 146, 29), Color("#40372f"))
+	draw_rect(Rect2(20, 157, 140, 22), Color("#9b7a59"))
+	match archive_choice:
+		"shared":
+			for index in range(3):
+				var print_x := 27.0 + float(index) * 39.0
+				draw_rect(Rect2(print_x, 158, 32, 18), Color("#e8ddc8"))
+				draw_rect(Rect2(print_x + 3, 161, 26, 11), [Color("#8d9b8d"), Color("#9ba99e"), Color("#7d887f")][index])
+				draw_line(Vector2(print_x + 4, 173), Vector2(print_x + 27, 173), Color("#766b59", 0.65), 1)
+		"returned":
+			for index in range(3):
+				var envelope_x := 27.0 + float(index) * 39.0
+				draw_rect(Rect2(envelope_x, 159, 32, 16), Color("#e8ddc8"))
+				draw_colored_polygon(PackedVector2Array([
+					Vector2(envelope_x, 159), Vector2(envelope_x + 16, 168),
+					Vector2(envelope_x + 32, 159)
+				]), Color("#c4b28f"))
+				draw_line(Vector2(envelope_x + 5, 171), Vector2(envelope_x + 25, 171), Color("#8a765e", 0.7), 1)
+		"preserved":
+			draw_rect(Rect2(39, 160, 101, 15), Color("#6a5746"))
+			draw_rect(Rect2(35, 157, 109, 5), Color("#8e7358"))
+			draw_rect(Rect2(72, 163, 38, 8), Color("#d9c8a7"))
+			draw_line(Vector2(78, 166), Vector2(104, 166), Color("#7d6e58"), 1)
