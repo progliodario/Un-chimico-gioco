@@ -89,7 +89,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - Sono presenti tre NPC provvisori, non il cast definitivo.
 - La catena 18:10/Lidia, la bobina del cinema e la lastra del lungofiume sono tre episodi prototipali, non la storia completa.
 - Non è ancora implementato un arco completo nei sei luoghi; il quarto movimento ha una prima scelta interattiva, ma non una scena finale rifinita.
-- Mancano ulteriori puzzle fotografici, archi completi dei personaggi e la storia completa; i tre soundscape originali esistono ma non sono stati ascoltati/mixati su hardware. Mancano musica, opzioni e rifinitura.
+- Mancano ulteriori puzzle fotografici, archi completi dei personaggi e la storia completa; i tre soundscape originali hanno ora crossfade implementato, ma non sono stati ascoltati/mixati su hardware. Mancano musica, opzioni e rifinitura.
 - Non risultano prove visive in finestra, test Android fisico o export Windows/Android.
 
 ## Regola per aggiornare la checklist
