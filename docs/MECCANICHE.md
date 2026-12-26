@@ -59,3 +59,10 @@ Il sistema dovrà diventare versionato prima della release, per consentire aggio
 ## Prossimo incremento di gameplay
 
 La vertical slice dovrà includere una piccola area rifinita, un personaggio con dialogo completo, una fotografia interamente giocabile, un oggetto che collega due ambienti e una scelta narrativa con conseguenza visibile. Solo dopo aver validato questa esperienza si produrranno gli altri contenuti.
+
+
+## Perimetro e priorità
+
+Le meccaniche definitive incluse nella 1.0 e quelle esplicitamente escluse sono elencate in `DIREZIONE_E_ROADMAP_1_0.md`. Questo documento descrive i sistemi attuali e i requisiti di design, non una lista di funzionalità già completate.
+
+La prossima verifica di gameplay deve concentrarsi su una vertical slice: movimento e interazione in una piccola area, conversazione con un personaggio, puzzle fotografico completo, riscontro nel mondo e scelta persistente. Il taccuino va evoluto in archivio visuale solo dopo aver stabilizzato il modello delle fotografie e delle note. Evitare inventario, crafting o quest system generici: introdurli solo se una necessità concreta della storia li richiede.

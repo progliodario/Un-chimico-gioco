@@ -53,3 +53,17 @@ Non animare tutto. Dare movimento a pochi elementi significativi:
 ## Regola di produzione
 
 I disegni geometrici presenti nel primo prototipo sono un blockout tecnico per testare scala, percorsi e collisioni. Non sono l'art direction finale e non devono essere spacciati per asset definitivi. Prima di creare molti asset, realizzare una piccola area verticale completa e coerente, poi riutilizzare il linguaggio visivo.
+
+
+## Standard di produzione per la 1.0
+
+La direzione visiva completa, il gate della micro-area verticale e le regole audiovisive comuni sono definiti in `DIREZIONE_E_ROADMAP_1_0.md`. Questo documento specifica come tradurli in asset e ambienti.
+
+Ordine di produzione:
+1. fissare scala del personaggio, prospettiva, camera e scala degli oggetti;
+2. definire una palette e un piccolo set di materiali riutilizzabili;
+3. completare una micro-area con terreno, edificio, interno, props, protagonista, NPC e un'interazione;
+4. validare leggibilità e sorting in finestra e su viewport mobile;
+5. soltanto dopo produrre varianti e kit per gli altri luoghi.
+
+Ogni asset deve avere una funzione leggibile a distanza e mantenere la stessa prospettiva. Evitare asset decorativi che competono con gli elementi interattivi. I disegni procedurali attuali sono placeholder di blockout: non sono un riferimento di qualità finale. Non produrre in massa sprite o tile prima di aver validato la micro-area.

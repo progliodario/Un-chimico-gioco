@@ -41,3 +41,17 @@ Non esiste un finale che premia il completismo con la "verità assoluta". L'idea
 ## Vincoli di originalità
 
 La trama, i personaggi, i dialoghi, le scene e le immagini devono essere originali. La canzone è soltanto un riferimento tematico remoto: non si usano testi, melodie, personaggi o sequenze narrative dell'opera.
+
+
+## Stato e vincoli di produzione
+
+Questa è una struttura narrativa preliminare, non una sceneggiatura approvata o contenuto già presente nel gioco. La direzione di prodotto, il perimetro e i gate della storia completa sono definiti in `DIREZIONE_E_ROADMAP_1_0.md`.
+
+Prima di scrivere tutti i dialoghi:
+- definire per ogni personaggio desiderio, paura, contraddizione, relazione con l'archivio e dettaglio quotidiano;
+- costruire una mappa delle informazioni: cosa sa il giocatore, cosa sa ciascun personaggio e cosa resta ambiguo;
+- associare ogni episodio fotografico a un luogo, un gesto, un indizio, un riscontro e una conseguenza;
+- controllare che le scelte modifichino stati e relazioni in modo percepibile senza creare rami ingestibili;
+- progettare il finale come esito tematico delle azioni, non come premio per aver raccolto ogni oggetto.
+
+La sequenza 18:10/Lidia è soltanto il primo prototipo giocabile. Nomi, eventi e dettagli narrativi futuri vanno sviluppati in modo originale e coerente, senza derivare scene o formulazioni da opere esterne.

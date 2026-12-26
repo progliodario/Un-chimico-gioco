@@ -76,3 +76,10 @@ La prima sequenza giocabile collega tre luoghi senza interrompere l'esplorazione
 3. Nella casa dimenticata una busta contiene una ricevuta di riparazione della bicicletta e un messaggio indirizzato a Lidia.
 
 Gli indizi non risolvono un caso: aprono una domanda sulle persone e sui ricordi che un'immagine non riesce a contenere. Questa catena è un prototipo di progressione, non ancora la storia definitiva.
+
+
+## Gerarchia delle decisioni
+
+Questo documento definisce concept, tono e fantasia del giocatore. Per il perimetro vincolante della 1.0, i pilastri, i contenuti inclusi/esclusi e la roadmap a fasi fa fede `DIREZIONE_E_ROADMAP_1_0.md`. Le proposte narrative qui descritte sono intenzioni di design: non indicano che quei contenuti siano già implementati.
+
+La prima catena camera oscura → stazione → casa è un prototipo per validare il ciclo esplorazione/indizio/riscontro. Non va ampliata automaticamente in un'indagine poliziesca e non rappresenta ancora la storia definitiva. Il tono resta umano e quotidiano: le immagini aprono domande sulle persone, non risolvono un caso.
