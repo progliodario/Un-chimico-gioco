@@ -39,6 +39,7 @@ var npcs: Array[Node2D] = []
 var current_room := ""
 var autosave_elapsed := 0.0
 var progress_save_blocked := false
+var progress_recovered_from_backup := false
 
 const ROOM_ENTRIES := {
 	"darkroom": {"outside":Vector2(445,510),"inside":Vector2(445,390),"name":"Camera oscura"},
@@ -751,24 +752,33 @@ func _save_progress() -> void:
 	var main_path := ProjectSettings.globalize_path(SAVE_PATH)
 	var temp_path := ProjectSettings.globalize_path(SAVE_TEMP_PATH)
 	var backup_path := ProjectSettings.globalize_path(SAVE_BACKUP_PATH)
-	if FileAccess.file_exists(SAVE_BACKUP_PATH):
+	if FileAccess.file_exists(SAVE_BACKUP_PATH) and not progress_recovered_from_backup:
 		var remove_error := DirAccess.remove_absolute(backup_path)
 		if remove_error != OK:
 			DirAccess.remove_absolute(temp_path)
 			push_warning("Impossibile sostituire la copia di sicurezza: %s." % error_string(remove_error))
 			return
 	if FileAccess.file_exists(SAVE_PATH):
-		var backup_error := DirAccess.rename_absolute(main_path, backup_path)
-		if backup_error != OK:
-			DirAccess.remove_absolute(temp_path)
-			push_warning("Impossibile creare la copia di sicurezza: %s." % error_string(backup_error))
-			return
+		if progress_recovered_from_backup:
+			var remove_corrupt_error := DirAccess.remove_absolute(main_path)
+			if remove_corrupt_error != OK:
+				DirAccess.remove_absolute(temp_path)
+				push_warning("Impossibile sostituire il file corrotto: %s." % error_string(remove_corrupt_error))
+				return
+		else:
+			var backup_error := DirAccess.rename_absolute(main_path, backup_path)
+			if backup_error != OK:
+				DirAccess.remove_absolute(temp_path)
+				push_warning("Impossibile creare la copia di sicurezza: %s." % error_string(backup_error))
+				return
 	var replace_error := DirAccess.rename_absolute(temp_path, main_path)
 	if replace_error != OK:
-		if FileAccess.file_exists(SAVE_BACKUP_PATH):
+		if not progress_recovered_from_backup and FileAccess.file_exists(SAVE_BACKUP_PATH):
 			DirAccess.rename_absolute(backup_path, main_path)
 		DirAccess.remove_absolute(temp_path)
 		push_warning("Impossibile completare il salvataggio: %s." % error_string(replace_error))
+	else:
+		progress_recovered_from_backup = false
 
 
 func _load_progress() -> void:
@@ -779,6 +789,7 @@ func _load_progress() -> void:
 			var backup_config := ConfigFile.new()
 			if backup_config.load(SAVE_BACKUP_PATH) == OK:
 				config = backup_config
+				progress_recovered_from_backup = true
 				push_warning("Salvataggio principale illeggibile: recuperata la copia di sicurezza.")
 			else:
 				progress_save_blocked = true
@@ -789,6 +800,7 @@ func _load_progress() -> void:
 				progress_save_blocked = true
 				push_warning("Copia di sicurezza illeggibile: scritture bloccate per preservare i dati.")
 				return
+			progress_recovered_from_backup = true
 		else:
 			return
 	var schema_version := int(config.get_value("world", "schema_version", 0))

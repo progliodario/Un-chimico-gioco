@@ -21,7 +21,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Y-sort e 23 props ambientali separati.
 - [x] Salvataggio locale ConfigFile e autosave periodico.
 - [x] Schema v1, validazione dei dati caricati e protezione da versioni future non supportate.
-- [x] Scrittura temporanea, copia `.bak` e recupero da salvataggio corrotto (test aggiunto; esito CI da confermare).
+- [x] Scrittura temporanea, copia `.bak`, recupero da salvataggio corrotto e conservazione del backup dopo una nuova scrittura: test headless superato nella run 131.
 - [x] Workflow GitHub Actions con Godot 4.4.1.
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
@@ -36,7 +36,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test taccuino, indizi stazione/casa e persistenza.
 - [x] Test dialoghi multi-battuta, blocco/sblocco movimento.
 - [x] Test entrambe le scelte della fotografa, appunti, persistenza e conseguenza nella stazione.
-- [x] GitHub Actions run 128: commit `ccb23c95ba7f0332492cd3bcf52b9a3bcc976205`, stato completed/success, workflow Godot 4.4.1. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51867206635).
+- [x] GitHub Actions run 131: commit `549ca850c21e32705807bed61eb1b59431c2dce5`, stato completed/success, workflow Godot 4.4.1, inclusa regressione salvataggi. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51868548285).
 
 ## Da verificare manualmente o su hardware
 

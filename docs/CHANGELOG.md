@@ -5,7 +5,8 @@
 - Introdotto schema di progressione v1 con validazione di posizione, conversazioni, note e avanzamento fotografico.
 - Scrittura tramite file temporaneo e copia `.bak` del precedente salvataggio valido; ripristino del backup se la sostituzione fallisce.
 - Recupero dal backup quando il file principale è corrotto; scritture bloccate se i dati esistenti sono illeggibili o appartengono a uno schema futuro non supportato.
-- Estesa la regressione headless per verificare schema v1 e recupero da file corrotto. Esito CI da registrare dopo l’esecuzione.
+- Estesa la regressione headless per verificare schema v1 e recupero da file corrotto. GitHub Actions run 131 sul commit `549ca850c21e32705807bed61eb1b59431c2dce5`: completed/success, tutti e tre gli step di validazione superati.
+- Corretto il caso limite in cui un autosalvataggio dopo il recupero avrebbe potuto sostituire il backup valido con il file corrotto: il backup recuperato resta protetto fino al completamento di una nuova scrittura.
 
 ## 2026-12-26 — Direzione di prodotto e roadmap 1.0
 

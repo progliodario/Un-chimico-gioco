@@ -385,5 +385,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il recupero del backup perde dati di progressione.")
 		quit(1)
 		return
-	print("Gameplay regression passed: controls, Y-sort, photography, dialogue choices, versioned saves and backup recovery.")
+	world.call("_save_progress")
+	var preserved_backup := ConfigFile.new()
+	if preserved_backup.load("user://world_progress.bak") != OK or not bool(preserved_backup.get_value("world", "visited", {}).get("backup_marker", false)):
+		push_error("Un autosalvataggio dopo il recupero ha sovrascritto la copia di sicurezza valida.")
+		quit(1)
+		return
+	print("Gameplay regression passed: controls, Y-sort, photography, dialogue choices, versioned saves and safe backup recovery.")
 	quit(0)
