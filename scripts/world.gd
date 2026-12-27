@@ -1501,7 +1501,9 @@ func _load_progress() -> void:
 		for note in saved_notes:
 			if notes.size() >= 100:
 				break
-			var note_text := str(note).strip_edges()
+			if not note is String:
+				continue
+			var note_text: String = note.strip_edges()
 			if not note_text.is_empty():
 				notes.append(note_text.left(2000))
 	var saved_photo_stage = config.get_value("world", "photo_stage", 0)
