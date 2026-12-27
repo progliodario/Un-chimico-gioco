@@ -1465,13 +1465,6 @@ func _interact() -> void:
 	_save_progress()
 	_update_nearby()
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
-			_advance_dialogue()
-		else:
-			_interact()
-
 func _save_progress() -> void:
 	if progress_save_blocked:
 		return

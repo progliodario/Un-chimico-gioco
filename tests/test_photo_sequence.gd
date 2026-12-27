@@ -163,6 +163,33 @@ func _run_photo_sequence_test() -> void:
 		return
 	interaction_player.global_position = Vector2(445, 530)
 	world.call("_update_nearby")
+	# Inject one physical E press through Godot's real event propagation path.
+	# Entering the darkroom must not also advance its nearby photo table.
+	var visited_before_keyboard_probe: Dictionary = (world.get("visited") as Dictionary).duplicate(true)
+	var photo_stage_before_keyboard_probe := int(world.get("photo_stage"))
+	interaction_player.global_position = Vector2(445, 530)
+	var single_interaction_key := InputEventKey.new()
+	single_interaction_key.keycode = KEY_E
+	single_interaction_key.physical_keycode = KEY_E
+	single_interaction_key.pressed = true
+	Input.parse_input_event(single_interaction_key)
+	await process_frame
+	if str(world.get("current_room")) != "darkroom" or int(world.get("photo_stage")) != photo_stage_before_keyboard_probe:
+		push_error("Una singola pressione di E deve entrare nella camera oscura senza avanzare la sequenza fotografica.")
+		quit(1)
+		return
+	var released_interaction_key := InputEventKey.new()
+	released_interaction_key.keycode = KEY_E
+	released_interaction_key.physical_keycode = KEY_E
+	released_interaction_key.pressed = false
+	Input.parse_input_event(released_interaction_key)
+	await process_frame
+	world.set("current_room", "")
+	world.set("photo_stage", photo_stage_before_keyboard_probe)
+	world.set("visited", visited_before_keyboard_probe)
+	interaction_player.global_position = Vector2(445, 530)
+	world.call("_save_progress")
+	world.call("_update_nearby")
 	# Mobile backgrounding and desktop focus loss must suspend both crossfade players.
 	var audio_primary_probe := AudioStreamPlayer.new()
 	var audio_secondary_probe := AudioStreamPlayer.new()
