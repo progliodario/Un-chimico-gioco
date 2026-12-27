@@ -5,11 +5,11 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 ## Presente nel repository
 
 - [x] Progetto Godot 4.x e scena principale Node2D.
-- [x] Interazione contestuale da tastiera E/Space per Windows, condivisa con il pulsante touch; run 658 verifica E, Space e l'esclusione del key repeat. Prova headless, non sostituisce la verifica manuale su tastiera reale.
+- [x] Interazione contestuale da tastiera E/Space per Windows, condivisa con il pulsante touch; run 658 verifica E, Space e l'esclusione del key repeat. Run 675 inietta un singolo evento fisico `E` nel flusso di input Godot e verifica che l'ingresso in camera oscura non attivi anche il tavolo fotografico. Prova headless, non sostituisce la verifica manuale su tastiera reale.
 - [x] Apertura/chiusura dell'archivio con J su Windows, tramite lo stesso flusso di stato del pulsante HUD; run 660 verifica entrambi gli stati in headless. Prova manuale su tastiera reale ancora da eseguire.
 - [x] Chiusura dell'archivio con Escape; run 670 verifica che il tasto richiami il flusso condiviso e ripristini input e HUD. Prova headless, non sostituisce la verifica manuale su tastiera reale.
 - [x] Scelte narrative da tastiera 1/2/3; run 664 verifica le due opzioni della fotografa, gli esiti 2/3 del finale e il rifiuto della terza opzione quando non disponibile. Prova headless, non sostituisce la verifica manuale su tastiera reale.
-- [x] Prossimità e interazione NPC limitate allo spazio fisico corretto; run 667 verifica che barista e Marta non siano interagibili dall'esterno attraverso le pareti e che siano raggiungibili nei rispettivi interni, mentre la fotografa resta disponibile all'aperto. Prova headless, non dimostra l'esperienza visiva o la percezione del giocatore.
+- [x] Prossimità e interazione NPC limitate allo spazio fisico corretto; run 667 verifica il blocco dall'esterno. Run 674 verifica anche che il percorso effettivo di interazione interno non possa aprire un dialogo con un NPC appartenente a un altro luogo; run 675 copre la regressione completa. Prova headless, non dimostra l'esperienza visiva o la percezione del giocatore.
 - [x] Mondo top-down continuo prototipale 3200×2200.
 - [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale. Aggiunti respiro idle, piccolo rimbalzo del passo e risposta minima della scala dell'ombra; run 550 verifica l'azzeramento immediato di velocità e input touch durante i dialoghi, non il rendering.
 - [x] Camera2D con smoothing.
@@ -52,6 +52,8 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Test headless per controller, joystick, dialoghi, progressione, scelte e persistenza.
 
 ## Verifiche effettivamente eseguite
+
+- [x] Coerenza tra spazio NPC e callback d'interazione: GitHub Actions [run 675](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228), completed/success sul commit `b32ac62ab7a986e09bc8194135318dac66d09238`. Il test colloca intenzionalmente un NPC fuori dal proprio ambiente e verifica che non parta un dialogo; poi inietta un singolo evento `E` con `Input.parse_input_event()` e controlla che l'ingresso in camera oscura non avanzi anche la sequenza fotografica. Run 674 ([dettaglio](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495)) ha validato per prima la correzione NPC. Prove headless, non verificano il feeling su tastiera reale o la resa in finestra.
 
 - [x] Collisioni fisiche, ripresa interna e corridoio cinema: GitHub Actions [run 596](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51985279185), completed/success sul commit `3a2d2ca421ef88898812a2f9ad55b773a34315e0`. Import/parsing Godot 4.4.1, smoke test e regressione gameplay superati. Oltre a NPC, confine occidentale e cinque vani attraversabili in entrambe le direzioni, la regressione verifica che un salvataggio con stanza interna e posizione esterna venga recuperato al punto d'ingresso del locale; controlla inoltre che il corridoio centrale del cinema sia libero da collisioni. Prova headless del motore fisico, non percorso manuale in finestra.
 
@@ -110,6 +112,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 ## Da verificare manualmente o su hardware
 
 - [ ] Aprire il progetto in finestra grafica e osservare il gameplay.
+- [ ] Su Windows, verificare in finestra che una sola pressione fisica di `E` produca una sola interazione e non salti una battuta o una fase.
 - [ ] Verificare collisioni percepite, velocità, diagonali e navigazione.
 - [ ] Verificare porte, ingressi/uscite e attraversamento dei due ponti.
 - [ ] Verificare NPC, distanze di interazione e blocchi di movimento.
@@ -121,6 +124,10 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [ ] Generare ed eseguire una build Windows.
 - [ ] Generare, installare ed eseguire una build Android.
 - [ ] Misurare prestazioni su un dispositivo Android di fascia media scelto come riferimento.
+
+### Esito dell'ambiente di lavoro — 2026-12-27
+
+Nessuna prova grafica è stata eseguita in questa sessione: nel container non era presente un eseguibile Godot 4.4.1 e il display locale non era raggiungibile. Le run 674–675 sono esclusivamente headless. La casella della verifica in finestra resta quindi non selezionata.
 
 ## Non ancora presenti / limiti
 

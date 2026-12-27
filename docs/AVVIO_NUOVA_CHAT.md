@@ -42,15 +42,15 @@ Sei luoghi compatti: camera oscura, piazza/bar, stazione, casa dimenticata, lung
 
 ## Stato noto al passaggio
 
-- Ultimo commit codice/test verificato: `c12b9e8b9c28a2041ba9b79832eb904db5b33ec3`; GitHub Actions run 670, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552
-- Ultimo commit documentale verificato: `686e7749ffd6a2b45724b3612dcaeac236c84b67`; GitHub Actions run 671, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693
-- Run 667, completed/success, verifica la separazione spaziale delle interazioni NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172414022
-- Interazioni contestuali: barista nel bar, Marta nella stazione, fotografa all'aperto; lo stesso filtro è usato da HUD e interazione effettiva.
-- Input Windows: movimento WASD/frecce, interazione E/Space, archivio J, chiusura archivio Escape, scelte narrative 1/2/3.
+- Ultimo commit codice/test verificato: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions run 675, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228
+- La run 675 verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay; include filtro NPC anche nell'interazione interna e un singolo evento `E` che non deve attivare due azioni. Run 674, completed/success, aveva verificato la correzione NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495
+- Ultimo commit documentale precedente a questa tranche: `23c0c5ca4803cdc73f9b3a55993ba87fd8a22fdb`; GitHub Actions run 673, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52174111732
+- Interazioni contestuali: barista nel bar, Marta nella stazione, fotografa all'aperto; lo stesso filtro è applicato da HUD e da entrambi i rami d'interazione di `_interact()`.
+- Input Windows: movimento WASD/frecce, interazione E/Space gestita da un solo `_unhandled_input()`, archivio J, chiusura archivio Escape, scelte narrative 1/2/3. L'override ridondante `_unhandled_key_input()` è stato rimosso.
 - Escape usa l'azione esplicita `archive_close` e il flusso condiviso di chiusura archivio.
 - Il prototipo comprende mondo continuo, cinque interni, sei poli d'interesse, tre NPC provvisori, sequenza fotografica 18:10/Lidia, episodi cinema e lungofiume, archivio progressivo, quattro movimenti narrativi e tre esiti del finale.
 - Salvataggi locali con backup, recupero e sanitizzazione; joystick touch con proprietà del dito e gestione focus; collisioni e passaggi interni coperti da regressioni headless.
-- La CI verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay.
+- La CI verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. Nell'ambiente della sessione documentata non era disponibile un eseguibile Godot nel container né un display grafico raggiungibile: la Fase 1 resta aperta e nessuna prova visiva è stata eseguita.
 
 ## Stato di prodotto e priorità
 
