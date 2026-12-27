@@ -77,10 +77,12 @@ Dopo la prima stampa, il giocatore può mostrarla alla fotografa oppure tenerla.
 
 ## Quarto movimento — ciò che resta
 
-Dopo la catena principale, il banco della camera oscura propone tre opzioni:
-- **Condividi:** rendere le immagini consultabili nel paese, lasciando visibili dubbi e limiti.
-- **Restituisci:** preparare le immagini che potrebbero avere un destinatario e custodire anonime quelle senza nome certo.
-- **Custodisci:** conservare le stampe senza attribuire loro una storia definitiva.
+La scelta riguarda soltanto il nucleo di materiale non reclamato. La proposta narrativa assegna alla fotografa il ruolo di titolare e committente: affida al protagonista l'inventario finale e delega il criterio per il materiale senza destinatario certo. Le fotografie private o già identificate restano soggette ai normali limiti di consenso e restituzione.
+
+Le tre opzioni sono:
+- **Condividi:** preparare una piccola selezione di immagini già autorizzate o non identificative, accompagnate da provenienza e limiti espliciti. Non pubblicare indiscriminatamente ritratti o fotografie private.
+- **Restituisci:** preparare buste soltanto per materiali con un destinatario sostenuto da elementi attendibili; ciò che resta dubbio rimane anonimo e non viene spedito per supposizione.
+- **Custodisci:** conservare il materiale non reclamato in scatole protette, con inventario, provenienza e dubbi registrati, senza attribuzioni forzate.
 
 La decisione è salvata una sola volta, aggiunge una scheda e lascia una traccia fisica sul banco. Barista, Marta e fotografa reagiscono in modo distinto. Le tre varianti condividono una scena finale e non sono una classifica di esiti.
 
@@ -92,7 +94,7 @@ Il prototipo conserva posizione, interno corrente, luoghi visitati, dialoghi, ap
 
 ## Stato attuale e prossimi incrementi
 
-**Implementato nel prototipo:** mondo, interni, collisioni, joystick, dialoghi, prima sequenza di sviluppo, bobina del cinema, lastra del fiume, archivio, scelta della fotografa, scelta conclusiva e salvataggi.
+**Implementato nel prototipo:** mondo, interni, collisioni, joystick, dialoghi, prima sequenza di sviluppo, bobina del cinema, lastra del fiume, archivio, scelta della fotografa, scelta conclusiva e salvataggi. La proposta di incarico, titolarità della fotografa e limiti di condivisione sono documentati in BIBLE_NARRATIVA_PRELIMINARE.md, ma non ancora integrati nel runtime.
 
 **Verificato headless:** regressioni di progressione, input, porte, ponti, NPC, archivio e salvataggi; vedere VERIFICA_PROTOTIPO.md.
 

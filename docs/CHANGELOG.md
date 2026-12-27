@@ -5,6 +5,7 @@
 - La scelta finale viene circoscritta al materiale non reclamato: condivisione solo di immagini autorizzate/non identificative, restituzione con destinatario attendibile o custodia documentata. Nessun diritto di pubblicazione indiscriminata.
 - Formalizzata una matrice che separa fatti osservabili, testimonianze, interpretazioni e aspetti non dimostrati, preservando l'incertezza su Lidia e sul rapporto tra bobina e ombre del fiume.
 - Riallineati arco narrativo, roadmap, README, contesto, prompt di avvio, direzione creativa e checklist. Nessun codice di gioco modificato; la proposta non è content lock e resta subordinata a vertical slice e playtest.
+- GitHub Actions [run 679](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184408818), completed/success sul commit `a657da5cfc7836d8669667871624afb3580a7206`; import/parsing, smoke test headless e regressione fotografica/salvataggi completati.
 
 ## 2026-12-27 — Revisione della direzione di prodotto e della roadmap 1.0
 

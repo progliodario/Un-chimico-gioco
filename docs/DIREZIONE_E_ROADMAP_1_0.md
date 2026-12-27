@@ -386,7 +386,7 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 
 **Stato:** prototipo tecnico con tre episodi fotografici prototipali e una prima decisione conclusiva interattiva. Fase 0 automatizzata superata; Fase 1 aperta e bloccante; Fasi 2–6 aperte. Non è vertical slice artistica, release candidate o 1.0.
 
-**Ultimo commit codice/test verificato:** b32ac62ab7a986e09bc8194135318dac66d09238, run 675 completed/success. La regressione verifica filtro NPC nell'interazione interna e una singola pressione E nel flusso Godot. **Ultimo commit documentale verificato prima di questa revisione:** 537efdb40d3b312285c3d118e5a1fd15bdf58839, run 676 completed/success. Le verifiche sono headless e non coprono rendering in finestra, input su hardware, ascolto audio, prestazioni reali o export.
+**Ultimo commit codice/test di gameplay:** `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675 completed/success). **Ultima revisione di prodotto:** `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). **Ultimo snapshot documentale verificato:** `a657da5cfc7836d8669667871624afb3580a7206` (run 679 completed/success), con la bible narrativa preliminare collegata alla roadmap. La run 679 ha rieseguito la pipeline headless esistente, non una verifica visiva. Le verifiche headless non coprono rendering in finestra, input su hardware, ascolto audio, prestazioni reali o export.
 
 ### Prossimi passi vincolanti
 
