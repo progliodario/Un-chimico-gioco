@@ -425,6 +425,7 @@ func _build_hud() -> void:
 	notebook_panel.anchor_bottom = 0.88
 	notebook_panel.visible = false
 	layer.add_child(notebook_panel)
+	notebook_panel.close_requested.connect(_toggle_notebook)
 	notebook_label = notebook_panel.get("notes_label")
 	_refresh_notebook()
 

@@ -913,6 +913,21 @@ func _run_photo_sequence_test() -> void:
 		push_error("Riaprire l'archivio non ripristina il blocco del movimento.")
 		quit(1)
 		return
+	var archive_close_button: Button
+	for candidate in journal_panel.find_children("*", "Button", true, false):
+		if candidate is Button and (candidate as Button).text == "CHIUDI":
+			archive_close_button = candidate as Button
+			break
+	if archive_close_button == null:
+		push_error("Il pulsante CHIUDI dell'archivio non è disponibile.")
+		quit(1)
+		return
+	archive_close_button.pressed.emit()
+	if journal_panel.visible or bool(player.get("input_locked")) or not bool(world.get("hud_joystick").visible):
+		push_error("Il pulsante CHIUDI non ripristina il gioco e i controlli.")
+		quit(1)
+		return
+	world.call("_toggle_notebook")
 	var archive_scroll := journal_panel.find_child("ArchiveScroll", true, false) as ScrollContainer
 	var archive_scroll_content := journal_panel.find_child("ArchiveScrollContent", true, false) as VBoxContainer
 	var archive_notes_label := journal_panel.find_child("ArchiveNotes", true, false) as Label

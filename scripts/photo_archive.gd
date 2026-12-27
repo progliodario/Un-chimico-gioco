@@ -1,5 +1,7 @@
 extends PanelContainer
 
+signal close_requested
+
 var notes_label: Label
 var entries_container: VBoxContainer
 var entry_ids: Array[String] = []
@@ -34,7 +36,7 @@ func _ready() -> void:
 	header.add_child(heading)
 	var close_button := Button.new()
 	close_button.text = "CHIUDI"
-	close_button.pressed.connect(hide)
+	close_button.pressed.connect(_request_close)
 	header.add_child(close_button)
 	var subheading := Label.new()
 	subheading.text = "Le immagini conservano i dettagli. Il loro significato resta aperto."
@@ -93,6 +95,10 @@ func _ready() -> void:
 	notes_label.add_theme_font_size_override("font_size", 14)
 	notes_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	scroll_content.add_child(notes_label)
+
+
+func _request_close() -> void:
+	close_requested.emit()
 
 
 func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
