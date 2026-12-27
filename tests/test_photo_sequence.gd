@@ -788,6 +788,13 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'archivio fotografico non si apre.")
 		quit(1)
 		return
+	var archive_scroll := journal_panel.get_node_or_null("ArchiveScroll") as ScrollContainer
+	var archive_scroll_content := journal_panel.get_node_or_null("ArchiveScroll/ArchiveScrollContent") as VBoxContainer
+	var archive_notes_label := journal_panel.get_node_or_null("ArchiveScroll/ArchiveScrollContent/ArchiveNotes") as Label
+	if archive_scroll == null or archive_scroll_content == null or archive_notes_label == null or archive_scroll.get_child_count() != 1 or archive_notes_label.get_parent() != archive_scroll_content:
+		push_error("Le note dell'archivio non condividono l'area scorrevole con le schede su viewport compatti.")
+		quit(1)
+		return
 	var initial_archive_entries: Array = journal_panel.call("get_entry_ids")
 	if not initial_archive_entries.is_empty():
 		push_error("L'archivio mostra fotografie non ancora scoperte.")
