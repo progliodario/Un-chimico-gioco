@@ -1,5 +1,11 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Sanitizzazione della progressione e protezione dei salvataggi
+
+- Il caricamento accetta gli stage del cinema e del lungofiume soltanto nell'intervallo 0–2; scarta scelte non riconosciute e flag persistenti con tipo errato. Anche lo stage della prima fotografia viene accettato soltanto come intero 0–3.
+- La regressione crea salvataggi con valori narrativi fuori intervallo e verifica che non sblocchino contenuti o scelte. Verifica inoltre che gli schemi futuri e i file corrotti senza backup non vengano sovrascritti.
+- GitHub Actions [run 598](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52163209441) verifica protezione da schema futuro e file corrotto; [run 600](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52163301987) verifica sanitizzazione narrativa, import/parsing Godot 4.4.1, smoke test e regressione gameplay: completed/success.
+
 ## 2026-12-26 — Ripresa interna sicura e corridoio libero nel cinema
 
 - Il caricamento ora controlla che la posizione salvata sia compatibile con il locale interno registrato; dati fuori stanza o non validi riportano il protagonista al punto d'ingresso sicuro.
