@@ -141,6 +141,27 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ripristino del focus non riattiva entrambi i soundscape.")
 		quit(1)
 		return
+	# Interrupt a crossfade after the incoming bed has become louder. The
+	# transition must reuse the quieter player and leave exactly two live beds.
+	world.call("_update_soundscape", true)
+	world.set("current_room", "darkroom")
+	world.call("_update_soundscape")
+	if not audio_primary_probe.playing or not audio_secondary_probe.playing:
+		push_error("La transizione verso la camera oscura non avvia il crossfade a due tracce.")
+		quit(1)
+		return
+	audio_primary_probe.volume_db = -34.0
+	audio_secondary_probe.volume_db = -12.0
+	world.set("current_room", "cinema")
+	world.call("_update_soundscape")
+	var cinema_stream := load("res://audio/cinema_projector.wav") as AudioStreamWAV
+	var primary_stream := audio_primary_probe.stream as AudioStreamWAV
+	var secondary_stream := audio_secondary_probe.stream as AudioStreamWAV
+	if not audio_primary_probe.playing or not audio_secondary_probe.playing or cinema_stream == null or (primary_stream.data != cinema_stream.data and secondary_stream.data != cinema_stream.data):
+		push_error("Un crossfade interrotto non sostituisce la traccia più silenziosa con l'ambiente del cinema.")
+		quit(1)
+		return
+	world.call("_update_soundscape", true)
 	world.set("soundscape_player", null)
 	world.set("soundscape_secondary_player", null)
 	audio_primary_probe.queue_free()
