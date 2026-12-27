@@ -107,8 +107,13 @@ func _run_photo_sequence_test() -> void:
 	# Mobile backgrounding and desktop focus loss must suspend both crossfade players.
 	var audio_primary_probe := AudioStreamPlayer.new()
 	var audio_secondary_probe := AudioStreamPlayer.new()
+	audio_primary_probe.stream = load("res://audio/town_ambience.wav") as AudioStream
+	audio_secondary_probe.stream = load("res://audio/darkroom_ambience.wav") as AudioStream
 	world.add_child(audio_primary_probe)
 	world.add_child(audio_secondary_probe)
+	audio_primary_probe.play()
+	audio_secondary_probe.play()
+	await process_frame
 	world.set("soundscape_player", audio_primary_probe)
 	world.set("soundscape_secondary_player", audio_secondary_probe)
 	world.call("_set_soundscape_paused", true)
