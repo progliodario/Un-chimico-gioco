@@ -766,7 +766,14 @@ func _panel_style() -> StyleBoxFlat:
 	return style
 
 func _toggle_notebook() -> void:
+	if not is_instance_valid(notebook_panel) or not is_instance_valid(player):
+		return
+	# The archive is a reading surface: it suspends movement and cannot replace
+	# an active conversation or release its input lock.
+	if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
+		return
 	notebook_panel.visible = not notebook_panel.visible
+	player.call("set_input_locked", notebook_panel.visible)
 	_refresh_notebook()
 
 
@@ -1259,6 +1266,8 @@ func _advance_photo_process() -> void:
 
 
 func _interact() -> void:
+	if is_instance_valid(notebook_panel) and notebook_panel.visible:
+		return
 	if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
 		_advance_dialogue()
 		return

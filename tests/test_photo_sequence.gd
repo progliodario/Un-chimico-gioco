@@ -886,6 +886,25 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'archivio fotografico non si apre.")
 		quit(1)
 		return
+	if not bool(player.get("input_locked")):
+		push_error("Aprire l'archivio non sospende il movimento del protagonista.")
+		quit(1)
+		return
+	world.call("_interact")
+	if str(world.get("current_room")) != "" or bool(world.get("dialogue_panel").visible):
+		push_error("Un'interazione di gioco resta attiva mentre l'archivio è aperto.")
+		quit(1)
+		return
+	world.call("_toggle_notebook")
+	if journal_panel.visible or bool(player.get("input_locked")):
+		push_error("Chiudere l'archivio non ripristina il movimento del protagonista.")
+		quit(1)
+		return
+	world.call("_toggle_notebook")
+	if not journal_panel.visible or not bool(player.get("input_locked")):
+		push_error("Riaprire l'archivio non ripristina il blocco del movimento.")
+		quit(1)
+		return
 	var archive_scroll := journal_panel.find_child("ArchiveScroll", true, false) as ScrollContainer
 	var archive_scroll_content := journal_panel.find_child("ArchiveScrollContent", true, false) as VBoxContainer
 	var archive_notes_label := journal_panel.find_child("ArchiveNotes", true, false) as Label
@@ -1217,6 +1236,11 @@ func _run_photo_sequence_test() -> void:
 
 	world.call("_start_npc_dialogue", "barista")
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
+	world.call("_toggle_notebook")
+	if bool(world.get("notebook_panel").visible) or not bool(player.get("input_locked")):
+		push_error("L'archivio può sovrapporsi a un dialogo o rimuovere il blocco del protagonista.")
+		quit(1)
+		return
 	if not dialogue_panel.visible:
 		push_error("Il dialogo del barista non apre il pannello conversazione.")
 		quit(1)
