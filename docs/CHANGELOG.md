@@ -1,5 +1,20 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Interazione da tastiera su Windows
+
+- Aggiunta l'azione `interact` con i tasti fisici E e barra spaziatrice.
+- Il mondo gestisce l'azione in `_unhandled_input` e richiama il medesimo `_interact()` usato dal pulsante touch, così dialoghi, NPC, porte e oggetti condividono la stessa logica.
+- Gli eventi di key repeat vengono ignorati per evitare avanzamenti multipli involontari durante la pressione prolungata.
+- La regressione simula E, la ripetizione di E e Space: E avanza una battuta, il repeat non la avanza e Space completa il secondo avanzamento.
+- GitHub Actions [run 658](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52170717690), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+## 2026-12-27 — Breakpoint verificabile per le schede dell'archivio
+
+- La soglia del layout compatto dell'archivio è ora una costante nominata `COMPACT_ENTRY_BREAKPOINT` (520 px), invece di un numero isolato nella funzione.
+- La regressione controlla entrambi i lati della soglia: 360 e 519 px selezionano la disposizione verticale; 520, 521 e 853 px selezionano quella orizzontale.
+- GitHub Actions [run 655](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52170352519), completed/success.
+
+
 ## 2026-12-27 — Breakpoint verificabile per le schede dell'archivio
 
 - La soglia del layout compatto dell'archivio è ora una costante nominata `COMPACT_ENTRY_BREAKPOINT` (520 px), invece di un numero isolato nella funzione.
