@@ -1,93 +1,101 @@
-# Meccaniche di gioco
+# Meccaniche di gioco — specifica e stato
 
 ## Pilastri
 
 1. Osservare prima di agire.
 2. Sperimentare senza punire gli errori ordinari.
-3. Scoprire dettagli che cambiano il significato di ciò che si è già visto.
-4. Muoversi in un mondo piccolo, ma riconoscibile e interconnesso.
+3. Scoprire dettagli che cambiano la lettura di ciò che si è già visto.
+4. Muoversi in un mondo piccolo, riconoscibile e interconnesso.
+5. Ricevere sempre un feedback comprensibile dopo un'azione.
 
 ## Esplorazione top-down
 
-Il giocatore controlla direttamente il protagonista in una mappa continua. Non si selezionano luoghi da un elenco: si attraversano strade, piazza, ponti e accessi agli edifici.
+Il protagonista si muove in un mondo continuo. Non si selezionano luoghi da un elenco: si attraversano strade, piazza, ponti e accessi agli edifici.
 
-- Movimento con WASD/frecce su Windows.
-- Joystick virtuale e pulsante contestuale su Android.
-- Camera che segue il personaggio.
-- Collisioni con muri, arredi e acqua.
-- Porte e passaggi per entrare e uscire dagli interni; l'uscita è vincolata al vano porta, non al semplice superamento di una coordinata Y.
-- Interazioni contestuali a distanza ravvicinata.
-- Sorting verticale per collocare personaggi, NPC e props nello spazio.
-- Il protagonista aggiorna la direzione verso cui guarda in base al movimento e usa un ciclo di camminata procedurale; il joystick torna allo stato idle al rilascio.
+- Windows: WASD/frecce; interazione E o Space; archivio J; chiusura archivio Escape; mouse per la UI.
+- Android: joystick virtuale e pulsante contestuale.
+- Camera che segue il personaggio senza ritardi eccessivi.
+- Collisioni con muri, arredi, confini e acqua; i ponti devono essere attraversabili in entrambe le direzioni.
+- Porte fisiche: ingresso e uscita devono corrispondere al vano visibile.
+- Interazioni contestuali a distanza comprensibile; nessun pixel hunting.
+- Y-sort coerente per protagonista, NPC, props e parti degli edifici.
+- Durante i dialoghi il movimento si ferma e viene ripristinato alla chiusura.
+- Un'unica fonte di gestione per ogni azione, per evitare doppie attivazioni.
 
-## Personaggi
+Il tempo di percorrenza fra hub e luoghi verrà misurato nella prova in finestra. Non fissare dimensioni della mappa sulla sola base delle coordinate.
 
-Gli NPC devono essere incontrati fisicamente nello spazio. Avvicinandosi compare l'azione contestuale per parlare. Le conversazioni sono brevi e specifiche del personaggio; lo stato dei primi incontri viene salvato. Il prototipo ora usa un pannello dedicato con più battute, avanzamento tramite pulsante o tasto E e un appunto aggiunto al taccuino al termine del primo incontro. Il dialogo della fotografa cambia dopo aver sviluppato la prima immagine, collegando il suo consiglio al prossimo luogo da esplorare. In un secondo incontro, dopo aver sviluppato la fotografia, il giocatore può mostrarle la stampa oppure tenerla per sé. La scelta viene salvata, aggiunge un appunto specifico e modifica il testo del successivo esame della stazione. Il protagonista viene fermato durante il dialogo per evitare movimenti involontari.
+## Personaggi e dialoghi
 
-Nel prototipo sono presenti tre figure provvisorie:
-- Il barista, all'interno del bar in piazza.
-- La fotografa, vicino al lungofiume.
-- Marta, ex addetta alla biglietteria, nella sala d'attesa della stazione.
+Gli NPC si incontrano fisicamente. L'azione contestuale appare soltanto nello spazio e alla distanza corretti. Le conversazioni sono brevi, specifiche e state-aware. Le scelte disponibili devono essere visibili e coerenti con il contesto.
 
-Gli attori usano sprite vettoriali originali e idle leggero. Marta è interagibile anche dentro l'edificio; il suo dialogo cambia dopo la scoperta nella casa e sblocca un ricordo consultabile nell'archivio. Il cast e gli archi definitivi devono ancora essere scritti.
+Nel prototipo sono presenti tre figure provvisorie: barista nel bar, fotografa all'aperto e Marta nella sala d'attesa. Il cast e gli archi definitivi non sono ancora approvati. Nessun quarto personaggio ricorrente va aggiunto senza motivazione narrativa.
 
-## Camera oscura: primo puzzle
+## Grammatica comune degli episodi fotografici
 
-La prima fotografia introduce una sequenza comprensibile:
-1. Preparare ed esporre la carta.
-2. Immergerla nel rivelatore e attendere che l'immagine emerga.
-3. Fissare l'immagine per renderla stabile.
+Ogni episodio deve rendere chiaro il ciclo:
+1. perché il materiale è importante;
+2. che cosa il giocatore osserva;
+3. quale gesto può compiere;
+4. quale feedback visivo produce il gesto;
+5. che cosa emerge e che cosa resta fuori dall'immagine;
+6. quale riscontro arriva dal mondo o da una persona;
+7. come il risultato viene conservato nell'archivio.
 
-La sequenza è ora prototipata nella camera oscura: il giocatore raggiunge il banco e usa l'interazione contestuale per preparare la carta, sviluppare l'immagine e fissarla. Ogni passaggio aggiorna il suggerimento; al fissaggio viene registrato un indizio sul retro della fotografia. Dopo il completamento, l'immagine può essere riguardata. Lo stato e la nota sono inclusi nel salvataggio.
+Il giocatore deve poter dedurre il gesto dalle immagini, dai segni di registro e dal contesto. I puzzle non richiedono conoscenze fotografiche, non usano timer punitivi, non dipendono da precisione al pixel e permettono di riprovare.
 
-La sequenza è volutamente breve. Non vuole simulare un laboratorio professionale: insegna che ogni trasformazione ha condizioni e tempi, e che alcuni passaggi non si possono invertire. Il giocatore deve capire l'ordine osservando i risultati, non consultando un manuale.
+## Camera oscura — primo episodio
 
-## Interazioni e taccuino
+La sequenza introduce carta, esposizione, rivelatore e fissaggio. Nel prototipo il giocatore prepara la carta, sviluppa l'immagine in fasi e la fissa; al termine trova la nota sul retro della fotografia.
 
-Gli oggetti e i luoghi offrono osservazioni contestuali. I dialoghi dei tre personaggi sono definiti in `scripts/dialogue_catalog.gd`, che restituisce battute e disponibilità di scelta in base agli incontri precedenti, alla fotografia sviluppata e ai luoghi scoperti. Il catalogo separa il contenuto testuale dal flusso di presentazione del mondo.
+**Requisito per la 1.0:** il gesto deve essere più significativo di premere tre volte lo stesso pulsante. La vertical slice deve verificare una manipolazione leggibile (ad esempio regolare un parametro e osservare il risultato) senza trasformarsi in simulazione scientifica. Ogni fase ha un cambiamento visibile e un feedback testuale breve.
 
-L'archivio si apre dal pulsante ARCHIVIO dell'HUD. Mostra schede illustrate sbloccate con le scoperte: stampa delle 18:10, riscontro sul tabellone, busta della casa, scelta di condividere o trattenere la fotografia, bobina del cinema e lastra del lungofiume. Gli appunti completi restano leggibili nella parte inferiore. Le miniature sono disegni originali realizzati con primitive CanvasItem in Godot; il sistema non assegna punteggi e non dichiara quale interpretazione sia corretta.
+## Interazioni e archivio
 
-## Soundscape ambientale
+L'archivio raccoglie immagini e annotazioni. Deve poter distinguere, in modo accessibile e non affidato soltanto al colore:
+- ciò che il giocatore ha osservato;
+- ciò che un personaggio ha raccontato;
+- ciò che il protagonista annota o ipotizza;
+- ciò che non è stato dimostrato.
 
-Tre loop originali accompagnano la cittadina, la camera oscura e il vecchio cinema. Il sistema seleziona il file in base al locale attivo e mantiene il volume contenuto. I file sono WAV mono a 11.025 Hz generati proceduralmente, senza campioni esterni. La regressione ne verifica il caricamento, ma non sostituisce un ascolto qualitativo su speaker e cuffie.
+L'archivio non deve assegnare punteggi, percentuali, waypoint permanenti o proporre una soluzione ufficiale. Il contatore globale delle sei tracce è una soluzione prototipale da rivedere nella vertical slice; l'obiettivo della 1.0 è una consultazione diegetica che favorisca il ricordo senza creare una checklist.
 
-## Vecchio cinema: secondo episodio fotografico
+## Vecchio cinema — secondo episodio
 
-Il cinema introduce una grammatica diversa dalla camera oscura: il giocatore non sviluppa un negativo, ma recupera una bobina incompleta. Nella sala di proiezione può allineare i segni di registro e avviare il proiettore. La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma successivo è bruciato e non mostra chi lo raccolga. Il completamento aggiunge un appunto e una scheda nell'archivio. Lo stato `visited.cinema_reel_stage` è persistente e usa il dizionario di progressione già salvato.
+Il cinema usa la bobina incompleta e il proiettore. Il giocatore allinea i segni di registro e avvia la proiezione. La sequenza mostra una persona che lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga.
 
-## Terzo episodio fotografico: il riflesso del lungofiume
+**Requisito per la 1.0:** l'allineamento deve essere leggibile e soddisfacente, con agganci o tolleranze generose. La proiezione deve avere un tempo di osservazione sufficiente; non nascondere il contenuto in un lampo. Il completamento aggiunge un appunto, ma non afferma chi abbia lasciato o raccolto il pacco.
 
-Dopo la proiezione della bobina del cinema, il giocatore può esaminare una lastra nascosta tra le pietre del ponte. Il primo passaggio recupera la lastra e riconosce le tacche di registro; il secondo la allinea al riflesso dell'acqua. I suggerimenti contestuali seguono la fase attuale e il dialogo della fotografa mantiene la priorità quando il giocatore le è vicino. L'immagine restituisce due ombre, ma non i volti né la direzione del cammino. L'episodio aggiunge una nota e una scheda illustrata; Marta e la fotografa reagiscono in modo diverso, senza trasformare il riflesso in una prova conclusiva. Lo stato `visited.river_reflection_stage` è persistente e aggiorna anche l'illustrazione della lastra (`scripts/river_plate_art.gd`).
+## Lungofiume — terzo episodio
 
-## Quarto movimento: ciò che resta
+Dopo la bobina, il giocatore recupera una lastra e la allinea al riflesso dell'acqua. L'immagine restituisce due ombre senza volti né direzione leggibile.
 
-Dopo il completamento della prima fotografia, il riscontro alla stazione, la memoria nella casa, la bobina del cinema, la lastra del lungofiume e la scelta di mostrare o custodire la stampa con la fotografa, il banco della camera oscura rende disponibile l'ultima decisione. L'interazione apre una breve scena dialogata con tre opzioni:
+**Requisito per la 1.0:** il riferimento visivo del riflesso deve essere comprensibile in finestra e su telefono. La manipolazione deve avere feedback spaziale chiaro. Le due ombre non provano che siano le stesse persone viste nel cinema.
 
-- **Condividi:** rendere le immagini consultabili nel paese, lasciando accanto anche i dubbi e i limiti delle fotografie.
-- **Restituisci:** preparare le immagini che potrebbero avere un destinatario e custodire anonime quelle senza un nome certo.
+## Scelta della fotografa
+
+Dopo la prima stampa, il giocatore può mostrarla alla fotografa oppure tenerla. La scelta produce un appunto diverso e modifica il successivo riscontro alla stazione. Deve essere presentata come decisione sulla condivisione, non come test morale.
+
+## Quarto movimento — ciò che resta
+
+Dopo la catena principale, il banco della camera oscura propone tre opzioni:
+- **Condividi:** rendere le immagini consultabili nel paese, lasciando visibili dubbi e limiti.
+- **Restituisci:** preparare le immagini che potrebbero avere un destinatario e custodire anonime quelle senza nome certo.
 - **Custodisci:** conservare le stampe senza attribuire loro una storia definitiva.
 
-La decisione viene registrata una sola volta in `visited.archive_ending_choice`, aggiunge un appunto persistente e una scheda illustrata nell'archivio. Il banco mostra poi un richiamo all'esito scelto; non è possibile riaprire la scena per cambiare decisione. Nei dialoghi successivi barista, Marta e fotografa reagiscono in modo distinto all'esito; nessuna reazione trasforma la scelta in una spiegazione definitiva degli eventi. La scelta lascia una traccia fisica sul banco della camera oscura: stampe consultabili, buste preparate o scatola d'archivio. La rappresentazione è ricostruita dal valore salvato e non introduce un nuovo sistema di inventario. La regressione headless verifica la sincronizzazione dello stato, non il disegno su schermo. La regressione copre prerequisiti, tre opzioni, aggiornamento dell'archivio, persistenza e blocco della ripetizione. La struttura narrativa è implementata ma non è ancora una scena finale rifinita: mancano verifica visiva, sound design conclusivo e validazione del ritmo in una partita completa.
+La decisione è salvata una sola volta, aggiunge una scheda e lascia una traccia fisica sul banco. Barista, Marta e fotografa reagiscono in modo distinto. Le tre varianti condividono una scena finale e non sono una classifica di esiti.
+
+**Requisito per la 1.0:** completare una scena conclusiva con ritmo, audio e conseguenze; la sola scelta testuale e la traccia sul banco non sono sufficienti.
 
 ## Salvataggio
 
-Il prototipo conserva localmente:
-- posizione del personaggio;
-- luogo interno corrente, se presente;
-- luoghi visitati e conversazioni già avvenute;
-- note raccolte;
-- avanzamento della prima sequenza fotografica e degli episodi del cinema/lungofiume.
+Il prototipo conserva posizione, interno corrente, luoghi visitati, dialoghi, appunti e progressione. Usa ConfigFile schema v1, scrittura temporanea, backup e recupero. Su sospensione, perdita focus, chiusura e ritorno Android salva lo stato. Le future migrazioni devono essere esplicite e provate con dati reali.
 
-Il salvataggio usa lo schema v1, scrive prima su un file temporaneo e conserva una copia `.bak` dell’ultimo stato valido. Un flush esplicito avviene anche su sospensione dell'app, perdita del focus, chiusura della finestra e richiesta Android di ritorno/uscita. Se il file principale non è leggibile, il caricamento tenta il backup; se entrambi non sono validi, le scritture vengono bloccate per non sovrascrivere dati potenzialmente recuperabili. I valori caricati vengono limitati a intervalli coerenti. Le future modifiche allo schema richiederanno migrazioni esplicite e test dedicati.
+## Stato attuale e prossimi incrementi
 
-## Prossimo incremento di gameplay
+**Implementato nel prototipo:** mondo, interni, collisioni, joystick, dialoghi, prima sequenza di sviluppo, bobina del cinema, lastra del fiume, archivio, scelta della fotografa, scelta conclusiva e salvataggi.
 
-La priorità è realizzare e verificare in finestra una vertical slice artistica: micro-area esterna e camera oscura, protagonista e un NPC coerenti, dialogo, puzzle fotografico, riscontro e soundscape. I tre episodi attuali sono prototipi giocabili e non sostituiscono la storia completa.
+**Verificato headless:** regressioni di progressione, input, porte, ponti, NPC, archivio e salvataggi; vedere VERIFICA_PROTOTIPO.md.
 
+**Da dimostrare:** gesto fotografico piacevole in finestra, leggibilità dei tre episodi, touch reale, ritmo di una partita, qualità visiva e audio.
 
-## Perimetro e priorità
-
-Le meccaniche definitive incluse nella 1.0 e quelle esplicitamente escluse sono elencate in `DIREZIONE_E_ROADMAP_1_0.md`. Questo documento descrive i sistemi attuali e i requisiti di design, non una lista di funzionalità già completate.
-
-La prossima verifica di gameplay deve concentrarsi sulla resa in finestra e sulla vertical slice artistica. L'archivio illustrato è già presente in forma prototipale e va rifinito senza trasformarlo in un quest log generico. Evitare inventario, crafting o quest system generici: introdurli solo se una necessità concreta della storia li richiede.
+Prossimo lavoro: Fase 1 — audit visivo e usabilità. Dopo il Gate 1, vertical slice piazza/bar → esterno → camera oscura. Non aggiungere inventario, crafting, quest system generico o un nuovo episodio fotografico.
