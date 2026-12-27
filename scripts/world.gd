@@ -1440,11 +1440,12 @@ func _load_progress() -> void:
 			progress_recovered_from_backup = true
 		else:
 			return
-	var schema_version := int(config.get_value("world", "schema_version", 0))
-	if schema_version > SAVE_SCHEMA_VERSION or schema_version < 0:
+	var saved_schema = config.get_value("world", "schema_version", 0)
+	if not saved_schema is int or saved_schema < 0 or saved_schema > SAVE_SCHEMA_VERSION:
 		progress_save_blocked = true
-		push_warning("Versione del salvataggio non supportata (%d): file preservato." % schema_version)
+		push_warning("Versione del salvataggio non supportata (%s): file preservato." % str(saved_schema))
 		return
+	var schema_version: int = saved_schema
 	var saved_visited = config.get_value("world", "visited", {})
 	if saved_visited is Dictionary:
 		visited = saved_visited.duplicate(true)
@@ -1468,7 +1469,8 @@ func _load_progress() -> void:
 			visited.erase("player_position")
 	else:
 		visited = {}
-	current_room = str(config.get_value("world", "current_room", ""))
+	var saved_room = config.get_value("world", "current_room", "")
+	current_room = saved_room if saved_room is String else ""
 	if not ROOM_ENTRIES.has(current_room):
 		current_room = ""
 		var restored_position = visited.get("player_position", Vector2(445, 530))
@@ -1491,7 +1493,8 @@ func _load_progress() -> void:
 	talked_to = {}
 	if saved_talked is Dictionary:
 		for character_id in ["barista", "photographer", "station_clerk"]:
-			if bool(saved_talked.get(character_id, false)):
+			var has_talked = saved_talked.get(character_id, false)
+			if has_talked is bool and has_talked:
 				talked_to[character_id] = true
 	var saved_notes = config.get_value("world", "notes", [])
 	notes.clear()
