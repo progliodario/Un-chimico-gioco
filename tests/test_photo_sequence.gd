@@ -1363,6 +1363,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("Le due opzioni narrative non diventano visibili al termine del dialogo.")
 		quit(1)
 		return
+	var invalid_photographer_choice := InputEventKey.new()
+	invalid_photographer_choice.physical_keycode = KEY_3
+	invalid_photographer_choice.pressed = true
+	world.call("_unhandled_input", invalid_photographer_choice)
+	if (world.get("visited") as Dictionary).has("photographer_choice"):
+		push_error("Il tasto 3 seleziona un'opzione non disponibile nel dialogo della fotografa.")
+		quit(1)
+		return
 	var keyboard_choice_one := InputEventKey.new()
 	keyboard_choice_one.physical_keycode = KEY_1
 	keyboard_choice_one.pressed = true
