@@ -1854,10 +1854,16 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta conclusiva non compare nell'archivio illustrato.")
 		quit(1)
 		return
-	if int(archive_panel.call("get_progress_count")) != 6:
-		push_error("L'indicatore dell'archivio non riconosce tutte e sei le tracce della storia conclusa.")
+	if archive_panel.has_method("get_progress_count") or not archive_panel.find_children("*", "ProgressBar", true, false).is_empty():
+		push_error("L'archivio espone ancora un indicatore globale di completamento.")
 		quit(1)
 		return
+	for archive_label in archive_panel.find_children("*", "Label", true, false):
+		var label_text := str(archive_label.text).to_upper()
+		if label_text.contains("TRACCIA COMPLETATA") or label_text.contains("TRACCIA IN CORSO") or label_text.contains("TRACCE RICOMPOSTE"):
+			push_error("L'archivio presenta ancora etichette da checklist invece di schede narrative.")
+			quit(1)
+			return
 	var partial_archive_state := {
 		"station_clue": true,
 		"house_memory": true,
@@ -1873,17 +1879,9 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'archivio non marca come completato l'indizio della stazione raccolto.")
 		quit(1)
 		return
-	if int(archive_panel.call("get_progress_count")) != 3:
-		push_error("L'indicatore dell'archivio conta come completati episodi ancora incompleti.")
-		quit(1)
-		return
 	archive_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
 	if not bool(archive_panel.call("is_entry_complete", "photo_18_10")):
 		push_error("L'archivio non marca come completata la stampa fissata.")
-		quit(1)
-		return
-	if int(archive_panel.call("get_progress_count")) != 6:
-		push_error("L'archivio non ripristina il progresso completo dopo l'aggiornamento dei dati.")
 		quit(1)
 		return
 	for choice_case in [{"index": 1, "value": "returned"}, {"index": 2, "value": "preserved"}]:

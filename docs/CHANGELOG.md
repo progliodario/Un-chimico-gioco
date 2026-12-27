@@ -1,3 +1,9 @@
+## 2026-12-28 — Archivio senza checklist di completamento
+
+- Rimossi dall'archivio il contatore globale `0/6`, la barra di avanzamento e le etichette “traccia completata/in corso”. Le schede mantengono titoli, provenienza, descrizioni e appunti; gli stati di completezza restano interni per distinguere una stampa latente da una fissata.
+- Aggiornata la regressione fotografica: verifica esplicitamente che l'interfaccia non esponga più un contatore, una ProgressBar o diciture da checklist, continuando a controllare gli stati semantici delle schede e i tre esiti finali.
+- Aggiornati contesto canonico e checklist. La Fase 1 visiva resta aperta: la CI headless non dimostra leggibilità né qualità dell'archivio in finestra.
+
 ## 2026-12-27 — Separazione della CI Godot e controllo documentale
 
 - La workflow Godot ignora le modifiche esclusivamente in README e docs, evitando download/import del motore per ogni aggiornamento testuale; resta attiva per codice, scene, asset e modifiche ai workflow. È disponibile anche l'avvio manuale.
