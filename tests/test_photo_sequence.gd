@@ -945,6 +945,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("La fotografia sviluppata non compare nell'archivio illustrato.")
 		quit(1)
 		return
+	world.call("_toggle_notebook")
+	if journal_panel.visible or bool(player.get("input_locked")):
+		push_error("La chiusura dell'archivio prima di proseguire non ripristina il movimento.")
+		quit(1)
+		return
 
 	world.call("_advance_photo_process")
 	var notes_after_repeat: Array = world.get("notes")
