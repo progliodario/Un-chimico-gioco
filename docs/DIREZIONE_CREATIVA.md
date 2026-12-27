@@ -85,6 +85,6 @@ Questa catena è un prototipo di progressione e non è ancora la storia definiti
 
 ## Gerarchia delle decisioni
 
-La direzione vincolante, il perimetro 1.0 e i gate sono definiti in DIREZIONE_E_ROADMAP_1_0.md. ARCO_NARRATIVO.md sviluppa i personaggi e la struttura; MECCANICHE.md specifica i gesti; CRITERI_QUALITA_E_PLAYTEST.md definisce come valutare l'esperienza.
+La direzione vincolante, il perimetro 1.0 e i gate sono definiti in DIREZIONE_E_ROADMAP_1_0.md. BIBLE_NARRATIVA_PRELIMINARE.md contiene la proposta di incarico, cast, matrice delle informazioni e scelte; ARCO_NARRATIVO.md ne riassume la struttura; MECCANICHE.md specifica i gesti; CRITERI_QUALITA_E_PLAYTEST.md definisce come valutare l'esperienza.
 
 Quando una proposta aggiunge durata ma non profondità, va esclusa. Quando un dettaglio lascia una domanda interessante senza rendere confusi i fatti osservati, va preservato.

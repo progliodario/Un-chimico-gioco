@@ -30,7 +30,8 @@ Procedi autonomamente e in modo continuativo. Scegli le soluzioni tecniche migli
 2. `docs/DIREZIONE_E_ROADMAP_1_0.md` — contratto di prodotto, scope, priorità e gate.
 3. `docs/VERIFICA_PROTOTIPO.md` — implementazione e prove realmente eseguite.
 4. `docs/CRITERI_QUALITA_E_PLAYTEST.md` — prove con giocatori nuovi, osservazione visiva e hardware.
-5. `docs/DIREZIONE_CREATIVA.md`, `docs/ARCO_NARRATIVO.md`, `docs/MECCANICHE.md`, `docs/DIREZIONE_ARTISTICA_2D.md`, `docs/AMBIENTI_E_MAPPA.md` e `docs/PIANO_TECNICO.md` secondo il lavoro.
+5. `docs/BIBLE_NARRATIVA_PRELIMINARE.md` — proposta autoriale su incarico, chiusura, cast, informazioni e scelte; non è content lock.
+6. `docs/DIREZIONE_CREATIVA.md`, `docs/ARCO_NARRATIVO.md`, `docs/MECCANICHE.md`, `docs/DIREZIONE_ARTISTICA_2D.md`, `docs/AMBIENTI_E_MAPPA.md` e `docs/PIANO_TECNICO.md` secondo il lavoro.
 
 In caso di conflitto, la roadmap governa il prodotto; il contesto canonico descrive lo stato; la checklist registra le evidenze.
 
@@ -56,7 +57,7 @@ Sei luoghi-ancora già presenti: camera oscura, piazza/bar, stazione, casa dimen
 
 La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità — è ancora aperta e bloccante.** Non risultano prove grafiche in finestra, percorso manuale completo, test Android fisico, ascolto qualitativo su hardware o export Android/Windows effettivamente installati ed eseguiti. La CI headless non dimostra rendering, leggibilità reale, comfort dei controlli, qualità audio o prestazioni su dispositivo.
 
-La prossima priorità non è aggiungere contenuti o asset in massa: è ottenere una verifica visiva reale del prototipo, percorrere la mappa, registrare difetti concreti e correggere navigazione, collisioni, sorting, leggibilità e UI. In parallelo prepara soltanto la bible preliminare (motivazione del protagonista, chiusura della camera oscura, cast e matrice fatti/testimonianze/interpretazioni). Se non hai accesso a una finestra grafica o hardware, non simulare la prova: dichiara il limite e continua soltanto con verifiche indipendenti.
+La prossima priorità non è aggiungere contenuti o asset in massa: è ottenere una verifica visiva reale del prototipo, percorrere la mappa, registrare difetti concreti e correggere navigazione, collisioni, sorting, leggibilità e UI. La proposta narrativa preliminare è ora raccolta in `docs/BIBLE_NARRATIVA_PRELIMINARE.md`: fotografa titolare che ingaggia un assistente temporaneo per l'inventario di chiusura, con scelta limitata sul materiale non reclamato. Non è content lock e non è ancora integrata nel runtime. Se non hai accesso a una finestra grafica o hardware, non simulare la prova: dichiara il limite e continua soltanto con verifiche indipendenti.
 
 Dopo il Gate 1, realizza la vertical slice; soltanto dopo i Gate 2 e 3 blocca la storia completa ed estendi lo stile agli altri luoghi. Segui i criteri dettagliati della roadmap e CRITERI_QUALITA_E_PLAYTEST.md.
 

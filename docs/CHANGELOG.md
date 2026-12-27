@@ -1,3 +1,11 @@
+## 2026-12-27 — Bible narrativa preliminare e responsabilità del protagonista
+
+- Creato `docs/BIBLE_NARRATIVA_PRELIMINARE.md` per rendere espliciti incarico, chiusura della camera oscura, ruolo del cast, limiti delle informazioni e responsabilità sulla destinazione dell'archivio.
+- Proposta autoriale: la fotografa già presente è titolare del laboratorio e ingaggia il protagonista come assistente temporaneo; la chiusura è una decisione ordinaria legata alla fine dell'attività e al mancato rinnovo dei locali, non una conseguenza del mistero.
+- La scelta finale viene circoscritta al materiale non reclamato: condivisione solo di immagini autorizzate/non identificative, restituzione con destinatario attendibile o custodia documentata. Nessun diritto di pubblicazione indiscriminata.
+- Formalizzata una matrice che separa fatti osservabili, testimonianze, interpretazioni e aspetti non dimostrati, preservando l'incertezza su Lidia e sul rapporto tra bobina e ombre del fiume.
+- Riallineati arco narrativo, roadmap, README, contesto, prompt di avvio, direzione creativa e checklist. Nessun codice di gioco modificato; la proposta non è content lock e resta subordinata a vertical slice e playtest.
+
 ## 2026-12-27 — Revisione della direzione di prodotto e della roadmap 1.0
 
 - Riorganizzati roadmap, scope e gate per mettere al centro una storia compatta e verificabile, non il conteggio di feature o asset.

@@ -137,7 +137,7 @@ I fatti della catena principale devono essere comprensibili e coerenti. Le testi
 
 La fotografia delle 18:10 e il riferimento a Lidia sono il primo nucleo narrativo, non la spiegazione dell'intera storia. Il pacco visto nel cinema e le due ombre del lungofiume si richiamano ma non provano che siano le stesse persone o che descrivano un unico evento. Non introdurre una rivelazione che li trasformi retroattivamente in un enigma con una soluzione ufficiale.
 
-Prima di scrivere dialoghi definitivi, la bible dovrà chiarire: perché la camera oscura chiude, chi affida l'incarico, che cosa il protagonista deve consegnare e quale responsabilità concreta comporta l'archivio. Il protagonista non necessita di un passato melodrammatico; necessita però di un motivo immediato e credibile per prendersi cura del lavoro.
+La proposta autoriale per questi punti è raccolta in [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md): la fotografa è la titolare che chiude il laboratorio per fine attività e mancato rinnovo; ingaggia un assistente temporaneo per inventariare il materiale non ritirato e gli delega il criterio di destinazione del nucleo senza destinatario certo. La proposta non è ancora implementata né content lock: apertura, mandato, privacy delle immagini e comprensione della scelta vanno verificati nella vertical slice e con nuovi giocatori.
 
 ### Scelte
 
@@ -278,7 +278,7 @@ Attività:
 **Dipendenza:** il prototipo e il tono della slice sono stabili. Outline, matrice delle informazioni e lavoro sui personaggi possono iniziare durante le Fasi 1–2.
 
 Attività:
-1. Definire protagonista, motivo dell'incarico e ragione della chiusura.
+1. Verificare e consolidare la proposta contenuta in [BIBLE_NARRATIVA_PRELIMINARE.md](BIBLE_NARRATIVA_PRELIMINARE.md): protagonista, incarico, chiusura e responsabilità.
 2. Definire il cast definitivo: desiderio, paura, contraddizione, relazione con la memoria, dettaglio quotidiano, voce e cambiamento.
 3. Preparare matrice delle informazioni: fatto osservabile, testimonianza, interpretazione, ciò che sa ciascun personaggio e ciò che resta ignoto.
 4. Scrivere beat sheet dei quattro movimenti, transizioni, ritmo, ritorni e scena finale.
@@ -391,7 +391,7 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 ### Prossimi passi vincolanti
 
 1. Eseguire la Fase 1 in una finestra grafica con Godot 4.4.1 e registrare il percorso completo.
-2. In parallelo, preparare la bible narrativa preliminare: motivazione del protagonista, chiusura della camera oscura, cast, fatti/testimonianze/interpretazioni.
+2. In parallelo alla verifica visiva, consolidare la proposta della [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md), mantenendola aperta agli esiti della vertical slice e dei playtest.
 3. Non aggiungere luoghi, episodi, personaggi o asset in massa.
 4. Superare il Gate 1; quindi realizzare la vertical slice.
 5. Usare playtest reali per approvare o correggere la grammatica fotografica, la UX e la durata.

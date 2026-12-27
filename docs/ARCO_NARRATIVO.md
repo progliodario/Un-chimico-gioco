@@ -1,109 +1,79 @@
-# Arco narrativo — bible preliminare e criteri di scrittura
+# Arco narrativo — La luce latente
+
+Questo documento è la sintesi strutturale dell'arco. La proposta autoriale più dettagliata, inclusi incarico, chiusura della camera oscura, responsabilità del protagonista, cast, matrice delle informazioni e varianti finali, è in [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md).
 
 ## Premessa
 
-Il protagonista accetta un incarico temporaneo: riordinare l'archivio di una camera oscura che sta per chiudere. Il materiale è disomogeneo: negativi senza data, provini mai ritirati, fotografie private e bobine dimenticate. Le persone del paese ricordano frammenti differenti e, talvolta, incompatibili.
+Il protagonista viene assunto temporaneamente dalla fotografa, titolare di una camera oscura che ha deciso di non rinnovare il contratto dei locali. Prima della chiusura deve inventariare i materiali non ritirati e preparare una destinazione responsabile per quelli senza un destinatario certo.
 
-La domanda narrativa non è «chi ha commesso il fatto?», ma «che cosa può davvero raccontare un'immagine e che cosa aggiungiamo noi quando la guardiamo?».
+Il lavoro non è un'indagine. Il protagonista deve descrivere le immagini, confrontarle con documenti e testimonianze, e non attribuire identità o significati che il materiale non dimostra.
 
-Prima della sceneggiatura definitiva devono essere chiariti tre elementi pratici: perché la camera oscura chiude, chi affida il lavoro al protagonista e che cosa deve essere consegnato o deciso alla fine. Il protagonista non ha bisogno di un passato segreto o di una grande rivelazione personale; deve però avere una motivazione immediata credibile e una responsabilità comprensibile.
+La chiusura per fine attività e mancato rinnovo è una proposta narrativa da integrare nel gioco: non è una rivelazione già implementata né è collegata al mistero delle 18:10.
 
 ## Struttura in quattro movimenti
 
 ### I. Il materiale
 
-Il protagonista entra nella camera oscura, comprende il compito e impara il primo gesto fotografico. La fotografia delle 18:10 introduce l'archivio e una domanda concreta. La piazza e il bar danno una prima misura della vita quotidiana; la fotografa introduce un rapporto con le immagini che non coincide con il semplice collezionarle.
+L'apertura chiarisce incarico, scadenza e responsabilità. Nella camera oscura il giocatore impara il primo gesto fotografico e sviluppa l'immagine delle 18:10. La piazza e il bar introducono la vita quotidiana; la fotografa spiega come osservare una stampa senza imporre una lettura.
 
-**Funzione:** insegnare il ciclo di gioco, creare fiducia nel mondo e presentare un'immagine che apre una domanda.
+**Funzione:** stabilire il compito e introdurre l'idea che ogni immagine ha un bordo e un limite.
 
 ### II. Le versioni
 
-La stazione, la casa e i ritorni alla piazza presentano tracce differenti. Il tabellone registra orari e procedure; la ricevuta e il messaggio custodiscono un ricordo privato; Marta conosce l'attesa, ma non può sapere ciò che non ha visto.
+Alla stazione il tabellone conserva la versione ufficiale degli orari, mentre la scritta marginale afferma il contrario. Marta racconta ciò che ricorda delle attese; nella casa una ricevuta e un messaggio per Lidia aggiungono una traccia privata senza confermare chi sia arrivato.
 
-**Funzione:** mostrare che un documento è preciso entro il proprio limite e che una testimonianza è umana, non una registrazione perfetta.
+**Funzione:** confrontare documento, testimonianza e interpretazione senza dichiarare una fonte onnisciente.
 
 ### III. La proiezione
 
-Il vecchio cinema conserva una bobina incompleta. Una persona lascia un pacco sotto la panchina della stazione; il fotogramma seguente è bruciato e non mostra chi lo raccolga. Al lungofiume, una lastra allineata al riflesso restituisce due ombre sul ponte, senza volti né direzione leggibile.
+Nel vecchio cinema una bobina mostra una persona che lascia un pacco sotto una panchina; il fotogramma successivo è bruciato. Al lungofiume una lastra allineata al riflesso mostra due ombre senza identità né direzione leggibile.
 
-I due frammenti si richiamano ma non dimostrano che siano le stesse persone o che descrivano un solo evento. Il giocatore può ricostruire l'ordine delle immagini e riconoscere ciò che manca, non ottenere una spiegazione definitiva di ogni gesto.
+I due frammenti possono richiamarsi, ma non dimostrano di appartenere alle stesse persone o allo stesso evento.
 
-**Funzione:** ampliare il significato della memoria dal privato al collettivo e mettere in crisi l'idea che ogni immagine abbia una risposta univoca.
+**Funzione:** rendere visibili i limiti del materiale e abbandonare l'aspettativa di una soluzione totale.
 
 ### IV. Ciò che resta
 
-Il protagonista torna alla camera oscura e decide come trattare l'archivio: condividere le immagini lasciando visibili anche i dubbi, restituire quelle che potrebbero avere un destinatario e custodire anonime le altre, oppure conservare tutto senza attribuire una storia definitiva.
+Il protagonista torna alla camera oscura e decide come trattare il materiale non reclamato: condividere una selezione autorizzata e non identificativa, restituire soltanto ciò che ha un destinatario attendibile, oppure custodire le immagini con provenienza e dubbi espliciti.
 
-La scelta deve essere preparata dai gesti precedenti, ma non deve richiedere di aver completato collezionabili o conversazioni facoltative. Le tre varianti condividono una scena conclusiva e cambiano dettagli, reazioni e tracce nel mondo.
+Le tre varianti condividono una scena conclusiva. La scelta cambia l'archivio e almeno un ulteriore canale tra dialoghi, oggetti e inquadratura finale. Le fotografie private o identificabili non vengono pubblicate senza consenso.
 
-**Funzione:** trasformare il tema in una responsabilità concreta, senza risolvere artificialmente il mistero.
+**Funzione:** dare una conseguenza concreta al tema della memoria senza trasformare la decisione in una soluzione del mistero.
 
 ## Catena dei fatti e livelli di verità
 
-La bible definitiva conterrà una matrice per ogni frammento:
+Ogni informazione importante deve essere riconoscibile come:
 
-- **Fatto osservabile:** ciò che il giocatore può vedere direttamente (orario, scritta, ricevuta, fotogramma, oggetto).
-- **Testimonianza:** ciò che una persona ricorda, con contesto e limiti.
-- **Interpretazione:** collegamento ipotizzato dal protagonista o dal giocatore.
-- **Non dimostrato:** ciò che il gioco sceglie consapevolmente di non confermare.
+- **Fatto osservabile:** ciò che il protagonista vede in una fotografia, un orario, un'iscrizione o un oggetto.
+- **Testimonianza:** ciò che una persona ricorda, sempre attribuito a quella persona e con limiti espliciti.
+- **Interpretazione:** connessione ipotizzata dal protagonista o dal giocatore.
+- **Non dimostrato:** ciò che il gioco non autorizza a concludere.
 
-La distinzione deve emergere nella scrittura e nell'archivio, non con una schermata didattica. Il giocatore deve capire la sequenza concreta degli eventi e le conseguenze della propria scelta; può non sapere chi fosse la figura, chi abbia raccolto il pacco o perché certe persone ricordino diversamente.
+L'archivio deve rendere visibile questa distinzione senza diventare una schermata didattica o un quest log.
 
-Non usare l'ambiguità per nascondere informazioni necessarie al progresso. Nessun indizio deve avere una sola interpretazione obbligatoria se il gioco non la dimostra.
+## Cast
 
-## Personaggi e cast
-
-Obiettivo: tre personaggi ricorrenti principali. Un quarto è ammesso soltanto se la bible dimostra che non si può assorbire la sua funzione in un personaggio esistente.
-
-Ogni scheda definitiva deve includere:
-- desiderio concreto nel presente;
-- timore o perdita che condiziona il comportamento;
-- contraddizione personale;
-- rapporto con fotografie e memoria;
-- dettaglio quotidiano non legato agli indizi;
-- relazione con gli altri personaggi;
-- informazione che conosce e informazione che ignora;
-- cambiamento nei quattro movimenti;
-- tono, ritmo e lessico dei dialoghi.
-
-### Figure già prototipate
-
-**Marta — ex addetta alla biglietteria.** Desidera tenere in ordine i vecchi registri prima che la stazione venga svuotata. Ricorda procedure e orari con più precisione dei volti. Ha annotato ciò che vedeva, ma sa che un registro non racconta chi stava aspettando. Il ricordo dei due panini è un dettaglio quotidiano che non deve diventare un indizio forzato.
-
-**La fotografa.** Nel prototipo consiglia il primo gesto fotografico, può ricevere o non ricevere la stampa e commenta il riflesso del lungofiume. La sua biografia, il suo legame con la camera oscura e il suo desiderio devono essere definiti nella bible; non presumere automaticamente che sia la proprietaria o la causa della chiusura.
-
-**Il barista.** Il prototipo lo usa come primo contatto con la vita quotidiana del paese. Deve avere un desiderio e un modo di ricordare propri, non essere un dispensatore di esposizione narrativa.
-
-**Lidia.** Nel prototipo è nominata in una ricevuta e in una fotografia. Prima di trasformarla in personaggio presente, voce o apparizione occorre dimostrare che ciò aggiunga valore. La sua assenza può essere narrativamente più forte di una spiegazione.
+Il target resta di tre personaggi ricorrenti: la fotografa (committente e titolare del laboratorio), Marta (ex addetta alla biglietteria) e il barista (prospettiva quotidiana del paese). Lidia resta una persona nominata nei materiali, non un quarto NPC. Non aggiungere altri personaggi ricorrenti per spiegare la premessa.
 
 ## Scelte e conseguenze
 
-Le scelte non devono generare enormi rami. Devono cambiare elementi percepibili in almeno due dei seguenti ambiti: archivio, dialoghi, oggetti nel mondo, epilogo. Non è necessario riscrivere intere scene.
+Le due decisioni formali restano:
+1. mostrare o tenere la prima stampa;
+2. condividere, restituire o custodire il materiale non reclamato.
 
-La scelta della fotografa (mostrare o tenere la stampa) stabilisce una postura iniziale verso la condivisione. La decisione finale (condividere, restituire, custodire) definisce che cosa il protagonista farà dell'archivio. Nessuna delle due deve avere una ricompensa nascosta o un punteggio morale.
-
-Le decisioni devono essere leggibili prima della conferma e non modificabili dopo la scena conclusiva, salvo che un playtest dimostri che il giocatore non dispone delle informazioni necessarie.
+La prima cambia il grado di condivisione con la fotografa e la lettura del dettaglio del cestino, senza trasformare la somiglianza in prova. La seconda definisce un criterio di custodia, non una licenza a disporre di fotografie private. Nessuna delle opzioni ha una ricompensa morale o narrativa nascosta.
 
 ## Criteri di scrittura
 
 - Dialoghi brevi, specifici e pronunciabili ad alta voce.
-- Nessun personaggio spiega il tema del gioco in modo didascalico.
-- Ogni battuta deve fare almeno una cosa: caratterizzare, rivelare un fatto, mettere un limite a un ricordo, mostrare una relazione o cambiare la lettura di un dettaglio.
-- Evitare che tutti parlino in modo poetico o con lo stesso ritmo.
-- Il silenzio, le pause e gli oggetti possono sostituire un dialogo.
-- Nessuna testimonianza deve essere falsa solo per creare un colpo di scena.
-- Evitare esposizione ripetuta nei dialoghi che il giocatore può riascoltare.
+- La fotografa parla con precisione visiva; Marta con attenzione a registri e procedure; il barista con concretezza quotidiana.
+- Nessun personaggio spiega il tema in modo didascalico.
+- Nessuna testimonianza è falsa soltanto per creare un colpo di scena.
+- Non ripetere le stesse informazioni a ogni incontro.
+- Una lacuna reale nell'immagine deve poter restare una lacuna.
 
-## Stato e produzione
+## Stato
 
-Questa è una bible preliminare. Le sequenze 18:10/Lidia, bobina del cinema e lastra del lungofiume sono prototipi giocabili, non una sceneggiatura completa.
+Questa è una direzione narrativa preliminare, non contenuto bloccato. L'incarico iniziale, la titolarità della fotografa e i limiti di condivisione proposti devono essere integrati nel runtime e verificati attraverso la vertical slice e i playtest. Le sequenze 18:10/Lidia, bobina e lastra sono ancora episodi prototipali.
 
-Prima di bloccare il testo:
-1. definire protagonista, incarico e chiusura della camera oscura;
-2. completare le schede del cast;
-3. costruire la matrice delle informazioni;
-4. preparare il beat sheet e il finale;
-5. provare la prima sequenza nella vertical slice;
-6. scrivere e poi verificare i dialoghi in gioco.
-
-La direzione di prodotto e i gate sono in DIREZIONE_E_ROADMAP_1_0.md. La storia deve servire la promessa del gioco, non allargarsi fino a diventare un'indagine poliziesca.
+La bible diventa vincolante per la produzione soltanto dopo i gate descritti in [Direzione e roadmap 1.0](DIREZIONE_E_ROADMAP_1_0.md) e [Criteri di qualità e playtest](CRITERI_QUALITA_E_PLAYTEST.md).

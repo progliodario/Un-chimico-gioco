@@ -143,6 +143,15 @@ Nessuna prova grafica è stata eseguita in questa sessione: nel container non er
 - Mancano ulteriori puzzle fotografici, archi completi dei personaggi e la storia completa; i tre soundscape originali hanno ora crossfade implementato, ma non sono stati ascoltati/mixati su hardware. Mancano musica, opzioni e rifinitura.
 - Non risultano prove visive in finestra, test Android fisico o export Windows/Android.
 
+## Stato della progettazione narrativa
+
+- [x] Proposta preliminare documentata in `BIBLE_NARRATIVA_PRELIMINARE.md`: incarico affidato dalla fotografa, chiusura per fine attività/mancato rinnovo, catalogazione dei materiali e mandato circoscritto sulla destinazione dell'archivio non reclamato.
+- [ ] Integrazione dell'incarico nell'apertura e nei dialoghi di gioco.
+- [ ] Verifica con nuovi giocatori della comprensione del mandato, della distinzione tra osservato/raccontato/interpretato e dei limiti di condivisione delle fotografie.
+- [ ] Revisione delle tre opzioni finali per garantire che non implichino pubblicazione indiscriminata di immagini private.
+
+La prima voce è una decisione di progettazione documentata, non una funzionalità runtime. Le altre restano aperte e non sono verificate.
+
 ## Regola per aggiornare la checklist
 
 Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit per headless, procedura e dispositivo per test manuali, nome/versione dell'artefatto per export. Non trasformare una voce in [x] perché il codice sembra corretto. La roadmap e i gate di fase sono in `DIREZIONE_E_ROADMAP_1_0.md`.

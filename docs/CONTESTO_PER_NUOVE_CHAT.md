@@ -38,7 +38,7 @@ Pilastri:
 
 Perimetro: sei luoghi-ancora già presenti, tre personaggi ricorrenti principali (quarto solo se indispensabile), tre episodi fotografici e una storia completa in quattro movimenti. Obiettivo di durata: 2–3 ore, confermato dai playtest e mai ottenuto con riempitivi. Niente combattimento, crafting esteso, inventario generico, multiplayer, simulazione scientifica complessa, nuovi luoghi o open world enorme. Nessun contenuto protetto della canzone «Un chimico»: opera originale.
 
-**Priorità di prodotto corrente:** Fase 1 — verità visiva e usabilità, ancora bloccante. La revisione di prodotto del commit `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677, completed/success) ha fissato il target 2–3 ore, tre personaggi principali, sei luoghi senza espansioni e una grammatica fotografica comune. L'archivio globale a sei tracce è una soluzione prototipale da rivedere: il target 1.0 non deve trasformarlo in checklist. Run 675 resta la verifica headless delle correzioni NPC/input. Restano obbligatorie le prove in finestra del percorso completo, resa e leggibilità; i test headless non chiudono il gate. Dopo il Gate 1, realizzare la vertical slice piazza/bar → esterno → camera oscura.
+**Priorità di prodotto corrente:** Fase 1 — verità visiva e usabilità, ancora bloccante. La [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md) propone una soluzione all'incarico, alla chiusura del laboratorio e alla responsabilità sul materiale non reclamato; è un documento di progettazione, non una funzionalità già implementata né un content lock. La revisione di prodotto del commit `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677, completed/success) ha fissato il target 2–3 ore, tre personaggi principali, sei luoghi senza espansioni e una grammatica fotografica comune. L'archivio globale a sei tracce è una soluzione prototipale da rivedere: il target 1.0 non deve trasformarlo in checklist. Run 675 resta la verifica headless delle correzioni NPC/input. Restano obbligatorie le prove in finestra del percorso completo, resa e leggibilità; i test headless non chiudono il gate. Dopo il Gate 1, realizzare la vertical slice piazza/bar → esterno → camera oscura.
 
 ## Stato tecnico rilevato su main
 
@@ -138,11 +138,11 @@ Evidenze recenti specifiche:
 
 ## Prossimo lavoro raccomandato
 
-Seguire la roadmap e i gate in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
+Seguire la roadmap e i gate in `DIREZIONE_E_ROADMAP_1_0.md`; leggere anche `BIBLE_NARRATIVA_PRELIMINARE.md` prima di intervenire sulla storia. La bible è una proposta da verificare, non contenuto già presente nel gioco. Non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
 
 1. **Fase 1 — Verità visiva e usabilità:** avviare il progetto con Godot 4.4.1 in finestra reale e percorrere i sei luoghi. Registrare collisioni percepite, sorting, scala, leggibilità, input, UI, interazioni e audio. Se la finestra non è disponibile, dichiarare il blocco e non simulare la prova.
 2. Correggere i difetti riproducibili che compromettono il percorso; usare test mirati e mantenere il gate visivo aperto.
-3. In parallelo, preparare la bible preliminare: motivazione del protagonista, chiusura della camera oscura, cast, fatti/testimonianze/interpretazioni e scena finale.
+3. Consolidare la proposta della bible in parallelo alla Fase 1, senza trasformarla in content lock prima della vertical slice e dei playtest.
 4. Dopo il Gate 1, realizzare la vertical slice piazza/bar → esterno → camera oscura; usare i playtest per validare il gesto fotografico e la UX dell'archivio.
 5. Solo dopo Gate 2 e Gate 3, bloccare la storia completa e produrre gli altri luoghi con lo stile approvato.
 6. Completare audio, accessibilità, ritmo e prestazioni con test reali; quindi export e release candidate.
@@ -154,6 +154,7 @@ Seguire la roadmap e i gate in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare siste
 - `DIREZIONE_E_ROADMAP_1_0.md`: fonte di prodotto, scope, priorità e gate.
 - `DIREZIONE_CREATIVA.md`: concept e tono.
 - `DIREZIONE_ARTISTICA_2D.md`: linguaggio visivo e produzione asset.
+- `BIBLE_NARRATIVA_PRELIMINARE.md`: proposta autoriale su incarico, responsabilità, cast e limiti delle informazioni; non è content lock.
 - `ARCO_NARRATIVO.md`: struttura narrativa.
 - `AMBIENTI_E_MAPPA.md`: geografia e identità dei luoghi.
 - `MECCANICHE.md`: regole di gioco.

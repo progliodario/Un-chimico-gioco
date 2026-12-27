@@ -18,7 +18,7 @@ Non è un adattamento della canzone «Un chimico»: trama, personaggi, dialoghi,
 - Cast ristretto, scelte limitate ma persistenti, finale preparato dalle azioni.
 - Nessun combattimento, crafting esteso, multiplayer o mondo enorme.
 
-**La direzione vincolante, il perimetro 1.0, la roadmap e i gate sono in [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).** I criteri per le prove con giocatori e su hardware sono in [Criteri di qualità e playtest](docs/CRITERI_QUALITA_E_PLAYTEST.md).
+**La direzione vincolante, il perimetro 1.0, la roadmap e i gate sono in [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).** La proposta narrativa in lavorazione è in [Bible narrativa preliminare](docs/BIBLE_NARRATIVA_PRELIMINARE.md); i criteri per le prove con giocatori e su hardware sono in [Criteri di qualità e playtest](docs/CRITERI_QUALITA_E_PLAYTEST.md).
 
 ## Luoghi
 
@@ -47,7 +47,7 @@ La regressione include controller e joystick, layout HUD, 42 props in 14 famigli
 
 1. Leggere [Avvio nuova chat](docs/AVVIO_NUOVA_CHAT.md) e [Contesto canonico per nuove chat](docs/CONTESTO_PER_NUOVE_CHAT.md).
 2. Leggere [Direzione e roadmap 1.0](docs/DIREZIONE_E_ROADMAP_1_0.md).
-3. Consultare [Direzione creativa](docs/DIREZIONE_CREATIVA.md), [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md), [Arco narrativo](docs/ARCO_NARRATIVO.md), [Meccaniche](docs/MECCANICHE.md), [Ambienti e mappa](docs/AMBIENTI_E_MAPPA.md) e [Piano tecnico](docs/PIANO_TECNICO.md).
+3. Consultare [Direzione creativa](docs/DIREZIONE_CREATIVA.md), [Bible narrativa preliminare](docs/BIBLE_NARRATIVA_PRELIMINARE.md), [Arco narrativo](docs/ARCO_NARRATIVO.md), [Direzione artistica 2D](docs/DIREZIONE_ARTISTICA_2D.md), [Meccaniche](docs/MECCANICHE.md), [Ambienti e mappa](docs/AMBIENTI_E_MAPPA.md) e [Piano tecnico](docs/PIANO_TECNICO.md).
 4. Consultare [Criteri di qualità e playtest](docs/CRITERI_QUALITA_E_PLAYTEST.md), [Checklist di verifica](docs/VERIFICA_PROTOTIPO.md) e [Changelog](docs/CHANGELOG.md).
 5. Verificare sempre lo stato attuale di `main` prima di intervenire.
 
