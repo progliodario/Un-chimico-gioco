@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Pulizia dell'HUD durante la consultazione dell'archivio
+
+- Quando l'archivio è aperto, joystick, pulsante di interazione e suggerimento contestuale vengono nascosti: la schermata di lettura non presenta controlli di esplorazione inutili o sovrapposti.
+- Alla chiusura, i tre controlli vengono ripristinati e il contesto vicino viene ricalcolato immediatamente.
+- La regressione verifica visibilità e ripristino dei controlli, oltre al blocco del movimento e delle interazioni.
+- GitHub Actions [run 649](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52169202374), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Fixture deterministico per il ripristino interno
 
 - La run 646 ha riprodotto un movimento del protagonista tra l'istanziazione del mondo e l'asserzione del fallback per una posizione interna assente. Il test stava misurando anche il primo tick fisico, non soltanto il dato ripristinato.
