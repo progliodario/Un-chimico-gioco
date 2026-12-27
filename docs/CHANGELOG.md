@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Archivio come modalità di lettura
+
+- Aprire l'archivio fotografico sospende il movimento del protagonista; le interazioni del mondo restano inattive finché l'archivio è aperto.
+- Chiudere l'archivio ripristina il movimento. L'archivio non può aprirsi sopra un dialogo né rimuovere il blocco input di una conversazione.
+- La regressione verifica apertura, blocco movimento, isolamento delle interazioni, chiusura/ripristino e convivenza corretta con i dialoghi.
+- GitHub Actions [run 645](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52168791625), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Ciclo di vita audio e crossfade interrompibili
 
 - La regressione ora invoca le notifiche effettive `APPLICATION_PAUSED`, `APPLICATION_RESUMED`, `APPLICATION_FOCUS_OUT` e `APPLICATION_FOCUS_IN`, invece di testare soltanto il metodo interno che imposta la pausa.
