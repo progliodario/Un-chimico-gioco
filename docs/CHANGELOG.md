@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Prossimità NPC coerente con lo spazio fisico
+
+- L'interazione contestuale ora considera soltanto i personaggi presenti nello stesso spazio del protagonista: barista nel bar, Marta nella stazione, fotografa all'aperto.
+- `_update_nearby()` e `_interact()` condividono il filtro `_npc_belongs_to_current_space()`, evitando che un personaggio interno venga selezionato dall'esterno attraverso una parete o che un NPC di un altro locale venga preso come bersaglio.
+- La regressione controlla la mancata interazione esterna con barista e Marta, la loro disponibilità nei rispettivi interni e la disponibilità esterna della fotografa.
+- GitHub Actions [run 667](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172414022), completed/success.
+
 ## 2026-12-27 — Scelte narrative da tastiera
 
 - Aggiunte le azioni `dialogue_choice_1`, `dialogue_choice_2` e `dialogue_choice_3`, mappate sui tasti fisici 1, 2 e 3.
