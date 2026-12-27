@@ -103,6 +103,19 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
+	if is_instance_valid(dialogue_panel) and dialogue_panel.visible and dialogue_choice_container.visible:
+		if event.is_action_pressed("dialogue_choice_1"):
+			_on_dialogue_choice(0)
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("dialogue_choice_2"):
+			_on_dialogue_choice(1)
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("dialogue_choice_3") and dialogue_archive_button.visible:
+			_on_dialogue_choice(2)
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("journal"):
 		_toggle_notebook()
 		get_viewport().set_input_as_handled()
@@ -633,6 +646,16 @@ func _resolve_photographer_choice(show_photo: bool) -> void:
 
 
 func _on_dialogue_choice(option_index: int) -> void:
+	if (
+		not is_instance_valid(dialogue_panel)
+		or not dialogue_panel.visible
+		or not dialogue_choice_container.visible
+		or dialogue_choice_resolved
+		or option_index < 0
+		or option_index > 2
+		or (option_index == 2 and not dialogue_archive_button.visible)
+	):
+		return
 	if dialogue_npc_id == "archive_ending":
 		match option_index:
 			0:

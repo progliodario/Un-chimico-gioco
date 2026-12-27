@@ -1363,7 +1363,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("Le due opzioni narrative non diventano visibili al termine del dialogo.")
 		quit(1)
 		return
-	world.call("_resolve_photographer_choice", true)
+	var keyboard_choice_one := InputEventKey.new()
+	keyboard_choice_one.physical_keycode = KEY_1
+	keyboard_choice_one.pressed = true
+	world.call("_unhandled_input", keyboard_choice_one)
 	var choice_state: Dictionary = world.get("visited")
 	if str(choice_state.get("photographer_choice", "")) != "shown":
 		push_error("La scelta di mostrare la fotografia non viene registrata.")
@@ -1784,7 +1787,10 @@ func _run_photo_sequence_test() -> void:
 			push_error("Le opzioni del finale non si aprono prima della scelta: " + str(choice_case["value"]))
 			quit(1)
 			return
-		world.call("_on_dialogue_choice", int(choice_case["index"]))
+		var keyboard_final_choice := InputEventKey.new()
+		keyboard_final_choice.physical_keycode = KEY_2 if int(choice_case["index"]) == 1 else KEY_3
+		keyboard_final_choice.pressed = true
+		world.call("_unhandled_input", keyboard_final_choice)
 		if str((world.get("visited") as Dictionary).get("archive_ending_choice", "")) != str(choice_case["value"]):
 			push_error("Una delle tre scelte dell'archivio non viene registrata: " + str(choice_case["value"]))
 			quit(1)
