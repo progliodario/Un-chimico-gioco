@@ -4,7 +4,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: godot-validation-\${{ github.ref }}
+  group: godot-validation-${{ github.ref }}
   cancel-in-progress: true
 
 on:
@@ -28,18 +28,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Download Godot 4.4.1
         run: |
           wget -q https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip -O /tmp/godot.zip
           unzip -q /tmp/godot.zip -d /tmp/godot
           chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
-
       - name: Import project and parse scripts
         run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --editor --path . --quit
-
       - name: Headless startup smoke test
         run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path . --quit-after 5
-
       - name: Test darkroom photo sequence and save data
         run: /tmp/godot/Godot_v4.4.1-stable_linux.x86_64 --headless --path . --script res://tests/test_photo_sequence.gd
