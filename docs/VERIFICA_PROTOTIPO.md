@@ -85,7 +85,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Fase animata delle tende da sole e regressione gameplay: GitHub Actions run 221, commit `d412661e4e154ea7bf8440d0beeb81e7cc507682`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51879516236).
 - [x] Geometria della pavimentazione della piazza e presenza del passaggio di disegno: GitHub Actions run 195, commit `31ea1d526bef66e6b0ac048789cf314e2623eb31`, completed/success. [Apri la run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51876128683).
 - [x] Smoke test headless di avvio per 5 frame.
-- [x] Test automatico headless della sequenza fotografica e dei dati salvati.
+- [x] Test automatico headless della sequenza fotografica e dei dati salvati. La run 647 isola il fixture di ripresa da stanza interna senza posizione dal primo tick fisico, verificando il fallback prima dell'eventuale movimento.
 - [x] Test controller direzionale, idle/camminata, diagonale e quattro orientamenti.
 - [x] Test joystick: dito proprietario, multitouch, rilascio e perdita focus.
 - [x] Test Y-sort, conteggio esatto dei 42 props e presenza delle 11 nuove tipologie ambientali; run 185, commit `5e94262846f09f5c681d4e99473402d20987a1f5`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51875004776).

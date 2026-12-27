@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Fixture deterministico per il ripristino interno
+
+- La run 646 ha riprodotto un movimento del protagonista tra l'istanziazione del mondo e l'asserzione del fallback per una posizione interna assente. Il test stava misurando anche il primo tick fisico, non soltanto il dato ripristinato.
+- Il fixture ora disattiva temporaneamente la fisica del protagonista appena creato, prima del frame di attesa, isolando la posizione di fallback impostata dal caricamento. Non cambia la logica di movimento del gioco.
+- GitHub Actions [run 647](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52169032668), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Archivio come modalità di lettura
 
 - Aprire l'archivio fotografico sospende il movimento del protagonista; le interazioni del mondo restano inattive finché l'archivio è aperto.
