@@ -112,7 +112,7 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", "")
 	interaction_player.global_position = interaction_npcs[0].global_position
 	world.call("_update_nearby")
-	if interaction_button.text == "PARLA" or not world.call("_npc_belongs_to_current_space", interaction_npcs[0]):
+	if interaction_button.text == "PARLA" or bool(world.call("_npc_belongs_to_current_space", interaction_npcs[0])):
 		push_error("Il barista risulta interagibile dall'esterno, attraverso la parete del bar.")
 		quit(1)
 		return
