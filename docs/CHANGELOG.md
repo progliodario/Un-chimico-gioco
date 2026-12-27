@@ -1,5 +1,11 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Preservazione dello schema malformato
+
+- Aggiunta regressione per un file con `schema_version` salvato come stringa: il caricamento blocca le scritture e il file originale resta intatto.
+- La protezione si affianca alla verifica già presente per schemi futuri numerici e salvataggi corrotti.
+- GitHub Actions [run 609](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52164214888), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Sanitizzazione degli appunti persistenti
 
 - Il caricamento del taccuino ora accetta soltanto voci testuali, elimina gli spazi superflui e mantiene i limiti di 100 voci e 2.000 caratteri per voce.
