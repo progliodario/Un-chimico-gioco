@@ -1204,8 +1204,12 @@ func _run_photo_sequence_test() -> void:
 		return
 	var missing_position_world = packed_scene.instantiate()
 	root.add_child(missing_position_world)
-	await process_frame
+	# The assertion concerns the load fallback, not movement after the new
+	# instance enters the physics loop. Freeze its controller before a frame.
 	var missing_position_player := missing_position_world.get("player") as CharacterBody2D
+	if missing_position_player != null:
+		missing_position_player.set_physics_process(false)
+	await process_frame
 	if str(missing_position_world.get("current_room")) != "cinema" or missing_position_player == null or missing_position_player.position.distance_to(Vector2(2595, 1510)) > 2.0:
 		var restored_position := Vector2(-1, -1) if missing_position_player == null else missing_position_player.position
 		push_error("Fallback posizione stanza errato: room=%s player=%s expected=(2595, 1510)." % [str(missing_position_world.get("current_room")), str(restored_position)])
