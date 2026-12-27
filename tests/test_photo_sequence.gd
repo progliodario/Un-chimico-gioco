@@ -1023,7 +1023,8 @@ func _run_photo_sequence_test() -> void:
 	await process_frame
 	var missing_position_player := missing_position_world.get("player") as CharacterBody2D
 	if str(missing_position_world.get("current_room")) != "cinema" or missing_position_player == null or missing_position_player.position.distance_to(Vector2(2595, 1510)) > 2.0:
-		push_error("Un salvataggio senza posizione non usa il punto d'ingresso del locale ripristinato.")
+		var restored_position := Vector2(-1, -1) if missing_position_player == null else missing_position_player.position
+		push_error("Fallback posizione stanza errato: room=%s player=%s expected=(2595, 1510)." % [str(missing_position_world.get("current_room")), str(restored_position)])
 		quit(1)
 		return
 	missing_position_world.queue_free()
