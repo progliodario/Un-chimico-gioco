@@ -1282,6 +1282,20 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il tasto E non avanza il dialogo tramite l'azione interazione.")
 		quit(1)
 		return
+	keyboard_interact.echo = true
+	world.call("_unhandled_input", keyboard_interact)
+	if int(world.get("dialogue_index")) != 1:
+		push_error("La ripetizione automatica del tasto E avanza il dialogo senza un nuovo tocco.")
+		quit(1)
+		return
+	var keyboard_space := InputEventKey.new()
+	keyboard_space.physical_keycode = KEY_SPACE
+	keyboard_space.pressed = true
+	world.call("_unhandled_input", keyboard_space)
+	if int(world.get("dialogue_index")) != 2:
+		push_error("La barra spaziatrice non attiva l'interazione contestuale.")
+		quit(1)
+		return
 	world.call("_toggle_notebook")
 	if bool(world.get("notebook_panel").visible) or not bool(player.get("input_locked")):
 		push_error("L'archivio può sovrapporsi a un dialogo o rimuovere il blocco del protagonista.")
