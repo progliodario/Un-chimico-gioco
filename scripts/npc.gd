@@ -4,7 +4,10 @@ var character_id := "person"
 var character_name := "Persona"
 var coat_color := Color("#52615b")
 var hair_color := Color("#51453d")
+const AMBIENT_UPDATE_INTERVAL := 1.0 / 30.0
+
 var idle_phase := 0.0
+var update_elapsed := 0.0
 var character_sprite: Sprite2D
 var character_shadow: Polygon2D
 var idle_breath_phase := 0.0
@@ -56,7 +59,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	idle_phase += delta
+	idle_phase = fposmod(idle_phase + delta, TAU)
+	update_elapsed += delta
+	if update_elapsed < AMBIENT_UPDATE_INTERVAL:
+		return
+	update_elapsed = fposmod(update_elapsed, AMBIENT_UPDATE_INTERVAL)
 	if is_instance_valid(character_sprite):
 		var breath := sin(idle_phase * 1.4)
 		idle_breath_phase = sin(idle_phase * 1.4 + 0.8)

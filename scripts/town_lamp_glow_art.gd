@@ -1,5 +1,9 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
+var redraw_elapsed := 0.0
+
 ## Low-intensity pools around street lamps; deliberately subtle and inexpensive.
 var light_phase := 0.0
 var base_strength := 1.0
@@ -7,8 +11,11 @@ var base_strength := 1.0
 
 func _process(delta: float) -> void:
 	light_phase = fposmod(light_phase + delta * 0.7, TAU)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:
