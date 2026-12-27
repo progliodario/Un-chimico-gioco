@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Attraversamento dei ponti e archivio interamente scorrevole
+
+- Aggiunta regressione fisica per entrambi i ponti: il passaggio orizzontale deve essere libero sul ponte, mentre acqua e argini devono bloccare le scorciatoie fuori dal piano di attraversamento.
+- L'archivio fotografico ora contiene schede e appunti nella stessa colonna interna a uno `ScrollContainer`. Le note lunghe non possono più spingere il contenuto fuori dal pannello sui viewport compatti.
+- Resa deterministica la regressione delle micro-animazioni NPC: si verificano le fasi indipendenti, non la coincidenza accidentale di tre campioni istantanei delle funzioni sinusoidali.
+- GitHub Actions [run 626](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52166534031), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Passaggi fisici e soglia di uscita dei cinque interni
 
 - La regressione esercita il passaggio fisico attraverso ciascuno dei cinque vani, dall'interno all'esterno e viceversa, con `CharacterBody2D.test_move()`.
