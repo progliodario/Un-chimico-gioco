@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Breakpoint verificabile per le schede dell'archivio
+
+- La soglia del layout compatto dell'archivio è ora una costante nominata `COMPACT_ENTRY_BREAKPOINT` (520 px), invece di un numero isolato nella funzione.
+- La regressione controlla entrambi i lati della soglia: 360 e 519 px selezionano la disposizione verticale; 520, 521 e 853 px selezionano quella orizzontale. Questo evita regressioni off-by-one nella transizione tra telefono stretto e viewport più largo.
+- GitHub Actions [run 655](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52170352519), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Comando Indietro Android nell'archivio
 
 - Quando arriva `NOTIFICATION_WM_GO_BACK_REQUEST` con l'archivio visibile, il mondo chiude il pannello attraverso il flusso condiviso, ripristinando movimento, joystick e controlli contestuali.
