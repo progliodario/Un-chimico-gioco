@@ -471,16 +471,16 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 
 ## 14. Stato e prossimo passo
 
-**Stato al 2026-12-27:** prototipo tecnico con tre episodi fotografici e una prima conclusione interattiva. La Fase 0 è superata sul piano automatizzato; la Fase 1 non è ancora superata perché non risultano prove grafiche in finestra né test su hardware. Le Fasi 2–6 sono aperte. Non è vertical slice artistica, non è release candidate e non è 1.0.
+**Stato al 2026-12-27:** prototipo tecnico con tre episodi fotografici e una prima conclusione interattiva. La Fase 0 automatizzata è superata; la Fase 1 non è ancora superata perché non risultano prove grafiche in finestra né test su hardware. Le Fasi 2–6 sono aperte. Non è vertical slice artistica, non è release candidate e non è 1.0.
 
-**Ultima baseline automatizzata verificata:** commit `f1ce8c10b42599f9e1e3ef3d7496d129f321388b` su `main`; GitHub Actions [run 639](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52168180385), completed/success. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La regressione copre collisioni, salvataggi, dialoghi, archivio, ponti nei due sensi, budget HUD a 10 Hz, aggiornamenti ambientali a 30 Hz e sospensione/ripresa dei due player audio su perdita/ripristino del focus. La verifica non copre rendering in finestra, input touch su hardware, ascolto audio o export.
+**Ultima verifica del codice:** commit `c12b9e8b9c28a2041ba9b79832eb904db5b33ec3` su `main`; GitHub Actions [run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552), completed/success. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La regressione comprende input J/Escape, pulsante archivio e Indietro Android, oltre a interazioni NPC limitate allo spazio corretto (run 667). L'ultimo aggiornamento documentale è il commit `686e7749ffd6a2b45724b3612dcaeac236c84b67`, [run 671](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693), completed/success. Queste prove non coprono rendering in finestra, input touch su hardware, ascolto audio, prestazioni reali o export.
 
 ### Prossimo incremento operativo
 
-1. Aprire il progetto con Godot 4.4.1 in finestra grafica.
-2. Percorrere il flusso completo e creare il registro delle anomalie.
-3. Correggere i difetti che compromettono navigazione, leggibilità, interazione o salvataggio.
-4. Congelare scala e gerarchia della micro-area piazza/bar–camera oscura.
-5. Soltanto dopo il gate visivo, produrre gli asset quasi finali e completare la storia.
+1. Verificare se è possibile eseguire il progetto con Godot 4.4.1 in una finestra grafica reale.
+2. Se disponibile, percorrere i sei luoghi e registrare anomalie di navigazione, collisioni, sorting, scala, leggibilità, UI e audio. Se non disponibile, non simulare la prova: dichiarare il limite e massimizzare audit statici/headless.
+3. Correggere i difetti riproducibili che compromettono il percorso principale, la leggibilità, l'interazione o i salvataggi.
+4. Congelare scala e gerarchia della micro-area piazza/bar–camera oscura attraverso il gate visivo.
+5. Soltanto dopo il gate, produrre gli asset quasi finali e completare la storia.
 
 **Non aggiungere nuovi luoghi, nuovi sistemi o grandi quantità di props prima di aver superato la Fase 1 e fissato lo standard con la Fase 2.**

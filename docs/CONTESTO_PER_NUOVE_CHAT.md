@@ -42,11 +42,24 @@ Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa
 
 ## Stato tecnico rilevato su main
 
-HEAD codice e test su `main`: `c12b9e8b9c28a2041ba9b79832eb904db5b33ec3`. GitHub Actions [run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552), completed/success: import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. Le azioni tastiera sono movimento WASD/frecce, interazione E/Space, archivio J, chiusura Escape e scelte narrative 1/2/3. Escape è mappato esplicitamente come `archive_close` in `project.godot` e chiude l'archivio tramite `_toggle_notebook()`, ripristinando il protagonista e l'HUD. Run 670 verifica J, Escape, il pulsante interno CHIUDI e la notifica Android Indietro. Run 669 aveva fallito perché il test ha mostrato che l'azione generica `ui_cancel` non intercettava Escape nel flusso `_unhandled_input`; è stata introdotta la mappatura esplicita `archive_close`, e run 670 è passata.
+**Snapshot verificato al 2026-12-27.** Ultimo commit codice/test: `c12b9e8b9c28a2041ba9b79832eb904db5b33ec3`; GitHub Actions [run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552), completed/success. Ultimo commit documentale: `686e7749ffd6a2b45724b3612dcaeac236c84b67`; GitHub Actions [run 671](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693), completed/success. La run 671 verifica il commit documentale che registra gli esiti della run 670. Prima di ogni nuova modifica controllare comunque HEAD e CI live: non assumere che questi hash siano ancora attuali.
 
-Le interazioni NPC sono filtrate per spazio: barista soltanto in `square`, Marta soltanto in `station`, fotografa soltanto all'esterno. Il filtro `_npc_belongs_to_current_space()` è usato sia da `_update_nearby()` sia da `_interact()`. Run 667 verifica che barista e Marta non siano interagibili dall'esterno attraverso le pareti e che siano disponibili nei rispettivi interni, mentre la fotografa resta disponibile all'aperto. Run 666 aveva fallito per un'asserzione invertita nel test, corretta nella run 667. Run 662–665 coprono input e scelte narrative da tastiera; run 660 archivio J; run 658 interazione E/Space; run 657 breakpoint archivio; run 651/653 chiusura archivio e comando Indietro Android.
+### Funzionalità e regressioni recenti
 
-La Fase 1 resta aperta e bloccante. Le prove sono headless e non sostituiscono verifica grafica in finestra, tastiera reale, multitouch Android, ascolto audio su hardware o export reali. Il percorso manuale completo e la qualità audiovisiva restano da verificare. Non dichiarare vertical slice completa o release candidate.
+- **Input Windows:** movimento WASD/frecce, interazione E/Space, archivio J, chiusura archivio Escape, scelte narrative 1/2/3. Le scelte da tastiera sono accettate soltanto quando il pannello opzioni è visibile e l'indice è disponibile (run 664).
+- **Archivio:** J, pulsante ARCHIVIO, pulsante interno CHIUDI, comando Indietro Android e Escape usano il flusso condiviso di chiusura; il protagonista viene sbloccato e i controlli HUD ripristinati. Escape è mappato esplicitamente come `archive_close`, non affidato a `ui_cancel`. Run 670 verifica J, Escape, CHIUDI e notifica Android Indietro.
+- **NPC e spazio fisico:** barista solo in `square`, Marta solo in `station`, fotografa soltanto all'esterno. `_npc_belongs_to_current_space()` è condiviso da `_update_nearby()` e `_interact()`. Run 667 verifica che barista e Marta non siano interagibili dall'esterno attraverso le pareti e che siano raggiungibili nei rispettivi interni, mentre la fotografa resta disponibile all'aperto.
+- **Joystick:** proprietà esclusiva del dito, isolamento input secondario, separazione mouse/touch, gestione dimensione zero e reset focus (run 547). Prova headless, non multitouch su dispositivo.
+- **Dialoghi e fisica:** il blocco dialogo azzera subito velocità e input touch; collisioni NPC, confine, ponti, stipiti e cinque vani sono coperti da prove fisiche headless.
+- **Salvataggi:** backup, recupero, sanitizzazione progressione e tipi, protezione da schema futuro/corrotto, ripresa in interni sicuri, salvataggio su sospensione.
+- **Audio:** tre soundscape originali, crossfade a due player, sospensione/ripresa e crossfade interrotto coperti headless; non è un ascolto qualitativo su hardware.
+- **Prestazioni:** polling HUD/prossimità a 10 Hz e redraw ambientali a 30 Hz; sono budget di aggiornamento verificati nel test, non una misura FPS reale.
+
+Run 669 aveva fallito perché il test ha dimostrato che `ui_cancel` non intercettava Escape nel flusso `_unhandled_input`; la mappatura dedicata `archive_close` ha corretto il comportamento e run 670 è passata. Run 666 aveva fallito per un'asserzione invertita nel test di prossimità NPC; la correzione ha portato alla run 667 verde. Questi fallimenti erano nei test appena introdotti, non vanno descritti come difetti ancora aperti.
+
+### Stato prodotto e limiti
+
+La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità — resta aperta e bloccante.** Non risultano prove grafiche in finestra, percorso manuale completo, test su Android fisico, ascolto qualitativo audio su hardware o export Android/Windows installati ed eseguiti. CI headless e geometrie di viewport calcolate non dimostrano resa grafica, leggibilità effettiva, comodità dei controlli o prestazioni su dispositivo. Non dichiarare vertical slice artistica, release candidate o 1.0.
 
 ### File attivi
 
@@ -113,22 +126,26 @@ La Fase 1 resta aperta e bloccante. Le prove sono headless e non sostituiscono v
 
 ## Verifica e CI
 
-Ultima verifica automatizzata: GitHub Actions [run 555](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51943648589), completed/success sul commit `0f7b824537eafaf1ccc46d8d8edb05f1f91cfd9a`. La run ha superato import/parsing Godot 4.4.1, smoke test headless e regressione gameplay, compresi controlli sulle collisioni NPC e sul blocco input del protagonista. Il job ha completato import/parsing Godot 4.4.1, smoke test e regressione completa; sono inclusi i controlli su architrave, vetro, finestra e soglia del bar, con geometria della soglia derivata dal rettangolo porta condiviso. La run resta headless e non dimostra resa grafica, giocabilità in finestra, touch Android, ascolto audio o export.
+Ultima verifica del codice: [GitHub Actions run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552), completed/success sul commit `c12b9e8b9c28a2041ba9b79832eb904db5b33ec3`. Import/parsing Godot 4.4.1, smoke test headless e regressione gameplay superati. La regressione copre controller e joystick, layout HUD, 42 props in 14 famiglie, fasi ambientali, ombre/pose, archivio e progressione fotografica, dialoghi, NPC e spazi, porte fisiche, ponti, episodi cinema/fiume, salvataggi/backup, ciclo di vita audio, scelte e conclusioni. Run 671 (https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693) è completed/success sul commit documentale `686e7749ffd6a2b45724b3612dcaeac236c84b67`.
 
-La regressione copre controller e joystick, HUD compatto/landscape, Y-sort e 42 props in 14 famiglie, fasi ambientali, pavimentazione, ombre e pose, spritesheet, archivio e progressione fotografica, dialoghi, NPC interni, porte fisiche, episodi cinema/fiume, salvataggi e recupero backup, tutte e quattro le notifiche di ciclo di vita, sospensione e ripresa dei due player audio, interruzione del crossfade, quarto movimento, tre esiti e reazioni contestuali.
+Evidenze recenti specifiche:
+- [Run 667](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172414022): interazioni NPC vincolate allo spazio corretto.
+- [Run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552): J/Escape/CHIUDI/Indietro Android e ripristino stato dell'archivio.
+- [Run 671](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693): documentazione e handoff aggiornati e importati nella CI.
 
-**Limiti delle evidenze:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout su risoluzioni diverse, touch su dispositivo fisico, ascolto qualitativo o export Android/Windows. Non dichiararli verificati.
+**Limiti:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout realmente leggibile, touch su dispositivo fisico, ascolto audio qualitativo, export o prestazioni su hardware. Non dichiararli verificati.
 
 ## Prossimo lavoro raccomandato
 
 Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
 
-1. **Fase 1 — Verità visiva e usabilità:** aprire il progetto con Godot 4.4.1 in finestra, percorrere tutti i sei luoghi e annotare problemi di navigazione, collisioni, sorting, scala, leggibilità e UI. Il materiale della porta del bar ha una regressione geometrica headless; il joystick ha prove di raggio nullo, proprietà del puntatore e reset (run 547); il blocco dei dialoghi e le collisioni strutturali sono coperti dalla run 550; le collisioni effettive contro NPC e confine sono interrogate dalla run 555. Nessuna di queste prove sostituisce la verifica visiva o il multitouch reale.
-2. Correggere i difetti che impediscono il percorso principale; provare i viewport grafici e, se disponibile, il multitouch/sospensione su Android fisico.
-3. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, la fotografia 18:10, il riscontro, l'archivio e un soundscape ascoltato.
-4. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.
-5. **Fase 4–6:** estendere lo standard ai sei luoghi, rifinire UI/audio/prestazioni, poi esportare e verificare Android e Windows.
-6. Aggiornare checklist e changelog con evidenze reali a ogni gate. CI headless non sostituisce test visivi o hardware.
+1. **Fase 1 — Verità visiva e usabilità:** prima scelta, verificare se è possibile aprire/eseguire il progetto con Godot 4.4.1 in una finestra grafica reale. Se sì, percorrere i sei luoghi e registrare difetti di navigazione, collisioni, sorting, scala, leggibilità, UI e audio. Se non è possibile, dichiarare il limite e fare audit statici/headless utili senza spacciarli per test visivi.
+2. Correggere difetti riproducibili che compromettono percorso, collisioni, input, leggibilità o salvataggi. Conservare le regressioni esistenti e aggiungerne soltanto dove proteggono comportamenti reali.
+3. Ottenere il gate visivo della micro-area piazza/bar → esterno → camera oscura. Non produrre asset in massa prima di aver osservato e fissato scala, composizione e gerarchia.
+4. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, fotografia 18:10, riscontro, archivio e soundscape ascoltato.
+5. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.
+6. **Fasi 4–6:** produzione coerente dei sei luoghi, UI/audio/prestazioni, export e test reali Android/Windows.
+7. Aggiornare checklist, changelog, README e questo handoff con evidenze reali a ogni gate.
 
 ## Documenti di riferimento
 
