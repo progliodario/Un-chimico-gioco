@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Validazione stretta dei metadati di salvataggio
+
+- Lo schema viene accettato soltanto se è un intero non negativo supportato; i valori con tipo errato vengono preservati e bloccano le scritture.
+- L'identificativo della stanza deve essere una stringa riconosciuta. I flag dei dialoghi vengono ripristinati soltanto se sono booleani veri: stringhe come "false" non diventano incontri avvenuti.
+- La regressione copre stanza numerica, flag dialogo stringa e booleano, oltre ai valori narrativi fuori intervallo.
+- GitHub Actions [run 604](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52163691770), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Sanitizzazione della progressione e protezione dei salvataggi
 
 - Il caricamento accetta gli stage del cinema e del lungofiume soltanto nell'intervallo 0–2; scarta scelte non riconosciute e flag persistenti con tipo errato. Anche lo stage della prima fotografia viene accettato soltanto come intero 0–3.
