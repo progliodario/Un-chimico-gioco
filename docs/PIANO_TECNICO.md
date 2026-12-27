@@ -84,7 +84,7 @@ Il workflow .github/workflows/docs-validation.yml si attiva quando cambia README
 
 Usare test mirati per modifiche isolate e low-risk; eseguire suite completa ai gate, per input/salvataggi/progressione e prima della release. Le modifiche solo documentali usano il controllo dei link, non la suite Godot. Nessuno dei due workflow dimostra resa grafica, giocabilità in finestra, touch reale, qualità audio, prestazioni o export.
 
-Ultima validazione Godot prima della separazione dei workflow: run 681 sul commit f84a41c493d77ff8fbac7263a0eeadb3b8710fe5, completed/success. La nuova configurazione deve essere confermata dalle successive esecuzioni CI.
+Validazione della nuova configurazione: run 683 Godot sul commit `bfa77963840d732a01030db0be5d4deebd76158a` e run 2 documentazione sullo stesso commit, entrambe completed/success. La suite Godot ha completato tutti gli step headless; il controllo Markdown ha completato il job. La pipeline separata è operativa.
 
 ## Definition of Done tecnico
 

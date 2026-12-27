@@ -1,9 +1,10 @@
 ## 2026-12-27 — Separazione della CI Godot e controllo documentale
 
-- La workflow Godot ignora le modifiche esclusivamente in README e docs, evitando download/import del motore per ogni aggiornamento testuale; resta attiva per codice, scene, asset e modifiche ai workflow. Aggiunto anche l'avvio manuale.
+- La workflow Godot ignora le modifiche esclusivamente in README e docs, evitando download/import del motore per ogni aggiornamento testuale; resta attiva per codice, scene, asset e modifiche ai workflow. È disponibile anche l'avvio manuale.
 - Aggiunta una workflow documentale dedicata e uno script Python senza dipendenze per validare i collegamenti Markdown relativi e le immagini locali in tutta la repository.
-- Aggiornati README, prompt operativo, contesto, roadmap, checklist e piano tecnico per spiegare i due livelli di verifica.
-- La nuova configurazione è in attesa della prima validazione automatizzata sul commit che la introduce; non considerarla verificata prima dell'esito delle Actions.
+- Lo script gestisce link relativi, immagini, URL codificati e parentesi nei percorsi; ignora link esterni, ancore e blocchi di codice e rifiuta riferimenti mancanti o fuori dalla repository.
+- GitHub Actions [run 683 Godot](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465938) e [run 2 documentazione](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465902), entrambe completed/success sul commit `bfa77963840d732a01030db0be5d4deebd76158a`. La pipeline Godot ha completato import/parsing, smoke test e regressione; la validazione Markdown è riuscita.
+- Aggiornati README, prompt operativo, contesto, roadmap, checklist e piano tecnico. Nessun codice di gameplay è cambiato; la Fase 1 visiva resta aperta.
 
 ## 2026-12-27 — Meccaniche e handoff allineati alla bible narrativa
 

@@ -9,7 +9,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
-- CI separata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali.
+- CI separata e verificata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Run 683 Godot e run 2 documentazione sono completed/success sul commit `bfa77963840d732a01030db0be5d4deebd76158a`.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
@@ -43,7 +43,7 @@ Perimetro: sei luoghi-ancora già presenti, tre personaggi ricorrenti principali
 
 ## Stato tecnico rilevato su main
 
-**Snapshot verificato al 2026-12-27.** Ultimo HEAD documentale verificato: `f84a41c493d77ff8fbac7263a0eeadb3b8710fe5`; GitHub Actions [run 681](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184750770), completed/success. La pipeline Godot ha completato import/parsing 4.4.1, smoke test headless e regressione della sequenza fotografica/salvataggi; il commit ha aggiornato soltanto documentazione. Ultimo commit di codice/test gameplay: `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675). Revisione prodotto: `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). La CI viene separata: Godot per modifiche non documentali, verifica dedicata per collegamenti Markdown. Prima di ogni nuova modifica controllare comunque HEAD e CI live.
+**Snapshot verificato al 2026-12-27.** Ultimo HEAD verificato: `bfa77963840d732a01030db0be5d4deebd76158a`; GitHub Actions [run 683 Godot](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465938) e [run 2 documentazione](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465902), entrambe completed/success. La suite Godot ha completato import/parsing 4.4.1, smoke test e regressione della sequenza fotografica/salvataggi; il workflow documentale ha completato il controllo dei collegamenti Markdown. Il commit cambia soltanto configurazione CI, non gameplay. Ultimo commit di codice/test gameplay: `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675). Revisione prodotto: `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). Prima di ogni nuova modifica controllare comunque HEAD e CI live.
 
 ### Funzionalità e regressioni recenti
 

@@ -157,10 +157,10 @@ La prima voce è una decisione di progettazione documentata, non una funzionalit
 
 ## Verifica documentale automatizzata
 
-- [ ] Prima esecuzione della workflow `.github/workflows/docs-validation.yml` completata con successo sul commit che la introduce.
-- [ ] Prima esecuzione Godot dopo la separazione completata con successo; la workflow `.github/workflows/godot-validation.yml` deve restare attiva per codice, scene e asset, ignorando solo README/docs.
+- [x] Prima esecuzione della workflow `.github/workflows/docs-validation.yml`: GitHub Actions [run 2](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465902), completed/success.
+- [x] Prima esecuzione Godot dopo la separazione: GitHub Actions [run 683](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465938), completed/success. La suite ha completato download Godot 4.4.1, import/parsing, smoke test e regressione fotografica/salvataggi.
 
-La verifica documentale controlla i collegamenti Markdown locali e non sostituisce parsing, test headless o prove visive. Le nuove regole di attivazione CI vanno considerate verificate soltanto dopo le relative run.
+La verifica documentale controlla collegamenti Markdown locali e immagini; non sostituisce parsing, test headless o prove visive. Le modifiche solo testuali non fanno scaricare Godot; codice, scene, asset e workflow conservano la suite automatica. Entrambe le nuove regole di attivazione sono state verificate dalle run indicate.
 
 ## Regola per aggiornare la checklist
 
