@@ -919,6 +919,17 @@ func _run_photo_sequence_test() -> void:
 			push_error("L'ingresso nel locale %s non imposta stanza e posizione previste." % room_id)
 			quit(1)
 			return
+		await physics_frame
+		if player.test_move(player.global_transform, Vector2(0, 120)):
+			push_error("Il vano porta di %s blocca fisicamente il passaggio dall'interno all'esterno." % room_id)
+			quit(1)
+			return
+		player.position = outside_position + Vector2(0, 48)
+		await physics_frame
+		if player.test_move(player.global_transform, Vector2(0, -120)):
+			push_error("Il vano porta di %s blocca fisicamente il passaggio dall'esterno all'interno." % room_id)
+			quit(1)
+			return
 		player.position = inside_position + Vector2(0, 58)
 		world.call("_process", 0.016)
 		var exit_button := world.get("interact_button") as Button
