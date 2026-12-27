@@ -1011,6 +1011,11 @@ func _run_photo_sequence_test() -> void:
 	# Prevent the original instance's periodic autosave from racing the fresh
 	# instance while both are alive during this restart simulation.
 	world.set_process(false)
+	# Keep the original player from physically overlapping the replacement
+	# instance at the same saved coordinates during the restart simulation.
+	player.set_physics_process(false)
+	player.collision_layer = 0
+	player.collision_mask = 0
 	var resumed_world = packed_scene.instantiate()
 	root.add_child(resumed_world)
 	await process_frame
@@ -1061,6 +1066,9 @@ func _run_photo_sequence_test() -> void:
 		return
 	unknown_room_world.queue_free()
 	await process_frame
+	player.collision_layer = 1
+	player.collision_mask = 1
+	player.set_physics_process(true)
 	# If the room id is valid but the position key is absent, use that room's
 	# designated entry point instead of the global outdoor default.
 	var missing_position_save := ConfigFile.new()
