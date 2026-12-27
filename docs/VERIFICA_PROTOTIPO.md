@@ -7,6 +7,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Progetto Godot 4.x e scena principale Node2D.
 - [x] Interazione contestuale da tastiera E/Space per Windows, condivisa con il pulsante touch; run 658 verifica E, Space e l'esclusione del key repeat. Prova headless, non sostituisce la verifica manuale su tastiera reale.
 - [x] Apertura/chiusura dell'archivio con J su Windows, tramite lo stesso flusso di stato del pulsante HUD; run 660 verifica entrambi gli stati in headless. Prova manuale su tastiera reale ancora da eseguire.
+- [x] Scelte narrative da tastiera 1/2/3; run 664 verifica le due opzioni della fotografa, gli esiti 2/3 del finale e il rifiuto della terza opzione quando non disponibile. Prova headless, non sostituisce la verifica manuale su tastiera reale.
 - [x] Mondo top-down continuo prototipale 3200×2200.
 - [x] Player CharacterBody2D, input tastiera/touch, quattro orientamenti e camminata procedurale. Aggiunti respiro idle, piccolo rimbalzo del passo e risposta minima della scala dell'ombra; run 550 verifica l'azzeramento immediato di velocità e input touch durante i dialoghi, non il rendering.
 - [x] Camera2D con smoothing.
