@@ -1,3 +1,9 @@
+## 2026-12-27 — Meccaniche e handoff allineati alla bible narrativa
+
+- Aggiornata la specifica del quarto movimento: la scelta riguarda soltanto il materiale non reclamato; la condivisione è limitata a immagini autorizzate o non identificative, la restituzione richiede un destinatario attendibile e la custodia conserva provenienza e incertezze.
+- Aggiornati README, prompt di avvio, contesto canonico, roadmap e checklist con l'ultimo snapshot verificato.
+- GitHub Actions [run 680](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184644415), completed/success sul commit `a1bb6e1ea36d7490408913a009e4e8089ea9b2bf`; import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. Nessun codice di gioco modificato.
+
 ## 2026-12-27 — Bible narrativa preliminare e responsabilità del protagonista
 
 - Creato `docs/BIBLE_NARRATIVA_PRELIMINARE.md` per rendere espliciti incarico, chiusura della camera oscura, ruolo del cast, limiti delle informazioni e responsabilità sulla destinazione dell'archivio.
