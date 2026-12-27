@@ -1445,7 +1445,6 @@ func _load_progress() -> void:
 		progress_save_blocked = true
 		push_warning("Versione del salvataggio non supportata (%s): file preservato." % str(saved_schema))
 		return
-	var schema_version: int = saved_schema
 	var saved_visited = config.get_value("world", "visited", {})
 	if saved_visited is Dictionary:
 		visited = saved_visited.duplicate(true)
