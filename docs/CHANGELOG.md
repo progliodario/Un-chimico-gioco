@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Ponti verificati nei due sensi e isolamento del test di ripresa
+
+- Estesa la regressione dei due ponti: attraversamento ovest→est ed est→ovest, con verifica simmetrica dei blocchi di acqua e argini fuori dal ponte.
+- Il test di riavvio simulato disabilita temporaneamente fisica e collisioni del protagonista della prima istanza mentre la nuova istanza ripristina la stessa posizione. In questo modo le due istanze non si respingono fisicamente durante la verifica; collisioni e fisica vengono ripristinate dopo il test.
+- Run 627 aveva intercettato questa interferenza tra istanze nel test di ripresa; la correzione del fixture è verificata nella [run 628](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52166764618), completed/success.
+- GitHub Actions [run 629](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52166829327), completed/success sul commit codice/test corrente: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Attraversamento dei ponti e archivio interamente scorrevole
 
 - Aggiunta regressione fisica per entrambi i ponti: il passaggio orizzontale deve essere libero sul ponte, mentre acqua e argini devono bloccare le scorciatoie fuori dal piano di attraversamento.
