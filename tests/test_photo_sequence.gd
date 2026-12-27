@@ -416,7 +416,8 @@ func _run_photo_sequence_test() -> void:
 			return
 	var initial_awning_phase := float(awning_prop.get("sway_phase"))
 	awning_prop.call("_process", 0.5)
-	if float(awning_prop.get("sway_phase")) <= initial_awning_phase:
+	var awning_phase_delta := fposmod(float(awning_prop.get("sway_phase")) - initial_awning_phase, TAU)
+	if awning_phase_delta <= 0.0:
 		push_error("Il movimento leggero delle tende da sole non avanza.")
 		quit(1)
 		return
