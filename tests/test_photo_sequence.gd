@@ -406,6 +406,24 @@ func _run_photo_sequence_test() -> void:
 		return
 	player.position = Vector2(445, 530)
 	await physics_frame
+	# Both stone bridges must cross the river; the water and banks must block
+	# equivalent shortcuts immediately beside the bridge decks.
+	for bridge_y in [1351.0, 1761.0]:
+		player.global_position = Vector2(1030, bridge_y)
+		await physics_frame
+		if player.test_move(player.global_transform, Vector2(900, 0)):
+			push_error("Il ponte a y=%s non consente l'attraversamento fisico del fiume." % str(bridge_y))
+			quit(1)
+			return
+	for blocked_y in [1400.0, 1810.0]:
+		player.global_position = Vector2(1030, blocked_y)
+		await physics_frame
+		if not player.test_move(player.global_transform, Vector2(900, 0)):
+			push_error("L'acqua o l'argine a y=%s non impedisce un attraversamento fuori dai ponti." % str(blocked_y))
+			quit(1)
+			return
+	player.global_position = Vector2(445, 530)
+	await physics_frame
 	# Every accessible building must expose a physically traversable doorway.
 	# The same probe also checks that the adjacent wall jamb still blocks movement.
 	var doorway_cases := [
