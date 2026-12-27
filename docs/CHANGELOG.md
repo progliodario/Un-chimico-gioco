@@ -1,5 +1,11 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Sanitizzazione degli appunti persistenti
+
+- Il caricamento del taccuino ora accetta soltanto voci testuali, elimina gli spazi superflui e mantiene i limiti di 100 voci e 2.000 caratteri per voce.
+- La regressione fornisce un numero, una stringa valida e un dizionario: soltanto la stringa viene ripristinata.
+- GitHub Actions [run 607](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52163880553), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Validazione stretta dei metadati di salvataggio
 
 - Lo schema viene accettato soltanto se è un intero non negativo supportato; i valori con tipo errato vengono preservati e bloccano le scritture.
