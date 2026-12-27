@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Passaggi fisici e soglia di uscita dei cinque interni
+
+- La regressione esercita il passaggio fisico attraverso ciascuno dei cinque vani, dall'interno all'esterno e viceversa, con `CharacterBody2D.test_move()`.
+- Gli stipiti laterali vengono verificati come ostacoli solidi fuori dall'apertura in entrambe le direzioni.
+- Il comando `ESCI` ora richiede che il centro del protagonista resti entro 24 unità dall'asse della porta: il limite tiene conto del raggio 11 della capsula e lascia un piccolo margine rispetto al vano da 72 unità. Il test verifica che l'azione resti disabilitata fuori dalla fascia attraversabile.
+- GitHub Actions [run 619](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52165535515), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Limiti del taccuino e diagnostica recupero stanza
 
 - Aggiunta regressione per i limiti di 100 appunti e 2.000 caratteri per voce.
