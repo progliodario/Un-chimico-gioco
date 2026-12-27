@@ -1622,6 +1622,27 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il salvataggio di una versione futura è stato sovrascritto.")
 		quit(1)
 		return
+	# A malformed schema type must be rejected just like an unsupported future version.
+	var malformed_schema := ConfigFile.new()
+	malformed_schema.set_value("world", "schema_version", "1")
+	malformed_schema.set_value("world", "schema_marker", "keep-malformed-schema")
+	if malformed_schema.save("user://world_progress.cfg") != OK:
+		push_error("Impossibile creare il fixture con schema non numerico.")
+		quit(1)
+		return
+	world.set("progress_save_blocked", false)
+	world.call("_load_progress")
+	if not bool(world.get("progress_save_blocked")):
+		push_error("Uno schema con tipo errato non blocca le scritture.")
+		quit(1)
+		return
+	world.call("_save_progress")
+	var malformed_schema_check := ConfigFile.new()
+	if malformed_schema_check.load("user://world_progress.cfg") != OK or str(malformed_schema_check.get_value("world", "schema_marker", "")) != "keep-malformed-schema":
+		push_error("Il salvataggio con schema malformato è stato sovrascritto.")
+		quit(1)
+		return
+
 	# A corrupt primary save without a valid backup must also be preserved.
 	var backup_path := ProjectSettings.globalize_path("user://world_progress.bak")
 	if FileAccess.file_exists("user://world_progress.bak"):
@@ -1646,5 +1667,5 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema preservation, invalid progression, dialogue and notebook sanitization, corrupt-save protection and lifecycle saves.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema and malformed-schema preservation, invalid progression, dialogue and notebook sanitization, corrupt-save protection and lifecycle saves.")
 	quit(0)
