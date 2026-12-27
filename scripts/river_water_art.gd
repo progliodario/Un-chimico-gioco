@@ -1,12 +1,19 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
+var redraw_elapsed := 0.0
+
 ## Subtle animated reflections for the river; intentionally restrained behind gameplay.
 var wave_phase := 0.0
 
 
 func _process(delta: float) -> void:
 	wave_phase = fposmod(wave_phase + delta * 0.72, TAU)
-	queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		queue_redraw()
 
 
 func _draw() -> void:

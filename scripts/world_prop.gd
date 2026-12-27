@@ -1,8 +1,11 @@
 extends Node2D
 
 ## Original hand-drawn town props. All coordinates are local to the prop origin.
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
 var prop_kind := "tree"
 var sway_phase := 0.0
+var redraw_elapsed := 0.0
 
 
 func _ready() -> void:
@@ -13,8 +16,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if prop_kind in ["tree", "flowerbed", "clothesline", "awning"]:
-		sway_phase += delta
-		queue_redraw()
+		sway_phase = fposmod(sway_phase + delta, TAU)
+		redraw_elapsed += delta
+		if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+			redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+			queue_redraw()
 
 
 func _draw() -> void:

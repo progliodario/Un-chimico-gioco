@@ -5,6 +5,7 @@ const SAVE_PATH := "user://world_progress.cfg"
 const SAVE_TEMP_PATH := "user://world_progress.tmp.cfg"
 const SAVE_BACKUP_PATH := "user://world_progress.bak"
 const SAVE_SCHEMA_VERSION := 1
+const HUD_UPDATE_INTERVAL := 0.1
 const PLAZA_PAVING_TEXTURE: Texture2D = preload("res://art/plaza_paving.svg")
 const BAR_FACADE_TEXTURE: Texture2D = preload("res://art/bar_facade_plaster.svg")
 const BAR_ROOF_TEXTURE: Texture2D = preload("res://art/bar_roof_tiles.svg")
@@ -49,6 +50,7 @@ var talked_to: Dictionary = {}
 var npcs: Array[Node2D] = []
 var current_room := ""
 var autosave_elapsed := 0.0
+var hud_update_elapsed := 0.0
 var progress_save_blocked := false
 var progress_recovered_from_backup := false
 var darkroom_art: Node2D
@@ -1054,10 +1056,14 @@ func _is_near_room_exit() -> bool:
 func _process(delta: float) -> void:
 	autosave_elapsed += delta
 	if autosave_elapsed >= 5.0:
-		autosave_elapsed = 0.0
+		autosave_elapsed = fposmod(autosave_elapsed, 5.0)
 		_save_progress()
-	_update_nearby()
-	_update_soundscape()
+	# Proximity labels do not need render-frequency polling; interaction callbacks stay immediate.
+	hud_update_elapsed += delta
+	if hud_update_elapsed >= HUD_UPDATE_INTERVAL:
+		hud_update_elapsed = fposmod(hud_update_elapsed, HUD_UPDATE_INTERVAL)
+		_update_nearby()
+		_update_soundscape()
 
 func _update_nearby() -> void:
 	if not is_instance_valid(player):
