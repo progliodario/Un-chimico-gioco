@@ -942,9 +942,15 @@ func _run_photo_sequence_test() -> void:
 			push_error("Il vano porta di %s blocca fisicamente il passaggio dall'esterno all'interno." % room_id)
 			quit(1)
 			return
-		player.position = inside_position + Vector2(0, 58)
-		world.call("_process", 0.016)
+		player.position = inside_position + Vector2(30, 58)
+		world.call("_update_nearby")
 		var exit_button := world.get("interact_button") as Button
+		if exit_button == null or not exit_button.disabled:
+			push_error("Il comando ESCI si attiva fuori dal corridoio fisicamente attraversabile di %s." % room_id)
+			quit(1)
+			return
+		player.position = inside_position + Vector2(0, 58)
+		world.call("_update_nearby")
 		if str(world.get("current_room")) != room_id:
 			push_error("Il protagonista esce automaticamente da %s prima di usare il comando ESCI." % room_id)
 			quit(1)
