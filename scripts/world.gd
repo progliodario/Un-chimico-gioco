@@ -102,8 +102,20 @@ func _ready() -> void:
 
 func _notification(what: int) -> void:
 	match what:
-		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST:
+		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_save_progress()
+			_set_soundscape_paused(true)
+		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_set_soundscape_paused(false)
+		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST:
+			_save_progress()
+
+
+func _set_soundscape_paused(paused: bool) -> void:
+	if is_instance_valid(soundscape_player):
+		soundscape_player.stream_paused = paused
+	if is_instance_valid(soundscape_secondary_player):
+		soundscape_secondary_player.stream_paused = paused
 
 
 func _build_player() -> void:

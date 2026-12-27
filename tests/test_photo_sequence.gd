@@ -104,6 +104,27 @@ func _run_photo_sequence_test() -> void:
 	root.add_child(world)
 	await process_frame
 	print("Regression checkpoint: world and character assets initialized.")
+	# Mobile backgrounding and desktop focus loss must suspend both crossfade players.
+	var audio_primary_probe := AudioStreamPlayer.new()
+	var audio_secondary_probe := AudioStreamPlayer.new()
+	world.add_child(audio_primary_probe)
+	world.add_child(audio_secondary_probe)
+	world.set("soundscape_player", audio_primary_probe)
+	world.set("soundscape_secondary_player", audio_secondary_probe)
+	world.call("_set_soundscape_paused", true)
+	if not audio_primary_probe.stream_paused or not audio_secondary_probe.stream_paused:
+		push_error("La sospensione dell'applicazione non mette in pausa entrambi i soundscape.")
+		quit(1)
+		return
+	world.call("_set_soundscape_paused", false)
+	if audio_primary_probe.stream_paused or audio_secondary_probe.stream_paused:
+		push_error("La ripresa dell'applicazione non riattiva entrambi i soundscape.")
+		quit(1)
+		return
+	world.set("soundscape_player", null)
+	world.set("soundscape_secondary_player", null)
+	audio_primary_probe.queue_free()
+	audio_secondary_probe.queue_free()
 	# Keep low-priority ambient redraws below render frequency and proximity polling
 	# below input/render frequency, without slowing the player controller.
 	var world_constants: Dictionary = world.get_script().get_script_constant_map()
