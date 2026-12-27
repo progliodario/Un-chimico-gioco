@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Ciclo di vita audio e crossfade interrompibili
+
+- La regressione ora invoca le notifiche effettive `APPLICATION_PAUSED`, `APPLICATION_RESUMED`, `APPLICATION_FOCUS_OUT` e `APPLICATION_FOCUS_IN`, invece di testare soltanto il metodo interno che imposta la pausa.
+- Verificato che la sospensione salvi la posizione corrente del protagonista e metta in pausa entrambi i player ambientali; ripresa e ritorno del focus riattivano entrambi i flussi.
+- Aggiunta una prova del crossfade interrotto mentre la traccia entrante è diventata più forte: il sistema riutilizza il player più silenzioso per il nuovo ambiente, mantenendo due soli player e senza accumulare loop.
+- GitHub Actions [run 641](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52168468331), completed/success, verifica notifiche e salvataggio su pausa. [Run 642](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52168528201), completed/success, verifica anche il crossfade interrotto.
+
+
 ## 2026-12-27 — Sospensione audio su pausa e perdita del focus
 
 - Quando Android mette l'app in pausa o la finestra perde il focus, il mondo salva i progressi e sospende entrambi i player del crossfade ambientale.

@@ -100,6 +100,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Catalogo dialoghi, uscita da porte fisiche e regressione della sequenza fotografica: run 153, commit `9eb291ff95e4cf14ff399ef32bb87c4c6d49692b`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871011653).
 - [x] Secondo episodio fotografico nel cinema, sblocco archivio e persistenza: run 156, commit `54b8f79cf3e034aa48becc930ae0ad8b8d4cb2ab`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871351802).
 - [x] Risorse audio ambientali e selezione contestuale: run 159, commit `4e697b559f5fe2054d2035d270df43251006b92e`, completed/success. [Apri il run](https://github.com/progliodario/Un-chimico-gioco/actions/runs/51871681948).
+- [x] Ciclo di vita dei soundscape: notifiche reali di pausa/ripresa e perdita/ripristino focus, salvataggio della posizione durante la sospensione e interruzione sicura del crossfade a due player; GitHub Actions run 641 e 642, commit `4c494dec64bca1fd64dbc306fb6169b9908431ed` e `3f867686a5b96c79c8b43ad826c0e81c07336fb4`, entrambe completed/success. La prova headless non sostituisce ascolto, mix o verifica su Android fisico.
 
 ## Da verificare manualmente o su hardware
 
