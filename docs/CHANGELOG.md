@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Comando Indietro Android nell'archivio
+
+- Quando arriva `NOTIFICATION_WM_GO_BACK_REQUEST` con l'archivio visibile, il mondo chiude il pannello attraverso il flusso condiviso, ripristinando movimento, joystick e controlli contestuali.
+- Quando l'archivio non è aperto, il comando Indietro continua a salvare i progressi. La richiesta di chiusura della finestra Windows mantiene il salvataggio senza essere trattata come navigazione interna.
+- La regressione invoca la notifica Android e verifica pannello chiuso, protagonista sbloccato e HUD ripristinato.
+- GitHub Actions [run 653](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52169809789), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Chiusura dell'archivio sincronizzata con lo stato di gioco
 
 - Il pulsante CHIUDI interno emette ora una richiesta gestita dal mondo, invece di chiamare direttamente `hide()` sul pannello.
