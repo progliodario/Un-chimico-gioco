@@ -1274,6 +1274,14 @@ func _run_photo_sequence_test() -> void:
 
 	world.call("_start_npc_dialogue", "barista")
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
+	var keyboard_interact := InputEventKey.new()
+	keyboard_interact.physical_keycode = KEY_E
+	keyboard_interact.pressed = true
+	world.call("_unhandled_input", keyboard_interact)
+	if int(world.get("dialogue_index")) != 1:
+		push_error("Il tasto E non avanza il dialogo tramite l'azione interazione.")
+		quit(1)
+		return
 	world.call("_toggle_notebook")
 	if bool(world.get("notebook_panel").visible) or not bool(player.get("input_locked")):
 		push_error("L'archivio può sovrapporsi a un dialogo o rimuovere il blocco del protagonista.")

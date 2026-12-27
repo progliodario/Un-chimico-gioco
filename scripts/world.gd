@@ -100,6 +100,15 @@ func _ready() -> void:
 	_update_nearby()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	if event is InputEventKey and (event as InputEventKey).echo:
+		return
+	_interact()
+	get_viewport().set_input_as_handled()
+
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
