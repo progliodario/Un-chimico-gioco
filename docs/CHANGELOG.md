@@ -1,3 +1,9 @@
+## 2026-12-28 — Snapshot e handoff dopo la rimozione della checklist
+
+- Registrate le verifiche runtime run 684 (`c31b72d`) e run 685 (`398d863`), entrambe completed/success; la run 685 include regressione dei limiti di condivisione. La verifica documentale run 5 è completed/success sullo stesso snapshot runtime.
+- Riallineati README, prompt operativo, contesto canonico, roadmap e checklist con l'ultimo codice e con i limiti ancora aperti della Fase 1.
+- Nessuna prova visiva o hardware è stata aggiunta: il gate grafico resta bloccante.
+
 ## 2026-12-28 — Limiti di consenso espliciti nella condivisione finale
 
 - Riallineati i dialoghi del barista, di Marta e della fotografa alla decisione di condividere soltanto immagini autorizzate o non identificative, con provenienza e limiti espliciti.

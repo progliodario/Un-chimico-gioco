@@ -159,6 +159,7 @@ La prima voce è una decisione di progettazione documentata, non una funzionalit
 
 - [x] Prima esecuzione della workflow `.github/workflows/docs-validation.yml`: GitHub Actions [run 2](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465902), completed/success.
 - [x] Prima esecuzione Godot dopo la separazione: GitHub Actions [run 683](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465938), completed/success. La suite ha completato download Godot 4.4.1, import/parsing, smoke test e regressione fotografica/salvataggi.
+- [x] Regressione aggiornata sul commit `398d86372c05f23e0e567d6ffd7f6b17edb1c1ad`: GitHub Actions [run 685](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52186716067), completed/success. Verifica assenza del contatore/barra/status checklist e presenza dei limiti di consenso/identificazione nelle reazioni finali.
 
 La verifica documentale controlla collegamenti Markdown locali e immagini; non sostituisce parsing, test headless o prove visive. Le modifiche solo testuali non fanno scaricare Godot; codice, scene, asset e workflow conservano la suite automatica. Entrambe le nuove regole di attivazione sono state verificate dalle run indicate.
 

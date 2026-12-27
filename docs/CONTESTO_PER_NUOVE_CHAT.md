@@ -9,7 +9,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
-- CI separata e verificata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Run 683 Godot e run 2 documentazione sono completed/success sul commit `bfa77963840d732a01030db0be5d4deebd76158a`.
+- CI separata e verificata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Run 685 Godot e run 5 documentazione sono completed/success sul commit `398d86372c05f23e0e567d6ffd7f6b17edb1c1ad`.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
@@ -43,7 +43,7 @@ Perimetro: sei luoghi-ancora già presenti, tre personaggi ricorrenti principali
 
 ## Stato tecnico rilevato su main
 
-**Snapshot verificato al 2026-12-27.** Ultimo HEAD verificato: `bfa77963840d732a01030db0be5d4deebd76158a`; GitHub Actions [run 683 Godot](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465938) e [run 2 documentazione](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52185465902), entrambe completed/success. La suite Godot ha completato import/parsing 4.4.1, smoke test e regressione della sequenza fotografica/salvataggi; il workflow documentale ha completato il controllo dei collegamenti Markdown. Il commit cambia soltanto configurazione CI, non gameplay. Ultimo commit di codice/test gameplay: `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675). Revisione prodotto: `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). Prima di ogni nuova modifica controllare comunque HEAD e CI live.
+**Snapshot verificato al 2026-12-28.** Ultimo HEAD runtime verificato: `398d86372c05f23e0e567d6ffd7f6b17edb1c1ad`; GitHub Actions [run 685 Godot](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52186716067) e [run 5 documentazione](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52186715999), entrambe completed/success. La suite Godot ha completato import/parsing 4.4.1, smoke test e regressione fotografica/salvataggi; la regressione include archivio senza checklist e limiti di consenso nella condivisione. La workflow documentale ha completato il controllo dei link. Le ultime due tranche runtime sono `c31b72d` (rimozione contatore e status checklist, run 684) e `398d863` (dialoghi e scheda finale con limiti di consenso, run 685). Prima di ogni nuova modifica controllare comunque HEAD e CI live.
 
 ### Funzionalità e regressioni recenti
 

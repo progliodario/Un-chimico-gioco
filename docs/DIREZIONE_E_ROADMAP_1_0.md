@@ -386,7 +386,7 @@ Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimo
 
 **Stato:** prototipo tecnico con tre episodi fotografici prototipali e una prima decisione conclusiva interattiva. Fase 0 automatizzata superata; Fase 1 aperta e bloccante; Fasi 2–6 aperte. Non è vertical slice artistica, release candidate o 1.0.
 
-**Ultimo commit codice/test di gameplay:** `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675 completed/success). **Ultima revisione di prodotto:** `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). **Ultimo snapshot verificato dopo la separazione CI:** `bfa77963840d732a01030db0be5d4deebd76158a` (run 683 Godot e run 2 documentazione, entrambe completed/success). Le workflow sono state validate sul commit, ma i risultati restano headless/documentali: non sono una verifica visiva né hardware.
+**Ultimo commit codice/test di gameplay:** `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675 completed/success). **Ultima revisione di prodotto:** `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). **Ultimo snapshot runtime verificato:** `398d86372c05f23e0e567d6ffd7f6b17edb1c1ad` (run 685 Godot e run 5 documentazione, entrambe completed/success). La regressione protegge l'archivio diegetico senza contatore e i limiti di consenso; i risultati restano headless/documentali, non sono una verifica visiva né hardware.
 
 ### Prossimi passi vincolanti
 
