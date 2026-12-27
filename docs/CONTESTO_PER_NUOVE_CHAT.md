@@ -149,6 +149,7 @@ Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già p
 
 ## Documenti di riferimento
 
+- `AVVIO_NUOVA_CHAT.md`: prompt operativo pronto da copiare per la prossima sessione.
 - `DIREZIONE_E_ROADMAP_1_0.md`: fonte di prodotto, scope, priorità e gate.
 - `DIREZIONE_CREATIVA.md`: concept e tono.
 - `DIREZIONE_ARTISTICA_2D.md`: linguaggio visivo e produzione asset.
