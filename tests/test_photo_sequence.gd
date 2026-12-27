@@ -1572,6 +1572,34 @@ func _run_photo_sequence_test() -> void:
 				quit(1)
 				return
 
+	# Malformed narrative fields must not unlock scenes or choices.
+	var invalid_progress_save := ConfigFile.new()
+	invalid_progress_save.set_value("world", "schema_version", 1)
+	invalid_progress_save.set_value("world", "visited", {
+		"cinema_reel_stage": 99,
+		"river_reflection_stage": -1,
+		"photographer_choice": "invented",
+		"archive_ending_choice": "invented",
+		"station_clue": "true",
+		"house_memory": 1,
+		"player_position": Vector2(445, 530)
+	})
+	invalid_progress_save.set_value("world", "current_room", "")
+	invalid_progress_save.set_value("world", "talked_to", {})
+	invalid_progress_save.set_value("world", "notes", [])
+	invalid_progress_save.set_value("world", "photo_stage", 99)
+	if invalid_progress_save.save("user://world_progress.cfg") != OK:
+		push_error("Impossibile creare il fixture di progressione non valida.")
+		quit(1)
+		return
+	world.set("progress_save_blocked", false)
+	world.call("_load_progress")
+	var sanitized_progress: Dictionary = world.get("visited")
+	if int(world.get("photo_stage")) != 0 or sanitized_progress.has("cinema_reel_stage") or sanitized_progress.has("river_reflection_stage") or sanitized_progress.has("photographer_choice") or sanitized_progress.has("archive_ending_choice") or sanitized_progress.has("station_clue") or sanitized_progress.has("house_memory"):
+		push_error("Valori di progressione non validi non vengono scartati durante il caricamento.")
+		quit(1)
+		return
+
 	# A save produced by a newer game version must remain untouched.
 	var future_schema := ConfigFile.new()
 	future_schema.set_value("world", "schema_version", 99)
@@ -1616,5 +1644,5 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema preservation, corrupt-save protection and lifecycle saves.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema preservation, invalid progression sanitization, corrupt-save protection and lifecycle saves.")
 	quit(0)
