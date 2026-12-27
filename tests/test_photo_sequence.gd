@@ -1050,7 +1050,7 @@ func _run_photo_sequence_test() -> void:
 	world.set("current_room", "")
 	player.position = Vector2(445, 530)
 	world.call("_save_progress")
-	print("Regression checkpoint: five interior transitions, valid/invalid/unknown room recovery and missing-position fallback passed.")
+	print("Regression checkpoint: five interior transitions, bidirectional physical doorway passage, adjacent wall blocking, valid/invalid/unknown room recovery and missing-position fallback passed.")
 
 	var progress := ConfigFile.new()
 	if progress.load("user://world_progress.cfg") != OK:
