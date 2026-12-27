@@ -1,5 +1,20 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Scorciatoia da tastiera per l'archivio
+
+- Aggiunta l'azione `journal` sul tasto fisico J per aprire e chiudere l'archivio fotografico.
+- `_unhandled_input` invoca lo stesso `_toggle_notebook()` usato dal pulsante HUD, mantenendo sincronizzati blocco movimento, pannello e controlli di esplorazione.
+- La regressione apre e chiude l'archivio simulando J e verifica gli stati del pannello e del protagonista.
+- GitHub Actions [run 660](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52170905324), completed/success.
+
+## 2026-12-27 — Interazione da tastiera su Windows
+
+- Aggiunta l'azione `interact` con i tasti fisici E e barra spaziatrice.
+- Il mondo richiama il medesimo `_interact()` usato dal pulsante touch; gli eventi di key repeat sono ignorati.
+- La regressione simula E, repeat e Space.
+- GitHub Actions [run 658](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52170717690), completed/success.
+
+
 ## 2026-12-27 — Interazione da tastiera su Windows
 
 - Aggiunta l'azione `interact` con i tasti fisici E e barra spaziatrice.
