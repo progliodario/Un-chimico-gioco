@@ -693,11 +693,13 @@ func _run_photo_sequence_test() -> void:
 			push_error("Un personaggio non aggiorna respirazione, spostamento o gesto idle.")
 			quit(1)
 			return
-	var npc_idle_positions: Array[float] = []
+	var npc_idle_phases: Array[float] = []
 	for npc in idle_test_npcs:
-		npc_idle_positions.append((npc.get_node("CharacterSprite") as Sprite2D).position.y)
-	if absf(npc_idle_positions[0] - npc_idle_positions[1]) < 0.05 or absf(npc_idle_positions[1] - npc_idle_positions[2]) < 0.05:
-		push_error("I tre NPC respirano in sincronia: le micro-animazioni devono avere fasi indipendenti.")
+		npc_idle_phases.append(float(npc.get("idle_phase")))
+	# Independent phase seeds are the stable invariant. Comparing a single
+	# sampled sprite position is flaky because distinct sine waves can coincide.
+	if absf(npc_idle_phases[0] - npc_idle_phases[1]) < 0.1 or absf(npc_idle_phases[1] - npc_idle_phases[2]) < 0.1 or absf(npc_idle_phases[0] - npc_idle_phases[2]) < 0.1:
+		push_error("I tre NPC non hanno fasi iniziali indipendenti per le micro-animazioni.")
 		quit(1)
 		return
 
