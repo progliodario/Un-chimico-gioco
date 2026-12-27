@@ -1345,6 +1345,8 @@ func _interact() -> void:
 		var room_npc: Node2D
 		var room_npc_distance := INF
 		for npc in npcs:
+			if not _npc_belongs_to_current_space(npc):
+				continue
 			var candidate_distance: float = player.global_position.distance_to(npc.global_position)
 			if candidate_distance < room_npc_distance:
 				room_npc_distance = candidate_distance

@@ -127,6 +127,20 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il barista non risulta interagibile dall'interno del bar.")
 		quit(1)
 		return
+	# The actual indoor interaction must enforce the same room filter as the HUD.
+	# Place an out-of-space NPC at the test player's position to exercise the guard.
+	world.set("current_room", "station")
+	interaction_player.global_position = interaction_npcs[0].global_position
+	world.call("_update_nearby")
+	if interaction_button.text == "PARLA" or bool(world.call("_npc_belongs_to_current_space", interaction_npcs[0])):
+		push_error("Il barista risulta interagibile mentre il giocatore si trova nella stazione.")
+		quit(1)
+		return
+	world.call("_interact")
+	if bool(world.get("dialogue_panel").visible):
+		push_error("L'interazione interna avvia un dialogo con un NPC appartenente a un altro luogo.")
+		quit(1)
+		return
 	world.set("current_room", "")
 	interaction_player.global_position = interaction_npcs[2].global_position
 	world.call("_update_nearby")
