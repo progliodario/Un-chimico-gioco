@@ -111,11 +111,17 @@ func _run_photo_sequence_test() -> void:
 	var river_script: Script = load("res://scripts/river_water_art.gd") as Script
 	var beam_script: Script = load("res://scripts/cinema_beam_art.gd") as Script
 	var accessory_script: Script = load("res://scripts/npc_accessory_art.gd") as Script
+	var npc_script: Script = load("res://scripts/npc.gd") as Script
+	var lamp_script: Script = load("res://scripts/town_lamp_glow_art.gd") as Script
+	var darkroom_script: Script = load("res://scripts/darkroom_art.gd") as Script
 	var prop_constants: Dictionary = prop_script.get_script_constant_map() if prop_script != null else {}
 	var river_constants: Dictionary = river_script.get_script_constant_map() if river_script != null else {}
 	var beam_constants: Dictionary = beam_script.get_script_constant_map() if beam_script != null else {}
 	var accessory_constants: Dictionary = accessory_script.get_script_constant_map() if accessory_script != null else {}
-	if not is_equal_approx(float(world_constants.get("HUD_UPDATE_INTERVAL", 0.0)), 0.1) or float(prop_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(river_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(beam_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(accessory_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034:
+	var npc_constants: Dictionary = npc_script.get_script_constant_map() if npc_script != null else {}
+	var lamp_constants: Dictionary = lamp_script.get_script_constant_map() if lamp_script != null else {}
+	var darkroom_constants: Dictionary = darkroom_script.get_script_constant_map() if darkroom_script != null else {}
+	if not is_equal_approx(float(world_constants.get("HUD_UPDATE_INTERVAL", 0.0)), 0.1) or float(prop_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(river_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(beam_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(accessory_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(npc_constants.get("AMBIENT_UPDATE_INTERVAL", 0.0)) > 0.034 or float(lamp_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(darkroom_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034:
 		push_error("Il polling HUD o il redraw ambientale non rispettano i limiti di frequenza previsti.")
 		quit(1)
 		return
