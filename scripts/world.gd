@@ -107,7 +107,12 @@ func _notification(what: int) -> void:
 			_set_soundscape_paused(true)
 		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
 			_set_soundscape_paused(false)
-		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			if is_instance_valid(notebook_panel) and notebook_panel.visible:
+				_toggle_notebook()
+			else:
+				_save_progress()
+		NOTIFICATION_WM_CLOSE_REQUEST:
 			_save_progress()
 
 

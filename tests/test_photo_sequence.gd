@@ -928,6 +928,12 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	world.call("_toggle_notebook")
+	world.call("_notification", Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	if journal_panel.visible or bool(player.get("input_locked")) or not bool(world.get("hud_joystick").visible):
+		push_error("Il comando Indietro di Android non chiude l'archivio e non ripristina il gioco.")
+		quit(1)
+		return
+	world.call("_toggle_notebook")
 	var archive_scroll := journal_panel.find_child("ArchiveScroll", true, false) as ScrollContainer
 	var archive_scroll_content := journal_panel.find_child("ArchiveScrollContent", true, false) as VBoxContainer
 	var archive_notes_label := journal_panel.find_child("ArchiveNotes", true, false) as Label
