@@ -113,7 +113,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	var ending_choice := str(visited.get("archive_ending_choice", ""))
 	match ending_choice:
 		"shared":
-			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai lasciato consultabili le fotografie insieme ai dubbi che le accompagnano.", "archive_ending")
+			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending")
 		"returned":
 			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending")
 		"preserved":

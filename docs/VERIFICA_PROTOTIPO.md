@@ -135,7 +135,7 @@ Nessuna prova grafica è stata eseguita in questa sessione: nel container non er
 ## Non ancora presenti / limiti
 
 - La grammatica fotografica comune ai tre episodi non è ancora approvata con playtest: i gesti attuali sono prototipi e devono essere valutati per comprensibilità, feedback e recuperabilità.
-- Il contatore globale e le etichette di completamento dell'archivio sono stati rimossi dal runtime; la regressione impedisce la loro reintroduzione. Resta aperta la verifica visiva e di usabilità in finestra per valutare se le schede funzionino davvero come oggetto diegetico.
+- Il contatore globale e le etichette di completamento dell'archivio sono stati rimossi dal runtime; la regressione impedisce la loro reintroduzione. La condivisione finale esplicita limiti di consenso e identificazione nei dialoghi dei tre personaggi e nella scheda d'archivio; la regressione controlla entrambi i vincoli. Resta aperta la verifica visiva e di usabilità in finestra per valutare se le schede funzionino davvero come oggetto diegetico.
 - La durata 2–3 ore, la chiarezza della posta narrativa e la distinzione tra fatto/testimonianza/interpretazione devono essere confermate con playtest; non sono prove tecniche già eseguite.
 - Il mondo e gli edifici restano un blockout geometrico/procedurale, non la direzione artistica finale; la pavimentazione della piazza e il nuovo kit di props aumentano la densità e la leggibilità, ma non sostituiscono la produzione di fondali e architetture definitive.
 - È presente un primo kit vettoriale originale per protagonista e NPC; scala e resa vanno verificate visivamente.

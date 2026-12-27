@@ -1936,6 +1936,17 @@ func _run_photo_sequence_test() -> void:
 				push_error("Un personaggio non reagisce alla scelta finale: " + str(reaction_case["choice"]))
 				quit(1)
 				return
+	var shared_reactions: Array = [
+		dialogue_catalog.get_dialogue("barista", true, 3, {"archive_ending_choice": "shared"}),
+		dialogue_catalog.get_dialogue("station_clerk", true, 3, {"archive_ending_choice": "shared"}),
+		dialogue_catalog.get_dialogue("photographer", true, 3, {"archive_ending_choice": "shared"})
+	]
+	for shared_reaction in shared_reactions:
+		var shared_text := " ".join(shared_reaction.get("lines", [])).to_lower()
+		if not shared_text.contains("autorizzat") or not shared_text.contains("non identificativ"):
+			push_error("La scelta di condivisione non chiarisce i limiti di consenso e identificazione.")
+			quit(1)
+			return
 
 	# Malformed narrative fields must not unlock scenes or choices.
 	var invalid_progress_save := ConfigFile.new()

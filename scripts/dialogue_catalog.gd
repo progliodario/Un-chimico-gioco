@@ -11,7 +11,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 			if already_met and visited.has("archive_ending_choice"):
 				match str(visited.get("archive_ending_choice", "")):
 					"shared":
-						lines = ["Il barista indica la bacheca. «La gente si ferma a guardare. Alcuni riconoscono un posto, altri ci vedono una storia diversa. Hai fatto bene a lasciare anche gli appunti»."]
+						lines = ["Il barista indica la bacheca. «Ci sono soltanto le immagini autorizzate o non identificative. La gente si ferma a guardare, e hai lasciato anche gli appunti: così nessuno deve indovinare il resto»."]
 					"returned":
 						lines = ["Il barista asciuga un bicchiere. «Le buste sono partite? Allora qualcuno forse saprà riconoscere una fotografia senza dover spiegare tutto il resto»."]
 					"preserved":
@@ -29,7 +29,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 			if already_met and visited.has("archive_ending_choice"):
 				match str(visited.get("archive_ending_choice", "")):
 					"shared":
-						lines = ["Marta ha visto le fotografie sulla bacheca. «Hai lasciato anche quello che non sai. È una cosa rara: di solito si scrive una didascalia come se bastasse a chiudere una storia»."]
+						lines = ["Marta ha visto la selezione sulla bacheca. «Hai lasciato soltanto immagini autorizzate o non identificative. E hai scritto quello che non sai: è raro trovare una didascalia che non pretenda di chiudere una storia»."]
 					"returned":
 						lines = ["Marta osserva le buste rimaste sul tavolo. «Hai restituito quelle che potevano avere un destinatario. Per le altre non hai inventato un nome. I registri dovrebbero imparare da te»."]
 					"preserved":
@@ -65,7 +65,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 			if already_met and visited.has("archive_ending_choice"):
 				match str(visited.get("archive_ending_choice", "")):
 					"shared":
-						lines = ["La fotografa osserva la bacheca. «Hai condiviso le immagini senza nascondere i margini. Ora ognuno potrà guardarle, ma nessuno potrà dire che raccontino tutto»."]
+						lines = ["La fotografa osserva la bacheca. «Hai condiviso soltanto una selezione autorizzata o non identificativa, con provenienza e limiti espliciti. Non hai consegnato a nessuno il diritto di completare le storie al posto degli altri»."]
 					"returned":
 						lines = ["La fotografa sistema una busta. «Hai lasciato che fossero le persone a riconoscersi, quando potevano. È diverso dal decidere al posto loro»."]
 					"preserved":

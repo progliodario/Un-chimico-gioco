@@ -121,7 +121,7 @@ La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità
 - L'archivio fotografico illustrato è presente e progressivo, ma le miniature sono illustrazioni di supporto e non fotografie dipinte finali.
 - Sono presenti tre NPC provvisori (barista, fotografa, Marta), non ancora il cast e gli archi definitivi.
 - La catena 18:10/Lidia, la bobina del cinema e la lastra del lungofiume sono tre episodi prototipali, non la storia completa.
-- Il quarto movimento è presente come prima conclusione interattiva con tre esiti persistenti, scheda d'archivio, traccia fisica e reazioni contestuali dei tre NPC. Mancano ancora la sceneggiatura completa, gli archi definitivi dei personaggi e una scena finale rifinita; gli episodi prototipali vanno integrati nel racconto completo.
+- Il quarto movimento è presente come prima conclusione interattiva con tre esiti persistenti, scheda d'archivio, traccia fisica e reazioni contestuali dei tre NPC. La condivisione è ora descritta come selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti. Mancano ancora la sceneggiatura completa, gli archi definitivi dei personaggi e una scena finale rifinita; gli episodi prototipali vanno integrati nel racconto completo.
 - I tre soundscape originali sono implementati e caricabili; mancano ascolto qualitativo su hardware, mix finale e musica.
 - Mancano opzioni complete, verifica UI su diversi rapporti d'aspetto, test Android/Windows e build esportate.
 - Non è ancora dimostrata l'esperienza visiva in finestra né quella touch su hardware reale.

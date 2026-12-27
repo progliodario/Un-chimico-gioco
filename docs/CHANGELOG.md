@@ -1,3 +1,10 @@
+## 2026-12-28 — Limiti di consenso espliciti nella condivisione finale
+
+- Riallineati i dialoghi del barista, di Marta e della fotografa alla decisione di condividere soltanto immagini autorizzate o non identificative, con provenienza e limiti espliciti.
+- Aggiornata la scheda finale dell'archivio per descrivere una selezione circoscritta, non la pubblicazione indistinta delle fotografie.
+- Aggiunta una regressione che controlla i limiti di consenso/identificazione nei tre riscontri dei personaggi.
+- Nessuna nuova scena o personaggio; la bible resta preliminare e la Fase 1 visiva rimane aperta.
+
 ## 2026-12-28 — Archivio senza checklist di completamento
 
 - Rimossi dall'archivio il contatore globale `0/6`, la barra di avanzamento e le etichette “traccia completata/in corso”. Le schede mantengono titoli, provenienza, descrizioni e appunti; gli stati di completezza restano interni per distinguere una stampa latente da una fissata.
