@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Chiusura archivio con Escape
+
+- Aggiunta l'azione `archive_close` sul tasto fisico Escape.
+- Escape chiude l'archivio soltanto quando è visibile e richiama `_toggle_notebook()`, così il ripristino di movimento, joystick e controlli HUD resta identico a J, al pulsante CHIUDI e al comando Indietro Android.
+- La regressione riapre l'archivio e simula Escape, verificando pannello nascosto e protagonista sbloccato.
+- GitHub Actions [run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552), completed/success.
+
 ## 2026-12-27 — Prossimità NPC coerente con lo spazio fisico
 
 - L'interazione contestuale ora considera soltanto i personaggi presenti nello stesso spazio del protagonista: barista nel bar, Marta nella stazione, fotografa all'aperto.
