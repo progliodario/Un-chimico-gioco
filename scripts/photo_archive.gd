@@ -62,27 +62,37 @@ func _ready() -> void:
 	progress_bar.add_theme_stylebox_override("fill", progress_fill)
 	content.add_child(progress_bar)
 	var scroll := ScrollContainer.new()
+	scroll.name = "ArchiveScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.custom_minimum_size = Vector2(0, 190)
 	content.add_child(scroll)
+	# Entries and notes share one scrollable content column. On a small phone,
+	# long notes must not push the archive footer beyond the visible panel.
+	var scroll_content := VBoxContainer.new()
+	scroll_content.name = "ArchiveScrollContent"
+	scroll_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll_content.add_theme_constant_override("separation", 8)
+	scroll.add_child(scroll_content)
 	entries_container = VBoxContainer.new()
+	entries_container.name = "ArchiveEntries"
 	entries_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	entries_container.add_theme_constant_override("separation", 8)
-	scroll.add_child(entries_container)
+	scroll_content.add_child(entries_container)
 	var notes_heading := Label.new()
 	notes_heading.text = "APPUNTI RACCOLTI"
 	notes_heading.add_theme_font_size_override("font_size", 13)
 	notes_heading.add_theme_color_override("font_color", Color("#d9bd91"))
-	content.add_child(notes_heading)
+	scroll_content.add_child(notes_heading)
 	notes_label = Label.new()
+	notes_label.name = "ArchiveNotes"
 	notes_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notes_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	notes_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notes_label.custom_minimum_size = Vector2(0, 58)
 	notes_label.add_theme_font_size_override("font_size", 14)
 	notes_label.add_theme_color_override("font_color", Color("#eee3d0"))
-	content.add_child(notes_label)
+	scroll_content.add_child(notes_label)
 
 
 func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
