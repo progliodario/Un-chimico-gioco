@@ -412,14 +412,26 @@ func _run_photo_sequence_test() -> void:
 		player.global_position = Vector2(1030, bridge_y)
 		await physics_frame
 		if player.test_move(player.global_transform, Vector2(900, 0)):
-			push_error("Il ponte a y=%s non consente l'attraversamento fisico del fiume." % str(bridge_y))
+			push_error("Il ponte a y=%s non consente l'attraversamento fisico del fiume da ovest." % str(bridge_y))
+			quit(1)
+			return
+		player.global_position = Vector2(1930, bridge_y)
+		await physics_frame
+		if player.test_move(player.global_transform, Vector2(-900, 0)):
+			push_error("Il ponte a y=%s non consente l'attraversamento fisico del fiume da est." % str(bridge_y))
 			quit(1)
 			return
 	for blocked_y in [1400.0, 1810.0]:
 		player.global_position = Vector2(1030, blocked_y)
 		await physics_frame
 		if not player.test_move(player.global_transform, Vector2(900, 0)):
-			push_error("L'acqua o l'argine a y=%s non impedisce un attraversamento fuori dai ponti." % str(blocked_y))
+			push_error("L'acqua o l'argine a y=%s non blocca un attraversamento fuori dai ponti da ovest." % str(blocked_y))
+			quit(1)
+			return
+		player.global_position = Vector2(1930, blocked_y)
+		await physics_frame
+		if not player.test_move(player.global_transform, Vector2(-900, 0)):
+			push_error("L'acqua o l'argine a y=%s non blocca un attraversamento fuori dai ponti da est." % str(blocked_y))
 			quit(1)
 			return
 	player.global_position = Vector2(445, 530)
