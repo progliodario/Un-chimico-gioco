@@ -964,6 +964,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("Riaprire l'archivio non ripristina il blocco del movimento.")
 		quit(1)
 		return
+	var keyboard_cancel := InputEventKey.new()
+	keyboard_cancel.physical_keycode = KEY_ESCAPE
+	keyboard_cancel.pressed = true
+	world.call("_unhandled_input", keyboard_cancel)
+	if journal_panel.visible or bool(player.get("input_locked")):
+		push_error("ESC non chiude l'archivio e non ripristina il movimento.")
+		quit(1)
+		return
+	world.call("_toggle_notebook")
+	if not journal_panel.visible or not bool(player.get("input_locked")):
+		push_error("Riaprire l'archivio dopo ESC non ripristina il blocco del movimento.")
+		quit(1)
+		return
 	var archive_close_button: Button
 	for candidate in journal_panel.find_children("*", "Button", true, false):
 		if candidate is Button and (candidate as Button).text == "CHIUDI":

@@ -103,6 +103,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
+	if is_instance_valid(notebook_panel) and notebook_panel.visible and event.is_action_pressed("ui_cancel"):
+		_toggle_notebook()
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(dialogue_panel) and dialogue_panel.visible and dialogue_choice_container.visible:
 		if event.is_action_pressed("dialogue_choice_1"):
 			_on_dialogue_choice(0)
