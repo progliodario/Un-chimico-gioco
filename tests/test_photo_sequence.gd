@@ -1426,7 +1426,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta alternativa della fotografa non viene proposta.")
 		quit(1)
 		return
-	world.call("_resolve_photographer_choice", false)
+	var keyboard_choice_two := InputEventKey.new()
+	keyboard_choice_two.physical_keycode = KEY_2
+	keyboard_choice_two.pressed = true
+	world.call("_unhandled_input", keyboard_choice_two)
 	var kept_choice_state: Dictionary = world.get("visited")
 	if str(kept_choice_state.get("photographer_choice", "")) != "kept":
 		push_error("La scelta di tenere la fotografia non viene registrata.")
