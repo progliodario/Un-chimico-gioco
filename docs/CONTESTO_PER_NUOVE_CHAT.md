@@ -10,7 +10,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
 - Piattaforme: Android prioritaria, Windows supportata.
-- Durata obiettivo: 2–4 ore.
+- Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
 
 ### Procedura obbligatoria per ogni sessione
@@ -36,13 +36,13 @@ Pilastri:
 - atmosfera attraverso arte, luce, suono e dettagli;
 - qualità e densità sopra la quantità.
 
-Perimetro: 5–6 luoghi principali, 3–5 personaggi ricorrenti, storia completa, durata 2–4 ore. Niente combattimento, crafting esteso, multiplayer, simulazione scientifica complessa o open world enorme. Nessun contenuto protetto della canzone «Un chimico»: opera originale.
+Perimetro: sei luoghi-ancora già presenti, tre personaggi ricorrenti principali (quarto solo se indispensabile), tre episodi fotografici e una storia completa in quattro movimenti. Obiettivo di durata: 2–3 ore, confermato dai playtest e mai ottenuto con riempitivi. Niente combattimento, crafting esteso, inventario generico, multiplayer, simulazione scientifica complessa, nuovi luoghi o open world enorme. Nessun contenuto protetto della canzone «Un chimico»: opera originale.
 
-**Priorità di prodotto corrente:** Fase 1 — verità visiva e usabilità. È stato corretto il breakpoint dell'HUD per i viewport compatti (hint sopra i controlli sotto 760 px) e la CI verifica 14 geometrie di viewport. La tranche del 27 dicembre ha inoltre allineato il filtro NPC tra HUD/interazione interna e rimosso la doppia gestione della pressione `E`; run 675 verifica questi comportamenti in headless. Restano obbligatorie le prove in finestra del percorso completo, della resa e della leggibilità; i test headless non chiudono il gate. Non ampliare la mappa: dopo la Fase 1, realizzare la vertical slice piazza/bar → esterno → camera oscura.
+**Priorità di prodotto corrente:** Fase 1 — verità visiva e usabilità, ancora bloccante. La revisione di prodotto del commit `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677, completed/success) ha fissato il target 2–3 ore, tre personaggi principali, sei luoghi senza espansioni e una grammatica fotografica comune. L'archivio globale a sei tracce è una soluzione prototipale da rivedere: il target 1.0 non deve trasformarlo in checklist. Run 675 resta la verifica headless delle correzioni NPC/input. Restano obbligatorie le prove in finestra del percorso completo, resa e leggibilità; i test headless non chiudono il gate. Dopo il Gate 1, realizzare la vertical slice piazza/bar → esterno → camera oscura.
 
 ## Stato tecnico rilevato su main
 
-**Snapshot verificato al 2026-12-27.** Ultimo commit codice/test: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions [run 675](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228), completed/success. La run verifica import/parsing Godot 4.4.1, avvio headless e regressione completa, inclusi filtro NPC nell'interazione interna e input `E` elaborato una sola volta. Il commit NPC immediatamente precedente, `1d57cd0357515ac8cac3273ceda8d2e18b27a5e9`, ha superato la run 674. Ultimo commit documentale precedente a questa tranche: `23c0c5ca4803cdc73f9b3a55993ba87fd8a22fdb`; GitHub Actions run 673, completed/success. La presente tranche riallinea nuovamente i documenti canonici: verificarne la nuova CI sul commit risultante. Prima di ogni nuova modifica controllare comunque HEAD e CI live: non assumere che gli hash riportati qui siano ancora attuali.
+**Snapshot verificato al 2026-12-27.** Ultimo commit codice/test: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions [run 675](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228), completed/success. La run verifica import/parsing Godot 4.4.1, avvio headless e regressione completa, inclusi filtro NPC nell'interazione interna e input `E` elaborato una sola volta. Ultima revisione della direzione e dei documenti specialistici: commit `1948e4f1fb6416338c32de8d49e25c8a60438c56`, GitHub Actions [run 677](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52179623398), completed/success. Prima di ogni nuova modifica controllare comunque HEAD e CI live: non assumere che gli hash riportati qui siano ancora attuali.
 
 ### Funzionalità e regressioni recenti
 
@@ -85,10 +85,11 @@ La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità
 - Tre soundscape originali in `audio/`: cittadina, camera oscura e proiettore del cinema; `world.gd` seleziona il loop in base al locale e usa due `AudioStreamPlayer` con crossfade di 1,6 s. Se una transizione viene interrotta, conserva il player più udibile e riutilizza l'altro. Run 289 completed/success, ma il crossfade non è stato ascoltato su hardware.
 - Dopo la bobina del cinema e la lastra del lungofiume, Marta e la fotografa hanno dialoghi contestuali ulteriori; la regressione verifica le reazioni.
 - `scripts/world_prop.gd`: kit di 42 props Y-sortable in 14 famiglie, con animazione discreta per alberi, aiuole, fili e tende da sole; il disegno ellittico interno usa il nome privato `_draw_ellipse_radii` per non entrare in conflitto con `CanvasItem.draw_ellipse`.
-- `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti. Indicatore a sei tracce narrative con barra di avanzamento, aggiornato a ogni refresh; run 383 copre stati parziali e completamento, non la resa grafica. Le schede adottano una colonna singola sotto 520 px; run 391 verifica la soglia responsive, non il rendering. Ogni scheda espone anche lo stato "traccia completata/in corso"; run 404 verifica il dato.
+- `scripts/photo_archive.gd`: archivio visuale con schede progressive e appunti. Il prototipo mostra un indicatore a sei tracce narrative; run 383 copre stati parziali e completamento e run 391 la soglia responsive, non la resa grafica. La nuova direzione considera la barra globale una soluzione prototipale da rimuovere dalla UX finale salvo evidenza positiva nei playtest. Le schede adottano una colonna singola sotto 520 px; run 655 copre la soglia logica.
 - `scripts/archive_artwork.gd`: miniature originali disegnate in Godot.
 - `art/player_sheet.svg`, `art/npc_sheet.svg`: spritesheet vettoriali originali per personaggi. `art/plaza_paving.svg`: texture vettoriale originale per il pavimento della piazza; `art/bar_facade_plaster.svg`: materiale illustrato per l'intonaco della facciata bar, entrambi caricati da `world.gd` e coperti dalla regressione (la nuova copertura della facciata è in attesa della run 503).
 - `tests/test_photo_sequence.gd`: regressione headless integrata; verifica anche le geometrie HUD su 14 viewport, senza sostituire i test in finestra.
+- `docs/CRITERI_QUALITA_E_PLAYTEST.md`: procedure per audit visivo, test con giocatori nuovi, valutazione narrativa, audio e hardware.
 - `.github/workflows/godot-validation.yml`: import/parsing, smoke test e regressione headless.
 
 ### Funzionalità presenti nel codice
@@ -137,14 +138,14 @@ Evidenze recenti specifiche:
 
 ## Prossimo lavoro raccomandato
 
-Seguire la roadmap in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
+Seguire la roadmap e i gate in `DIREZIONE_E_ROADMAP_1_0.md`; non duplicare sistemi già presenti e non aggiungere nuovi luoghi o meccaniche.
 
-1. **Fase 1 — Verità visiva e usabilità:** prima scelta, verificare se è possibile aprire/eseguire il progetto con Godot 4.4.1 in una finestra grafica reale. Se sì, percorrere i sei luoghi e registrare difetti di navigazione, collisioni, sorting, scala, leggibilità, UI e audio. Se non è possibile, dichiarare il limite e fare audit statici/headless utili senza spacciarli per test visivi.
-2. Correggere difetti riproducibili che compromettono percorso, collisioni, input, leggibilità o salvataggi. Conservare le regressioni esistenti e aggiungerne soltanto dove proteggono comportamenti reali.
-3. Ottenere il gate visivo della micro-area piazza/bar → esterno → camera oscura. Non produrre asset in massa prima di aver osservato e fissato scala, composizione e gerarchia.
-4. **Fase 2 — Vertical slice:** rifinire la sequenza piazza/bar → esterno → camera oscura con un NPC, un dialogo, fotografia 18:10, riscontro, archivio e soundscape ascoltato.
-5. **Fase 3 — Storia completa:** story bible, matrice delle informazioni, archi del cast, collegamenti tra episodi e scena finale con tre conseguenze contenute.
-6. **Fasi 4–6:** produzione coerente dei sei luoghi, UI/audio/prestazioni, export e test reali Android/Windows.
+1. **Fase 1 — Verità visiva e usabilità:** avviare il progetto con Godot 4.4.1 in finestra reale e percorrere i sei luoghi. Registrare collisioni percepite, sorting, scala, leggibilità, input, UI, interazioni e audio. Se la finestra non è disponibile, dichiarare il blocco e non simulare la prova.
+2. Correggere i difetti riproducibili che compromettono il percorso; usare test mirati e mantenere il gate visivo aperto.
+3. In parallelo, preparare la bible preliminare: motivazione del protagonista, chiusura della camera oscura, cast, fatti/testimonianze/interpretazioni e scena finale.
+4. Dopo il Gate 1, realizzare la vertical slice piazza/bar → esterno → camera oscura; usare i playtest per validare il gesto fotografico e la UX dell'archivio.
+5. Solo dopo Gate 2 e Gate 3, bloccare la storia completa e produrre gli altri luoghi con lo stile approvato.
+6. Completare audio, accessibilità, ritmo e prestazioni con test reali; quindi export e release candidate.
 7. Aggiornare checklist, changelog, README e questo handoff con evidenze reali a ogni gate.
 
 ## Documenti di riferimento

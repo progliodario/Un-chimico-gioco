@@ -1,3 +1,14 @@
+## 2026-12-27 — Revisione della direzione di prodotto e della roadmap 1.0
+
+- Riorganizzati roadmap, scope e gate per mettere al centro una storia compatta e verificabile, non il conteggio di feature o asset.
+- Durata di riferimento affinata a 2–3 ore per una prima partita attenta; tre personaggi ricorrenti principali; i sei luoghi già presenti restano il limite e possono essere semplificati se privi di funzione.
+- Definita una grammatica comune per gli episodi fotografici: motivazione, osservazione, gesto, feedback visivo, lettura, riscontro umano, archivio e recupero.
+- Rafforzata la distinzione narrativa tra fatto osservato, testimonianza e interpretazione; richiesti motivo dell'incarico e ragione della chiusura prima di bloccare la sceneggiatura.
+- Archivio: l'indicatore globale delle sei tracce è riconosciuto come soluzione prototipale da rivalutare/rimuovere; l'obiettivo 1.0 è un archivio diegetico, non un quest log.
+- Vertical slice e bible narrativa rese dipendenze esplicite prima della produzione degli altri luoghi. Aggiunto il piano operativo di qualità e playtest, con test di usabilità, audio e hardware.
+- Aggiornati DIREZIONE_CREATIVA, ARCO_NARRATIVO, MECCANICHE, DIREZIONE_ARTISTICA_2D, AMBIENTI_E_MAPPA e PIANO_TECNICO.
+- GitHub Actions [run 677](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52179623398), completed/success sul commit `1948e4f1fb6416338c32de8d49e25c8a60438c56`. La Fase 1 resta aperta: nessuna prova visiva o hardware è stata aggiunta da questa revisione.
+
 ## 2026-12-27 — Corrette interazioni NPC e doppia gestione della tastiera
 
 - Allineato il ramo di interazione negli interni al filtro spaziale già usato dall'HUD: un NPC di un altro luogo non può aprire un dialogo solo perché risulta il nodo più vicino.

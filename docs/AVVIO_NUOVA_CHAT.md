@@ -26,29 +26,29 @@ Procedi autonomamente e in modo continuativo. Scegli le soluzioni tecniche migli
 
 ## Documenti da leggere prima di lavorare
 
-1. `docs/CONTESTO_PER_NUOVE_CHAT.md` — stato tecnico, file attivi, evidenze e limiti.
-2. `docs/DIREZIONE_E_ROADMAP_1_0.md` — fonte vincolante per scope, priorità e gate.
-3. `docs/VERIFICA_PROTOTIPO.md` — prove presenti e verifiche ancora da fare.
-4. `docs/CHANGELOG.md` — cronologia.
-5. Poi consulta i documenti specialistici pertinenti: direzione artistica, arco narrativo, meccaniche, ambienti/mappa e piano tecnico.
+1. `docs/CONTESTO_PER_NUOVE_CHAT.md` — stato tecnico, evidenze e limiti.
+2. `docs/DIREZIONE_E_ROADMAP_1_0.md` — contratto di prodotto, scope, priorità e gate.
+3. `docs/VERIFICA_PROTOTIPO.md` — implementazione e prove realmente eseguite.
+4. `docs/CRITERI_QUALITA_E_PLAYTEST.md` — prove con giocatori nuovi, osservazione visiva e hardware.
+5. `docs/DIREZIONE_CREATIVA.md`, `docs/ARCO_NARRATIVO.md`, `docs/MECCANICHE.md`, `docs/DIREZIONE_ARTISTICA_2D.md`, `docs/AMBIENTI_E_MAPPA.md` e `docs/PIANO_TECNICO.md` secondo il lavoro.
 
 In caso di conflitto, la roadmap governa il prodotto; il contesto canonico descrive lo stato; la checklist registra le evidenze.
 
 ## Direzione di prodotto non negoziabile
 
-Avventura narrativa 2D top-down leggermente inclinata, in una cittadina italiana di provincia. La fotografia è pratica e metafora: un'immagine può essere riportata alla luce, ma il suo significato non può essere imposto a chi la guarda. Android prioritario, Windows supportata, durata obiettivo 2–4 ore.
+Avventura narrativa 2D top-down leggermente inclinata, in una cittadina italiana di provincia. La fotografia è pratica e metafora: un'immagine può essere riportata alla luce, ma il suo significato non può essere imposto a chi la guarda. Android prioritario, Windows supportata, durata di riferimento 2–3 ore per una prima partita attenta, confermata dai playtest e senza riempitivi.
 
-Sei luoghi compatti: camera oscura, piazza/bar, stazione, casa dimenticata, lungofiume e cinema. Mondo fisicamente continuo, cast ristretto, dialoghi credibili, episodi fotografici brevi, poche scelte persistenti e una storia completa. Niente combattimento, crafting esteso, multiplayer, simulazione scientifica complessa, nuovi luoghi o open world enorme. Qualità e densità sopra la quantità.
+Sei luoghi-ancora già presenti: camera oscura, piazza/bar, stazione, casa dimenticata, lungofiume e cinema. Cast obiettivo di tre personaggi ricorrenti principali; quarto soltanto se indispensabile. Tre episodi fotografici, quattro movimenti narrativi, una scena finale con tre varianti. Il mondo è fisicamente continuo. Niente combattimento, crafting, inventario generico, multiplayer, simulazione scientifica complessa, nuovi luoghi o open world enorme. Qualità e densità sopra la quantità. L'archivio deve restare un oggetto diegetico, non un quest log con percentuali.
 
 ## Stato noto al passaggio
 
 - Ultimo commit codice/test verificato: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions run 675, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228
 - La run 675 verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay; include filtro NPC anche nell'interazione interna e un singolo evento `E` che non deve attivare due azioni. Run 674, completed/success, aveva verificato la correzione NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495
-- Ultimo commit documentale precedente a questa tranche: `23c0c5ca4803cdc73f9b3a55993ba87fd8a22fdb`; GitHub Actions run 673, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52174111732
+- Ultima revisione della direzione di prodotto: commit `1948e4f1fb6416338c32de8d49e25c8a60438c56`; GitHub Actions run 677, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52179623398
 - Interazioni contestuali: barista nel bar, Marta nella stazione, fotografa all'aperto; lo stesso filtro è applicato da HUD e da entrambi i rami d'interazione di `_interact()`.
 - Input Windows: movimento WASD/frecce, interazione E/Space gestita da un solo `_unhandled_input()`, archivio J, chiusura archivio Escape, scelte narrative 1/2/3. L'override ridondante `_unhandled_key_input()` è stato rimosso.
 - Escape usa l'azione esplicita `archive_close` e il flusso condiviso di chiusura archivio.
-- Il prototipo comprende mondo continuo, cinque interni, sei poli d'interesse, tre NPC provvisori, sequenza fotografica 18:10/Lidia, episodi cinema e lungofiume, archivio progressivo, quattro movimenti narrativi e tre esiti del finale.
+- Il prototipo comprende mondo continuo, cinque interni, sei poli d'interesse, tre NPC provvisori, sequenza 18:10/Lidia, episodi cinema e lungofiume, archivio progressivo, quattro movimenti narrativi e tre esiti del finale. L'indicatore globale a sei tappe è prototipale e va rivalutato: il target di prodotto non è un quest log.
 - Salvataggi locali con backup, recupero e sanitizzazione; joystick touch con proprietà del dito e gestione focus; collisioni e passaggi interni coperti da regressioni headless.
 - La CI verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay. Nell'ambiente della sessione documentata non era disponibile un eseguibile Godot nel container né un display grafico raggiungibile: la Fase 1 resta aperta e nessuna prova visiva è stata eseguita.
 
@@ -56,9 +56,9 @@ Sei luoghi compatti: camera oscura, piazza/bar, stazione, casa dimenticata, lung
 
 La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità — è ancora aperta e bloccante.** Non risultano prove grafiche in finestra, percorso manuale completo, test Android fisico, ascolto qualitativo su hardware o export Android/Windows effettivamente installati ed eseguiti. La CI headless non dimostra rendering, leggibilità reale, comfort dei controlli, qualità audio o prestazioni su dispositivo.
 
-La prossima priorità non è aggiungere contenuti o asset in massa: è ottenere una verifica visiva reale del prototipo, percorrere la mappa, registrare difetti concreti e correggere quelli che impediscono navigazione, collisioni, sorting, leggibilità e uso della UI. Se non hai accesso a una finestra grafica o hardware, non simulare la prova: massimizza gli audit statici/headless utili, prepara una procedura riproducibile e segnala con precisione il blocco residuo.
+La prossima priorità non è aggiungere contenuti o asset in massa: è ottenere una verifica visiva reale del prototipo, percorrere la mappa, registrare difetti concreti e correggere navigazione, collisioni, sorting, leggibilità e UI. In parallelo prepara soltanto la bible preliminare (motivazione del protagonista, chiusura della camera oscura, cast e matrice fatti/testimonianze/interpretazioni). Se non hai accesso a una finestra grafica o hardware, non simulare la prova: dichiara il limite e continua soltanto con verifiche indipendenti.
 
-Dopo il gate Fase 1, procedi con la vertical slice piazza/bar → esterno → camera oscura; poi storia completa, produzione dei sei luoghi, rifinitura, export e test Android/Windows. Segui i criteri dettagliati della roadmap.
+Dopo il Gate 1, realizza la vertical slice; soltanto dopo i Gate 2 e 3 blocca la storia completa ed estendi lo stile agli altri luoghi. Segui i criteri dettagliati della roadmap e CRITERI_QUALITA_E_PLAYTEST.md.
 
 ## Regole di qualità
 
