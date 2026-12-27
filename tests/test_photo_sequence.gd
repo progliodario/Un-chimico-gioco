@@ -116,14 +116,29 @@ func _run_photo_sequence_test() -> void:
 	await process_frame
 	world.set("soundscape_player", audio_primary_probe)
 	world.set("soundscape_secondary_player", audio_secondary_probe)
-	world.call("_set_soundscape_paused", true)
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)
 	if not audio_primary_probe.stream_paused or not audio_secondary_probe.stream_paused:
-		push_error("La sospensione dell'applicazione non mette in pausa entrambi i soundscape.")
+		push_error("La notifica reale di sospensione dell'applicazione non mette in pausa entrambi i soundscape.")
 		quit(1)
 		return
-	world.call("_set_soundscape_paused", false)
+	var pause_save_probe := ConfigFile.new()
+	if pause_save_probe.load("user://world_progress.cfg") != OK or pause_save_probe.get_value("world", "visited", {}).get("player_position") != Vector2(445, 530):
+		push_error("La sospensione dell'applicazione non persiste la posizione corrente del protagonista.")
+		quit(1)
+		return
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_RESUMED)
 	if audio_primary_probe.stream_paused or audio_secondary_probe.stream_paused:
-		push_error("La ripresa dell'applicazione non riattiva entrambi i soundscape.")
+		push_error("La notifica reale di ripresa dell'applicazione non riattiva entrambi i soundscape.")
+		quit(1)
+		return
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	if not audio_primary_probe.stream_paused or not audio_secondary_probe.stream_paused:
+		push_error("La perdita del focus non sospende entrambi i soundscape.")
+		quit(1)
+		return
+	world.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	if audio_primary_probe.stream_paused or audio_secondary_probe.stream_paused:
+		push_error("Il ripristino del focus non riattiva entrambi i soundscape.")
 		quit(1)
 		return
 	world.set("soundscape_player", null)
