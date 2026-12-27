@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Budget di aggiornamento per HUD e animazioni ambientali
+
+- Il polling di prossimità e del soundscape passa a 10 Hz; le chiamate esplicite dopo le interazioni continuano ad aggiornare l'HUD immediatamente.
+- Le props animate, l'acqua, gli aloni dei lampioni, la camera oscura, il fascio del cinema, gli accessori NPC e gli aggiornamenti di posa degli NPC sono limitati a 30 Hz. Il controller del protagonista e la fisica non vengono rallentati.
+- Gli accumulatori conservano il resto del tempo tramite fposmod, evitando deriva progressiva tra aggiornamenti.
+- La regressione controlla i budget tramite le costanti degli script e continua a verificare l'avanzamento delle fasi ambientali.
+- GitHub Actions [run 635](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52167747838), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Ponti verificati nei due sensi e isolamento del test di ripresa
 
 - Estesa la regressione dei due ponti: attraversamento ovest→est ed est→ovest, con verifica simmetrica dei blocchi di acqua e argini fuori dal ponte.
