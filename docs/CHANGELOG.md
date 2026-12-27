@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Sospensione audio su pausa e perdita del focus
+
+- Quando Android mette l'app in pausa o la finestra perde il focus, il mondo salva i progressi e sospende entrambi i player del crossfade ambientale.
+- Alla ripresa dell'applicazione o al ritorno del focus, entrambi i player vengono riattivati senza ricreare i loop.
+- La regressione usa due stream WAV realmente avviati e controlla sia la sospensione sia la ripresa dei player.
+- Run 637 ha evidenziato che un fixture senza stream attivi non poteva dimostrare la sospensione; run 638 ha poi intercettato una comparazione fragile dopo il wrap della fase di un'animazione. Il fixture audio ora avvia due stream reali e il test della fase usa una differenza circolare.
+- GitHub Actions [run 639](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52168180385), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Budget di aggiornamento per HUD e animazioni ambientali
 
 - Il polling di prossimità e del soundscape passa a 10 Hz; le chiamate esplicite dopo le interazioni continuano ad aggiornare l'HUD immediatamente.
