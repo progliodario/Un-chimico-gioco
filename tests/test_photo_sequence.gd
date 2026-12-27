@@ -924,6 +924,12 @@ func _run_photo_sequence_test() -> void:
 			push_error("Il vano porta di %s blocca fisicamente il passaggio dall'interno all'esterno." % room_id)
 			quit(1)
 			return
+		player.position = inside_position + Vector2(65, 0)
+		await physics_frame
+		if not player.test_move(player.global_transform, Vector2(0, 120)):
+			push_error("La parete laterale del vano di %s non blocca il passaggio fuori dall'apertura." % room_id)
+			quit(1)
+			return
 		player.position = outside_position + Vector2(0, 48)
 		await physics_frame
 		if player.test_move(player.global_transform, Vector2(0, -120)):
