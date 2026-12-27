@@ -109,9 +109,13 @@ func _run_photo_sequence_test() -> void:
 	var world_constants: Dictionary = world.get_script().get_script_constant_map()
 	var prop_script: Script = load("res://scripts/world_prop.gd") as Script
 	var river_script: Script = load("res://scripts/river_water_art.gd") as Script
+	var beam_script: Script = load("res://scripts/cinema_beam_art.gd") as Script
+	var accessory_script: Script = load("res://scripts/npc_accessory_art.gd") as Script
 	var prop_constants: Dictionary = prop_script.get_script_constant_map() if prop_script != null else {}
 	var river_constants: Dictionary = river_script.get_script_constant_map() if river_script != null else {}
-	if not is_equal_approx(float(world_constants.get("HUD_UPDATE_INTERVAL", 0.0)), 0.1) or float(prop_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(river_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034:
+	var beam_constants: Dictionary = beam_script.get_script_constant_map() if beam_script != null else {}
+	var accessory_constants: Dictionary = accessory_script.get_script_constant_map() if accessory_script != null else {}
+	if not is_equal_approx(float(world_constants.get("HUD_UPDATE_INTERVAL", 0.0)), 0.1) or float(prop_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(river_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(beam_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034 or float(accessory_constants.get("AMBIENT_REDRAW_INTERVAL", 0.0)) > 0.034:
 		push_error("Il polling HUD o il redraw ambientale non rispettano i limiti di frequenza previsti.")
 		quit(1)
 		return

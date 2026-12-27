@@ -1,13 +1,20 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
+var redraw_elapsed := 0.0
+
 ## A restrained animated layer over the old cinema's projector beam.
 var beam_phase := 0.0
 
 
 func _process(delta: float) -> void:
 	beam_phase = fposmod(beam_phase + delta, TAU)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:

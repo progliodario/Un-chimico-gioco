@@ -1,5 +1,9 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
+var redraw_elapsed := 0.0
+
 ## Small identity details layered over the shared NPC spritesheet.
 var character_id := "person"
 var detail_phase := 0.0
@@ -7,8 +11,11 @@ var detail_phase := 0.0
 
 func _process(delta: float) -> void:
 	detail_phase = fposmod(detail_phase + delta, TAU)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:
