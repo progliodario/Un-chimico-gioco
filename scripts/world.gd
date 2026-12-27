@@ -103,7 +103,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
-	if is_instance_valid(notebook_panel) and notebook_panel.visible and event.is_action_pressed("ui_cancel"):
+	if is_instance_valid(notebook_panel) and notebook_panel.visible and event.is_action_pressed("archive_close"):
 		_toggle_notebook()
 		get_viewport().set_input_as_handled()
 		return

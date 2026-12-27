@@ -41,6 +41,11 @@ journal={
 "events": [Object(InputEventKey,"physical_keycode":74)]
 }
 
+archive_close={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194305)]
+}
+
 dialogue_choice_1={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":49)]
