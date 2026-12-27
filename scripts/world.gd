@@ -1126,6 +1126,20 @@ func _process(delta: float) -> void:
 		_update_nearby()
 		_update_soundscape()
 
+func _npc_belongs_to_current_space(npc: Node2D) -> bool:
+	if not is_instance_valid(npc):
+		return false
+	match str(npc.get("character_id")):
+		"barista":
+			return current_room == "square"
+		"station_clerk":
+			return current_room == "station"
+		"photographer":
+			return current_room.is_empty()
+		_:
+			return false
+
+
 func _update_nearby() -> void:
 	if not is_instance_valid(player):
 		return
@@ -1140,6 +1154,8 @@ func _update_nearby() -> void:
 	var nearest_npc: Node2D
 	var npc_distance := INF
 	for npc in npcs:
+		if not _npc_belongs_to_current_space(npc):
+			continue
 		var distance: float = player.global_position.distance_to(npc.global_position)
 		if distance < npc_distance:
 			npc_distance = distance
@@ -1403,6 +1419,8 @@ func _interact() -> void:
 	var nearest_npc: Node2D
 	var npc_distance := INF
 	for npc in npcs:
+		if not _npc_belongs_to_current_space(npc):
+			continue
 		var distance: float = player.global_position.distance_to(npc.global_position)
 		if distance < npc_distance:
 			npc_distance = distance

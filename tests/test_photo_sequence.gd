@@ -104,6 +104,51 @@ func _run_photo_sequence_test() -> void:
 	root.add_child(world)
 	await process_frame
 	print("Regression checkpoint: world and character assets initialized.")
+	# NPC proximity must respect the current physical space: indoor characters
+	# cannot be addressed through exterior walls, while the photographer remains outdoors.
+	var interaction_npcs: Array = world.get("npcs")
+	var interaction_player: CharacterBody2D = world.get("player")
+	var interaction_button := world.get("interact_button") as Button
+	world.set("current_room", "")
+	interaction_player.global_position = interaction_npcs[0].global_position
+	world.call("_update_nearby")
+	if interaction_button.text == "PARLA" or not world.call("_npc_belongs_to_current_space", interaction_npcs[0]):
+		push_error("Il barista risulta interagibile dall'esterno, attraverso la parete del bar.")
+		quit(1)
+		return
+	world.call("_interact")
+	if bool(world.get("dialogue_panel").visible):
+		push_error("L'interazione esterna avvia un dialogo con il barista dentro il bar.")
+		quit(1)
+		return
+	world.set("current_room", "square")
+	world.call("_update_nearby")
+	if interaction_button.text != "PARLA" or not world.call("_npc_belongs_to_current_space", interaction_npcs[0]):
+		push_error("Il barista non risulta interagibile dall'interno del bar.")
+		quit(1)
+		return
+	world.set("current_room", "")
+	interaction_player.global_position = interaction_npcs[2].global_position
+	world.call("_update_nearby")
+	if interaction_button.text == "PARLA" or bool(world.call("_npc_belongs_to_current_space", interaction_npcs[2])):
+		push_error("Marta risulta interagibile dall'esterno, attraverso la parete della stazione.")
+		quit(1)
+		return
+	world.set("current_room", "station")
+	world.call("_update_nearby")
+	if interaction_button.text != "PARLA" or not bool(world.call("_npc_belongs_to_current_space", interaction_npcs[2])):
+		push_error("Marta non risulta interagibile dall'interno della stazione.")
+		quit(1)
+		return
+	world.set("current_room", "")
+	interaction_player.global_position = interaction_npcs[1].global_position
+	world.call("_update_nearby")
+	if interaction_button.text != "PARLA" or not bool(world.call("_npc_belongs_to_current_space", interaction_npcs[1])):
+		push_error("La fotografa non risulta interagibile nello spazio esterno.")
+		quit(1)
+		return
+	interaction_player.global_position = Vector2(445, 530)
+	world.call("_update_nearby")
 	# Mobile backgrounding and desktop focus loss must suspend both crossfade players.
 	var audio_primary_probe := AudioStreamPlayer.new()
 	var audio_secondary_probe := AudioStreamPlayer.new()
