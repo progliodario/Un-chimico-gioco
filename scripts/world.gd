@@ -1047,7 +1047,8 @@ func _is_near_room_exit() -> bool:
 		return false
 	var room_entry: Dictionary = ROOM_ENTRIES[current_room]
 	var inside_position: Vector2 = room_entry["inside"]
-	return absf(player.position.x - inside_position.x) <= 38.0 and player.position.y >= inside_position.y + 58.0
+	# The 72-unit doorway minus the player capsule radius (11) leaves 25 units of safe center clearance.
+	return absf(player.position.x - inside_position.x) <= 24.0 and player.position.y >= inside_position.y + 58.0
 
 
 func _process(delta: float) -> void:
