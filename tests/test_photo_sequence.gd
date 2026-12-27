@@ -890,6 +890,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("Aprire l'archivio non sospende il movimento del protagonista.")
 		quit(1)
 		return
+	if bool(world.get("hud_hint_panel").visible) or bool(world.get("hud_joystick").visible) or bool(world.get("interact_button").visible):
+		push_error("I controlli di esplorazione restano visibili sopra l'archivio aperto.")
+		quit(1)
+		return
 	world.call("_interact")
 	if str(world.get("current_room")) != "" or bool(world.get("dialogue_panel").visible):
 		push_error("Un'interazione di gioco resta attiva mentre l'archivio è aperto.")
@@ -898,6 +902,10 @@ func _run_photo_sequence_test() -> void:
 	world.call("_toggle_notebook")
 	if journal_panel.visible or bool(player.get("input_locked")):
 		push_error("Chiudere l'archivio non ripristina il movimento del protagonista.")
+		quit(1)
+		return
+	if not bool(world.get("hud_hint_panel").visible) or not bool(world.get("hud_joystick").visible) or not bool(world.get("interact_button").visible):
+		push_error("Chiudere l'archivio non ripristina i controlli di esplorazione.")
 		quit(1)
 		return
 	world.call("_toggle_notebook")

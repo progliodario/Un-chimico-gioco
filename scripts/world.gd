@@ -775,6 +775,7 @@ func _toggle_notebook() -> void:
 	notebook_panel.visible = not notebook_panel.visible
 	player.call("set_input_locked", notebook_panel.visible)
 	_refresh_notebook()
+	_update_nearby()
 
 
 func _refresh_notebook() -> void:
@@ -1087,6 +1088,14 @@ func _process(delta: float) -> void:
 func _update_nearby() -> void:
 	if not is_instance_valid(player):
 		return
+	if is_instance_valid(notebook_panel) and notebook_panel.visible:
+		hud_hint_panel.visible = false
+		hud_joystick.visible = false
+		interact_button.visible = false
+		return
+	hud_hint_panel.visible = true
+	hud_joystick.visible = true
+	interact_button.visible = true
 	var nearest_npc: Node2D
 	var npc_distance := INF
 	for npc in npcs:
