@@ -1,5 +1,13 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Chiusura dell'archivio sincronizzata con lo stato di gioco
+
+- Il pulsante CHIUDI interno emette ora una richiesta gestita dal mondo, invece di chiamare direttamente `hide()` sul pannello.
+- La chiusura ripristina coerentemente blocco input, joystick, pulsante azione e suggerimento contestuale, come avviene quando si usa il pulsante ARCHIVIO dell'HUD.
+- La regressione attiva il pulsante CHIUDI effettivo e verifica che il pannello si chiuda e che il gioco torni controllabile.
+- GitHub Actions [run 651](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52169604516), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
+
 ## 2026-12-27 — Pulizia dell'HUD durante la consultazione dell'archivio
 
 - Quando l'archivio è aperto, joystick, pulsante di interazione e suggerimento contestuale vengono nascosti: la schermata di lettura non presenta controlli di esplorazione inutili o sovrapposti.
