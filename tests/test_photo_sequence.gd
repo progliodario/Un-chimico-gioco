@@ -1602,6 +1602,29 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	# Notebook limits must be enforced even when a save contains oversized entries.
+	var bounded_notes: Array = []
+	for note_index in range(105):
+		bounded_notes.append("n".repeat(2100) if note_index == 0 else "Nota %d" % note_index)
+	var oversized_notes_save := ConfigFile.new()
+	oversized_notes_save.set_value("world", "schema_version", 1)
+	oversized_notes_save.set_value("world", "visited", {})
+	oversized_notes_save.set_value("world", "current_room", "")
+	oversized_notes_save.set_value("world", "talked_to", {})
+	oversized_notes_save.set_value("world", "notes", bounded_notes)
+	oversized_notes_save.set_value("world", "photo_stage", 0)
+	if oversized_notes_save.save("user://world_progress.cfg") != OK:
+		push_error("Impossibile creare il fixture con appunti sovradimensionati.")
+		quit(1)
+		return
+	world.set("progress_save_blocked", false)
+	world.call("_load_progress")
+	var bounded_loaded_notes: Array = world.get("notes")
+	if bounded_loaded_notes.size() != 100 or str(bounded_loaded_notes[0]).length() != 2000:
+		push_error("I limiti di quantità o lunghezza degli appunti non vengono applicati.")
+		quit(1)
+		return
+
 	# A save produced by a newer game version must remain untouched.
 	var future_schema := ConfigFile.new()
 	future_schema.set_value("world", "schema_version", 99)
@@ -1667,5 +1690,5 @@ func _run_photo_sequence_test() -> void:
 		return
 
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema and malformed-schema preservation, invalid progression, dialogue and notebook sanitization, corrupt-save protection and lifecycle saves.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema and malformed-schema preservation, invalid progression, dialogue and bounded notebook sanitization, corrupt-save protection and lifecycle saves.")
 	quit(0)
