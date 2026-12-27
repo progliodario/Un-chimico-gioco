@@ -1,5 +1,12 @@
 # Changelog — La luce latente
 
+## 2026-12-27 — Limiti del taccuino e diagnostica recupero stanza
+
+- Aggiunta regressione per i limiti di 100 appunti e 2.000 caratteri per voce.
+- L'asserzione sul fallback della posizione interna ora riporta stanza e coordinate effettive in caso di fallimento, rendendo il difetto diagnosticabile.
+- GitHub Actions run 611 ha fallito una volta sull'asserzione preesistente del fallback interno; run 612 è passata. Non è stata identificata con certezza la causa della prima anomalia: mantenere il test sotto osservazione.
+- GitHub Actions [run 612](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52164539427), completed/success: import/parsing Godot 4.4.1, smoke test e regressione gameplay superati.
+
 ## 2026-12-27 — Preservazione dello schema malformato
 
 - Aggiunta regressione per un file con `schema_version` salvato come stringa: il caricamento blocca le scritture e il file originale resta intatto.
