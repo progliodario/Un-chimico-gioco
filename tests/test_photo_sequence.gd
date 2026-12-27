@@ -1572,6 +1572,49 @@ func _run_photo_sequence_test() -> void:
 				quit(1)
 				return
 
+	# A save produced by a newer game version must remain untouched.
+	var future_schema := ConfigFile.new()
+	future_schema.set_value("world", "schema_version", 99)
+	future_schema.set_value("world", "future_marker", "keep-this-data")
+	if future_schema.save("user://world_progress.cfg") != OK:
+		push_error("Impossibile creare il fixture di schema futuro.")
+		quit(1)
+		return
+	world.set("progress_save_blocked", false)
+	world.call("_load_progress")
+	if not bool(world.get("progress_save_blocked")):
+		push_error("Uno schema di salvataggio futuro non blocca le scritture.")
+		quit(1)
+		return
+	world.call("_save_progress")
+	var future_schema_check := ConfigFile.new()
+	if future_schema_check.load("user://world_progress.cfg") != OK or int(future_schema_check.get_value("world", "schema_version", -1)) != 99 or str(future_schema_check.get_value("world", "future_marker", "")) != "keep-this-data":
+		push_error("Il salvataggio di una versione futura è stato sovrascritto.")
+		quit(1)
+		return
+	# A corrupt primary save without a valid backup must also be preserved.
+	var backup_path := ProjectSettings.globalize_path("user://world_progress.bak")
+	if FileAccess.file_exists("user://world_progress.bak"):
+		DirAccess.remove_absolute(backup_path)
+	var unbacked_corrupt := FileAccess.open("user://world_progress.cfg", FileAccess.WRITE)
+	if unbacked_corrupt == null:
+		push_error("Impossibile creare il fixture corrotto senza backup.")
+		quit(1)
+		return
+	unbacked_corrupt.store_string("[unrecoverable-corruption")
+	unbacked_corrupt.close()
+	world.set("progress_save_blocked", false)
+	world.call("_load_progress")
+	if not bool(world.get("progress_save_blocked")):
+		push_error("Un salvataggio corrotto senza backup non blocca le scritture.")
+		quit(1)
+		return
+	world.call("_save_progress")
+	if FileAccess.get_file_as_string("user://world_progress.cfg") != "[unrecoverable-corruption":
+		push_error("Il salvataggio corrotto senza backup è stato sovrascritto.")
+		quit(1)
+		return
+
 	watchdog.stop()
-	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery and lifecycle saves.")
+	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema preservation, corrupt-save protection and lifecycle saves.")
 	quit(0)
