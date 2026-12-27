@@ -1,5 +1,7 @@
 extends PanelContainer
 
+const COMPACT_ENTRY_BREAKPOINT := 520.0
+
 signal close_requested
 
 var notes_label: Label
@@ -236,7 +238,7 @@ func get_progress_count() -> int:
 
 
 func uses_compact_entry_layout(viewport_width: float) -> bool:
-	return viewport_width < 520.0
+	return viewport_width < COMPACT_ENTRY_BREAKPOINT
 
 
 func is_entry_complete(entry_id: String) -> bool:
