@@ -101,12 +101,15 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact"):
-		return
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
-	_interact()
-	get_viewport().set_input_as_handled()
+	if event.is_action_pressed("journal"):
+		_toggle_notebook()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("interact"):
+		_interact()
+		get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:

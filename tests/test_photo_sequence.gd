@@ -880,7 +880,10 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
-	world.call("_toggle_notebook")
+	var keyboard_journal := InputEventKey.new()
+	keyboard_journal.physical_keycode = KEY_J
+	keyboard_journal.pressed = true
+	world.call("_unhandled_input", keyboard_journal)
 	var journal_panel: PanelContainer = world.get("notebook_panel")
 	if not journal_panel.visible:
 		push_error("L'archivio fotografico non si apre.")
@@ -899,9 +902,12 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un'interazione di gioco resta attiva mentre l'archivio è aperto.")
 		quit(1)
 		return
-	world.call("_toggle_notebook")
+	keyboard_journal = InputEventKey.new()
+	keyboard_journal.physical_keycode = KEY_J
+	keyboard_journal.pressed = true
+	world.call("_unhandled_input", keyboard_journal)
 	if journal_panel.visible or bool(player.get("input_locked")):
-		push_error("Chiudere l'archivio non ripristina il movimento del protagonista.")
+		push_error("Il tasto J non chiude l'archivio e non ripristina il movimento del protagonista.")
 		quit(1)
 		return
 	if not bool(world.get("hud_hint_panel").visible) or not bool(world.get("hud_joystick").visible) or not bool(world.get("interact_button").visible):
