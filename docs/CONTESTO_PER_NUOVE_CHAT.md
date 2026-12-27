@@ -9,6 +9,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
+- CI separata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
@@ -42,7 +43,7 @@ Perimetro: sei luoghi-ancora già presenti, tre personaggi ricorrenti principali
 
 ## Stato tecnico rilevato su main
 
-**Snapshot verificato al 2026-12-27.** Ultimo HEAD documentale verificato: `a1bb6e1ea36d7490408913a009e4e8089ea9b2bf`; GitHub Actions [run 680](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184644415), completed/success. La pipeline ha completato import/parsing Godot 4.4.1, smoke test headless e regressione della sequenza fotografica/salvataggi; il commit ha aggiornato specifiche e handoff senza cambiare il runtime. Bible narrativa e primo allineamento documentale: `a657da5cfc7836d8669667871624afb3580a7206` (run 679). Ultimo commit di codice/test gameplay: `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675, inclusi filtro NPC negli interni e input `E` una sola volta). Revisione prodotto: `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). L'allineamento handoff precedente alla bible era `78e412ca401968c2861c21fe8c4a1461cfc7d9ea` (run 678). Prima di ogni nuova modifica controllare comunque HEAD e CI live: non assumere che gli hash riportati qui siano ancora attuali.
+**Snapshot verificato al 2026-12-27.** Ultimo HEAD documentale verificato: `f84a41c493d77ff8fbac7263a0eeadb3b8710fe5`; GitHub Actions [run 681](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184750770), completed/success. La pipeline Godot ha completato import/parsing 4.4.1, smoke test headless e regressione della sequenza fotografica/salvataggi; il commit ha aggiornato soltanto documentazione. Ultimo commit di codice/test gameplay: `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675). Revisione prodotto: `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). La CI viene separata: Godot per modifiche non documentali, verifica dedicata per collegamenti Markdown. Prima di ogni nuova modifica controllare comunque HEAD e CI live.
 
 ### Funzionalità e regressioni recenti
 

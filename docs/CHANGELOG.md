@@ -1,3 +1,10 @@
+## 2026-12-27 — Separazione della CI Godot e controllo documentale
+
+- La workflow Godot ignora le modifiche esclusivamente in README e docs, evitando download/import del motore per ogni aggiornamento testuale; resta attiva per codice, scene, asset e modifiche ai workflow. Aggiunto anche l'avvio manuale.
+- Aggiunta una workflow documentale dedicata e uno script Python senza dipendenze per validare i collegamenti Markdown relativi e le immagini locali in tutta la repository.
+- Aggiornati README, prompt operativo, contesto, roadmap, checklist e piano tecnico per spiegare i due livelli di verifica.
+- La nuova configurazione è in attesa della prima validazione automatizzata sul commit che la introduce; non considerarla verificata prima dell'esito delle Actions.
+
 ## 2026-12-27 — Meccaniche e handoff allineati alla bible narrativa
 
 - Aggiornata la specifica del quarto movimento: la scelta riguarda soltanto il materiale non reclamato; la condivisione è limitata a immagini autorizzate o non identificative, la restituzione richiede un destinatario attendibile e la custodia conserva provenienza e incertezze.

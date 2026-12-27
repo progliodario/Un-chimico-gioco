@@ -155,6 +155,13 @@ Nessuna prova grafica è stata eseguita in questa sessione: nel container non er
 
 La prima voce è una decisione di progettazione documentata, non una funzionalità runtime. Le altre restano aperte e non sono verificate.
 
+## Verifica documentale automatizzata
+
+- [ ] Prima esecuzione della workflow `.github/workflows/docs-validation.yml` completata con successo sul commit che la introduce.
+- [ ] Prima esecuzione Godot dopo la separazione completata con successo; la workflow `.github/workflows/godot-validation.yml` deve restare attiva per codice, scene e asset, ignorando solo README/docs.
+
+La verifica documentale controlla i collegamenti Markdown locali e non sostituisce parsing, test headless o prove visive. Le nuove regole di attivazione CI vanno considerate verificate soltanto dopo le relative run.
+
 ## Regola per aggiornare la checklist
 
 Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit per headless, procedura e dispositivo per test manuali, nome/versione dell'artefatto per export. Non trasformare una voce in [x] perché il codice sembra corretto. La roadmap e i gate di fase sono in `DIREZIONE_E_ROADMAP_1_0.md`.

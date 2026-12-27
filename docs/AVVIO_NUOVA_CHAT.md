@@ -15,6 +15,7 @@ Procedi autonomamente e in modo continuativo. Scegli le soluzioni tecniche migli
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch operativo: `main` soltanto. Non creare branch o PR.
 - Motore CI: Godot 4.4.1.
+- CI separata: la workflow Godot verifica codice/scene/asset e ignora le modifiche esclusivamente in README/docs; la workflow documentale controlla i collegamenti Markdown locali. Le workflow si verificano anche manualmente dai rispettivi file Actions.
 - Android è la piattaforma prioritaria; Windows è supportata.
 - Prima di ogni modifica verifica HEAD remoto, branch, ultimi commit e stato delle GitHub Actions. I dati in questo prompt e nei documenti sono un handoff, non sostituiscono il controllo live.
 - Usa gli strumenti GitHub disponibili per leggere e modificare i file. Non affermare di aver eseguito Godot localmente se non l'hai realmente fatto.
@@ -46,7 +47,7 @@ Sei luoghi-ancora già presenti: camera oscura, piazza/bar, stazione, casa dimen
 - Ultimo commit codice/test verificato: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions run 675, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228
 - La run 675 verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay; include filtro NPC anche nell'interazione interna e un singolo evento `E` che non deve attivare due azioni. Run 674, completed/success, aveva verificato la correzione NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495
 - Ultima revisione della direzione di prodotto: commit `1948e4f1fb6416338c32de8d49e25c8a60438c56`; GitHub Actions run 677, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52179623398
-- Ultimo snapshot documentale: commit `a1bb6e1ea36d7490408913a009e4e8089ea9b2bf`; GitHub Actions run 680, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184644415. La run ha completato import/parsing, smoke test e regressione headless; la tranche ha allineato meccaniche e handoff alla bible senza modificare il runtime.
+- Ultimo snapshot documentale prima della separazione CI: commit `f84a41c493d77ff8fbac7263a0eeadb3b8710fe5`; GitHub Actions run 681, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52184750770. La run ha completato import/parsing, smoke test e regressione headless; la tranche ha aggiornato gli handoff senza modificare il runtime.
 - Interazioni contestuali: barista nel bar, Marta nella stazione, fotografa all'aperto; lo stesso filtro è applicato da HUD e da entrambi i rami d'interazione di `_interact()`.
 - Input Windows: movimento WASD/frecce, interazione E/Space gestita da un solo `_unhandled_input()`, archivio J, chiusura archivio Escape, scelte narrative 1/2/3. L'override ridondante `_unhandled_key_input()` è stato rimosso.
 - Escape usa l'azione esplicita `archive_close` e il flusso condiviso di chiusura archivio.

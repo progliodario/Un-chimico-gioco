@@ -65,14 +65,26 @@ Playtest, accessibilità, audio, prestazioni, export, installazione, recupero sa
 
 ## CI e test
 
-Il workflow usa Godot 4.4.1 e:
+Il repository separa due livelli di validazione per evitare di scaricare e avviare Godot quando cambia soltanto la documentazione.
+
+### Godot — codice, scene e asset
+
+Il workflow .github/workflows/godot-validation.yml usa Godot 4.4.1 e:
 1. importa il progetto e analizza gli script;
 2. avvia il gioco headless per cinque frame;
 3. esegue tests/test_photo_sequence.gd, con regressione di gameplay, input, progressione, salvataggi e geometria HUD.
 
-La run 675 sul commit b32ac62ab7a986e09bc8194135318dac66d09238 ha superato import/parsing, smoke test e regressione, incluse interazione NPC in ambienti diversi e singola pressione E. La run 676 ha verificato il successivo aggiornamento documentale. Queste run non sono prove grafiche o hardware.
+Si attiva su modifiche a codice, scene, asset o workflow; ignora README.md e docs/** quando sono gli unici percorsi modificati. È disponibile anche l'avvio manuale.
 
-Usare test mirati per modifiche isolate e low-risk; eseguire suite completa ai gate, per input/salvataggi/progressione e prima della release. Non lanciare la suite completa a ogni modifica puramente documentale se non necessaria; il workflow repository resta comunque l'evidenza del commit.
+### Documentazione — collegamenti locali
+
+Il workflow .github/workflows/docs-validation.yml si attiva quando cambia README, docs o lo stesso controllo. Esegue .github/scripts/check_markdown_links.py, che attraversa i Markdown del repository, verifica i collegamenti relativi e le immagini locali, ignora i link esterni e i blocchi di codice e fallisce sui riferimenti mancanti o fuori dalla repository. Non richiede rete né dipendenze Python esterne.
+
+### Uso dei test
+
+Usare test mirati per modifiche isolate e low-risk; eseguire suite completa ai gate, per input/salvataggi/progressione e prima della release. Le modifiche solo documentali usano il controllo dei link, non la suite Godot. Nessuno dei due workflow dimostra resa grafica, giocabilità in finestra, touch reale, qualità audio, prestazioni o export.
+
+Ultima validazione Godot prima della separazione dei workflow: run 681 sul commit f84a41c493d77ff8fbac7263a0eeadb3b8710fe5, completed/success. La nuova configurazione deve essere confermata dalle successive esecuzioni CI.
 
 ## Definition of Done tecnico
 

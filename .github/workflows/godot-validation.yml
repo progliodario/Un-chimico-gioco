@@ -4,13 +4,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: godot-validation-${{ github.ref }}
+  group: godot-validation-\${{ github.ref }}
   cancel-in-progress: true
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
   pull_request:
+    paths-ignore:
+      - "README.md"
+      - "docs/**"
+  workflow_dispatch:
 
 jobs:
   headless-validation:
