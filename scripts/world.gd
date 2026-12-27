@@ -1448,6 +1448,19 @@ func _load_progress() -> void:
 	var saved_visited = config.get_value("world", "visited", {})
 	if saved_visited is Dictionary:
 		visited = saved_visited.duplicate(true)
+		for stage_key in ["cinema_reel_stage", "river_reflection_stage"]:
+			if visited.has(stage_key):
+				var stage_value = visited[stage_key]
+				if not stage_value is int or stage_value < 0 or stage_value > 2:
+					visited.erase(stage_key)
+		for choice_key in ["photographer_choice", "archive_ending_choice"]:
+			if visited.has(choice_key):
+				var allowed_choices := ["shown", "kept"] if choice_key == "photographer_choice" else ["shared", "returned", "preserved"]
+				if not str(visited[choice_key]) in allowed_choices:
+					visited.erase(choice_key)
+		for flag_key in ["river", "station_clue", "house_memory", "station_clerk_memory"]:
+			if visited.has(flag_key) and not visited[flag_key] is bool:
+				visited.erase(flag_key)
 		var saved_position = visited.get("player_position", Vector2(445, 530))
 		if saved_position is Vector2 and is_finite(saved_position.x) and is_finite(saved_position.y):
 			visited["player_position"] = Vector2(clampf(saved_position.x, 24.0, WORLD_SIZE.x - 24.0), clampf(saved_position.y, 24.0, WORLD_SIZE.y - 24.0))
@@ -1489,4 +1502,5 @@ func _load_progress() -> void:
 			var note_text := str(note).strip_edges()
 			if not note_text.is_empty():
 				notes.append(note_text.left(2000))
-	photo_stage = clampi(int(config.get_value("world", "photo_stage", 0)), 0, 3)
+	var saved_photo_stage = config.get_value("world", "photo_stage", 0)
+	photo_stage = int(saved_photo_stage) if saved_photo_stage is int and saved_photo_stage >= 0 and saved_photo_stage <= 3 else 0
