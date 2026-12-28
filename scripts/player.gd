@@ -107,7 +107,6 @@ func _physics_process(delta: float) -> void:
 	_update_pose(direction, delta)
 	velocity = direction.normalized() * WALK_SPEED * minf(direction.length(), 1.0)
 	move_and_slide()
-	queue_redraw()
 
 
 func _update_pose(direction: Vector2, delta: float) -> void:
@@ -140,7 +139,3 @@ func _update_pose(direction: Vector2, delta: float) -> void:
 			character_sprite.position.y = -41.0 + sin(idle_phase * 1.7) * 0.38
 			character_shadow.scale.x = 1.0 + sin(idle_phase * 1.7) * 0.018
 
-
-func _draw() -> void:
-	# The original directional character sheet provides all character poses.
-	pass
