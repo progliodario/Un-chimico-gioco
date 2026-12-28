@@ -225,7 +225,7 @@ Le schede devono distinguere almeno:
 - **Annotato:** confronto o ipotesi formulata dal protagonista.
 - **Non verificato:** collegamento che il materiale non consente di confermare.
 
-La distinzione va resa con intestazioni, icone e formulazioni testuali accessibili, non soltanto con colori. Non usare percentuali, barre di completamento, waypoint o un verdetto automatico. Il contatore globale delle sei tracce attualmente presente è un residuo prototipale e va rimosso o ripensato durante la vertical slice, dopo averne osservato l'effetto sul giocatore.
+La distinzione è ora prototipata con etichette testuali OSSERVATO, RACCONTATO, ANNOTATO e NON VERIFICATO, oltre a formulazioni attribuite nelle note di lavoro. È un primo passaggio implementativo, non ancora validato con giocatori: gerarchia, comprensione e leggibilità vanno provate nella vertical slice. Le note legacy senza provenienza certa restano appunti da ricontrollare, non vengono promosse a fatti. Non usare percentuali, barre di completamento, waypoint o un verdetto automatico. Il contatore globale, la barra e le etichette da checklist sono stati rimossi dal prototipo il 2026-12-28 e non vanno reintrodotti.
 
 ## 9. Vincoli di continuità e cose da non fare
 
@@ -248,7 +248,7 @@ La distinzione va resa con intestazioni, icone e formulazioni testuali accessibi
 - La scelta di mostrare o tenere la stampa.
 - L'episodio della bobina al cinema e quello della lastra al lungofiume.
 - La scelta finale condividere/restituire/custodire, le reazioni dei tre NPC e la persistenza dei risultati.
-- Le schede progressive e gli appunti dell'archivio.
+- Le schede progressive e gli appunti dell'archivio, con classificazioni testuali OSSERVATO/RACCONTATO/ANNOTATO/NON VERIFICATO e attribuzione delle testimonianze; la comprensione della tassonomia resta da validare in finestra.
 
 Questa presenza nel codice non attesta la qualità visiva, la chiarezza della scrittura o la giocabilità in finestra.
 
@@ -257,7 +257,7 @@ Questa presenza nel codice non attesta la qualità visiva, la chiarezza della sc
 1. Rendere esplicito, nell'apertura, incarico, chiusura e responsabilità del protagonista.
 2. Integrare la titolarità della fotografa senza introdurre esposizione artificiale.
 3. Rivedere le tre opzioni finali per rispettare consenso, privacy, provenienza e limiti di identificazione.
-4. Dare all'archivio una tassonomia osservato/raccontato/annotato/non verificato e togliere la logica da checklist, dopo la vertical slice.
+4. Verificare nella vertical slice che la tassonomia osservato/raccontato/annotato/non verificato sia compresa senza spiegazioni esterne e che le note legacy restino attribuite correttamente; la logica da checklist è già stata rimossa.
 5. Rifinire il gesto del primo episodio: non deve restare una sequenza di tre pressioni equivalenti.
 6. Completare la scena conclusiva con una variazione percepibile di oggetti, dialoghi e inquadratura.
 7. Testare con persone nuove che la posta sia chiara anche quando il significato delle immagini resta aperto.
