@@ -30,7 +30,7 @@
 - Le note di lavoro sono marcate per provenienza; le note legacy con contenuto ambiguo o fonte non specificata restano prudentemente appunti da ricontrollare, non fatti accertati. Le vecchie note delle scelte fotografiche vengono riconosciute per evitare duplicazioni durante la migrazione.
 - Aggiunta regressione per tassonomia delle schede, attribuzione delle voci, collegamento non verificato e migrazione senza duplicati. GitHub Actions [run 696](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52197302642), completed/success sul commit `d6e17d2aa7e9a25cb459e67cdca474293cacfdb2`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
 - La regressione non dimostra che le etichette siano comprese dai giocatori né che risultino leggibili in finestra. Fase 1 visiva ancora bloccante.
-- La workflow documentale [run 30](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52197624660) ha completato con successo il controllo dei collegamenti Markdown locali.
+- La workflow documentale [run 54](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198839698) ha completato con successo il controllo dei collegamenti Markdown locali.
 
 ## 2026-12-28 — Regressione delle tre tracce fisiche finali
 
