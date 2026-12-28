@@ -1203,6 +1203,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ricordo di Marta non è attribuito esplicitamente alla sua testimonianza.")
 		quit(1)
 		return
+	var marta_memory_text_found := false
+	for archive_label in journal_panel.find_children("*", "Label", true, false):
+		if str(archive_label.text).contains("Lidia aveva comprato due panini") and str(archive_label.text).contains("da quella parte"):
+			marta_memory_text_found = true
+	if not marta_memory_text_found:
+		push_error("La scheda di Marta omette il suo ricordo dell'attesa o lo trasforma in un dato del registro.")
+		quit(1)
+		return
 	print("Regression checkpoint: Marta's contextual conversations and archive entry passed.")
 
 	# Exercise the complete enter/exit state transition for every interior.
@@ -1929,6 +1937,14 @@ func _run_photo_sequence_test() -> void:
 		"river_reflection_stage": 2
 	}
 	archive_panel.call("refresh", 2, partial_archive_state, [])
+	var partial_photo_description_found := false
+	for archive_label in archive_panel.find_children("*", "Label", true, false):
+		if str(archive_label.text).contains("figura tagliata dal bordo"):
+			partial_photo_description_found = true
+	if not partial_photo_description_found:
+		push_error("La scheda della stampa in sviluppo omette la figura già visibile nel rivelatore.")
+		quit(1)
+		return
 	if bool(archive_panel.call("is_entry_complete", "photo_18_10")):
 		push_error("L'archivio marca come completata una stampa non ancora fissata.")
 		quit(1)
