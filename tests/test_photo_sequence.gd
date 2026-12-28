@@ -47,7 +47,7 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 	for option_button in dialogue_options:
 		if not option_button is Button or option_button.custom_minimum_size.x < 88.0 or option_button.custom_minimum_size.y < 44.0:
 			return "una opzione dialogo non raggiunge il bersaglio touch minimo 88×44 px"
-	if dialogue_choice_container.vertical != (width < 390.0):
+	if dialogue_choice_container.vertical != (width - safe_insets.x - safe_insets.z < 390.0):
 		return "le scelte dialogo non passano alla colonna sui viewport stretti"
 
 	var hint_rect := Rect2(
@@ -407,6 +407,7 @@ func _run_photo_sequence_test() -> void:
 		{"viewport":Vector2(519, 320), "insets":Vector4(24, 8, 36, 12)},
 		{"viewport":Vector2(640, 360), "insets":Vector4(32, 12, 24, 18)},
 		{"viewport":Vector2(360, 640), "insets":Vector4(18, 30, 18, 24)},
+		{"viewport":Vector2(400, 720), "insets":Vector4(28, 12, 28, 12)},
 		{"viewport":Vector2(854, 480), "insets":Vector4(0, 24, 0, 10)}
 	]
 	for safe_case in safe_area_cases:
