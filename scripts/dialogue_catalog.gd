@@ -13,7 +13,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 					"shared":
 						lines = ["Il barista indica la bacheca. «Ci sono soltanto le immagini autorizzate o non identificative. La gente si ferma a guardare, e hai lasciato anche gli appunti: così nessuno deve indovinare il resto»."]
 					"returned":
-						lines = ["Il barista asciuga un bicchiere. «Le buste sono pronte? Allora qualcuno forse potrà riconoscere una fotografia senza dover spiegare tutto il resto»."]
+						lines = ["Il barista asciuga un bicchiere. «Le buste le hai preparate solo dove c’era un destinatario attendibile. Le altre restano qui: meglio così che mandare una fotografia alla persona sbagliata»."]
 					"preserved":
 						lines = ["Il barista guarda la porta della camera oscura. «Le scatole sono ancora lì, ma almeno adesso sai cosa contengono. Non tutto deve stare in vetrina»."]
 			elif already_met:
