@@ -1977,6 +1977,15 @@ func _run_photo_sequence_test() -> void:
 			push_error("Una delle tre scelte dell'archivio non viene registrata: " + str(choice_case["value"]))
 			quit(1)
 			return
+		var ending_epilogue_text := str(world.get("dialogue_text_label").text).to_lower()
+		if str(choice_case["value"]) == "shared" and (not ending_epilogue_text.contains("autorizzate") or not ending_epilogue_text.contains("non identificative")):
+			push_error("L'epilogo della condivisione non delimita la selezione ai materiali autorizzati o non identificativi.")
+			quit(1)
+			return
+		if str(choice_case["value"]) == "returned" and (not ending_epilogue_text.contains("destinatario sostenuto da elementi attendibili") or not ending_epilogue_text.contains("restano in custodia")):
+			push_error("L'epilogo della restituzione non distingue i destinatari attendibili dai materiali ancora in custodia.")
+			quit(1)
+			return
 		var choice_art := world.get_node_or_null("DarkroomInteriorArt")
 		if choice_art == null or str(choice_art.get("archive_choice")) != str(choice_case["value"]):
 			push_error("La scelta finale non aggiorna la traccia fisica corretta sul banco: " + str(choice_case["value"]))
