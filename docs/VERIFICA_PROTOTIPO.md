@@ -33,6 +33,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa. Le fasi idle sono sfalsate; piccoli spostamenti laterali e rotazioni quasi impercettibili aggiungono variazione; run 406/415 verificano la logica, non la resa grafica.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
 - [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.
+- [x] Le tre scelte finali hanno miniature d'archivio specifiche: stampe selezionate per la condivisione, buste per la restituzione, scatola per la custodia. La run 688 verifica la corrispondenza fra stato salvato e tipo di illustrazione; la resa grafica resta da verificare in finestra.
 - [x] Traccia fisica della scelta finale sul banco della camera oscura, sincronizzata con il salvataggio e ripristinata all'avvio; run 261. Il test headless verifica lo stato, non la resa grafica.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
@@ -166,3 +167,8 @@ La verifica documentale controlla collegamenti Markdown locali e immagini; non s
 ## Regola per aggiornare la checklist
 
 Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit per headless, procedura e dispositivo per test manuali, nome/versione dell'artefatto per export. Non trasformare una voce in [x] perché il codice sembra corretto. La roadmap e i gate di fase sono in `DIREZIONE_E_ROADMAP_1_0.md`.
+
+
+## Ultima verifica automatizzata
+
+- GitHub Actions [run 688](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52195902749), completed/success sul commit `111c1e21a7d3c9a26c174b806174f56453bc3e9d`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. La regressione verifica anche le tre miniature finali distinte. Nessuna prova grafica in finestra o hardware è stata eseguita da questa run.
