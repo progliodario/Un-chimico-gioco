@@ -1,10 +1,10 @@
 ## 2026-12-28 — HUD e archivio rispettano le safe area mobili
 
 - L'HUD legge l'area sicura del display su Android/iOS e traduce gli inset in coordinate viewport, tenendo conto di posizione e dimensione della finestra. Intestazione, ARCHIVIO, hint, joystick, azione contestuale e dialoghi si spostano all'interno dell'area disponibile; il pannello archivio adatta gli anchor proporzionali.
-- La funzione di layout accetta inset espliciti, così la geometria può essere verificata in modo deterministico. La regressione controlla tutti i rettangoli principali su 14 viewport e cinque profili di safe area simulati, incluso 400×720 con 28 px di inset laterali per verificare il breakpoint sullo spazio realmente disponibile (landscape compatto, landscape medio, portrait, inset superiore/basso e attraversamento del breakpoint 390 px con safe area laterale).
+- La funzione di layout accetta inset espliciti, così la geometria può essere verificata in modo deterministico. La regressione controlla tutti i rettangoli principali su 14 viewport e sei profili di safe area simulati, inclusi 400×720 con 28 px di inset laterali e 360×640 con 60 px per lato, per verificare sia il breakpoint sullo spazio disponibile sia la compressione severa della fascia superiore (landscape compatto, landscape medio, portrait, inset superiore/basso e attraversamento del breakpoint 390 px con safe area laterale).
 - Aggiunta anche l'asserzione che il pannello archivio intero resti nell'area sicura, non soltanto il pulsante di chiusura.
-- GitHub Actions [run 52218614907](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52218614907), completed/success sul commit `021d2603fd39a71e3be099a4bd066a76bc1c990f` (import/parsing, smoke test e regressione gameplay).
-- I profili safe-area sono simulazioni geometriche: non provano il valore restituito dal sistema operativo su un telefono reale, la precisione touch o la resa grafica. Fase 1 ancora aperta.
+- GitHub Actions [run 52218966806](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52218966806), completed/success sul commit `ad74543347186c954e5bf6533cb24c109beb9a60` (import/parsing, smoke test e regressione gameplay).
+- Il layout stretto riduce con criterio la larghezza dell'intestazione e del pulsante ARCHIVIO, mantenendo un bersaglio touch leggibile anche con inset laterali ampi. I profili safe-area sono simulazioni geometriche: non provano il valore restituito dal sistema operativo su un telefono reale, la precisione touch o la resa grafica. Fase 1 ancora aperta.
 
 ## 2026-12-28 — Scelte dialogo adattive e bersagli touch coerenti
 
