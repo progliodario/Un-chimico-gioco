@@ -71,7 +71,7 @@ Queste decisioni sostituiscono le formulazioni più vaghe dei documenti preceden
 - **Luoghi:** conservare i sei poli attuali, ma non imporre a ciascuno la stessa quantità di contenuto. Se una zona non sostiene una funzione distinta, semplificarla o unirla a un'altra invece di inventare quest per giustificarla.
 - **Storia:** mantenere l'ambiguità su identità e intenzioni non dimostrate, ma stabilire una catena di fatti osservabili e una posta emotiva chiara.
 - **Fotografia:** i tre episodi devono condividere una grammatica di osservazione, gesto, feedback e interpretazione; non devono sembrare tre minigiochi slegati.
-- **Archivio:** deve sembrare un oggetto di lavoro e memoria, non un quest log. Il contatore globale delle sei tracce è una comodità prototipale da rivalutare e, salvo prova contraria nei playtest, da rimuovere dalla UX finale. Non mostrare percentuali o una barra che spinga a completare tutto.
+- **Archivio:** deve sembrare un oggetto di lavoro e memoria, non un quest log. Il contatore globale delle sei tracce, la barra e le etichette da checklist sono stati rimossi dal prototipo il 2026-12-28 e non vanno reintrodotti nella UX 1.0. Gli stati di completezza restano interni quando servono a distinguere una stampa latente da una fissata; non mostrare percentuali o barre che spingano a completare tutto.
 - **Finale:** una sola scena conclusiva con tre varianti di conseguenza, non tre campagne separate. Le scelte precedenti arricchiscono le reazioni, non generano alberi ingestibili.
 
 ### Da non cambiare senza evidenza
