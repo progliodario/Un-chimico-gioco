@@ -1498,6 +1498,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il tasto 3 seleziona un'opzione non disponibile nel dialogo della fotografa.")
 		quit(1)
 		return
+	var legacy_shown_note := "Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."
+	var notes_before_shown_choice: Array = (world.get("notes") as Array).duplicate()
+	notes_before_shown_choice.append(legacy_shown_note)
+	world.set("notes", notes_before_shown_choice)
+	var expected_notes_after_shown_choice := notes_before_shown_choice.size()
 	var keyboard_choice_one := InputEventKey.new()
 	keyboard_choice_one.physical_keycode = KEY_1
 	keyboard_choice_one.pressed = true
@@ -1508,6 +1513,10 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var notes_after_choice: Array = world.get("notes")
+	if notes_after_choice.size() != expected_notes_after_shown_choice:
+		push_error("La migrazione dell'appunto storico sulla fotografia crea una duplicazione.")
+		quit(1)
+		return
 	var choice_note_found := false
 	for note in notes_after_choice:
 		if str(note).contains("Hai mostrato la fotografia"):
@@ -1557,6 +1566,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("La scelta alternativa della fotografa non viene proposta.")
 		quit(1)
 		return
+	var legacy_kept_note := "Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."
+	var notes_before_kept_choice: Array = (world.get("notes") as Array).duplicate()
+	notes_before_kept_choice.append(legacy_kept_note)
+	world.set("notes", notes_before_kept_choice)
+	var expected_notes_after_kept_choice := notes_before_kept_choice.size()
 	var keyboard_choice_two := InputEventKey.new()
 	keyboard_choice_two.physical_keycode = KEY_2
 	keyboard_choice_two.pressed = true
@@ -1567,6 +1581,10 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var notes_after_keep: Array = world.get("notes")
+	if notes_after_keep.size() != expected_notes_after_kept_choice:
+		push_error("La migrazione dell'appunto storico sulla scelta privata crea una duplicazione.")
+		quit(1)
+		return
 	var keep_note_found := false
 	for note in notes_after_keep:
 		if str(note).contains("Hai scelto di non mostrare la fotografia"):
@@ -2003,6 +2021,14 @@ func _run_photo_sequence_test() -> void:
 		return
 	if not str(journal_panel.call("format_archive_note", "Una frase senza fonte.")).begins_with("APPUNTO · FONTE NON SPECIFICATA"):
 		push_error("Una nota legacy priva di attribuzione viene presentata come fatto.")
+		quit(1)
+		return
+	if not str(journal_panel.call("format_archive_note", "Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia.")).begins_with("RACCONTATO · LA FOTOGRAFA"):
+		push_error("Una vecchia nota di riconoscimento non viene migrata come testimonianza.")
+		quit(1)
+		return
+	if not str(journal_panel.call("format_archive_note", "Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato.")).begins_with("ANNOTATO · SCELTA"):
+		push_error("Una vecchia nota di scelta non viene migrata come annotazione.")
 		quit(1)
 		return
 
