@@ -1087,6 +1087,32 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'appunto fotografico non dichiara la propria natura osservativa.")
 		quit(1)
 		return
+	var archive_entries_container := journal_panel.find_child("ArchiveEntries", true, false) as VBoxContainer
+	if archive_entries_container == null or archive_entries_container.get_child_count() != 1:
+		push_error("Il contenitore delle schede archivio non è disponibile per il test responsive.")
+		quit(1)
+		return
+	var archive_notes_before_resize := archive_notes_label.text
+	journal_panel.call("_on_viewport_size_changed", 480.0)
+	var compact_archive_card := archive_entries_container.get_child(0) as PanelContainer
+	if compact_archive_card == null or compact_archive_card.get_child_count() == 0 or not compact_archive_card.get_child(0) is VBoxContainer:
+		push_error("L'archivio non ricompone le schede in verticale quando il viewport entra nel breakpoint compatto.")
+		quit(1)
+		return
+	if not journal_panel.call("get_entry_ids").has("photo_18_10") or archive_notes_label.text != archive_notes_before_resize:
+		push_error("Il riadattamento compatto perde la scheda o le note dell'archivio.")
+		quit(1)
+		return
+	journal_panel.call("_on_viewport_size_changed", 1280.0)
+	var expanded_archive_card := archive_entries_container.get_child(0) as PanelContainer
+	if expanded_archive_card == null or expanded_archive_card.get_child_count() == 0 or not expanded_archive_card.get_child(0) is HBoxContainer:
+		push_error("L'archivio non ripristina le schede affiancate quando il viewport torna largo.")
+		quit(1)
+		return
+	if archive_notes_label.text != archive_notes_before_resize:
+		push_error("Il ritorno al layout largo modifica o perde le note dell'archivio.")
+		quit(1)
+		return
 	world.call("_toggle_notebook")
 	if journal_panel.visible or bool(player.get("input_locked")):
 		push_error("La chiusura dell'archivio prima di proseguire non ripristina il movimento.")
