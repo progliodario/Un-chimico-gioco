@@ -1079,6 +1079,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("La fotografia sviluppata non compare nell'archivio illustrato.")
 		quit(1)
 		return
+	if str(journal_panel.call("get_entry_record_type", "photo_18_10")) != "OSSERVATO":
+		push_error("La stampa non è classificata come fatto osservato.")
+		quit(1)
+		return
+	if not str(saved_notes[0]).begins_with("OSSERVATO · CAMERA OSCURA"):
+		push_error("L'appunto fotografico non dichiara la propria natura osservativa.")
+		quit(1)
+		return
 	world.call("_toggle_notebook")
 	if journal_panel.visible or bool(player.get("input_locked")):
 		push_error("La chiusura dell'archivio prima di proseguire non ripristina il movimento.")
@@ -1114,6 +1122,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il riscontro della stazione non compare nell'archivio.")
 		quit(1)
 		return
+	if str(journal_panel.call("get_entry_record_type", "station_board")) != "OSSERVATO":
+		push_error("Il tabellone e la scritta visibile non sono classificati come osservazione.")
+		quit(1)
+		return
+	if not str(linked_notes[1]).begins_with("OSSERVATO · STAZIONE"):
+		push_error("L'appunto della stazione non mantiene la distinzione tra dato visibile e ricordo.")
+		quit(1)
+		return
 
 	world.set("current_room", "house")
 	player.position = Vector2(675, 1615)
@@ -1130,6 +1146,10 @@ func _run_photo_sequence_test() -> void:
 	var house_archive_entries: Array = journal_panel.call("get_entry_ids")
 	if not house_archive_entries.has("house_envelope"):
 		push_error("La busta della casa non compare nell'archivio.")
+		quit(1)
+		return
+	if str(journal_panel.call("get_entry_record_type", "house_envelope")) != "OSSERVATO":
+		push_error("La ricevuta e il messaggio non sono classificati come materiale osservato.")
 		quit(1)
 		return
 
@@ -1493,6 +1513,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("La decisione sulla fotografia non compare nell'archivio.")
 		quit(1)
 		return
+	if str(journal_panel.call("get_entry_record_type", "photographer_choice")) != "RACCONTATO · FOTOGRAFA":
+		push_error("Il riconoscimento della fotografa è presentato come fatto invece che come testimonianza.")
+		quit(1)
+		return
 	world.call("_advance_dialogue")
 	if choice_container.visible or dialogue_panel.visible:
 		push_error("Il dialogo non si chiude dopo la scelta narrativa.")
@@ -1728,6 +1752,14 @@ func _run_photo_sequence_test() -> void:
 		push_error("Le due ombre sul ponte non vengono aggiunte all'archivio.")
 		quit(1)
 		return
+	if not river_archive_entries.has("unverified_connection") or str(journal_panel.call("get_entry_record_type", "unverified_connection")) != "NON VERIFICATO":
+		push_error("Il collegamento tra bobina e riflesso non è esplicitamente marcato come non verificato.")
+		quit(1)
+		return
+	if str(journal_panel.call("get_entry_record_type", "river_reflection")) != "OSSERVATO":
+		push_error("Le due sagome del riflesso non sono distinte dalle interpretazioni.")
+		quit(1)
+		return
 	var river_note_found := false
 	for note in world.get("notes"):
 		if str(note).contains("due ombre sul ponte"):
@@ -1953,6 +1985,19 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 
+	if str(journal_panel.call("format_archive_note", "Cinema: la bobina mostra un pacco.")) != "OSSERVATO · CINEMA — la bobina mostra un pacco.":
+		push_error("La migrazione delle vecchie note del cinema non conserva la provenienza osservativa.")
+		quit(1)
+		return
+	if not str(journal_panel.call("format_archive_note", "Lungofiume: potrebbero essere le persone della bobina.")).begins_with("APPUNTO · CONFRONTO DA RICONTROLLARE"):
+		push_error("Una vecchia nota ambigua viene promossa erroneamente a fatto osservato.")
+		quit(1)
+		return
+	if not str(journal_panel.call("format_archive_note", "Una frase senza fonte.")).begins_with("APPUNTO · FONTE NON SPECIFICATA"):
+		push_error("Una nota legacy priva di attribuzione viene presentata come fatto.")
+		quit(1)
+		return
+
 	# The archive must preserve the three outcomes as distinct visual records,
 	# not merely change the heading while reusing one generic thumbnail.
 	var ending_artwork_cases := [
@@ -1964,6 +2009,10 @@ func _run_photo_sequence_test() -> void:
 		journal_panel.call("refresh", 3, {"archive_ending_choice": str(artwork_case["choice"])}, [])
 		if str(journal_panel.call("get_entry_artwork_kind", "archive_ending")) != str(artwork_case["artwork"]):
 			push_error("La scheda d'archivio non distingue visivamente l'esito: " + str(artwork_case["choice"]))
+			quit(1)
+			return
+		if str(journal_panel.call("get_entry_record_type", "archive_ending")) != "ANNOTATO · DESTINAZIONE":
+			push_error("La scelta conclusiva non è presentata come annotazione di destinazione.")
 			quit(1)
 			return
 	journal_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
