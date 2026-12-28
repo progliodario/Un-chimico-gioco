@@ -373,6 +373,23 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 	print("Regression checkpoint: HUD geometry validated across %d target viewports." % hud_viewports.size())
+	# The archive shares its card and note content in one scroll surface. Its
+	# minimum height must contract on short landscape screens rather than force
+	# the archive header or close button outside the anchored panel.
+	var archive_panel_probe := world.get("notebook_panel") as PanelContainer
+	var archive_scroll_probe := archive_panel_probe.get_node_or_null("ArchiveScroll") as ScrollContainer if archive_panel_probe != null else null
+	if archive_scroll_probe == null:
+		push_error("L’archivio non espone il contenitore di scorrimento atteso.")
+		quit(1)
+		return
+	for archive_viewport in [Vector2(519, 320), Vector2(640, 360), Vector2(854, 480), Vector2(360, 640), Vector2(1280, 720)]:
+		archive_panel_probe.call("_layout_archive_for_viewport", archive_viewport)
+		var expected_scroll_height := clampf(maxf(archive_viewport.y, 180.0) * 0.38, 72.0, 190.0)
+		if not is_equal_approx(archive_scroll_probe.custom_minimum_size.y, expected_scroll_height) or archive_scroll_probe.custom_minimum_size.y > archive_viewport.y * 0.4:
+			push_error("L’altezza minima dello scroll archivio non si adatta al viewport %s." % str(archive_viewport))
+			quit(1)
+			return
+	archive_panel_probe.call("_layout_archive_for_viewport", archive_panel_probe.get_viewport_rect().size)
 	world.call("_layout_hud_for_viewport", Vector2(853, 480))
 	var landscape_hint := world.get("hud_hint_panel") as PanelContainer
 	var landscape_joystick := world.get("hud_joystick") as Control
