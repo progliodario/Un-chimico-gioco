@@ -95,16 +95,16 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	if photo_stage > 0:
 		var photo_status := "Carta preparata; l'immagine è ancora latente."
 		if photo_stage == 2:
-			photo_status = "Nel rivelatore emergono la pensilina e una bicicletta."
+			photo_status = "Nel rivelatore emergono la pensilina, la bicicletta e una figura tagliata dal bordo."
 		elif photo_stage >= 3:
 			photo_status = "Stampa fissata. Sul retro compare la nota delle 18:10."
 		_add_entry("photo_18_10", "La corsa delle 18:10", "FOTOGRAFIA", photo_status, "bus_stop", photo_stage >= 3, "OSSERVATO")
 	if bool(visited.get("station_clue", false)):
 		_add_entry("station_board", "La riga incisa", "VECCHIA STAZIONE", "Il tabellone riporta la corsa delle 18:10; sul margine compare la scritta «non è partita».", "station_board", true, "OSSERVATO")
 	if bool(visited.get("house_memory", false)):
-		_add_entry("house_envelope", "La busta di Lidia", "CASA DIMENTICATA", "La ricevuta riguarda la riparazione di una bicicletta; sul retro è scritto: «Lidia, ti aspetto alla pensilina».", "envelope", true, "OSSERVATO")
+		_add_entry("house_envelope", "La busta di Lidia", "CASA DIMENTICATA", "La ricevuta riguarda la riparazione di una bicicletta, datata il giorno della corsa delle 18:10; sul retro è scritto: «Lidia, ti aspetto alla pensilina».", "envelope", true, "OSSERVATO")
 	if bool(visited.get("station_clerk_memory", false)):
-		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MEMORIA DELLA STAZIONE", "Marta ricorda due panini preparati per l'attesa; non ricorda chi sia arrivato.", "station_board", true, "RACCONTATO · MARTA")
+		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MEMORIA DELLA STAZIONE", "Marta ricorda che Lidia aveva comprato due panini e aspettava qualcuno «da quella parte». Non ricorda chi sia arrivato: è un ricordo, non un dato del registro.", "station_board", true, "RACCONTATO · MARTA")
 	if int(visited.get("cinema_reel_stage", 0)) >= 2:
 		_add_entry("cinema_reel", "Il fotogramma bruciato", "VECCHIO CINEMA", "Un fotogramma mostra una persona che lascia un pacco sotto la panchina; quello successivo è bruciato.", "cinema_reel", true, "OSSERVATO")
 	if int(visited.get("river_reflection_stage", 0)) >= 2:
