@@ -1,3 +1,10 @@
+## 2026-12-28 — Scelte dialogo adattive e bersagli touch coerenti
+
+- Il contenitore delle scelte è ora orientabile: resta orizzontale nei viewport larghi e passa in colonna sotto 390 px. Sui layout stretti il pannello dialogo cresce fino a un limite proporzionato all'altezza disponibile e riduce la sola altezza minima del testo per lasciare spazio alle tre opzioni.
+- ARCHIVIO, OSSERVA/PARLA, AVANTI/CHIUDI e le tre scelte dialogo dichiarano un bersaglio touch minimo di 88×44 px. La regressione controlla dimensioni minime, direzione delle opzioni e contenimento del pannello su 14 viewport, compresi 360×640 e 389×640.
+- GitHub Actions [run 52217289322](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52217289322), completed/success sul commit `7dd3d64ad81c754536b394b3d508e57930e23ab4`. Due esecuzioni intermedie hanno evidenziato prima una variabile UI non conservata oltre la funzione di costruzione e poi due cast del test rimasti al vecchio HBoxContainer; entrambi i difetti d'integrazione sono stati corretti prima della run verde. Non erano prove di un difetto nel flusso narrativo.
+- La suite è headless: non misura precisione touch, safe area, leggibilità effettiva o resa grafica. La Fase 1 resta aperta.
+
 ## 2026-12-28 — Bersaglio touch per la chiusura dell'archivio
 
 - Il pulsante «CHIUDI» dell'archivio ha un bersaglio minimo esplicito di 88×44 px, coerente con l'uso touch su Android e con la gerarchia compatta dell'intestazione.

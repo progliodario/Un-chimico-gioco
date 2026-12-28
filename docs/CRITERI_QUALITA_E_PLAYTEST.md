@@ -93,7 +93,8 @@ Non è necessario che due persone abbiano la stessa interpretazione. È necessar
 - Provare joystick e azione touch in multitouch, rilascio, perdita focus, sospensione e ripresa su almeno un Android reale identificato.
 - Verificare testo, contrasto, dimensioni, safe area e pannelli su più viewport.
 - Nell'archivio, verificare che intestazione, chiusura, schede e appunti restino raggiungibili su viewport landscape bassi; lo scroll deve adattarsi all'altezza disponibile senza comprimere il testo fino a renderlo illeggibile.
-- Verificare che i controlli touch essenziali, incluso CHIUDI nell'archivio, abbiano bersagli di almeno 44 px e siano raggiungibili senza sovrapposizioni o interferenze con le safe area.
+- Verificare che tutti i controlli touch essenziali (ARCHIVIO, OSSERVA/PARLA, AVANTI/CHIUDI e scelte) abbiano bersagli di almeno 44 px per lato e siano raggiungibili senza sovrapposizioni o interferenze con le safe area.
+- Sui display stretti, verificare che le opzioni dialogo passino a una colonna, restino leggibili e non vengano tagliate dal bordo del pannello.
 - Verificare che nessuna informazione dipenda soltanto dal colore.
 - Registrare frame time, memoria e caricamento su un Android di fascia media documentato; target 60 fps, nessun calo sostenuto sotto 30 fps.
 - Provare salvataggio, chiusura, riapertura e ripresa su una sessione reale.
