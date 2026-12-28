@@ -6,6 +6,7 @@ signal close_requested
 
 var notes_label: Label
 var entries_container: VBoxContainer
+var archive_scroll: ScrollContainer
 var entry_ids: Array[String] = []
 var entry_completion: Dictionary = {}
 var entry_artwork_kinds: Dictionary = {}
@@ -50,7 +51,8 @@ func _ready() -> void:
 	subheading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	subheading.add_theme_color_override("font_color", Color("#c7b99f"))
 	content.add_child(subheading)
-	var scroll := ScrollContainer.new()
+	archive_scroll = ScrollContainer.new()
+	var scroll := archive_scroll
 	scroll.name = "ArchiveScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -84,6 +86,7 @@ func _ready() -> void:
 	scroll_content.add_child(notes_label)
 	layout_viewport_width = get_viewport_rect().size.x
 	last_compact_layout = uses_compact_entry_layout(layout_viewport_width)
+	_layout_archive_for_viewport(get_viewport_rect().size)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
 
 
@@ -102,6 +105,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 
 
 func _on_viewport_size_changed(viewport_width: float = -1.0) -> void:
+	_layout_archive_for_viewport(get_viewport_rect().size)
 	if viewport_width <= 0.0:
 		viewport_width = get_viewport_rect().size.x
 	var compact_layout := uses_compact_entry_layout(viewport_width)
@@ -111,6 +115,16 @@ func _on_viewport_size_changed(viewport_width: float = -1.0) -> void:
 		return
 	last_compact_layout = compact_layout
 	_rebuild_entries()
+
+
+func _layout_archive_for_viewport(viewport_size: Vector2) -> void:
+	if not is_instance_valid(archive_scroll):
+		return
+	# The archive panel occupies 76% of the viewport height. Reduce the scroll
+	# minimum on short landscape screens so its header and close action remain
+	# inside the panel while entries and notes stay reachable by scrolling.
+	var scroll_height := clampf(maxf(viewport_size.y, 180.0) * 0.38, 72.0, 190.0)
+	archive_scroll.custom_minimum_size = Vector2(0, scroll_height)
 
 
 func _rebuild_entries() -> void:
