@@ -13,7 +13,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 					"shared":
 						lines = ["Il barista indica la bacheca. «Ci sono soltanto le immagini autorizzate o non identificative. La gente si ferma a guardare, e hai lasciato anche gli appunti: così nessuno deve indovinare il resto»."]
 					"returned":
-						lines = ["Il barista asciuga un bicchiere. «Le buste sono partite? Allora qualcuno forse saprà riconoscere una fotografia senza dover spiegare tutto il resto»."]
+						lines = ["Il barista asciuga un bicchiere. «Le buste sono pronte? Allora qualcuno forse potrà riconoscere una fotografia senza dover spiegare tutto il resto»."]
 					"preserved":
 						lines = ["Il barista guarda la porta della camera oscura. «Le scatole sono ancora lì, ma almeno adesso sai cosa contengono. Non tutto deve stare in vetrina»."]
 			elif already_met:
@@ -31,7 +31,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 					"shared":
 						lines = ["Marta ha visto la selezione sulla bacheca. «Hai lasciato soltanto immagini autorizzate o non identificative. E hai scritto quello che non sai: è raro trovare una didascalia che non pretenda di chiudere una storia»."]
 					"returned":
-						lines = ["Marta osserva le buste rimaste sul tavolo. «Hai restituito quelle che potevano avere un destinatario. Per le altre non hai inventato un nome. I registri dovrebbero imparare da te»."]
+						lines = ["Marta osserva le buste rimaste sul tavolo. «Hai preparato le buste soltanto per le immagini con un destinatario sostenuto da elementi attendibili. Per le altre non hai inventato un nome. I registri dovrebbero imparare da te»."]
 					"preserved":
 						lines = ["Marta sfiora il bordo di una scatola. «Custodire non vuol dire dimenticare. Vuol dire anche sapere quando non si ha il diritto di completare una frase»."]
 			elif already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
@@ -67,7 +67,7 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 					"shared":
 						lines = ["La fotografa osserva la bacheca. «Hai condiviso soltanto una selezione autorizzata o non identificativa, con provenienza e limiti espliciti. Non hai consegnato a nessuno il diritto di completare le storie al posto degli altri»."]
 					"returned":
-						lines = ["La fotografa sistema una busta. «Hai lasciato che fossero le persone a riconoscersi, quando potevano. È diverso dal decidere al posto loro»."]
+						lines = ["La fotografa sistema una busta. «Hai preparato le buste per le immagini con un destinatario attendibile. È diverso dal decidere al posto delle persone»."]
 					"preserved":
 						lines = ["La fotografa guarda le scatole chiuse. «Hai scelto di custodirle. Non è una risposta per sempre, ma per adesso può bastare»."]
 			elif already_met and photo_stage >= 3 and not visited.has("photographer_choice"):
