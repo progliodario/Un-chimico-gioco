@@ -1,3 +1,9 @@
+## 2026-12-28 — Precisione della reazione alla restituzione
+
+- La reazione del barista chiarisce ora che le buste sono preparate soltanto quando esiste un destinatario attendibile e che il materiale senza destinatario resta in custodia. Il dialogo non suggerisce una consegna già avvenuta.
+- La regressione controlla le formulazioni chiave e impedisce di confondere preparazione, spedizione e custodia. GitHub Actions [run 710](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52202953317), completed/success sul commit `8ee2a1ff9976223c674b59f4a57555b0dbc596cb`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- Verifica automatizzata del testo e dello stato narrativo; non dimostra comprensione da parte dei giocatori né resa in finestra. La Fase 1 visiva resta aperta.
+
 ## 2026-12-28 — Allineamento dello stato CI nei documenti
 
 - Uniformati i riferimenti alla validazione Markdown alla run 58 e distinto l'ultimo commit runtime verificato (`7faf166`) dal più recente HEAD documentale di `main` (`42f62a7`). La run 58 verifica i collegamenti Markdown; non costituisce una nuova prova runtime né chiude la Fase 1 visiva.
