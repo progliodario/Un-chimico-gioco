@@ -1,3 +1,10 @@
+## 2026-12-28 — Completezza delle schede narrative
+
+- La scheda attribuita a Marta conserva ora entrambi i dettagli del suo ricordo: i due panini e l'attesa di qualcuno «da quella parte». La formulazione chiarisce che è una testimonianza personale, non un dato del registro.
+- La scheda della prima fotografia descrive anche la figura tagliata dal bordo già visibile nella fase di sviluppo, senza anticipare il fissaggio.
+- Regressione estesa per entrambe le coerenze testuali. GitHub Actions [run 698](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52197787509), completed/success sul commit `aa2c5b5c38398efcd8f3e8e18ab5ef92108ed1b9`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La prova verifica i testi e gli stati, non la leggibilità in finestra o la comprensione da parte dei giocatori. Fase 1 visiva ancora bloccante.
+
 ## 2026-12-28 — Tassonomia delle prove e provenienza delle note
 
 - Le schede dell'archivio espongono etichette testuali OSSERVATO, RACCONTATO, ANNOTATO e NON VERIFICATO. Il ricordo di Marta e il riconoscimento del cestino da parte della fotografa sono attribuiti come testimonianze; le due ombre del fiume restano un fatto visibile distinto dall'ipotesi di un collegamento con la bobina.
