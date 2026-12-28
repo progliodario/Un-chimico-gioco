@@ -1199,6 +1199,10 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ricordo di Marta non compare nell'archivio fotografico.")
 		quit(1)
 		return
+	if str(journal_panel.call("get_entry_record_type", "station_clerk_memory")) != "RACCONTATO · MARTA":
+		push_error("Il ricordo di Marta non è attribuito esplicitamente alla sua testimonianza.")
+		quit(1)
+		return
 	print("Regression checkpoint: Marta's contextual conversations and archive entry passed.")
 
 	# Exercise the complete enter/exit state transition for every interior.
@@ -1453,6 +1457,10 @@ func _run_photo_sequence_test() -> void:
 	var notes_after_barista: Array = world.get("notes")
 	if notes_after_barista.size() != 5 or not str(notes_after_barista[4]).contains("18:10"):
 		push_error("La conversazione del barista non aggiunge il suo appunto conclusivo.")
+		quit(1)
+		return
+	if not str(notes_after_barista[4]).begins_with("RACCONTATO · IL BARISTA"):
+		push_error("La battuta archiviata del barista perde l'attribuzione della fonte.")
 		quit(1)
 		return
 
