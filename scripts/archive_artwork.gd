@@ -22,8 +22,12 @@ func _draw() -> void:
 			_draw_cinema_reel()
 		"river_reflection":
 			_draw_river_reflection()
-		"archive_ending":
-			_draw_archive_ending()
+		"archive_ending_shared":
+			_draw_archive_ending("shared")
+		"archive_ending_returned":
+			_draw_archive_ending("returned")
+		"archive_ending_preserved":
+			_draw_archive_ending("preserved")
 	for i in range(12):
 		var px := 13.0 + fposmod(float(i * 29 + 7), maxf(size.x - 26.0, 1.0))
 		var py := 12.0 + fposmod(float(i * 17 + 3), maxf(size.y - 24.0, 1.0))
@@ -113,13 +117,35 @@ func _draw_river_reflection() -> void:
 	draw_line(Vector2(72, 67), Vector2(91, 67), Color("#e1d5bc", 0.75), 1.5)
 
 
-func _draw_archive_ending() -> void:
+func _draw_archive_ending(outcome: String) -> void:
 	draw_rect(Rect2(15, 14, size.x - 30, size.y - 28), Color("#b7a98e"))
 	draw_rect(Rect2(20, 19, size.x - 40, size.y - 38), Color("#e8dec8"))
-	for index in range(3):
-		var card_position := Vector2(26 + index * 25, 27 + (index % 2) * 7)
-		draw_rect(Rect2(card_position, Vector2(42, 48)), Color("#f3ead7"))
-		draw_rect(Rect2(card_position + Vector2(4, 4), Vector2(34, 24)), [Color("#8d9b8d"), Color("#9ba99e"), Color("#7d887f")][index])
-		draw_line(card_position + Vector2(5, 34), card_position + Vector2(35, 34), Color("#8c7c63", 0.75), 1.2)
-		draw_line(card_position + Vector2(5, 39), card_position + Vector2(28, 39), Color("#8c7c63", 0.55), 1.0)
-	draw_line(Vector2(24, 77), Vector2(size.x - 24, 77), Color("#a18e6d", 0.7), 1.2)
+	match outcome:
+		"shared":
+			# Three selected prints are laid out for the public noticeboard.
+			for index in range(3):
+				var card_position := Vector2(26 + index * 25, 27 + (index % 2) * 7)
+				draw_rect(Rect2(card_position, Vector2(42, 48)), Color("#f3ead7"))
+				draw_rect(Rect2(card_position + Vector2(4, 4), Vector2(34, 24)), [Color("#8d9b8d"), Color("#9ba99e"), Color("#7d887f")][index])
+				draw_line(card_position + Vector2(5, 34), card_position + Vector2(35, 34), Color("#8c7c63", 0.75), 1.2)
+				draw_line(card_position + Vector2(5, 39), card_position + Vector2(28, 39), Color("#8c7c63", 0.55), 1.0)
+			draw_line(Vector2(24, 77), Vector2(size.x - 24, 77), Color("#a18e6d", 0.7), 1.2)
+		"returned":
+			# Addressed envelopes distinguish restitution from public display.
+			for index in range(3):
+				var envelope_position := Vector2(25 + index * 31, 31 + (index % 2) * 5)
+				draw_rect(Rect2(envelope_position, Vector2(28, 34)), Color("#f1e5ca"))
+				draw_colored_polygon(PackedVector2Array([
+					envelope_position,
+					envelope_position + Vector2(14, 13),
+					envelope_position + Vector2(28, 0)
+				]), Color("#c4b28f"))
+				draw_line(envelope_position + Vector2(4, 24), envelope_position + Vector2(24, 24), Color("#8a765e", 0.8), 1.0)
+				draw_line(envelope_position + Vector2(4, 29), envelope_position + Vector2(19, 29), Color("#9b886c", 0.7), 1.0)
+		"preserved":
+			# A closed, labelled archive box represents careful custody.
+			draw_rect(Rect2(29, 34, 66, 31), Color("#8b7055"))
+			draw_rect(Rect2(25, 28, 74, 9), Color("#a98a65"))
+			draw_rect(Rect2(51, 40, 22, 16), Color("#e8dcc2"))
+			draw_line(Vector2(55, 46), Vector2(69, 46), Color("#77664f", 0.9), 1.2)
+			draw_line(Vector2(55, 51), Vector2(66, 51), Color("#77664f", 0.7), 1.0)
