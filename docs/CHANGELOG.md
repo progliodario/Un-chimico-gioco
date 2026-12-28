@@ -1,3 +1,9 @@
+## 2026-12-28 — Bersaglio touch per la chiusura dell'archivio
+
+- Il pulsante «CHIUDI» dell'archivio ha un bersaglio minimo esplicito di 88×44 px, coerente con l'uso touch su Android e con la gerarchia compatta dell'intestazione.
+- La regressione verifica nome, larghezza e altezza minima del controllo insieme ai cinque viewport già coperti per lo scroll. GitHub Actions [run 52216272538](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52216272538), completed/success sul commit `2389644bed4389267c3e431b989e83d894f8a67a`.
+- La verifica è strutturale/headless: non sostituisce la prova di precisione touch, safe area e leggibilità su dispositivo. La Fase 1 resta aperta.
+
 ## 2026-12-28 — Altezza adattiva dello scroll archivio
 
 - Lo scroll che contiene schede e appunti riduce ora la propria altezza minima sui viewport bassi, con un limite proporzionale all'altezza disponibile (38%, clamp 72–190 px). In questo modo l'archivio non forza una superficie di scorrimento fissa da 190 px quando il pannello occupa soltanto il 76% di uno schermo landscape compatto.
