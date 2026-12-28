@@ -1,3 +1,9 @@
+## 2026-12-28 — Semantica precisa della restituzione
+
+- La scelta «restituisci» prepara buste soltanto per immagini con un destinatario sostenuto da elementi attendibili; non afferma che le fotografie siano già state spedite o consegnate. Scheda finale, nota e reazioni di barista, Marta e fotografa usano ora la stessa distinzione.
+- Aggiunta regressione che impedisce di descrivere una consegna non avvenuta come fatto compiuto. GitHub Actions [run 702](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198135239), completed/success sul commit `9dfafbc14436a26c93230b09dc36cacf32ca5ead`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La prova verifica coerenza testuale e stati, non la comprensione da parte dei giocatori. Fase 1 visiva ancora bloccante.
+
 ## 2026-12-28 — Completezza delle schede narrative
 
 - La scheda attribuita a Marta conserva ora entrambi i dettagli del suo ricordo: i due panini e l'attesa di qualcuno «da quella parte». La formulazione chiarisce che è una testimonianza personale, non un dato del registro.
