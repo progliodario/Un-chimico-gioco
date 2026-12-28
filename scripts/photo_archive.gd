@@ -9,6 +9,7 @@ var entries_container: VBoxContainer
 var entry_ids: Array[String] = []
 var entry_completion: Dictionary = {}
 var entry_artwork_kinds: Dictionary = {}
+var entry_record_types: Dictionary = {}
 
 
 func _ready() -> void:
@@ -62,7 +63,7 @@ func _ready() -> void:
 	entries_container.add_theme_constant_override("separation", 8)
 	scroll_content.add_child(entries_container)
 	var notes_heading := Label.new()
-	notes_heading.text = "APPUNTI RACCOLTI"
+	notes_heading.text = "NOTE DI LAVORO"
 	notes_heading.add_theme_font_size_override("font_size", 13)
 	notes_heading.add_theme_color_override("font_color", Color("#d9bd91"))
 	scroll_content.add_child(notes_heading)
@@ -87,6 +88,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	entry_ids.clear()
 	entry_completion.clear()
 	entry_artwork_kinds.clear()
+	entry_record_types.clear()
 	for child in entries_container.get_children():
 		entries_container.remove_child(child)
 		child.queue_free()
@@ -96,30 +98,32 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 			photo_status = "Nel rivelatore emergono la pensilina e una bicicletta."
 		elif photo_stage >= 3:
 			photo_status = "Stampa fissata. Sul retro compare la nota delle 18:10."
-		_add_entry("photo_18_10", "La corsa delle 18:10", "FOTOGRAFIA", photo_status, "bus_stop", photo_stage >= 3)
+		_add_entry("photo_18_10", "La corsa delle 18:10", "FOTOGRAFIA", photo_status, "bus_stop", photo_stage >= 3, "OSSERVATO")
 	if bool(visited.get("station_clue", false)):
-		_add_entry("station_board", "La riga incisa", "VECCHIA STAZIONE", "Il tabellone e la scritta sul margine raccontano due versioni della stessa attesa.", "station_board")
+		_add_entry("station_board", "La riga incisa", "VECCHIA STAZIONE", "Il tabellone riporta la corsa delle 18:10; sul margine compare la scritta «non è partita».", "station_board", true, "OSSERVATO")
 	if bool(visited.get("house_memory", false)):
-		_add_entry("house_envelope", "La busta di Lidia", "CASA DIMENTICATA", "Una ricevuta di riparazione e poche parole lasciate sul retro. Non spiegano tutto.", "envelope")
+		_add_entry("house_envelope", "La busta di Lidia", "CASA DIMENTICATA", "La ricevuta riguarda la riparazione di una bicicletta; sul retro è scritto: «Lidia, ti aspetto alla pensilina».", "envelope", true, "OSSERVATO")
 	if bool(visited.get("station_clerk_memory", false)):
-		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MARTA", "Un dettaglio quotidiano rimasto nella memoria di chi teneva aperta la stazione. Non chiarisce chi sia arrivato.", "station_board")
+		_add_entry("station_clerk_memory", "Due panini per l'attesa", "MEMORIA DELLA STAZIONE", "Marta ricorda due panini preparati per l'attesa; non ricorda chi sia arrivato.", "station_board", true, "RACCONTATO · MARTA")
 	if int(visited.get("cinema_reel_stage", 0)) >= 2:
-		_add_entry("cinema_reel", "Il fotogramma bruciato", "VECCHIO CINEMA", "Una persona lascia un pacco alla stazione. Il fotogramma successivo non conserva abbastanza luce per mostrare chi torna.", "cinema_reel")
+		_add_entry("cinema_reel", "Il fotogramma bruciato", "VECCHIO CINEMA", "Un fotogramma mostra una persona che lascia un pacco sotto la panchina; quello successivo è bruciato.", "cinema_reel", true, "OSSERVATO")
 	if int(visited.get("river_reflection_stage", 0)) >= 2:
-		_add_entry("river_reflection", "Due ombre sul ponte", "LUNGOFIUME", "Una lastra allineata al riflesso mostra due sagome. Non permette di riconoscere i volti né di stabilire se siano le persone della bobina.", "river_reflection")
+		_add_entry("river_reflection", "Due ombre sul ponte", "LUNGOFIUME", "La lastra allineata al riflesso mostra due sagome; i volti e la direzione non sono leggibili.", "river_reflection", true, "OSSERVATO")
+	if int(visited.get("cinema_reel_stage", 0)) >= 2 and int(visited.get("river_reflection_stage", 0)) >= 2:
+		_add_entry("unverified_connection", "Un collegamento non verificato", "CONFRONTO", "Le tacche della lastra ricordano i segni della bobina. Nessun elemento stabilisce che le immagini mostrino le stesse persone o un unico evento.", "river_reflection", true, "NON VERIFICATO")
 	var choice := str(visited.get("photographer_choice", ""))
 	if choice == "shown":
-		_add_entry("photographer_choice", "Una fotografia condivisa", "SCELTA", "La fotografa ha riconosciuto il cestino di vimini. Il dettaglio cambia ciò che si può immaginare, non ciò che si può sapere.", "shared_photo")
+		_add_entry("photographer_choice", "Una fotografia condivisa", "SCELTA", "La fotografa ha notato una somiglianza tra il cestino e quello associato a Lidia. È un riconoscimento personale, non un'identificazione certa.", "shared_photo", true, "RACCONTATO · FOTOGRAFA")
 	elif choice == "kept":
-		_add_entry("photographer_choice", "Una fotografia custodita", "SCELTA", "Hai tenuto la stampa per te. Il dettaglio resta tuo, almeno per ora.", "kept_photo")
+		_add_entry("photographer_choice", "Una fotografia custodita", "SCELTA", "Hai scelto di non mostrare la stampa alla fotografa. Il dettaglio resta per ora non condiviso.", "kept_photo", true, "ANNOTATO · SCELTA")
 	var ending_choice := str(visited.get("archive_ending_choice", ""))
 	match ending_choice:
 		"shared":
-			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending_shared")
+			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending_shared", true, "ANNOTATO · DESTINAZIONE")
 		"returned":
-			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending_returned")
+			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending_returned", true, "ANNOTATO · DESTINAZIONE")
 		"preserved":
-			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending_preserved")
+			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending_preserved", true, "ANNOTATO · DESTINAZIONE")
 	if entry_ids.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "Nessuna stampa catalogata. Torna al banco della camera oscura e osserva ciò che emerge."
@@ -132,14 +136,15 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	else:
 		var lines := PackedStringArray()
 		for note in notes:
-			lines.append("— " + str(note))
+			lines.append("— " + format_archive_note(str(note)))
 		notes_label.text = "\n".join(lines)
 
 
-func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String, is_complete := true) -> void:
+func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String, is_complete := true, record_type := "OSSERVATO") -> void:
 	entry_ids.append(entry_id)
 	entry_completion[entry_id] = is_complete
 	entry_artwork_kinds[entry_id] = artwork_kind
+	entry_record_types[entry_id] = record_type
 	var card := PanelContainer.new()
 	var card_style := StyleBoxFlat.new()
 	card_style.bg_color = Color("#303a36", 0.92)
@@ -171,7 +176,7 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 	copy.add_theme_constant_override("separation", 3)
 	row.add_child(copy)
 	var category_label := Label.new()
-	category_label.text = category
+	category_label.text = str(record_type) + " · " + category
 	category_label.add_theme_font_size_override("font_size", 10)
 	category_label.add_theme_color_override("font_color", Color("#d6b98b"))
 	copy.add_child(category_label)
@@ -203,3 +208,29 @@ func is_entry_complete(entry_id: String) -> bool:
 
 func get_entry_artwork_kind(entry_id: String) -> String:
 	return str(entry_artwork_kinds.get(entry_id, ""))
+
+
+func get_entry_record_type(entry_id: String) -> String:
+	return str(entry_record_types.get(entry_id, ""))
+
+
+func format_archive_note(note: String) -> String:
+	var clean_note := note.strip_edges()
+	for prefix in ["OSSERVATO ·", "RACCONTATO ·", "ANNOTATO ·", "NON VERIFICATO ·", "APPUNTO ·"]:
+		if clean_note.begins_with(prefix):
+			return clean_note
+	if clean_note.begins_with("Fotografia sviluppata:"):
+		return "OSSERVATO · CAMERA OSCURA — " + clean_note.trim_prefix("Fotografia sviluppata:").strip_edges()
+	if clean_note.begins_with("Casa:"):
+		return "OSSERVATO · CASA — " + clean_note.trim_prefix("Casa:").strip_edges()
+	if clean_note.begins_with("Cinema:"):
+		return "OSSERVATO · CINEMA — " + clean_note.trim_prefix("Cinema:").strip_edges()
+	if clean_note.begins_with("Archivio:"):
+		return "ANNOTATO · DESTINAZIONE — " + clean_note.trim_prefix("Archivio:").strip_edges()
+	if clean_note.begins_with("Hai mostrato la fotografia"):
+		return "RACCONTATO · LA FOTOGRAFA — " + clean_note
+	if clean_note.begins_with("Hai scelto di non mostrare"):
+		return "ANNOTATO · SCELTA — " + clean_note
+	if clean_note.begins_with("Stazione:") or clean_note.begins_with("Lungofiume:"):
+		return "APPUNTO · CONFRONTO DA RICONTROLLARE — " + clean_note
+	return "APPUNTO · FONTE NON SPECIFICATA — " + clean_note
