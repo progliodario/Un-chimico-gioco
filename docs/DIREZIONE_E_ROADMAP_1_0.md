@@ -383,20 +383,23 @@ Usare queste etichette con precisione:
 
 Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimostra che sia visibile, leggibile o piacevole. Una build generata non dimostra che sia installabile o stabile.
 
-## 15. Stato al 2026-12-27 e prossimi passi
+## 15. Stato al 2026-12-28 e prossimi passi
 
 **Stato:** prototipo tecnico con tre episodi fotografici prototipali e una prima decisione conclusiva interattiva. Fase 0 automatizzata superata; Fase 1 aperta e bloccante; Fasi 2–6 aperte. Non è vertical slice artistica, release candidate o 1.0.
 
-**Ultimo commit codice/test di gameplay:** `b32ac62ab7a986e09bc8194135318dac66d09238` (run 675 completed/success). **Ultima revisione di prodotto:** `1948e4f1fb6416338c32de8d49e25c8a60438c56` (run 677). **Ultimo snapshot runtime verificato:** `398d86372c05f23e0e567d6ffd7f6b17edb1c1ad` (run 685 Godot e run 5 documentazione, entrambe completed/success). La regressione protegge l'archivio diegetico senza contatore e i limiti di consenso; i risultati restano headless/documentali, non sono una verifica visiva né hardware.
+**Ultimo snapshot runtime verificato:** commit `2ff68404a23986560fca35569132ce24c645965a`, GitHub Actions [run 715 Godot](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52207409632), completed/success. La suite ha superato import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi. La run 714 ([dettaglio](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52207313677), commit `de27e54d33f9265a3647c8f2c830995f0c8c5228`) ha aggiunto una regressione per il reflow delle schede dell'archivio tra layout compatto e largo, verificando la conservazione di fotografia e note. La run 715 ha rimosso dal controller del protagonista un'invalidazione canvas vuota e ripetuta a ogni tick fisico; le animazioni restano gestite dai nodi figli. Entrambe sono prove headless: non misurano frame time, FPS o qualità del rendering.
+
+**Stato di prodotto invariato:** la Fase 1 — verità visiva e usabilità — resta aperta e bloccante. Non risultano prove grafiche in finestra, percorso manuale completo nei sei luoghi, test Android fisico, ascolto qualitativo su hardware o export Android/Windows effettivamente installati ed eseguiti. Le nuove regressioni riducono lacune del codice e della UI adattiva, ma non sostituiscono il gate visivo.
 
 ### Prossimi passi vincolanti
 
-1. Eseguire la Fase 1 in una finestra grafica con Godot 4.4.1 e registrare il percorso completo.
-2. In parallelo alla verifica visiva, consolidare la proposta della [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md), mantenendola aperta agli esiti della vertical slice e dei playtest.
-3. Non aggiungere luoghi, episodi, personaggi o asset in massa.
-4. Superare il Gate 1; quindi realizzare la vertical slice.
-5. Usare playtest reali per approvare o correggere la grammatica fotografica, la UX e la durata.
-6. Bloccare contenuti e bible prima di produrre tutte le aree.
+1. Eseguire la Fase 1 in una finestra grafica con Godot 4.4.1 e registrare il percorso completo, i viewport, i difetti riproducibili e le relative evidenze.
+2. Se la finestra o l'hardware non sono disponibili, mantenere il gate aperto e proseguire soltanto con audit statici/headless che abbiano un problema concreto e una regressione utile.
+3. Consolidare la proposta della [Bible narrativa preliminare](BIBLE_NARRATIVA_PRELIMINARE.md) in parallelo, senza trasformarla in content lock prima della vertical slice e dei playtest.
+4. Non aggiungere luoghi, episodi, personaggi o asset in massa.
+5. Superare il Gate 1; quindi realizzare la vertical slice piazza/bar → esterno → camera oscura.
+6. Usare playtest reali per approvare o correggere la grammatica fotografica, la UX e la durata.
+7. Bloccare contenuti e bible prima di produrre tutte le aree.
 
 ---
 
