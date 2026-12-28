@@ -9,7 +9,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
-- CI separata e verificata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Run 708 Godot è completed/success sul commit `8ee2a1ff9976223c674b59f4a57555b0dbc596cb`; la workflow documentale [run 67](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52202886346) ha completato con successo sul snapshot documentale `e042bf2`; i successivi commit documentali attivano nuove run e lo stato va verificato live.
+- CI separata e verificata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Run 710 Godot è completed/success sul commit `8ee2a1ff9976223c674b59f4a57555b0dbc596cb`; la workflow documentale [run 67](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52202886346) ha completato con successo sul snapshot documentale `e042bf2`; i successivi commit documentali attivano nuove run e lo stato va verificato live.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
