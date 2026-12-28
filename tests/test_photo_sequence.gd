@@ -2028,8 +2028,8 @@ func _run_photo_sequence_test() -> void:
 			var barista_returned_text := " ".join(barista_ending.get("lines", [])).to_lower()
 			var marta_returned_text := " ".join(marta_ending.get("lines", [])).to_lower()
 			var photographer_returned_text := " ".join(photographer_ending.get("lines", [])).to_lower()
-			if not barista_returned_text.contains("pronte") or barista_returned_text.contains("partite"):
-				push_error("Il barista confonde la preparazione delle buste con la loro spedizione.")
+			if not barista_returned_text.contains("preparate solo") or not barista_returned_text.contains("destinatario attendibile") or not barista_returned_text.contains("restano qui") or barista_returned_text.contains("sono partite") or barista_returned_text.contains("sono state consegnate"):
+				push_error("Il barista non distingue le buste preparate per destinatari attendibili dai materiali che restano in custodia.")
 				quit(1)
 				return
 			if not marta_returned_text.contains("preparato le buste") or marta_returned_text.contains("restituito"):
