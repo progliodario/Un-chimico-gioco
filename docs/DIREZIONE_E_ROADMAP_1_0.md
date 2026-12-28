@@ -199,7 +199,7 @@ I tre soundscape esistenti sono materiale prototipale. Il mix deve essere ascolt
 
 ### UI e accessibilità
 
-Testo ad alto contrasto, dimensione leggibile, gerarchia stabile, informazioni mai affidate soltanto al colore, aree touch ampie e separate (obiettivo minimo 44×44 px), pannelli che non coprono interazioni. Le scelte dialogo devono adattarsi ai viewport stretti senza comprimere o tagliare le etichette: sotto 390 px usare una disposizione verticale. Opzioni minime: volume e dimensione testo se sostenibili. Ogni opzione esposta deve funzionare e persistere.
+Testo ad alto contrasto, dimensione leggibile, gerarchia stabile, informazioni mai affidate soltanto al colore, aree touch ampie e separate (obiettivo minimo 44×44 px), pannelli che non coprono interazioni. Su Android/iOS il layout deve rispettare gli inset di safe area reali (notch, bordi e system bars), non soltanto il rettangolo del viewport. Le scelte dialogo devono adattarsi ai viewport stretti senza comprimere o tagliare le etichette: sotto 390 px usare una disposizione verticale. La CI verifica inset simulati, ma non sostituisce una prova su device. Opzioni minime: volume e dimensione testo se sostenibili. Ogni opzione esposta deve funzionare e persistere.
 
 ## 10. Input, salvataggi e qualità tecnica
 

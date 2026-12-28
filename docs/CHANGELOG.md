@@ -1,3 +1,11 @@
+## 2026-12-28 — HUD e archivio rispettano le safe area mobili
+
+- L'HUD legge l'area sicura del display su Android/iOS e traduce gli inset in coordinate viewport, tenendo conto di posizione e dimensione della finestra. Intestazione, ARCHIVIO, hint, joystick, azione contestuale e dialoghi si spostano all'interno dell'area disponibile; il pannello archivio adatta gli anchor proporzionali.
+- La funzione di layout accetta inset espliciti, così la geometria può essere verificata in modo deterministico. La regressione controlla tutti i rettangoli principali su 14 viewport e quattro profili di safe area simulati (landscape compatto, landscape medio, portrait e inset superiore/basso).
+- Aggiunta anche l'asserzione che il pannello archivio intero resti nell'area sicura, non soltanto il pulsante di chiusura.
+- GitHub Actions [run 52218210196](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52218210196), completed/success sul commit `d0fb8456ecc4d1c3b7f0aa2a3bbfe29bb3d81758` (import/parsing, smoke test e regressione gameplay).
+- I profili safe-area sono simulazioni geometriche: non provano il valore restituito dal sistema operativo su un telefono reale, la precisione touch o la resa grafica. Fase 1 ancora aperta.
+
 ## 2026-12-28 — Scelte dialogo adattive e bersagli touch coerenti
 
 - Il contenitore delle scelte è ora orientabile: resta orizzontale nei viewport larghi e passa in colonna sotto 390 px. Sui layout stretti il pannello dialogo cresce fino a un limite proporzionato all'altezza disponibile e riduce la sola altezza minima del testo per lasciare spazio alle tre opzioni.
