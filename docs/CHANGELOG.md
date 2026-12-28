@@ -1,3 +1,9 @@
+## 2026-12-28 — Altezza adattiva dello scroll archivio
+
+- Lo scroll che contiene schede e appunti riduce ora la propria altezza minima sui viewport bassi, con un limite proporzionale all'altezza disponibile (38%, clamp 72–190 px). In questo modo l'archivio non forza una superficie di scorrimento fissa da 190 px quando il pannello occupa soltanto il 76% di uno schermo landscape compatto.
+- La regressione controlla la dimensione minima su 519×320, 640×360, 854×480, 360×640 e 1280×720. GitHub Actions [run 52215858669](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52215858669), completed/success sul commit `22e2784ed62a13ee46c9b037a6b69054f752102e`.
+- La prima esecuzione della nuova regressione aveva cercato lo scroll al livello errato della gerarchia; il test è stato corretto per cercare il nodo annidato e la suite completa è poi passata. La prova è headless e non dimostra che la composizione grafica sia leggibile su dispositivo. La Fase 1 resta aperta.
+
 ## 2026-12-28 — Reflow responsive dell'archivio e invalidazione canvas
 
 - L'archivio conserva uno snapshot dei dati mostrati e ricostruisce le schede soltanto quando il viewport attraversa la soglia 520 px. Le schede passano da layout affiancato a verticale e viceversa senza perdere fotografia o note. Regressione headless GitHub Actions [run 714](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52207313677), completed/success sul commit `de27e54d33f9265a3647c8f2c830995f0c8c5228`.
