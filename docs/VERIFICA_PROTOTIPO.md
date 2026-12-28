@@ -176,4 +176,6 @@ Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit pe
 
 ## Ultima verifica automatizzata
 
+- Workflow documentale: GitHub Actions [run 58](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198922624), completed/success sul HEAD documentale `42f62a7bae0b674d0d1dd5c05ea86b7ebe791dd2`; controllo dei collegamenti Markdown locali. Non è una verifica runtime.
+
 - GitHub Actions [run 708](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198717564), completed/success sul commit `7faf166b79956261d23ef3178d1edf7056f79520`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. La regressione include tassonomia epistemica, attribuzione delle testimonianze, collegamento non verificato, migrazione delle note legacy, completezza della memoria di Marta, coerenza della stampa in sviluppo, semantica della restituzione, limiti degli epiloghi e cadenza di redraw a 30 Hz per tre illustrazioni. Nessuna prova grafica in finestra o hardware è stata eseguita da questa run.
