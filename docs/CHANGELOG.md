@@ -1,3 +1,7 @@
+## 2026-12-28 — Allineamento dello stato CI nei documenti
+
+- Uniformati i riferimenti alla validazione Markdown alla run 58 e distinto l'ultimo commit runtime verificato (`7faf166`) dal più recente HEAD documentale di `main` (`42f62a7`). La run 58 verifica i collegamenti Markdown; non costituisce una nuova prova runtime né chiude la Fase 1 visiva.
+
 ## 2026-12-28 — Cadenza del redraw ambientale
 
 - Schermo del cinema, ricevuta della casa e tabellone della stazione aggiornano le rispettive fasi a ogni frame ma accodano il disegno al massimo a 30 Hz, in linea con gli altri elementi ambientali animati. Gli aggiornamenti espliciti di stato continuano a richiedere un redraw immediato.
