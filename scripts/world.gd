@@ -638,13 +638,15 @@ func _resolve_photographer_choice(show_photo: bool) -> void:
 	if show_photo:
 		visited["photographer_choice"] = "shown"
 		dialogue_text_label.text = "La fotografa osserva la stampa a lungo. «Quella bicicletta aveva un cestino di vimini. Lidia ne aveva uno uguale»."
-		if not notes.has("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."):
-			notes.append("RACCONTATO · LA FOTOGRAFA — Hai mostrato la fotografia; la fotografa ha notato una somiglianza tra il cestino e quello associato a Lidia, senza poter identificare la bicicletta con certezza.")
+		var shown_note := "RACCONTATO · LA FOTOGRAFA — Hai mostrato la fotografia; la fotografa ha notato una somiglianza tra il cestino e quello associato a Lidia, senza poter identificare la bicicletta con certezza."
+		if not notes.has(shown_note) and not notes.has("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."):
+			notes.append(shown_note)
 	else:
 		visited["photographer_choice"] = "kept"
 		dialogue_text_label.text = "La fotografa annuisce senza insistere. «Va bene. Alcune immagini hanno bisogno di restare con chi le ha trovate»."
-		if not notes.has("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."):
-			notes.append("ANNOTATO · SCELTA — Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato.")
+		var kept_note := "ANNOTATO · SCELTA — Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."
+		if not notes.has(kept_note) and not notes.has("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."):
+			notes.append(kept_note)
 	_refresh_notebook()
 	_save_progress()
 
