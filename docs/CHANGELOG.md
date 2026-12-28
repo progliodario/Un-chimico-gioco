@@ -1,3 +1,10 @@
+## 2026-12-28 — Limiti espliciti negli epiloghi
+
+- L'epilogo della condivisione specifica che la bacheca accoglie soltanto una selezione autorizzata o non identificativa, accompagnata da provenienza e limiti.
+- L'epilogo della restituzione specifica che le buste sono preparate soltanto per destinatari sostenuti da elementi attendibili; gli altri materiali restano in custodia.
+- Regressione estesa per entrambe le formulazioni. GitHub Actions [run 704](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198374354), completed/success sul commit `78d61dc2ddb6f946e06f985196ea8b3edc35a854`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La prova verifica i testi, non la comprensione da parte dei giocatori. Fase 1 visiva ancora bloccante.
+
 ## 2026-12-28 — Semantica precisa della restituzione
 
 - La scelta «restituisci» prepara buste soltanto per immagini con un destinatario sostenuto da elementi attendibili; non afferma che le fotografie siano già state spedite o consegnate. Scheda finale, nota e reazioni di barista, Marta e fotografa usano ora la stessa distinzione.
