@@ -163,12 +163,12 @@ func _rebuild_entries() -> void:
 		empty_label.add_theme_color_override("font_color", Color("#c7b99f"))
 		entries_container.add_child(empty_label)
 	if last_notes.is_empty():
-		last_notes_label.text = "Nessun appunto, per ora."
+		notes_label.text = "Nessun appunto, per ora."
 	else:
 		var lines := PackedStringArray()
 		for note in last_notes:
 			lines.append("— " + format_archive_note(str(note)))
-		last_notes_label.text = "\n".join(lines)
+		notes_label.text = "\n".join(lines)
 
 
 func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String, is_complete := true, record_type := "OSSERVATO") -> void:
