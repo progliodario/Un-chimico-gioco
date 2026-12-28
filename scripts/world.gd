@@ -30,6 +30,7 @@ var interact_button: Button
 var notebook_panel: PanelContainer
 var notebook_label: Label
 var dialogue_panel: PanelContainer
+var dialogue_content: VBoxContainer
 var dialogue_speaker_label: Label
 var dialogue_text_label: Label
 var dialogue_button: Button
@@ -505,7 +506,7 @@ func _build_hud() -> void:
 	dialogue_panel.visible = false
 	dialogue_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(dialogue_panel)
-	var dialogue_content := VBoxContainer.new()
+	dialogue_content = VBoxContainer.new()
 	dialogue_content.add_theme_constant_override("separation", 10)
 	dialogue_panel.add_child(dialogue_content)
 	dialogue_speaker_label = Label.new()
