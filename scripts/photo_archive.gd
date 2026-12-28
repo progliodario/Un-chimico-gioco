@@ -121,7 +121,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		"shared":
 			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending_shared", true, "ANNOTATO · DESTINAZIONE")
 		"returned":
-			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending_returned", true, "ANNOTATO · DESTINAZIONE")
+			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai preparato buste soltanto per le immagini con un destinatario sostenuto da elementi attendibili; le altre restano anonime e non vengono spedite per supposizione.", "archive_ending_returned", true, "ANNOTATO · DESTINAZIONE")
 		"preserved":
 			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending_preserved", true, "ANNOTATO · DESTINAZIONE")
 	if entry_ids.is_empty():
