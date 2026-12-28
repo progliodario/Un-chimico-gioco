@@ -13,10 +13,11 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 	var joystick := world.get("hud_joystick") as Control
 	var interact_button := world.get("interact_button") as Button
 	var dialogue_panel := world.get("dialogue_panel") as PanelContainer
+	var archive_panel := world.get("notebook_panel") as PanelContainer
 	var dialogue_choice_container := world.get("dialogue_choice_container") as BoxContainer
 	var dialogue_button := world.get("dialogue_button") as Button
 	var dialogue_options: Array = [world.get("dialogue_show_photo_button"), world.get("dialogue_keep_photo_button"), world.get("dialogue_archive_button")]
-	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null or dialogue_choice_container == null or dialogue_button == null:
+	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null or archive_panel == null or dialogue_choice_container == null or dialogue_button == null:
 		return "manca uno dei controlli HUD attesi"
 
 	var width := viewport_size.x
@@ -27,6 +28,12 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 	var title_right := title_rect.end.x
 	var archive_rect := Rect2(Vector2(width + archive_button.offset_left, archive_button.offset_top), Vector2(archive_button.offset_right - archive_button.offset_left, archive_button.offset_bottom - archive_button.offset_top))
 	var archive_left := archive_rect.position.x
+	var archive_panel_rect := Rect2(
+		Vector2(width * archive_panel.anchor_left + archive_panel.offset_left, height * archive_panel.anchor_top + archive_panel.offset_top),
+		Vector2(width * (archive_panel.anchor_right - archive_panel.anchor_left) + archive_panel.offset_right - archive_panel.offset_left, height * (archive_panel.anchor_bottom - archive_panel.anchor_top) + archive_panel.offset_bottom - archive_panel.offset_top)
+	)
+	if not safe_rect.encloses(archive_panel_rect):
+		return "il pannello archivio esce dall'area sicura"
 	if title_right > archive_left:
 		return "titolo e pulsante archivio si sovrappongono"
 	if not safe_rect.encloses(title_rect) or not safe_rect.encloses(archive_rect):
