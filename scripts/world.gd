@@ -564,20 +564,26 @@ func _get_hud_safe_insets(viewport_size: Vector2) -> Vector4:
 	var safe_area: Rect2i = DisplayServer.get_display_safe_area()
 	var window_position: Vector2i = DisplayServer.window_get_position()
 	var window_size: Vector2i = DisplayServer.window_get_size()
+	return _safe_area_to_viewport_insets(safe_area, window_position, window_size, viewport_size)
+
+
+func _safe_area_to_viewport_insets(safe_area: Rect2i, window_position: Vector2i, window_size: Vector2i, viewport_size: Vector2) -> Vector4:
 	if window_size.x <= 0 or window_size.y <= 0 or viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
 		return Vector4.ZERO
+	var window_right := window_position.x + window_size.x
+	var window_bottom := window_position.y + window_size.y
 	var safe_left := maxi(safe_area.position.x, window_position.x)
 	var safe_top := maxi(safe_area.position.y, window_position.y)
-	var safe_right := mini(safe_area.end.x, window_position.x + window_size.x)
-	var safe_bottom := mini(safe_area.end.y, window_position.y + window_size.y)
+	var safe_right := mini(safe_area.end.x, window_right)
+	var safe_bottom := mini(safe_area.end.y, window_bottom)
 	if safe_right <= safe_left or safe_bottom <= safe_top:
 		return Vector4.ZERO
 	var scale := viewport_size / Vector2(window_size)
 	return Vector4(
 		maxf(0.0, float(safe_left - window_position.x) * scale.x),
 		maxf(0.0, float(safe_top - window_position.y) * scale.y),
-		maxf(0.0, float(window_position.x + window_size.x - safe_right) * scale.x),
-		maxf(0.0, float(window_position.y + window_size.y - safe_bottom) * scale.y)
+		maxf(0.0, float(window_right - safe_right) * scale.x),
+		maxf(0.0, float(window_bottom - safe_bottom) * scale.y)
 	)
 
 

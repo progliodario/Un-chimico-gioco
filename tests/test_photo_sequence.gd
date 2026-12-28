@@ -420,6 +420,24 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 	print("Regression checkpoint: HUD geometry validated across %d viewports and %d simulated safe-area profiles." % [hud_viewports.size(), safe_area_cases.size()])
+
+	# Validate display-space safe rectangles are converted to viewport-space insets.
+	var portrait_insets: Vector4 = world.call("_safe_area_to_viewport_insets", Rect2i(100, 100, 1080, 2260), Vector2i(100, 50), Vector2i(1080, 2400), Vector2(360, 800))
+	if not is_equal_approx(portrait_insets.x, 0.0) or not is_equal_approx(portrait_insets.y, 16.666667) or not is_equal_approx(portrait_insets.z, 0.0) or not is_equal_approx(portrait_insets.w, 30.0):
+		push_error("La conversion della safe area portrait da coordinate display a viewport non è corretta: %s." % str(portrait_insets))
+		quit(1)
+		return
+	var landscape_insets: Vector4 = world.call("_safe_area_to_viewport_insets", Rect2i(180, 50, 2240, 1020), Vector2i(100, 50), Vector2i(2400, 1080), Vector2(800, 360))
+	if not is_equal_approx(landscape_insets.x, 26.666667) or not is_equal_approx(landscape_insets.y, 0.0) or not is_equal_approx(landscape_insets.z, 26.666667) or not is_equal_approx(landscape_insets.w, 20.0):
+		push_error("La conversione della safe area landscape con notch laterale non è corretta: %s." % str(landscape_insets))
+		quit(1)
+		return
+	var invalid_insets: Vector4 = world.call("_safe_area_to_viewport_insets", Rect2i(0, 0, 10, 10), Vector2i.ZERO, Vector2i.ZERO, Vector2(360, 640))
+	if invalid_insets != Vector4.ZERO:
+		push_error("La conversione safe area deve ignorare finestre con dimensioni non valide.")
+		quit(1)
+		return
+	print("Regression checkpoint: display-to-viewport safe-area conversion validated for portrait, landscape and invalid-window cases.")
 	# The archive shares its card and note content in one scroll surface. Its
 	# minimum height must contract on short landscape screens rather than force
 	# the archive header or close button outside the anchored panel.
