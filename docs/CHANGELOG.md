@@ -1,3 +1,10 @@
+## 2026-12-28 — Miniature distinte per le tre scelte finali
+
+- Corretta la corrispondenza visiva nell'archivio: condividere mostra stampe selezionate, restituire mostra buste, custodire mostra una scatola d'archivio. In precedenza la scheda cambiava titolo e testo ma riutilizzava una miniatura generica.
+- `photo_archive.gd` registra il tipo di illustrazione per scheda; `archive_artwork.gd` disegna i tre esiti distinti senza introdurre nuovi sistemi o contenuti.
+- Aggiunta regressione per tutte e tre le corrispondenze stato/illustrazione. GitHub Actions [run 688](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52195902749), completed/success sul commit `111c1e21a7d3c9a26c174b806174f56453bc3e9d`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La regressione conferma il dato di stato e il tipo di illustrazione, non il rendering. Nessuna prova visiva o hardware è stata eseguita; la Fase 1 resta bloccante.
+
 ## 2026-12-28 — Snapshot e handoff dopo la rimozione della checklist
 
 - Registrate le verifiche runtime run 684 (`c31b72d`) e run 685 (`398d863`), entrambe completed/success; la run 685 include regressione dei limiti di condivisione. La verifica documentale run 5 è completed/success sullo stesso snapshot runtime.
