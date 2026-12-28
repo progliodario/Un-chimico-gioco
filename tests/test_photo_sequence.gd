@@ -5,8 +5,8 @@ func _initialize() -> void:
 
 
 
-func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
-	world.call("_layout_hud_for_viewport", viewport_size)
+func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vector4.ZERO) -> String:
+	world.call("_layout_hud_for_viewport", viewport_size, safe_insets)
 	var top_panel := world.get("hud_top_panel") as PanelContainer
 	var archive_button := world.get("hud_notebook_button") as Button
 	var hint_panel := world.get("hud_hint_panel") as PanelContainer
@@ -21,14 +21,16 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 
 	var width := viewport_size.x
 	var height := viewport_size.y
+	var safe_rect := Rect2(safe_insets.x, safe_insets.y, width - safe_insets.x - safe_insets.z, height - safe_insets.y - safe_insets.w)
 	var title_width := maxf(top_panel.custom_minimum_size.x, top_panel.get_combined_minimum_size().x)
-	var title_right := top_panel.position.x + title_width
-	var archive_left := width + archive_button.offset_left
-	var archive_right := width + archive_button.offset_right
+	var title_rect := Rect2(top_panel.position, Vector2(title_width, maxf(44.0, top_panel.get_combined_minimum_size().y)))
+	var title_right := title_rect.end.x
+	var archive_rect := Rect2(Vector2(width + archive_button.offset_left, archive_button.offset_top), Vector2(archive_button.offset_right - archive_button.offset_left, archive_button.offset_bottom - archive_button.offset_top))
+	var archive_left := archive_rect.position.x
 	if title_right > archive_left:
 		return "titolo e pulsante archivio si sovrappongono"
-	if archive_left < 0.0 or archive_right > width:
-		return "pulsante archivio fuori dal viewport"
+	if not safe_rect.encloses(title_rect) or not safe_rect.encloses(archive_rect):
+		return "titolo o pulsante archivio esce dall'area sicura"
 	if archive_button.custom_minimum_size.x < 88.0 or archive_button.custom_minimum_size.y < 44.0:
 		return "il pulsante archivio non raggiunge il bersaglio touch minimo 88×44 px"
 	if interact_button.custom_minimum_size.x < 88.0 or interact_button.custom_minimum_size.y < 44.0:
@@ -54,8 +56,8 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 		Vector2(interact_button.offset_right - interact_button.offset_left, interact_button.offset_bottom - interact_button.offset_top)
 	)
 	for control_rect in [hint_rect, joystick_rect, interact_rect]:
-		if control_rect.position.x < 0.0 or control_rect.position.y < 0.0 or control_rect.end.x > width or control_rect.end.y > height:
-			return "un controllo principale esce dai limiti del viewport"
+		if not safe_rect.encloses(control_rect):
+			return "un controllo principale esce dall'area sicura"
 	if hint_rect.intersects(joystick_rect) or hint_rect.intersects(interact_rect):
 		return "il suggerimento centrale si sovrappone ai controlli touch"
 	if joystick_rect.intersects(interact_rect):
@@ -65,8 +67,8 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 		Vector2(width * 0.5 + dialogue_panel.offset_left, height * 0.5 + dialogue_panel.offset_top),
 		Vector2(dialogue_panel.offset_right - dialogue_panel.offset_left, dialogue_panel.offset_bottom - dialogue_panel.offset_top)
 	)
-	if dialogue_rect.position.x < 0.0 or dialogue_rect.position.y < 0.0 or dialogue_rect.end.x > width or dialogue_rect.end.y > height:
-		return "il pannello dialogo esce dai limiti del viewport"
+	if not safe_rect.encloses(dialogue_rect):
+		return "il pannello dialogo esce dall'area sicura"
 	if width < 390.0 and (dialogue_rect.size.y < 264.0 or dialogue_text_label_min_height(world) != 72.0):
 		return "il pannello dialogo stretto non riserva spazio per tre scelte touch impilate"
 	return ""
@@ -394,6 +396,21 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 	print("Regression checkpoint: HUD geometry validated across %d target viewports." % hud_viewports.size())
+	var safe_area_cases: Array[Dictionary] = [
+		{"viewport":Vector2(519, 320), "insets":Vector4(24, 8, 36, 12)},
+		{"viewport":Vector2(640, 360), "insets":Vector4(32, 12, 24, 18)},
+		{"viewport":Vector2(360, 640), "insets":Vector4(18, 30, 18, 24)},
+		{"viewport":Vector2(854, 480), "insets":Vector4(0, 24, 0, 10)}
+	]
+	for safe_case in safe_area_cases:
+		var safe_viewport: Vector2 = safe_case["viewport"]
+		var safe_insets: Vector4 = safe_case["insets"]
+		var safe_issue := _hud_layout_issue(world, safe_viewport, safe_insets)
+		if not safe_issue.is_empty():
+			push_error("Layout HUD non valido con safe area %s su %s: %s." % [str(safe_insets), str(safe_viewport), safe_issue])
+			quit(1)
+			return
+	print("Regression checkpoint: HUD geometry validated across %d viewports and %d simulated safe-area profiles." % [hud_viewports.size(), safe_area_cases.size()])
 	# The archive shares its card and note content in one scroll surface. Its
 	# minimum height must contract on short landscape screens rather than force
 	# the archive header or close button outside the anchored panel.

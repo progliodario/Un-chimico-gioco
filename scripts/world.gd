@@ -551,57 +551,99 @@ func _build_hud() -> void:
 	dialogue_button.pressed.connect(_advance_dialogue)
 	dialogue_content.add_child(dialogue_button)
 	get_viewport().size_changed.connect(_on_hud_viewport_resized)
-	_layout_hud_for_viewport(get_viewport().get_visible_rect().size)
+	_layout_hud_for_viewport(get_viewport().get_visible_rect().size, _get_hud_safe_insets(get_viewport().get_visible_rect().size))
 
 
 func _on_hud_viewport_resized() -> void:
-	_layout_hud_for_viewport(get_viewport().get_visible_rect().size)
+	_layout_hud_for_viewport(get_viewport().get_visible_rect().size, _get_hud_safe_insets(get_viewport().get_visible_rect().size))
 
 
-func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
-	var viewport_width := maxf(viewport_size.x, 280.0)
-	var compact := viewport_width < 760.0
-	var narrow := viewport_width < 390.0
+func _get_hud_safe_insets(viewport_size: Vector2) -> Vector4:
+	if OS.get_name() != "Android" and OS.get_name() != "iOS":
+		return Vector4.ZERO
+	var safe_area: Rect2i = DisplayServer.get_display_safe_area()
+	var window_position: Vector2i = DisplayServer.window_get_position()
+	var window_size: Vector2i = DisplayServer.window_get_size()
+	if window_size.x <= 0 or window_size.y <= 0 or viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return Vector4.ZERO
+	var safe_left := maxi(safe_area.position.x, window_position.x)
+	var safe_top := maxi(safe_area.position.y, window_position.y)
+	var safe_right := mini(safe_area.end.x, window_position.x + window_size.x)
+	var safe_bottom := mini(safe_area.end.y, window_position.y + window_size.y)
+	if safe_right <= safe_left or safe_bottom <= safe_top:
+		return Vector4.ZERO
+	var scale := viewport_size / Vector2(window_size)
+	return Vector4(
+		maxf(0.0, float(safe_left - window_position.x) * scale.x),
+		maxf(0.0, float(safe_top - window_position.y) * scale.y),
+		maxf(0.0, float(window_position.x + window_size.x - safe_right) * scale.x),
+		maxf(0.0, float(window_position.y + window_size.y - safe_bottom) * scale.y)
+	)
 
-	# Keep the title and archive action apart even on narrow portrait screens.
-	hud_top_panel.position = Vector2(12, 12)
-	hud_top_panel.custom_minimum_size = Vector2(clampf(viewport_width - (160.0 if narrow else 184.0), 112.0 if narrow else 168.0, 260.0), 44.0)
+
+func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZERO) -> void:
+	var width := maxf(viewport_size.x, 280.0)
+	var height := maxf(viewport_size.y, 180.0)
+	var inset_left := clampf(safe_insets.x, 0.0, width * 0.24)
+	var inset_top := clampf(safe_insets.y, 0.0, height * 0.24)
+	var inset_right := clampf(safe_insets.z, 0.0, width * 0.24)
+	var inset_bottom := clampf(safe_insets.w, 0.0, height * 0.24)
+	var available_width := maxf(280.0, width - inset_left - inset_right)
+	var available_height := maxf(180.0, height - inset_top - inset_bottom)
+	var compact := available_width < 760.0
+	var narrow := available_width < 390.0
+	var safe_center := Vector2(inset_left + available_width * 0.5, inset_top + available_height * 0.5)
+
+	# Keep the title and archive action inside the physical display's safe rectangle.
+	hud_top_panel.position = Vector2(inset_left + 12.0, inset_top + 12.0)
+	hud_top_panel.custom_minimum_size = Vector2(clampf(available_width - (160.0 if narrow else 184.0), 112.0 if narrow else 168.0, 260.0), 44.0)
 	location_label.add_theme_font_size_override("font_size", 13 if compact else 17)
-	hud_notebook_button.offset_left = -140 if narrow else (-148 if compact else -170)
-	hud_notebook_button.offset_top = 12
-	hud_notebook_button.offset_right = -12
-	hud_notebook_button.offset_bottom = 56
+	var archive_right_offset := -(inset_right + 12.0)
+	var archive_width := 128.0 if narrow else (136.0 if compact else 158.0)
+	hud_notebook_button.offset_left = archive_right_offset - archive_width
+	hud_notebook_button.offset_top = inset_top + 12.0
+	hud_notebook_button.offset_right = archive_right_offset
+	hud_notebook_button.offset_bottom = inset_top + 56.0
 	hud_notebook_button.add_theme_font_size_override("font_size", 13 if compact else 15)
 
-	var hint_width := minf(440.0, viewport_width - 28.0)
-	hud_hint_panel.offset_left = -hint_width * 0.5
-	hud_hint_panel.offset_right = hint_width * 0.5
+	var hint_width := minf(440.0, available_width - 28.0)
+	var hint_center_offset := (inset_left - inset_right) * 0.5
+	hud_hint_panel.offset_left = hint_center_offset - hint_width * 0.5
+	hud_hint_panel.offset_right = hint_center_offset + hint_width * 0.5
 	if compact:
 		# On compact viewports, keep the hint clear of both touch controls.
-		hud_hint_panel.offset_top = -236
-		hud_hint_panel.offset_bottom = -164
+		hud_hint_panel.offset_top = -(inset_bottom + 236.0)
+		hud_hint_panel.offset_bottom = -(inset_bottom + 164.0)
 	else:
-		hud_hint_panel.offset_top = -88
-		hud_hint_panel.offset_bottom = -14
+		hud_hint_panel.offset_top = -(inset_bottom + 88.0)
+		hud_hint_panel.offset_bottom = -(inset_bottom + 14.0)
 	hint_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 
-	var touch_control_size := minf(144.0, (viewport_width - 60.0) * 0.46)
-	hud_joystick.offset_left = 12
-	hud_joystick.offset_top = -(touch_control_size + 12.0)
-	hud_joystick.offset_right = 12.0 + touch_control_size
-	hud_joystick.offset_bottom = -12
-	interact_button.offset_left = -(touch_control_size + 12.0)
-	interact_button.offset_top = -108
-	interact_button.offset_right = -12
-	interact_button.offset_bottom = -20
+	var touch_control_size := minf(144.0, (available_width - 60.0) * 0.46)
+	hud_joystick.offset_left = inset_left + 12.0
+	hud_joystick.offset_top = -(inset_bottom + touch_control_size + 12.0)
+	hud_joystick.offset_right = inset_left + 12.0 + touch_control_size
+	hud_joystick.offset_bottom = -(inset_bottom + 12.0)
+	interact_button.offset_left = -(inset_right + touch_control_size + 12.0)
+	interact_button.offset_top = -(inset_bottom + 108.0)
+	interact_button.offset_right = -(inset_right + 12.0)
+	interact_button.offset_bottom = -(inset_bottom + 20.0)
 	interact_button.add_theme_font_size_override("font_size", 11 if narrow else (14 if compact else 17))
 
-	var dialogue_width := minf(460.0, viewport_width - 24.0)
-	dialogue_panel.offset_left = -dialogue_width * 0.5
-	dialogue_panel.offset_right = dialogue_width * 0.5
-	var dialogue_half_height := minf(180.0, maxf(132.0, viewport_size.y * 0.42)) if narrow else (96.0 if compact else 105.0)
-	dialogue_panel.offset_top = -dialogue_half_height
-	dialogue_panel.offset_bottom = dialogue_half_height
+	# The archive uses proportional anchors; inset them by the same safe-area margins.
+	notebook_panel.anchor_left = inset_left / width + 0.04
+	notebook_panel.anchor_top = inset_top / height + 0.04
+	notebook_panel.anchor_right = 1.0 - inset_right / width - 0.04
+	notebook_panel.anchor_bottom = 1.0 - inset_bottom / height - 0.04
+
+	var dialogue_width := minf(460.0, available_width - 24.0)
+	var dialogue_center_offset_x := safe_center.x - width * 0.5
+	var dialogue_center_offset_y := safe_center.y - height * 0.5
+	dialogue_panel.offset_left = dialogue_center_offset_x - dialogue_width * 0.5
+	dialogue_panel.offset_right = dialogue_center_offset_x + dialogue_width * 0.5
+	var dialogue_half_height := minf(180.0, maxf(132.0, available_height * 0.42)) if narrow else (96.0 if compact else 105.0)
+	dialogue_panel.offset_top = dialogue_center_offset_y - dialogue_half_height
+	dialogue_panel.offset_bottom = dialogue_center_offset_y + dialogue_half_height
 	dialogue_content.add_theme_constant_override("separation", 6 if narrow else 10)
 	dialogue_choice_container.vertical = narrow
 	dialogue_choice_container.add_theme_constant_override("separation", 6 if narrow else 10)
