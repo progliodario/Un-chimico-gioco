@@ -1,3 +1,9 @@
+## 2026-12-28 — Cadenza del redraw ambientale
+
+- Schermo del cinema, ricevuta della casa e tabellone della stazione aggiornano le rispettive fasi a ogni frame ma accodano il disegno al massimo a 30 Hz, in linea con gli altri elementi ambientali animati. Gli aggiornamenti espliciti di stato continuano a richiedere un redraw immediato.
+- Aggiunta regressione sul timer di cadenza per tutti e tre gli script. GitHub Actions [run 708](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52198717564), completed/success sul commit `7faf166b79956261d23ef3178d1edf7056f79520`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La regressione verifica lo scheduling, non misura gli FPS o le prestazioni su un dispositivo fisico. Fase 1 visiva e hardware ancora bloccante.
+
 ## 2026-12-28 — Limiti espliciti negli epiloghi
 
 - L'epilogo della condivisione specifica che la bacheca accoglie soltanto una selezione autorizzata o non identificativa, accompagnata da provenienza e limiti.
