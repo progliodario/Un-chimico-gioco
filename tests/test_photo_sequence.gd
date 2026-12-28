@@ -2219,6 +2219,25 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	# Ambient illustration nodes should update their phase every frame but redraw at a bounded 30 Hz.
+	for art_script_path in ["res://scripts/cinema_screen_art.gd", "res://scripts/house_receipt_art.gd", "res://scripts/station_timetable_art.gd"]:
+		var art_node = load(art_script_path).new()
+		art_node.call("_process", 0.01)
+		var first_redraw_elapsed := float(art_node.get("redraw_elapsed"))
+		if first_redraw_elapsed < 0.009 or first_redraw_elapsed > 0.011:
+			push_error("Il timer di redraw ambientale non accumula il delta: " + art_script_path)
+			art_node.free()
+			quit(1)
+			return
+		art_node.call("_process", 0.03)
+		var throttled_redraw_elapsed := float(art_node.get("redraw_elapsed"))
+		if throttled_redraw_elapsed < 0.0 or throttled_redraw_elapsed >= 0.01:
+			push_error("Il redraw ambientale non è limitato a circa 30 Hz: " + art_script_path)
+			art_node.free()
+			quit(1)
+			return
+		art_node.free()
+
 	watchdog.stop()
 	print("Gameplay regression passed: controls, Y-sort, photography, illustrated archive, dialogue catalog, Marta, physical doors, cinema reel puzzle, fourth movement choices, versioned saves, safe backup recovery, future-schema and malformed-schema preservation, invalid progression, dialogue and bounded notebook sanitization, corrupt-save protection and lifecycle saves.")
 	quit(0)
