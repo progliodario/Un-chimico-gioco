@@ -2015,6 +2015,22 @@ func _run_photo_sequence_test() -> void:
 				push_error("Un personaggio non reagisce alla scelta finale: " + str(reaction_case["choice"]))
 				quit(1)
 				return
+		if str(reaction_case["choice"]) == "returned":
+			var barista_returned_text := " ".join(barista_ending.get("lines", [])).to_lower()
+			var marta_returned_text := " ".join(marta_ending.get("lines", [])).to_lower()
+			var photographer_returned_text := " ".join(photographer_ending.get("lines", [])).to_lower()
+			if not barista_returned_text.contains("pronte") or barista_returned_text.contains("partite"):
+				push_error("Il barista confonde la preparazione delle buste con la loro spedizione.")
+				quit(1)
+				return
+			if not marta_returned_text.contains("preparato le buste") or marta_returned_text.contains("restituito"):
+				push_error("Marta presenta come completata una restituzione che il protagonista ha soltanto preparato.")
+				quit(1)
+				return
+			if not photographer_returned_text.contains("preparato le buste") or photographer_returned_text.contains("restituito"):
+				push_error("La fotografa presenta come completata una restituzione che il protagonista ha soltanto preparato.")
+				quit(1)
+				return
 	var shared_reactions: Array = [
 		dialogue_catalog.get_dialogue("barista", true, 3, {"archive_ending_choice": "shared"}),
 		dialogue_catalog.get_dialogue("station_clerk", true, 3, {"archive_ending_choice": "shared"}),
