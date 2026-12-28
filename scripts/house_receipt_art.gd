@@ -1,8 +1,11 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
 ## A fragile receipt on a desk; it opens visually only after the station clue.
 var memory_revealed := false
 var dust_phase := 0.0
+var redraw_elapsed := 0.0
 
 
 func set_memory_revealed(value: bool) -> void:
@@ -13,8 +16,11 @@ func set_memory_revealed(value: bool) -> void:
 
 func _process(delta: float) -> void:
 	dust_phase = fposmod(dust_phase + delta, TAU)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:
