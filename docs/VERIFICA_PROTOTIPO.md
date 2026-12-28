@@ -33,7 +33,7 @@ Questa checklist distingue ciò che è presente nel codice da ciò che è stato 
 - [x] Tre NPC con sprite distinti, idle, ombre di contatto ellittiche e dialoghi multi-battuta; Marta è interagibile nella sala d'attesa. Le fasi idle sono sfalsate; piccoli spostamenti laterali e rotazioni quasi impercettibili aggiungono variazione; run 406/415 verificano la logica, non la resa grafica.
 - [x] Ombra ellittica del protagonista e dei tre NPC, con geometria e ordine di disegno controllati dalla regressione headless.
 - [x] Quarto movimento narrativo: sblocco condizionale al banco, tre scelte per il destino dell'archivio, scheda illustrata e decisione persistente non ripetibile.
-- [x] Le tre scelte finali hanno miniature d'archivio specifiche: stampe selezionate per la condivisione, buste per la restituzione, scatola per la custodia. La run 688 verifica la corrispondenza fra stato salvato e tipo di illustrazione; la resa grafica resta da verificare in finestra.
+- [x] Le tre scelte finali hanno miniature d'archivio specifiche: stampe selezionate per la condivisione, buste per la restituzione, scatola per la custodia. La run 688 verifica la corrispondenza fra stato e tipo di illustrazione; la run 689 verifica anche che ognuna delle tre scelte aggiorni la relativa traccia fisica sul banco. Entrambe sono prove headless: la resa grafica resta da verificare in finestra.
 - [x] Traccia fisica della scelta finale sul banco della camera oscura, sincronizzata con il salvataggio e ripristinata all'avvio; run 261. Il test headless verifica lo stato, non la resa grafica.
 - [x] Scelta della fotografa: mostrare o tenere la stampa, appunti e conseguenza testuale persistente.
 - [x] Blocco del movimento durante le conversazioni.
@@ -171,4 +171,4 @@ Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit pe
 
 ## Ultima verifica automatizzata
 
-- GitHub Actions [run 688](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52195902749), completed/success sul commit `111c1e21a7d3c9a26c174b806174f56453bc3e9d`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. La regressione verifica anche le tre miniature finali distinte. Nessuna prova grafica in finestra o hardware è stata eseguita da questa run.
+- GitHub Actions [run 689](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52196195243), completed/success sul commit `16e980b8475a43331ef898136fac306be58c1779`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. La regressione verifica le tre miniature finali distinte e la traccia fisica corretta per ciascun esito. La run 688 precedente aveva introdotto la copertura delle miniature. Nessuna prova grafica in finestra o hardware è stata eseguita da questa run.
