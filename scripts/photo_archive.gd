@@ -8,6 +8,7 @@ var notes_label: Label
 var entries_container: VBoxContainer
 var entry_ids: Array[String] = []
 var entry_completion: Dictionary = {}
+var entry_artwork_kinds: Dictionary = {}
 
 
 func _ready() -> void:
@@ -85,6 +86,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 		return
 	entry_ids.clear()
 	entry_completion.clear()
+	entry_artwork_kinds.clear()
 	for child in entries_container.get_children():
 		entries_container.remove_child(child)
 		child.queue_free()
@@ -113,11 +115,11 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 	var ending_choice := str(visited.get("archive_ending_choice", ""))
 	match ending_choice:
 		"shared":
-			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending")
+			_add_entry("archive_ending", "Immagini condivise", "CIÒ CHE RESTA", "Hai preparato una selezione circoscritta di immagini autorizzate o non identificative, con provenienza e limiti espliciti.", "archive_ending_shared")
 		"returned":
-			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending")
+			_add_entry("archive_ending", "Buste senza certezze", "CIÒ CHE RESTA", "Hai restituito ciò che poteva avere un destinatario e custodito anonime le immagini senza nome.", "archive_ending_returned")
 		"preserved":
-			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending")
+			_add_entry("archive_ending", "Un archivio custodito", "CIÒ CHE RESTA", "Hai conservato le fotografie senza imporre loro una storia definitiva.", "archive_ending_preserved")
 	if entry_ids.is_empty():
 		var empty_label := Label.new()
 		empty_label.text = "Nessuna stampa catalogata. Torna al banco della camera oscura e osserva ciò che emerge."
@@ -137,6 +139,7 @@ func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
 func _add_entry(entry_id: String, title: String, category: String, description: String, artwork_kind: String, is_complete := true) -> void:
 	entry_ids.append(entry_id)
 	entry_completion[entry_id] = is_complete
+	entry_artwork_kinds[entry_id] = artwork_kind
 	var card := PanelContainer.new()
 	var card_style := StyleBoxFlat.new()
 	card_style.bg_color = Color("#303a36", 0.92)
@@ -196,3 +199,7 @@ func uses_compact_entry_layout(viewport_width: float) -> bool:
 
 func is_entry_complete(entry_id: String) -> bool:
 	return bool(entry_completion.get(entry_id, false))
+
+
+func get_entry_artwork_kind(entry_id: String) -> String:
+	return str(entry_artwork_kinds.get(entry_id, ""))
