@@ -10,6 +10,12 @@ var entry_ids: Array[String] = []
 var entry_completion: Dictionary = {}
 var entry_artwork_kinds: Dictionary = {}
 var entry_record_types: Dictionary = {}
+var last_photo_stage := 0
+var last_visited: Dictionary = {}
+var last_notes: Array = []
+var last_compact_layout := false
+var has_refresh_snapshot := false
+var layout_viewport_width := 1280.0
 
 
 func _ready() -> void:
@@ -76,6 +82,9 @@ func _ready() -> void:
 	notes_label.add_theme_font_size_override("font_size", 14)
 	notes_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	scroll_content.add_child(notes_label)
+	layout_viewport_width = get_viewport_rect().size.x
+	last_compact_layout = uses_compact_entry_layout(layout_viewport_width)
+	get_viewport().size_changed.connect(_on_viewport_size_changed)
 
 
 func _request_close() -> void:
@@ -83,6 +92,28 @@ func _request_close() -> void:
 
 
 func refresh(photo_stage: int, visited: Dictionary, notes: Array) -> void:
+	last_photo_stage = photo_stage
+	last_visited = visited.duplicate(true)
+	last_notes = notes.duplicate(true)
+	layout_viewport_width = get_viewport_rect().size.x
+	last_compact_layout = uses_compact_entry_layout(layout_viewport_width)
+	has_refresh_snapshot = true
+	_rebuild_entries()
+
+
+func _on_viewport_size_changed(viewport_width: float = -1.0) -> void:
+	if viewport_width <= 0.0:
+		viewport_width = get_viewport_rect().size.x
+	var compact_layout := uses_compact_entry_layout(viewport_width)
+	layout_viewport_width = viewport_width
+	if not has_refresh_snapshot or compact_layout == last_compact_layout:
+		last_compact_layout = compact_layout
+		return
+	last_compact_layout = compact_layout
+	_rebuild_entries()
+
+
+func _rebuild_entries() -> void:
 	if not is_instance_valid(entries_container):
 		return
 	entry_ids.clear()
@@ -157,7 +188,7 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 	card_style.content_margin_bottom = 7
 	card.add_theme_stylebox_override("panel", card_style)
 	entries_container.add_child(card)
-	var compact_layout := uses_compact_entry_layout(get_viewport_rect().size.x)
+	var compact_layout := uses_compact_entry_layout(layout_viewport_width)
 	var row: BoxContainer
 	if compact_layout:
 		row = VBoxContainer.new()
