@@ -1,3 +1,9 @@
+## 2026-12-28 — Regressione delle tre tracce fisiche finali
+
+- Estesa la regressione del quarto movimento: dopo ciascuna scelta (condividere, restituire, custodire) il test controlla che `DarkroomInteriorArt.archive_choice` riceva l'esito corrispondente, oltre alla persistenza della scelta e alle reazioni dei personaggi.
+- GitHub Actions [run 689](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52196195243), completed/success sul commit `16e980b8475a43331ef898136fac306be58c1779`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati.
+- La prova verifica lo stato che alimenta la traccia fisica, non la sua resa grafica. Fase 1 visiva ancora bloccante.
+
 ## 2026-12-28 — Miniature distinte per le tre scelte finali
 
 - Corretta la corrispondenza visiva nell'archivio: condividere mostra stampe selezionate, restituire mostra buste, custodire mostra una scatola d'archivio. In precedenza la scheda cambiava titolo e testo ma riutilizzava una miniatura generica.
