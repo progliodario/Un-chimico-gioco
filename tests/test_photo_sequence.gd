@@ -377,7 +377,7 @@ func _run_photo_sequence_test() -> void:
 	# minimum height must contract on short landscape screens rather than force
 	# the archive header or close button outside the anchored panel.
 	var archive_panel_probe := world.get("notebook_panel") as PanelContainer
-	var archive_scroll_probe := archive_panel_probe.get_node_or_null("ArchiveScroll") as ScrollContainer if archive_panel_probe != null else null
+	var archive_scroll_probe := archive_panel_probe.find_child("ArchiveScroll", true, false) as ScrollContainer if archive_panel_probe != null else null
 	if archive_scroll_probe == null:
 		push_error("L’archivio non espone il contenitore di scorrimento atteso.")
 		quit(1)
