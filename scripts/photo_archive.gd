@@ -43,7 +43,9 @@ func _ready() -> void:
 	heading.add_theme_color_override("font_color", Color("#eee3d0"))
 	header.add_child(heading)
 	var close_button := Button.new()
+	close_button.name = "ArchiveCloseButton"
 	close_button.text = "CHIUDI"
+	close_button.custom_minimum_size = Vector2(88, 44)
 	close_button.pressed.connect(_request_close)
 	header.add_child(close_button)
 	var subheading := Label.new()

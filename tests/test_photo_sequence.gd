@@ -382,6 +382,11 @@ func _run_photo_sequence_test() -> void:
 		push_error("L’archivio non espone il contenitore di scorrimento atteso.")
 		quit(1)
 		return
+	var archive_close_button_probe := archive_panel_probe.find_child("ArchiveCloseButton", true, false) as Button
+	if archive_close_button_probe == null or archive_close_button_probe.custom_minimum_size.x < 88.0 or archive_close_button_probe.custom_minimum_size.y < 44.0:
+		push_error("Il pulsante di chiusura dell’archivio non mantiene un bersaglio touch minimo di 88×44 px.")
+		quit(1)
+		return
 	for archive_viewport in [Vector2(519, 320), Vector2(640, 360), Vector2(854, 480), Vector2(360, 640), Vector2(1280, 720)]:
 		archive_panel_probe.call("_layout_archive_for_viewport", archive_viewport)
 		var expected_scroll_height := clampf(maxf(archive_viewport.y, 180.0) * 0.38, 72.0, 190.0)
