@@ -408,6 +408,7 @@ func _run_photo_sequence_test() -> void:
 		{"viewport":Vector2(640, 360), "insets":Vector4(32, 12, 24, 18)},
 		{"viewport":Vector2(360, 640), "insets":Vector4(18, 30, 18, 24)},
 		{"viewport":Vector2(400, 720), "insets":Vector4(28, 12, 28, 12)},
+		{"viewport":Vector2(360, 640), "insets":Vector4(60, 30, 60, 24)},
 		{"viewport":Vector2(854, 480), "insets":Vector4(0, 24, 0, 10)}
 	]
 	for safe_case in safe_area_cases:

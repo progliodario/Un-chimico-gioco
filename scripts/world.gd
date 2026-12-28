@@ -588,7 +588,7 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 	var inset_top := clampf(safe_insets.y, 0.0, height * 0.24)
 	var inset_right := clampf(safe_insets.z, 0.0, width * 0.24)
 	var inset_bottom := clampf(safe_insets.w, 0.0, height * 0.24)
-	var available_width := maxf(280.0, width - inset_left - inset_right)
+	var available_width := maxf(220.0, width - inset_left - inset_right)
 	var available_height := maxf(180.0, height - inset_top - inset_bottom)
 	var compact := available_width < 760.0
 	var narrow := available_width < 390.0
@@ -596,10 +596,10 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 
 	# Keep the title and archive action inside the physical display's safe rectangle.
 	hud_top_panel.position = Vector2(inset_left + 12.0, inset_top + 12.0)
-	hud_top_panel.custom_minimum_size = Vector2(clampf(available_width - (160.0 if narrow else 184.0), 112.0 if narrow else 168.0, 260.0), 44.0)
+	hud_top_panel.custom_minimum_size = Vector2(clampf(available_width - (144.0 if narrow else 184.0), 88.0 if narrow else 168.0, 260.0), 44.0)
 	location_label.add_theme_font_size_override("font_size", 13 if compact else 17)
 	var archive_right_offset := -(inset_right + 12.0)
-	var archive_width := 128.0 if narrow else (136.0 if compact else 158.0)
+	var archive_width := 112.0 if narrow else (136.0 if compact else 158.0)
 	hud_notebook_button.offset_left = archive_right_offset - archive_width
 	hud_notebook_button.offset_top = inset_top + 12.0
 	hud_notebook_button.offset_right = archive_right_offset
@@ -619,7 +619,7 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 		hud_hint_panel.offset_bottom = -(inset_bottom + 14.0)
 	hint_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 
-	var touch_control_size := minf(144.0, (available_width - 60.0) * 0.46)
+	var touch_control_size := maxf(88.0, minf(144.0, (available_width - 60.0) * 0.46))
 	hud_joystick.offset_left = inset_left + 12.0
 	hud_joystick.offset_top = -(inset_bottom + touch_control_size + 12.0)
 	hud_joystick.offset_right = inset_left + 12.0 + touch_control_size
