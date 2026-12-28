@@ -1,3 +1,9 @@
+## 2026-12-28 — Reflow responsive dell'archivio e invalidazione canvas
+
+- L'archivio conserva uno snapshot dei dati mostrati e ricostruisce le schede soltanto quando il viewport attraversa la soglia 520 px. Le schede passano da layout affiancato a verticale e viceversa senza perdere fotografia o note. Regressione headless GitHub Actions [run 714](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52207313677), completed/success sul commit `de27e54d33f9265a3647c8f2c830995f0c8c5228`.
+- Il controller del protagonista non invoca più `queue_redraw()` a ogni tick fisico e non mantiene un override `_draw()` vuoto. Sprite e ombra sono nodi figli autonomi; la suite esistente verifica ancora le transizioni di posa e animazione. GitHub Actions [run 715](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52207409632), completed/success sul commit `2ff68404a23986560fca35569132ce24c645965a`.
+- Le prove sono headless e verificano struttura, stato e assenza di regressioni; non misurano la qualità del rendering né gli FPS su hardware. La Fase 1 visiva resta aperta.
+
 ## 2026-12-28 — Precisione della reazione alla restituzione
 
 - La reazione del barista chiarisce ora che le buste sono preparate soltanto quando esiste un destinatario attendibile e che il materiale senza destinatario resta in custodia. Il dialogo non suggerisce una consegna già avvenuta.
