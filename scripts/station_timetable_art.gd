@@ -1,8 +1,11 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
 ## Station timetable illustration; its marginal note follows the discovered clue.
 var clue_found := false
 var minute_phase := 0.0
+var redraw_elapsed := 0.0
 
 
 func set_clue_found(value: bool) -> void:
@@ -13,8 +16,11 @@ func set_clue_found(value: bool) -> void:
 
 func _process(delta: float) -> void:
 	minute_phase = fposmod(minute_phase + delta, TAU)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:
