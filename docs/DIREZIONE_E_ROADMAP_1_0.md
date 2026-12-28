@@ -92,7 +92,7 @@ Queste decisioni sostituiscono le formulazioni più vaghe dei documenti preceden
 - Storia completa in quattro movimenti, con apertura, progressione, svolta, scelta e scena conclusiva.
 - Tre episodi fotografici principali, ciascuno con un gesto leggibile e un risultato narrativo.
 - Dialoghi brevi, scelte mirate e conseguenze finite.
-- Archivio fotografico illustrato che distingue fatti osservati, testimonianze e annotazioni/interpretazioni.
+- Archivio fotografico illustrato che distingue fatti osservati, testimonianze, annotazioni/interpretazioni e collegamenti non verificati.
 - Salvataggio affidabile, ripresa e gestione delle interruzioni.
 - Direzione artistica 2D coerente, animazioni essenziali, soundscape, feedback sonori e musica originale o correttamente licenziata.
 - UI adattiva, controlli touch e tastiera, opzioni essenziali e accessibilità di base.
@@ -130,8 +130,9 @@ La storia è organizzata in quattro movimenti. Sono funzioni drammaturgiche, non
 Il racconto deve separare esplicitamente tre livelli:
 
 - **Fatto osservato:** un orario, una scritta, un oggetto, un fotogramma, una traccia fisica.
-- **Testimonianza:** ciò che una persona ricorda e il modo in cui lo racconta.
-- **Interpretazione:** la connessione che il giocatore prova a costruire.
+- **Testimonianza:** ciò che una persona ricorda e il modo in cui lo racconta, sempre attribuito alla fonte.
+- **Annotazione/interpretazione:** la connessione o la decisione che il giocatore registra come propria lettura, non come fatto.
+- **Non verificato:** un collegamento plausibile o suggerito che il materiale disponibile non consente di confermare.
 
 I fatti della catena principale devono essere comprensibili e coerenti. Le testimonianze possono divergere. Le interpretazioni possono restare aperte. Non lasciare invece ambigui i comandi, i prerequisiti, la motivazione immediata del protagonista o il significato della decisione finale.
 
