@@ -639,12 +639,12 @@ func _resolve_photographer_choice(show_photo: bool) -> void:
 		visited["photographer_choice"] = "shown"
 		dialogue_text_label.text = "La fotografa osserva la stampa a lungo. «Quella bicicletta aveva un cestino di vimini. Lidia ne aveva uno uguale»."
 		if not notes.has("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."):
-			notes.append("Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia.")
+			notes.append("RACCONTATO · LA FOTOGRAFA — Hai mostrato la fotografia; la fotografa ha notato una somiglianza tra il cestino e quello associato a Lidia, senza poter identificare la bicicletta con certezza.")
 	else:
 		visited["photographer_choice"] = "kept"
 		dialogue_text_label.text = "La fotografa annuisce senza insistere. «Va bene. Alcune immagini hanno bisogno di restare con chi le ha trovate»."
 		if not notes.has("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato."):
-			notes.append("Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato.")
+			notes.append("ANNOTATO · SCELTA — Hai scelto di non mostrare la fotografia alla fotografa. Per ora hai tenuto per te ciò che hai trovato.")
 	_refresh_notebook()
 	_save_progress()
 
@@ -753,13 +753,13 @@ func _resolve_archive_choice(choice: String) -> void:
 	match choice:
 		"shared":
 			epilogue = "La bacheca del paese si riempie di immagini e annotazioni. Accanto a ogni fotografia lasci anche ciò che non sai. Alcune persone si fermano a guardare; nessuno può riempire il fotogramma bruciato."
-			archive_note = "Archivio: hai scelto di condividere le fotografie con il paese, lasciando visibili anche i dubbi e i limiti di ogni immagine."
+			archive_note = "ANNOTATO · DESTINAZIONE — Hai scelto di condividere una selezione autorizzata o non identificativa, lasciando visibili provenienza e limiti di ogni immagine."
 		"returned":
 			epilogue = "Prepari buste per le fotografie che potrebbero avere un destinatario. Le altre restano in custodia, senza un nome scritto per abitudine. Non hai riempito i vuoti con supposizioni."
-			archive_note = "Archivio: hai restituito le immagini a chi potrebbe riconoscersi e custodito anonime quelle senza destinatario certo."
+			archive_note = "ANNOTATO · DESTINAZIONE — Hai preparato la restituzione soltanto per i materiali con un destinatario sostenuto da elementi attendibili; gli altri restano anonimi."
 		"preserved":
 			epilogue = "Riponi le stampe con cura. Non le hai cancellate: hai lasciato aperta la possibilità che un giorno qualcuno le riconosca, senza obbligarle a diventare una storia sola."
-			archive_note = "Archivio: hai scelto di custodire le fotografie senza attribuire loro una storia definitiva."
+			archive_note = "ANNOTATO · DESTINAZIONE — Hai scelto di custodire le fotografie non reclamate, senza attribuire loro una storia definitiva."
 	dialogue_text_label.text = epilogue
 	current_hint = _archive_ending_hint()
 	if is_instance_valid(darkroom_art):
@@ -788,7 +788,7 @@ func _advance_dialogue() -> void:
 	player.call("set_input_locked", false)
 	if dialogue_npc_id != "archive_ending" and not bool(talked_to.get(dialogue_npc_id, false)):
 		talked_to[dialogue_npc_id] = true
-		var closing_note := dialogue_lines[dialogue_lines.size() - 1]
+		var closing_note := "RACCONTATO · " + str(dialogue_speaker_label.text) + " — «" + dialogue_lines[dialogue_lines.size() - 1] + "»"
 		if not notes.has(closing_note):
 			notes.append(closing_note)
 	if dialogue_npc_id == "station_clerk" and visited.has("house_memory"):
@@ -1239,7 +1239,7 @@ func _advance_cinema_reel() -> void:
 	elif stage == 1:
 		visited["cinema_reel_stage"] = 2
 		current_hint = "Sul telo appare una banchina vuota. Una persona lascia un pacco sotto la panchina e si allontana fuori campo. Non si vede chi lo raccolga."
-		var cinema_note := "Cinema: la bobina mostra una persona che lascia un pacco sotto la panchina della stazione. Il fotogramma successivo è bruciato; non si vede chi torni a prenderlo."
+		var cinema_note := "OSSERVATO · CINEMA — La bobina mostra una persona che lascia un pacco sotto la panchina della stazione. Il fotogramma successivo è bruciato; non si vede chi torni a prenderlo."
 		if not notes.has(cinema_note):
 			notes.append(cinema_note)
 	else:
@@ -1284,7 +1284,7 @@ func _advance_river_reflection() -> void:
 	elif stage == 1:
 		visited["river_reflection_stage"] = 2
 		current_hint = "Allinei la lastra al riflesso dell'acqua. Appaiono due ombre sul ponte, una vicina all'altra. La corrente le spezza prima che si possano distinguere i volti o la direzione."
-		var river_note := "Lungofiume: una lastra allineata al riflesso mostra due ombre sul ponte. Potrebbero essere le persone della bobina, ma l'acqua non conserva i loro volti né la direzione del cammino."
+		var river_note := "OSSERVATO · LUNGOFIUME — Una lastra allineata al riflesso mostra due ombre sul ponte; i volti e la direzione del cammino non sono leggibili."
 		if not notes.has(river_note):
 			notes.append(river_note)
 	else:
@@ -1321,7 +1321,7 @@ func _advance_photo_process() -> void:
 		2:
 			photo_stage = 3
 			current_hint = "Hai fissato la fotografia. Sul retro, a matita: «La corriera delle 18:10 non è mai partita». La nota è stata aggiunta al taccuino."
-			var clue := "Fotografia sviluppata: una pensilina, una bicicletta e una figura fuori centro. Sul retro: «La corriera delle 18:10 non è mai partita»."
+			var clue := "OSSERVATO · CAMERA OSCURA — La stampa mostra una pensilina, una bicicletta e una figura tagliata dal bordo. Sul retro è scritto: «La corriera delle 18:10 non è mai partita»."
 			if not notes.has(clue):
 				notes.append(clue)
 			_refresh_notebook()
@@ -1367,11 +1367,7 @@ func _interact() -> void:
 			return
 		if current_room == "station" and player.global_position.distance_to(Vector2(2530, 330)) <= 85.0:
 			if photo_stage >= 3:
-				var station_note := "Stazione: accanto all'orario delle 18:10 qualcuno ha inciso «non è partita». Sul tabellone, però, la corsa risulta ancora in servizio."
-				if str(visited.get("photographer_choice", "")) == "shown":
-					station_note += " La fotografa ha riconosciuto il cestino di vimini della bicicletta: potrebbe appartenere a Lidia."
-				elif str(visited.get("photographer_choice", "")) == "kept":
-					station_note += " Hai deciso di non condividere la fotografia; il dettaglio del cestino resta per ora un dubbio personale."
+				var station_note := "OSSERVATO · STAZIONE — Il tabellone riporta la corsa delle 18:10; sul margine compare la scritta incisa «non è partita»."
 				if not visited.has("station_clue"):
 					visited["station_clue"] = true
 					notes.append(station_note)
@@ -1398,7 +1394,7 @@ func _interact() -> void:
 			if visited.has("station_clue"):
 				if not visited.has("house_memory"):
 					visited["house_memory"] = true
-					notes.append("Casa: nella busta c'è una ricevuta per riparare una bicicletta, datata proprio il giorno della corsa delle 18:10. Sul retro: «Lidia, ti aspetto alla pensilina»." )
+					notes.append("OSSERVATO · CASA — Nella busta c'è una ricevuta per riparare una bicicletta, datata il giorno della corsa delle 18:10. Sul retro: «Lidia, ti aspetto alla pensilina»." )
 					var receipt_art := get_node_or_null("HouseReceiptArt")
 					if receipt_art != null:
 						receipt_art.call("set_memory_revealed", true)
