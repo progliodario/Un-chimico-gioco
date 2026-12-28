@@ -1562,7 +1562,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	world.call("_advance_dialogue")
 	world.call("_advance_dialogue")
-	var choice_container: HBoxContainer = world.get("dialogue_choice_container")
+	var choice_container: BoxContainer = world.get("dialogue_choice_container")
 	if not choice_container.visible:
 		push_error("Le due opzioni narrative non diventano visibili al termine del dialogo.")
 		quit(1)
@@ -1969,7 +1969,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	for _line in range(3):
 		world.call("_advance_dialogue")
-	var ending_choices: HBoxContainer = world.get("dialogue_choice_container")
+	var ending_choices: BoxContainer = world.get("dialogue_choice_container")
 	if not bool(ending_choices.visible) or ending_choices.get_child_count() != 3:
 		push_error("Il finale non presenta le tre decisioni previste per l'archivio.")
 		quit(1)
