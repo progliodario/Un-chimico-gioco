@@ -1903,6 +1903,11 @@ func _run_photo_sequence_test() -> void:
 			push_error("Una delle tre scelte dell'archivio non viene registrata: " + str(choice_case["value"]))
 			quit(1)
 			return
+		var choice_art := world.get_node_or_null("DarkroomInteriorArt")
+		if choice_art == null or str(choice_art.get("archive_choice")) != str(choice_case["value"]):
+			push_error("La scelta finale non aggiorna la traccia fisica corretta sul banco: " + str(choice_case["value"]))
+			quit(1)
+			return
 		world.call("_advance_dialogue")
 	var ending_save := ConfigFile.new()
 	if ending_save.load("user://world_progress.cfg") != OK or str(ending_save.get_value("world", "visited", {}).get("archive_ending_choice", "")) != "preserved":
