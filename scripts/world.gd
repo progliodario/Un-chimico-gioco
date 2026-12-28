@@ -33,7 +33,7 @@ var dialogue_panel: PanelContainer
 var dialogue_speaker_label: Label
 var dialogue_text_label: Label
 var dialogue_button: Button
-var dialogue_choice_container: HBoxContainer
+var dialogue_choice_container: BoxContainer
 var dialogue_show_photo_button: Button
 var dialogue_keep_photo_button: Button
 var dialogue_archive_button: Button
@@ -421,6 +421,7 @@ func _build_hud() -> void:
 	hud_notebook_button = Button.new()
 	hud_notebook_button.name = "ArchiveButton"
 	hud_notebook_button.text = "ARCHIVIO"
+	hud_notebook_button.custom_minimum_size = Vector2(88, 44)
 	hud_notebook_button.anchor_left = 1.0
 	hud_notebook_button.anchor_right = 1.0
 	hud_notebook_button.offset_left = -170
@@ -479,6 +480,7 @@ func _build_hud() -> void:
 
 	interact_button = Button.new()
 	interact_button.text = "OSSERVA"
+	interact_button.custom_minimum_size = Vector2(88, 44)
 	interact_button.anchor_left = 1.0
 	interact_button.anchor_top = 1.0
 	interact_button.anchor_right = 1.0
@@ -517,27 +519,33 @@ func _build_hud() -> void:
 	dialogue_text_label.add_theme_font_size_override("font_size", 16)
 	dialogue_text_label.add_theme_color_override("font_color", Color("#eee3d0"))
 	dialogue_content.add_child(dialogue_text_label)
-	dialogue_choice_container = HBoxContainer.new()
+	dialogue_choice_container = BoxContainer.new()
+	dialogue_choice_container.vertical = false
+	dialogue_choice_container.add_theme_constant_override("separation", 10)
 	dialogue_choice_container.visible = false
 	dialogue_content.add_child(dialogue_choice_container)
 	dialogue_show_photo_button = Button.new()
 	dialogue_show_photo_button.text = "MOSTRA LA FOTO"
+	dialogue_show_photo_button.custom_minimum_size = Vector2(88, 44)
 	dialogue_show_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue_show_photo_button.pressed.connect(_on_dialogue_choice.bind(0))
 	dialogue_choice_container.add_child(dialogue_show_photo_button)
 	dialogue_keep_photo_button = Button.new()
 	dialogue_keep_photo_button.text = "TIENILA PER TE"
+	dialogue_keep_photo_button.custom_minimum_size = Vector2(88, 44)
 	dialogue_keep_photo_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue_keep_photo_button.pressed.connect(_on_dialogue_choice.bind(1))
 	dialogue_choice_container.add_child(dialogue_keep_photo_button)
 	dialogue_archive_button = Button.new()
 	dialogue_archive_button.text = "CUSTODISCI"
+	dialogue_archive_button.custom_minimum_size = Vector2(88, 44)
 	dialogue_archive_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue_archive_button.visible = false
 	dialogue_archive_button.pressed.connect(_on_dialogue_choice.bind(2))
 	dialogue_choice_container.add_child(dialogue_archive_button)
 	dialogue_button = Button.new()
 	dialogue_button.text = "AVANTI"
+	dialogue_button.custom_minimum_size = Vector2(88, 44)
 	dialogue_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	dialogue_button.pressed.connect(_advance_dialogue)
 	dialogue_content.add_child(dialogue_button)
@@ -590,11 +598,16 @@ func _layout_hud_for_viewport(viewport_size: Vector2) -> void:
 	var dialogue_width := minf(460.0, viewport_width - 24.0)
 	dialogue_panel.offset_left = -dialogue_width * 0.5
 	dialogue_panel.offset_right = dialogue_width * 0.5
-	dialogue_panel.offset_top = -96 if compact else -105
-	dialogue_panel.offset_bottom = 96 if compact else 105
-	dialogue_text_label.custom_minimum_size = Vector2(maxf(200.0, dialogue_width - 40.0), 84.0 if compact else 92.0)
+	var dialogue_half_height := minf(180.0, maxf(132.0, viewport_size.y * 0.42)) if narrow else (96.0 if compact else 105.0)
+	dialogue_panel.offset_top = -dialogue_half_height
+	dialogue_panel.offset_bottom = dialogue_half_height
+	dialogue_content.add_theme_constant_override("separation", 6 if narrow else 10)
+	dialogue_choice_container.vertical = narrow
+	dialogue_choice_container.add_theme_constant_override("separation", 6 if narrow else 10)
+	dialogue_text_label.custom_minimum_size = Vector2(maxf(200.0, dialogue_width - 40.0), 72.0 if narrow else (84.0 if compact else 92.0))
 	dialogue_speaker_label.add_theme_font_size_override("font_size", 15 if compact else 18)
 	dialogue_text_label.add_theme_font_size_override("font_size", 14 if compact else 16)
+	dialogue_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL if narrow else Control.SIZE_SHRINK_END
 	var choice_font_size := 10 if narrow else (11 if compact else 13)
 	for choice_button in [dialogue_show_photo_button, dialogue_keep_photo_button, dialogue_archive_button]:
 		choice_button.add_theme_font_size_override("font_size", choice_font_size)

@@ -13,7 +13,10 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 	var joystick := world.get("hud_joystick") as Control
 	var interact_button := world.get("interact_button") as Button
 	var dialogue_panel := world.get("dialogue_panel") as PanelContainer
-	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null:
+	var dialogue_choice_container := world.get("dialogue_choice_container") as BoxContainer
+	var dialogue_button := world.get("dialogue_button") as Button
+	var dialogue_options: Array = [world.get("dialogue_show_photo_button"), world.get("dialogue_keep_photo_button"), world.get("dialogue_archive_button")]
+	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null or dialogue_choice_container == null or dialogue_button == null:
 		return "manca uno dei controlli HUD attesi"
 
 	var width := viewport_size.x
@@ -26,6 +29,17 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 		return "titolo e pulsante archivio si sovrappongono"
 	if archive_left < 0.0 or archive_right > width:
 		return "pulsante archivio fuori dal viewport"
+	if archive_button.custom_minimum_size.x < 88.0 or archive_button.custom_minimum_size.y < 44.0:
+		return "il pulsante archivio non raggiunge il bersaglio touch minimo 88×44 px"
+	if interact_button.custom_minimum_size.x < 88.0 or interact_button.custom_minimum_size.y < 44.0:
+		return "il pulsante azione non raggiunge il bersaglio touch minimo 88×44 px"
+	if dialogue_button.custom_minimum_size.x < 88.0 or dialogue_button.custom_minimum_size.y < 44.0:
+		return "il pulsante dialogo non raggiunge il bersaglio touch minimo 88×44 px"
+	for option_button in dialogue_options:
+		if not option_button is Button or option_button.custom_minimum_size.x < 88.0 or option_button.custom_minimum_size.y < 44.0:
+			return "una opzione dialogo non raggiunge il bersaglio touch minimo 88×44 px"
+	if dialogue_choice_container.vertical != (width < 390.0):
+		return "le scelte dialogo non passano alla colonna sui viewport stretti"
 
 	var hint_rect := Rect2(
 		Vector2(width * 0.5 + hint_panel.offset_left, height + hint_panel.offset_top),
@@ -53,7 +67,14 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2) -> String:
 	)
 	if dialogue_rect.position.x < 0.0 or dialogue_rect.position.y < 0.0 or dialogue_rect.end.x > width or dialogue_rect.end.y > height:
 		return "il pannello dialogo esce dai limiti del viewport"
+	if width < 390.0 and (dialogue_rect.size.y < 264.0 or dialogue_text_label_min_height(world) != 72.0):
+		return "il pannello dialogo stretto non riserva spazio per tre scelte touch impilate"
 	return ""
+
+
+func dialogue_text_label_min_height(world: Node) -> float:
+	var label := world.get("dialogue_text_label") as Label
+	return label.custom_minimum_size.y if label != null else -1.0
 
 
 func _run_photo_sequence_test() -> void:
