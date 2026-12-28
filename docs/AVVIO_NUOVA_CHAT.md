@@ -44,8 +44,8 @@ Sei luoghi-ancora già presenti: camera oscura, piazza/bar, stazione, casa dimen
 
 ## Stato noto al passaggio
 
-- Ultimo commit codice/test verificato: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions run 675, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228
-- La run 675 verifica import/parsing Godot 4.4.1, smoke test headless e regressione gameplay; include filtro NPC anche nell'interazione interna e un singolo evento `E` che non deve attivare due azioni. Run 674, completed/success, aveva verificato la correzione NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495
+- Precedente commit codice/test per la correzione input/NPC: `b32ac62ab7a986e09bc8194135318dac66d09238`; GitHub Actions run 675, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228. È una verifica storica, non l'ultimo snapshot.
+- La run 675 verificava import/parsing Godot 4.4.1, smoke test headless e regressione gameplay, incluso filtro NPC nell'interazione interna e un singolo evento `E`; questi casi restano coperti dalla suite attuale. Run 674 aveva verificato per prima la correzione NPC: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495.
 - Ultima revisione della direzione di prodotto: commit `1948e4f1fb6416338c32de8d49e25c8a60438c56`; GitHub Actions run 677, completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52179623398
 - Ultima tranche runtime: commit `111c1e21a7d3c9a26c174b806174f56453bc3e9d`; GitHub Actions run 688 Godot completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52195902749. La regressione copre archivio senza checklist, limiti di consenso nella condivisione e miniature specifiche per i tre esiti finali. La precedente run 6 documentazione è completed/success: https://github.com/progliodario/Un-chimico-gioco/actions/runs/52186867957.
 - Interazioni contestuali: barista nel bar, Marta nella stazione, fotografa all'aperto; lo stesso filtro è applicato da HUD e da entrambi i rami d'interazione di `_interact()`.
