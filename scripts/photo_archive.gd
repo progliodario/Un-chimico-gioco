@@ -177,6 +177,7 @@ func _add_entry(entry_id: String, title: String, category: String, description: 
 	row.add_child(copy)
 	var category_label := Label.new()
 	category_label.text = str(record_type) + " · " + category
+	category_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	category_label.add_theme_font_size_override("font_size", 10)
 	category_label.add_theme_color_override("font_color", Color("#d6b98b"))
 	copy.add_child(category_label)
