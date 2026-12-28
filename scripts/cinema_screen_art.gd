@@ -1,9 +1,12 @@
 extends Node2D
 
+const AMBIENT_REDRAW_INTERVAL := 1.0 / 30.0
+
 ## The projection surface changes only when the reel is aligned or played.
 var reel_stage := 0
 var screen_phase := 0.0
 var transition_flash := 0.0
+var redraw_elapsed := 0.0
 
 
 func set_reel_stage(value: int) -> void:
@@ -18,8 +21,11 @@ func set_reel_stage(value: int) -> void:
 func _process(delta: float) -> void:
 	screen_phase = fposmod(screen_phase + delta, TAU)
 	transition_flash = maxf(0.0, transition_flash - delta)
-	if DisplayServer.get_name() != "headless":
-		queue_redraw()
+	redraw_elapsed += delta
+	if redraw_elapsed >= AMBIENT_REDRAW_INTERVAL:
+		redraw_elapsed = fposmod(redraw_elapsed, AMBIENT_REDRAW_INTERVAL)
+		if DisplayServer.get_name() != "headless":
+			queue_redraw()
 
 
 func _draw() -> void:
