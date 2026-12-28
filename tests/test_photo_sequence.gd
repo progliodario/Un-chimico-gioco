@@ -2065,6 +2065,16 @@ func _run_photo_sequence_test() -> void:
 			push_error("La scelta conclusiva non è presentata come annotazione di destinazione.")
 			quit(1)
 			return
+		if str(artwork_case["choice"]) == "returned":
+			var returned_record_is_preparation := false
+			for archive_label in journal_panel.find_children("*", "Label", true, false):
+				var returned_text := str(archive_label.text)
+				if returned_text.contains("Hai preparato buste") and returned_text.contains("non vengono spedite per supposizione") and not returned_text.contains("Hai restituito"):
+					returned_record_is_preparation = true
+			if not returned_record_is_preparation:
+				push_error("La scelta di restituzione afferma un invio non avvenuto invece di registrare le buste preparate.")
+				quit(1)
+				return
 	journal_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
 
 	# Malformed narrative fields must not unlock scenes or choices.
