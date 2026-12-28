@@ -754,10 +754,10 @@ func _resolve_archive_choice(choice: String) -> void:
 	var archive_note := ""
 	match choice:
 		"shared":
-			epilogue = "La bacheca del paese si riempie di immagini e annotazioni. Accanto a ogni fotografia lasci anche ciò che non sai. Alcune persone si fermano a guardare; nessuno può riempire il fotogramma bruciato."
+			epilogue = "La bacheca del paese accoglie una piccola selezione di immagini autorizzate o non identificative, accompagnate da provenienza e limiti. Alcune persone si fermano a guardare; nessuno può riempire il fotogramma bruciato."
 			archive_note = "ANNOTATO · DESTINAZIONE — Hai scelto di condividere una selezione autorizzata o non identificativa, lasciando visibili provenienza e limiti di ogni immagine."
 		"returned":
-			epilogue = "Prepari buste per le fotografie che potrebbero avere un destinatario. Le altre restano in custodia, senza un nome scritto per abitudine. Non hai riempito i vuoti con supposizioni."
+			epilogue = "Prepari buste soltanto per le fotografie con un destinatario sostenuto da elementi attendibili. Le altre restano in custodia, senza un nome scritto per abitudine. Non hai riempito i vuoti con supposizioni."
 			archive_note = "ANNOTATO · DESTINAZIONE — Hai preparato la restituzione soltanto per i materiali con un destinatario sostenuto da elementi attendibili; gli altri restano anonimi."
 		"preserved":
 			epilogue = "Riponi le stampe con cura. Non le hai cancellate: hai lasciato aperta la possibilità che un giorno qualcuno le riconosca, senza obbligarle a diventare una storia sola."
