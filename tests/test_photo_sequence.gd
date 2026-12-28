@@ -1948,6 +1948,21 @@ func _run_photo_sequence_test() -> void:
 			quit(1)
 			return
 
+	# The archive must preserve the three outcomes as distinct visual records,
+	# not merely change the heading while reusing one generic thumbnail.
+	var ending_artwork_cases := [
+		{"choice": "shared", "artwork": "archive_ending_shared"},
+		{"choice": "returned", "artwork": "archive_ending_returned"},
+		{"choice": "preserved", "artwork": "archive_ending_preserved"}
+	]
+	for artwork_case in ending_artwork_cases:
+		journal_panel.call("refresh", 3, {"archive_ending_choice": str(artwork_case["choice"])}, [])
+		if str(journal_panel.call("get_entry_artwork_kind", "archive_ending")) != str(artwork_case["artwork"]):
+			push_error("La scheda d'archivio non distingue visivamente l'esito: " + str(artwork_case["choice"]))
+			quit(1)
+			return
+	journal_panel.call("refresh", int(world.get("photo_stage")), world.get("visited"), world.get("notes"))
+
 	# Malformed narrative fields must not unlock scenes or choices.
 	var invalid_progress_save := ConfigFile.new()
 	invalid_progress_save.set_value("world", "schema_version", 1)
