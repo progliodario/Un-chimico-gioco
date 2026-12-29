@@ -269,9 +269,9 @@ func _run_photo_sequence_test() -> void:
 	lifecycle_touch.index = 13
 	lifecycle_touch.pressed = true
 	lifecycle_joystick.call("_gui_input", lifecycle_touch)
-	player.call("set_touch_direction", Vector2.LEFT)
+	lifecycle_player.call("set_touch_direction", Vector2.LEFT)
 	world.call("_notification", Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-	if int(lifecycle_joystick.get("active_touch")) != -1 or lifecycle_joystick.get("direction") != Vector2.ZERO or player.get("touch_direction") != Vector2.ZERO:
+	if int(lifecycle_joystick.get("active_touch")) != -1 or lifecycle_joystick.get("direction") != Vector2.ZERO or lifecycle_player.get("touch_direction") != Vector2.ZERO:
 		push_error("La perdita del focus non cancella il puntatore e il movimento touch residui.")
 		quit(1)
 		return
