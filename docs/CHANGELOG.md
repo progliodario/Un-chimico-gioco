@@ -3,6 +3,7 @@
 - Il mondo ora cancella esplicitamente il puntatore del joystick e la direzione touch trasferita al protagonista quando riceve `NOTIFICATION_APPLICATION_PAUSED` o `NOTIFICATION_APPLICATION_FOCUS_OUT`.
 - Il salvataggio della posizione avviene prima della cancellazione; audio e comportamento di ripresa restano invariati.
 - La regressione inietta un dito attivo e una direzione residua, simula sia la sospensione dell'app sia la perdita del focus e verifica che entrambi gli stati siano azzerati.
+- La regressione Godot 4.4.1 ha superato import/parsing, smoke test e suite gameplay: [run 52422525623](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52422525623), commit `396c8dff9847256a3f044cbd542cb93ce47af901`, completed/success. Due esecuzioni intermedie avevano intercettato errori d'integrazione nel fixture di test; corretti prima della run verde.
 - La prova è headless: non sostituisce la verifica delle notifiche e del multitouch su Android fisico o Windows reale.
 
 ## 2026-12-29 — Rilascio esplicito del joystick durante le modalità modali
