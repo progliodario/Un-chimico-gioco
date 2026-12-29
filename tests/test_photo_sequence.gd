@@ -1631,6 +1631,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	var escape_dismiss := InputEventKey.new()
 	escape_dismiss.keycode = KEY_ESCAPE
+	escape_dismiss.physical_keycode = KEY_ESCAPE
 	escape_dismiss.pressed = true
 	world.call("_unhandled_input", escape_dismiss)
 	if dialogue_panel.visible or bool(player.get("input_locked")) or bool(world.get("talked_to").get("barista", false)) or world.get("notes") != notes_before_back:
