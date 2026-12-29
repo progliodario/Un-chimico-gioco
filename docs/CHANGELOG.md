@@ -1,3 +1,11 @@
+## 2026-12-29 — Rilascio esplicito del joystick durante le modalità modali
+
+- Aggiunto `cancel_input()` al joystick virtuale: rilascia il dito proprietario, lo stato mouse, la direzione e la posizione della manopola.
+- Quando archivio o dialogo nascondono i controlli di esplorazione, il joystick viene azzerato esplicitamente. La soluzione evita che un dito rimasto premuto, il cui evento di rilascio può non arrivare a un controllo nascosto, impedisca di acquisire un nuovo tocco.
+- La regressione integra il caso reale del dialogo del barista: acquisizione prima dell'apertura, cancellazione e blocco del vettore residuo, nuova acquisizione dopo la chiusura. La suite Godot 4.4.1 ha superato import/parsing, smoke test e regressione completa.
+- GitHub Actions [run 52421312767](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52421312767), completed/success sul commit `3ebce0963708a85e0ff1a8fb2085fc185a2448ac`.
+- Nessuna verifica multitouch su Android fisico è stata eseguita; Fase 1 resta aperta.
+
 ## 2026-12-29 — Dialoghi modali e controlli di esplorazione
 
 - Durante un dialogo o la scelta conclusiva, joystick, azione contestuale e suggerimento ambientale vengono nascosti. I controlli tornano visibili quando la conversazione termina; il blocco del movimento resta gestito dal player.
