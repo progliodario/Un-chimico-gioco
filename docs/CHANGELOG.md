@@ -1,3 +1,10 @@
+## 2026-12-29 — Dialoghi modali e controlli di esplorazione
+
+- Durante un dialogo o la scelta conclusiva, joystick, azione contestuale e suggerimento ambientale vengono nascosti. I controlli tornano visibili quando la conversazione termina; il blocco del movimento resta gestito dal player.
+- La regressione verifica la scomparsa dei controlli all'apertura del dialogo del barista e del finale, e il loro ripristino alla chiusura della conversazione.
+- GitHub Actions [run 52417346268](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52417346268), completed/success sul commit `8adb33fdbf9345ad773a881d27f99cdbd6e70a4e`: import/parsing Godot 4.4.1, smoke test e regressione completa superati.
+- Nessuna prova grafica o touch su hardware è stata eseguita; Fase 1 resta aperta.
+
 ## 2026-12-28 — HUD e archivio rispettano le safe area mobili
 
 - L'HUD legge l'area sicura del display su Android/iOS e traduce gli inset in coordinate viewport, tenendo conto di posizione e dimensione della finestra. Intestazione, ARCHIVIO, hint, joystick, azione contestuale e dialoghi si spostano all'interno dell'area disponibile; il pannello archivio adatta gli anchor proporzionali.

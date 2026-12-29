@@ -94,6 +94,7 @@ Non è necessario che due persone abbiano la stessa interpretazione. È necessar
 - Verificare testo, contrasto, dimensioni, safe area e pannelli su più viewport.
 - Nell'archivio, verificare che intestazione, chiusura, schede e appunti restino raggiungibili su viewport landscape bassi; lo scroll deve adattarsi all'altezza disponibile senza comprimere il testo fino a renderlo illeggibile.
 - Verificare che tutti i controlli touch essenziali (ARCHIVIO, OSSERVA/PARLA, AVANTI/CHIUDI e scelte) abbiano bersagli di almeno 44 px per lato e siano raggiungibili senza sovrapposizioni o interferenze con le safe area.
+- Durante i dialoghi e le scelte finali, i controlli di esplorazione devono sparire senza coprire il testo; alla chiusura devono tornare nello stato corretto. Verificare il passaggio con touch e tastiera, compresa l'apertura/chiusura dell'archivio.
 - Controllare la safe area effettiva del dispositivo (notch, camera frontale, gesture bar e system bars) e confrontarla con la geometria: i profili simulati in CI sono soltanto regressioni matematiche, non prova dell'integrazione Android/iOS.
 - Sui display stretti, verificare che le opzioni dialogo passino a una colonna, restino leggibili e non vengano tagliate dal bordo del pannello.
 - Verificare che nessuna informazione dipenda soltanto dal colore.
