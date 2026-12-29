@@ -235,18 +235,19 @@ func _run_photo_sequence_test() -> void:
 	# An app pause must release a touch even if the joystick never receives
 	# the corresponding screen-touch release event.
 	var lifecycle_joystick: Control = world.get("hud_joystick")
+	var lifecycle_player: CharacterBody2D = world.get("player")
 	var lifecycle_touch := InputEventScreenTouch.new()
 	lifecycle_touch.index = 12
 	lifecycle_touch.position = lifecycle_joystick.size * 0.5 + Vector2(30, 0)
 	lifecycle_touch.pressed = true
 	lifecycle_joystick.call("_gui_input", lifecycle_touch)
-	player.call("set_touch_direction", Vector2.RIGHT)
-	if int(lifecycle_joystick.get("active_touch")) != 12 or player.get("touch_direction") == Vector2.ZERO:
+	lifecycle_player.call("set_touch_direction", Vector2.RIGHT)
+	if int(lifecycle_joystick.get("active_touch")) != 12 or lifecycle_player.get("touch_direction") == Vector2.ZERO:
 		push_error("Il fixture di sospensione non attiva il puntatore e il movimento touch.")
 		quit(1)
 		return
 	world.call("_notification", Node.NOTIFICATION_APPLICATION_PAUSED)
-	if int(lifecycle_joystick.get("active_touch")) != -1 or lifecycle_joystick.get("direction") != Vector2.ZERO or player.get("touch_direction") != Vector2.ZERO:
+	if int(lifecycle_joystick.get("active_touch")) != -1 or lifecycle_joystick.get("direction") != Vector2.ZERO or lifecycle_player.get("touch_direction") != Vector2.ZERO:
 		push_error("La sospensione dell'app non cancella il puntatore e il movimento touch residui.")
 		quit(1)
 		return
