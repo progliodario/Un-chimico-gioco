@@ -6,6 +6,7 @@
 - Aggiunta regressione per entrambe le vie di chiusura, il ripristino del movimento e la riapertura del dialogo.
 - La run 52424179513 ha individuato un errore nel fixture Escape: il test impostava il keycode logico ma non quello fisico richiesto dalla mappatura. Il fixture è stato corretto senza cambiare la logica di gioco.
 - Godot 4.4.1 ha superato import/parsing, smoke test e regressione completa nella [run 52424290602](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52424290602), completed/success sul commit `461c266ea1e34420aa01d59dcf3bf6a86f3fa707`.
+- Estesi i test alle scelte pendenti della fotografa e dell'archivio: Indietro/Escape chiudono il pannello senza registrare o risolvere la scelta; alla riapertura le opzioni sono nuovamente disponibili. Verificato da [run 52424639990](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52424639990), completed/success sul commit `d71ab7868862072c4543324b0f3a2f87d9ee300b`.
 - La prova headless non sostituisce la verifica dei tasti e del comportamento Android su dispositivi reali.
 
 ## 2026-12-29 — Cancellazione input touch su sospensione e perdita focus
