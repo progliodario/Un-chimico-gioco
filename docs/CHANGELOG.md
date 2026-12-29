@@ -1,3 +1,10 @@
+## 2026-12-29 — Cancellazione input touch su sospensione e perdita focus
+
+- Il mondo ora cancella esplicitamente il puntatore del joystick e la direzione touch trasferita al protagonista quando riceve `NOTIFICATION_APPLICATION_PAUSED` o `NOTIFICATION_APPLICATION_FOCUS_OUT`.
+- Il salvataggio della posizione avviene prima della cancellazione; audio e comportamento di ripresa restano invariati.
+- La regressione inietta un dito attivo e una direzione residua, simula sia la sospensione dell'app sia la perdita del focus e verifica che entrambi gli stati siano azzerati.
+- La prova è headless: non sostituisce la verifica delle notifiche e del multitouch su Android fisico o Windows reale.
+
 ## 2026-12-29 — Rilascio esplicito del joystick durante le modalità modali
 
 - Aggiunto `cancel_input()` al joystick virtuale: rilascia il dito proprietario, lo stato mouse, la direzione e la posizione della manopola.

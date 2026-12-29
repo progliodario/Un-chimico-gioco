@@ -91,6 +91,7 @@ Non è necessario che due persone abbiano la stessa interpretazione. È necessar
 
 - Ascoltare ogni soundscape su speaker e cuffie; verificare loop, livelli, clipping, transizioni e priorità dei dialoghi.
 - Provare joystick e azione touch in multitouch, rilascio, perdita focus, sospensione e ripresa su almeno un Android reale identificato.
+- Sospensione dell'app e perdita del focus devono cancellare sia la proprietà del puntatore joystick sia il vettore touch già trasferito al protagonista; al ritorno, il movimento riparte soltanto da un nuovo input.
 - Verificare testo, contrasto, dimensioni, safe area e pannelli su più viewport.
 - Nell'archivio, verificare che intestazione, chiusura, schede e appunti restino raggiungibili su viewport landscape bassi; lo scroll deve adattarsi all'altezza disponibile senza comprimere il testo fino a renderlo illeggibile.
 - Verificare che tutti i controlli touch essenziali (ARCHIVIO, OSSERVA/PARLA, AVANTI/CHIUDI e scelte) abbiano bersagli di almeno 44 px per lato e siano raggiungibili senza sovrapposizioni o interferenze con le safe area.

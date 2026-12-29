@@ -134,9 +134,20 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_save_progress()
+			_cancel_exploration_input()
 			_set_soundscape_paused(true)
 		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
 			_set_soundscape_paused(false)
+
+
+func _cancel_exploration_input() -> void:
+	# A pause/focus transition can interrupt a held touch before its release
+	# reaches the joystick. Clear both the pointer owner and the player's
+	# movement vector; do not leave a stale direction for the next frame.
+	if is_instance_valid(hud_joystick):
+		hud_joystick.call("cancel_input")
+	if is_instance_valid(player):
+		player.call("set_touch_direction", Vector2.ZERO)
 		NOTIFICATION_WM_GO_BACK_REQUEST:
 			if is_instance_valid(notebook_panel) and notebook_panel.visible:
 				_toggle_notebook()

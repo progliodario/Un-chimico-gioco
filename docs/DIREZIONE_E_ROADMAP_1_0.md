@@ -207,7 +207,7 @@ Testo ad alto contrasto, dimensione leggibile, gerarchia stabile, informazioni m
 - Windows: WASD/frecce, E o Space per interagire/avanzare dove previsto, J archivio, Escape chiusura archivio, mouse per UI.
 - Un solo percorso di gestione per ogni azione; evitare callback duplicati e doppie attivazioni.
 - Il movimento si blocca nei dialoghi e si ripristina in ogni uscita.
-- Rilascio multitouch, perdita focus, sospensione e ripresa devono lasciare input valido. Quando archivio o dialogo nascondono il joystick, il puntatore proprietario e il vettore touch residuo vanno cancellati esplicitamente, senza dipendere dall'arrivo dell'evento di rilascio sul controllo nascosto.
+- Rilascio multitouch, perdita focus, sospensione e ripresa devono lasciare input valido. Quando archivio o dialogo nascondono il joystick, il puntatore proprietario e il vettore touch residuo vanno cancellati esplicitamente, senza dipendere dall'arrivo dell'evento di rilascio sul controllo nascosto. Anche le notifiche di sospensione dell'app e perdita focus devono azzerare il puntatore e la direzione touch del protagonista; il rientro richiede un nuovo gesto.
 - Salvataggi con versione, backup, recupero e migrazioni esplicite; provare salvataggio, chiusura e ripresa reali.
 - Nessun supporto Android/Windows dichiarato prima di export e avvio verificati.
 
