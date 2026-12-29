@@ -1524,6 +1524,10 @@ func _run_photo_sequence_test() -> void:
 
 	world.call("_start_npc_dialogue", "barista")
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
+	if bool(world.get("hud_hint_panel").visible) or bool(world.get("hud_joystick").visible) or bool(world.get("interact_button").visible):
+		push_error("I controlli di esplorazione restano visibili durante il dialogo modale.")
+		quit(1)
+		return
 	var keyboard_interact := InputEventKey.new()
 	keyboard_interact.physical_keycode = KEY_E
 	keyboard_interact.pressed = true
@@ -1573,6 +1577,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	if bool(player.get("input_locked")):
 		push_error("Il movimento del protagonista resta bloccato dopo il dialogo.")
+		quit(1)
+		return
+	if not bool(world.get("hud_hint_panel").visible) or not bool(world.get("hud_joystick").visible) or not bool(world.get("interact_button").visible):
+		push_error("La chiusura del dialogo non ripristina i controlli di esplorazione.")
 		quit(1)
 		return
 	var notes_after_barista: Array = world.get("notes")
@@ -2007,6 +2015,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	world.call("_interact")
 	var ending_lines: Array = world.get("dialogue_lines")
+	if bool(world.get("hud_hint_panel").visible) or bool(world.get("hud_joystick").visible) or bool(world.get("interact_button").visible):
+		push_error("I controlli di esplorazione restano visibili durante la scelta conclusiva.")
+		quit(1)
+		return
 	if not bool(world.get("dialogue_panel").visible) or str(world.get("dialogue_speaker_label").text) != "CIÒ CHE RESTA" or ending_lines.size() != 3:
 		push_error("La scena conclusiva non presenta il quarto movimento narrativo.")
 		quit(1)

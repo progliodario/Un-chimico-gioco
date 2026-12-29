@@ -687,6 +687,7 @@ func _start_npc_dialogue(npc_id: String) -> void:
 	dialogue_button.text = "AVANTI" if dialogue_lines.size() > 1 else "CHIUDI"
 	dialogue_panel.visible = true
 	player.call("set_input_locked", true)
+	_update_nearby()
 
 
 func _resolve_photographer_choice(show_photo: bool) -> void:
@@ -792,6 +793,7 @@ func _start_archive_ending() -> void:
 	dialogue_button.text = "AVANTI"
 	dialogue_panel.visible = true
 	player.call("set_input_locked", true)
+	_update_nearby()
 
 
 func _resolve_archive_choice(choice: String) -> void:
@@ -1211,7 +1213,12 @@ func _npc_belongs_to_current_space(npc: Node2D) -> bool:
 func _update_nearby() -> void:
 	if not is_instance_valid(player):
 		return
-	if is_instance_valid(notebook_panel) and notebook_panel.visible:
+	if (
+		(is_instance_valid(notebook_panel) and notebook_panel.visible)
+		or (is_instance_valid(dialogue_panel) and dialogue_panel.visible)
+	):
+		# Reading and dialogue are modal: hide world navigation and interaction
+		# controls so they cannot compete with the active panel or accept stray taps.
 		hud_hint_panel.visible = false
 		hud_joystick.visible = false
 		interact_button.visible = false
