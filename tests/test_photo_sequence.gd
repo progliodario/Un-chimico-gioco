@@ -285,6 +285,23 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ripristino del focus non riattiva entrambi i soundscape.")
 		quit(1)
 		return
+	# After focus returns, a fresh pointer can acquire the joystick and release
+	# cleanly; the interrupted finger is never resurrected.
+	var resumed_touch := InputEventScreenTouch.new()
+	resumed_touch.index = 14
+	resumed_touch.position = lifecycle_joystick.size * 0.5 + Vector2(30, 0)
+	resumed_touch.pressed = true
+	lifecycle_joystick.call("_gui_input", resumed_touch)
+	if int(lifecycle_joystick.get("active_touch")) != 14 or (lifecycle_joystick.get("direction") as Vector2).is_zero_approx() or lifecycle_player.get("touch_direction") == Vector2.ZERO:
+		push_error("Dopo il ripristino del focus il joystick non accetta un nuovo tocco.")
+		quit(1)
+		return
+	resumed_touch.pressed = false
+	lifecycle_joystick.call("_gui_input", resumed_touch)
+	if int(lifecycle_joystick.get("active_touch")) != -1 or lifecycle_joystick.get("direction") != Vector2.ZERO or lifecycle_player.get("touch_direction") != Vector2.ZERO:
+		push_error("Il joystick non rilascia correttamente il nuovo tocco dopo il ripristino del focus.")
+		quit(1)
+		return
 	# Interrupt a crossfade after the incoming bed has become louder. The
 	# transition must reuse the quieter player and leave exactly two live beds.
 	world.call("_update_soundscape", true)
