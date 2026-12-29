@@ -1220,6 +1220,8 @@ func _update_nearby() -> void:
 		# Reading and dialogue are modal: hide world navigation and interaction
 		# controls so they cannot compete with the active panel or accept stray taps.
 		hud_hint_panel.visible = false
+		if is_instance_valid(hud_joystick):
+			hud_joystick.call("cancel_input")
 		hud_joystick.visible = false
 		interact_button.visible = false
 		return

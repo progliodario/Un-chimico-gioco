@@ -57,8 +57,17 @@ func _draw() -> void:
 	draw_arc(center + knob_position, radius * 0.43, 0, TAU, 32, Color("#f0e5d1", 0.75), 2.0)
 
 
+func cancel_input() -> void:
+	# A modal panel can hide this Control while a finger or mouse button is
+	# still held. Release ownership explicitly so the next interaction can
+	# acquire a fresh pointer even if the old release is never delivered.
+	if active_touch == -1 and not mouse_active and direction == Vector2.ZERO and knob_position == Vector2.ZERO:
+		return
+	active_touch = -1
+	mouse_active = false
+	_set_direction(Vector2.ZERO)
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		active_touch = -1
-		mouse_active = false
-		_set_direction(Vector2.ZERO)
+		cancel_input()

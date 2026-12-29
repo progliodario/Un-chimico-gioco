@@ -1522,8 +1522,22 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 
+	var modal_joystick: Control = world.get("hud_joystick")
+	var modal_touch := InputEventScreenTouch.new()
+	modal_touch.index = 4
+	modal_touch.position = Vector2(144, 72)
+	modal_touch.pressed = true
+	modal_joystick.call("_gui_input", modal_touch)
+	if int(modal_joystick.get("active_touch")) != 4 or (modal_joystick.get("direction") as Vector2).length() < 0.9:
+		push_error("Il joystick non acquisisce il dito di prova prima del dialogo.")
+		quit(1)
+		return
 	world.call("_start_npc_dialogue", "barista")
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
+	if int(modal_joystick.get("active_touch")) != -1 or modal_joystick.get("direction") != Vector2.ZERO or player.get("touch_direction") != Vector2.ZERO:
+		push_error("L'apertura del dialogo non cancella la proprietà del dito e la direzione touch residua.")
+		quit(1)
+		return
 	if bool(world.get("hud_hint_panel").visible) or bool(world.get("hud_joystick").visible) or bool(world.get("interact_button").visible):
 		push_error("I controlli di esplorazione restano visibili durante il dialogo modale.")
 		quit(1)
@@ -1583,6 +1597,19 @@ func _run_photo_sequence_test() -> void:
 		push_error("La chiusura del dialogo non ripristina i controlli di esplorazione.")
 		quit(1)
 		return
+	# A new pointer must be accepted after the modal panel closes, even if the
+	# previous finger's release was swallowed while the joystick was hidden.
+	var fresh_modal_touch := InputEventScreenTouch.new()
+	fresh_modal_touch.index = 9
+	fresh_modal_touch.position = Vector2(144, 72)
+	fresh_modal_touch.pressed = true
+	modal_joystick.call("_gui_input", fresh_modal_touch)
+	if int(modal_joystick.get("active_touch")) != 9 or (modal_joystick.get("direction") as Vector2).length() < 0.9:
+		push_error("Il joystick non accetta un nuovo dito dopo la chiusura del dialogo.")
+		quit(1)
+		return
+	fresh_modal_touch.pressed = false
+	modal_joystick.call("_gui_input", fresh_modal_touch)
 	var notes_after_barista: Array = world.get("notes")
 	if notes_after_barista.size() != 5 or not str(notes_after_barista[4]).contains("18:10"):
 		push_error("La conversazione del barista non aggiunge il suo appunto conclusivo.")
