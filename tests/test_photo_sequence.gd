@@ -1614,6 +1614,34 @@ func _run_photo_sequence_test() -> void:
 		push_error("L'archivio può sovrapporsi a un dialogo o rimuovere il blocco del protagonista.")
 		quit(1)
 		return
+	var notes_before_back: Array = (world.get("notes") as Array).duplicate()
+	world.call("_notification", Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	if dialogue_panel.visible or bool(player.get("input_locked")) or bool(world.get("talked_to").get("barista", false)) or world.get("notes") != notes_before_back:
+		push_error("Il comando Indietro non chiude il dialogo senza registrare una conversazione incompleta.")
+		quit(1)
+		return
+	if not bool(world.get("hud_joystick").visible) or not bool(world.get("interact_button").visible):
+		push_error("Il comando Indietro non ripristina i controlli dopo aver chiuso il dialogo.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "barista")
+	if not dialogue_panel.visible or int(world.get("dialogue_index")) != 0 or not bool(player.get("input_locked")):
+		push_error("Il dialogo non può essere riaperto dall'inizio dopo l'uso del comando Indietro.")
+		quit(1)
+		return
+	var escape_dismiss := InputEventKey.new()
+	escape_dismiss.keycode = KEY_ESCAPE
+	escape_dismiss.pressed = true
+	world.call("_unhandled_input", escape_dismiss)
+	if dialogue_panel.visible or bool(player.get("input_locked")) or bool(world.get("talked_to").get("barista", false)) or world.get("notes") != notes_before_back:
+		push_error("Escape non chiude il dialogo preservando lo stato della conversazione incompleta.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "barista")
+	if not dialogue_panel.visible or int(world.get("dialogue_index")) != 0 or not bool(player.get("input_locked")):
+		push_error("Il dialogo non può essere riaperto dall'inizio dopo Escape.")
+		quit(1)
+		return
 	if not dialogue_panel.visible:
 		push_error("Il dialogo del barista non apre il pannello conversazione.")
 		quit(1)

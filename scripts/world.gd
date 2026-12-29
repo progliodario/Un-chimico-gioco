@@ -104,6 +104,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).echo:
 		return
+	if is_instance_valid(dialogue_panel) and dialogue_panel.visible and event.is_action_pressed("archive_close"):
+		_dismiss_dialogue()
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(notebook_panel) and notebook_panel.visible and event.is_action_pressed("archive_close"):
 		_toggle_notebook()
 		get_viewport().set_input_as_handled()
@@ -139,12 +143,34 @@ func _notification(what: int) -> void:
 		NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN:
 			_set_soundscape_paused(false)
 		NOTIFICATION_WM_GO_BACK_REQUEST:
-			if is_instance_valid(notebook_panel) and notebook_panel.visible:
+			if is_instance_valid(dialogue_panel) and dialogue_panel.visible:
+				_dismiss_dialogue()
+			elif is_instance_valid(notebook_panel) and notebook_panel.visible:
 				_toggle_notebook()
 			else:
 				_save_progress()
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			_save_progress()
+
+
+func _dismiss_dialogue() -> void:
+	if not is_instance_valid(dialogue_panel) or not dialogue_panel.visible:
+		return
+	# Back/Escape dismisses the modal without resolving a pending choice or
+	# recording an unfinished conversation as completed. The player can reopen
+	# the conversation later and read it from the beginning.
+	dialogue_panel.visible = false
+	dialogue_choice_container.visible = false
+	dialogue_button.visible = true
+	dialogue_choice_available = false
+	dialogue_choice_resolved = false
+	dialogue_lines.clear()
+	dialogue_index = 0
+	dialogue_npc_id = ""
+	if is_instance_valid(player):
+		player.call("set_input_locked", false)
+	_save_progress()
+	_update_nearby()
 
 
 func _cancel_exploration_input() -> void:

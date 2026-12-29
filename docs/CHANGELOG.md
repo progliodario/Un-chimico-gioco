@@ -1,3 +1,11 @@
+## 2026-12-29 — Chiusura dei dialoghi con Indietro ed Escape
+
+- Il comando Indietro di Android ora chiude prima il dialogo attivo; soltanto in assenza di dialogo chiude l'archivio o salva lo stato.
+- Escape applica lo stesso comportamento su Windows.
+- La chiusura anticipata non registra il dialogo come completato, non aggiunge una testimonianza incompleta e non risolve una scelta pendente. Il dialogo può essere riaperto dall'inizio.
+- Aggiunta regressione per entrambe le vie di chiusura, il ripristino del movimento e la riapertura del dialogo.
+- Verifica Godot 4.4.1 in CI in attesa; la prova headless non sostituisce la verifica dei tasti e del comportamento Android su dispositivi reali.
+
 ## 2026-12-29 — Cancellazione input touch su sospensione e perdita focus
 
 - Il mondo ora cancella esplicitamente il puntatore del joystick e la direzione touch trasferita al protagonista quando riceve `NOTIFICATION_APPLICATION_PAUSED` o `NOTIFICATION_APPLICATION_FOCUS_OUT`.
