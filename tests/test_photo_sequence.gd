@@ -1728,6 +1728,23 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il tasto 3 seleziona un'opzione non disponibile nel dialogo della fotografa.")
 		quit(1)
 		return
+	var notes_before_photographer_back: Array = (world.get("notes") as Array).duplicate()
+	var escape_photographer := InputEventKey.new()
+	escape_photographer.keycode = KEY_ESCAPE
+	escape_photographer.physical_keycode = KEY_ESCAPE
+	escape_photographer.pressed = true
+	world.call("_unhandled_input", escape_photographer)
+	if dialogue_panel.visible or not choice_container.visible == false or (world.get("visited") as Dictionary).has("photographer_choice") or world.get("notes") != notes_before_photographer_back:
+		push_error("Escape risolve o registra impropriamente una scelta della fotografa non ancora effettuata.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "photographer")
+	for _line in range(2):
+		world.call("_advance_dialogue")
+	if not dialogue_panel.visible or not bool(world.get("dialogue_choice_available")) or not choice_container.visible:
+		push_error("La scelta della fotografa non può essere ripresa dopo aver chiuso il dialogo.")
+		quit(1)
+		return
 	var legacy_shown_note := "Hai mostrato la fotografia alla fotografa. Ha riconosciuto il cestino di vimini della bicicletta di Lidia."
 	var notes_before_shown_choice: Array = (world.get("notes") as Array).duplicate()
 	notes_before_shown_choice.append(legacy_shown_note)
@@ -2195,6 +2212,20 @@ func _run_photo_sequence_test() -> void:
 			push_error("Le opzioni del finale non si aprono prima della scelta: " + str(choice_case["value"]))
 			quit(1)
 			return
+		if int(choice_case["index"]) == 1:
+			var notes_before_ending_back: Array = (world.get("notes") as Array).duplicate()
+			world.call("_notification", Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+			if dialogue_panel.visible or bool(ending_choices.visible) or (world.get("visited") as Dictionary).has("archive_ending_choice") or world.get("notes") != notes_before_ending_back:
+				push_error("Indietro risolve o registra impropriamente la scelta finale ancora pendente.")
+				quit(1)
+				return
+			world.call("_start_archive_ending")
+			for _line in range(3):
+				world.call("_advance_dialogue")
+			if not dialogue_panel.visible or not bool(ending_choices.visible):
+				push_error("La scelta finale non può essere ripresa dopo aver chiuso il dialogo.")
+				quit(1)
+				return
 		var keyboard_final_choice := InputEventKey.new()
 		keyboard_final_choice.physical_keycode = KEY_2 if int(choice_case["index"]) == 1 else KEY_3
 		keyboard_final_choice.pressed = true
