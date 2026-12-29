@@ -1734,7 +1734,7 @@ func _run_photo_sequence_test() -> void:
 	escape_photographer.physical_keycode = KEY_ESCAPE
 	escape_photographer.pressed = true
 	world.call("_unhandled_input", escape_photographer)
-	if dialogue_panel.visible or not choice_container.visible == false or (world.get("visited") as Dictionary).has("photographer_choice") or world.get("notes") != notes_before_photographer_back:
+	if dialogue_panel.visible or choice_container.visible or (world.get("visited") as Dictionary).has("photographer_choice") or world.get("notes") != notes_before_photographer_back:
 		push_error("Escape risolve o registra impropriamente una scelta della fotografa non ancora effettuata.")
 		quit(1)
 		return
