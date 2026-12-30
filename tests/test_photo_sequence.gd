@@ -1748,8 +1748,9 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	await process_frame
-	await process_frame
-	if dialogue_scroll.get_v_scroll_bar().max_value > 0.0 and dialogue_scroll.scroll_vertical < int(dialogue_scroll.get_v_scroll_bar().max_value):
+	var choice_rect := choice_container.get_global_rect()
+	var dialogue_view_rect := dialogue_scroll.get_global_rect()
+	if not dialogue_view_rect.encloses(choice_rect):
 		push_error("Le scelte narrative non vengono portate nell'area visibile del dialogo scrollabile.")
 		quit(1)
 		return
