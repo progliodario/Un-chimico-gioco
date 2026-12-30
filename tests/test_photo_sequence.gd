@@ -64,11 +64,16 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 		Vector2(width + interact_button.offset_left, height + interact_button.offset_top),
 		Vector2(interact_button.offset_right - interact_button.offset_left, interact_button.offset_bottom - interact_button.offset_top)
 	)
-	for control_rect in [hint_rect, joystick_rect, interact_rect]:
+	for control_rect in [joystick_rect, interact_rect]:
 		if not safe_rect.encloses(control_rect):
 			return "un controllo principale esce dall'area sicura"
-	if hint_rect.intersects(joystick_rect) or hint_rect.intersects(interact_rect):
-		return "il suggerimento centrale si sovrappone ai controlli touch"
+	if hint_panel.visible:
+		if not safe_rect.encloses(hint_rect):
+			return "il suggerimento esce dall'area sicura"
+		if hint_rect.intersects(joystick_rect) or hint_rect.intersects(interact_rect):
+			return "il suggerimento centrale si sovrappone ai controlli touch"
+	if viewport_size.y < 208.0 and hint_panel.visible:
+		return "il suggerimento deve lasciare spazio ai controlli sui viewport molto bassi"
 	if joystick_rect.intersects(interact_rect):
 		return "joystick e pulsante azione si sovrappongono"
 

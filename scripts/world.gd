@@ -62,6 +62,7 @@ var soundscape_tween: Tween
 var active_soundscape := ""
 var hud_top_panel: PanelContainer
 var hud_hint_panel: PanelContainer
+var hud_hint_available_for_viewport := true
 var hud_notebook_button: Button
 var hud_joystick: Control
 
@@ -643,6 +644,8 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 	var available_width := maxf(220.0, width - inset_left - inset_right)
 	var available_height := maxf(180.0, height - inset_top - inset_bottom)
 	var compact := available_width < 760.0
+	var touch_control_size := maxf(88.0, minf(144.0, minf((available_width - 60.0) * 0.46, available_height * 0.38)))
+	hud_hint_available_for_viewport = available_height >= 208.0
 	var narrow := available_width < 390.0
 	var safe_center := Vector2(inset_left + available_width * 0.5, inset_top + available_height * 0.5)
 
@@ -663,15 +666,16 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 	hud_hint_panel.offset_left = hint_center_offset - hint_width * 0.5
 	hud_hint_panel.offset_right = hint_center_offset + hint_width * 0.5
 	if compact:
-		# On compact viewports, keep the hint clear of both touch controls.
-		hud_hint_panel.offset_top = -(inset_bottom + 236.0)
-		hud_hint_panel.offset_bottom = -(inset_bottom + 164.0)
+		# On compact viewports, place the hint in the narrow gap above the
+		# touch controls. It is hidden on very short screens with no safe gap.
+		hud_hint_panel.offset_top = -(inset_bottom + touch_control_size + 68.0)
+		hud_hint_panel.offset_bottom = -(inset_bottom + touch_control_size + 20.0)
 	else:
 		hud_hint_panel.offset_top = -(inset_bottom + 88.0)
 		hud_hint_panel.offset_bottom = -(inset_bottom + 14.0)
+	hud_hint_panel.visible = hud_hint_available_for_viewport
 	hint_label.add_theme_font_size_override("font_size", 12 if compact else 14)
 
-	var touch_control_size := maxf(88.0, minf(144.0, (available_width - 60.0) * 0.46))
 	hud_joystick.offset_left = inset_left + 12.0
 	hud_joystick.offset_top = -(inset_bottom + touch_control_size + 12.0)
 	hud_joystick.offset_right = inset_left + 12.0 + touch_control_size
@@ -1274,7 +1278,7 @@ func _update_nearby() -> void:
 		hud_joystick.visible = false
 		interact_button.visible = false
 		return
-	hud_hint_panel.visible = true
+	hud_hint_panel.visible = hud_hint_available_for_viewport
 	hud_joystick.visible = true
 	interact_button.visible = true
 	var nearest_npc: Node2D
