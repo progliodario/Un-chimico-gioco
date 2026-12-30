@@ -1589,7 +1589,22 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il joystick non acquisisce il dito di prova prima del dialogo.")
 		quit(1)
 		return
+	var dialogue_scroll: ScrollContainer = world.get("dialogue_scroll")
+	var dialogue_content: VBoxContainer = world.get("dialogue_content")
+	dialogue_content.custom_minimum_size.y = 900.0
+	await process_frame
+	if dialogue_scroll.get_v_scroll_bar().max_value <= 0.0:
+		push_error("Il fixture non produce un contenuto dialogo scrollabile per la regressione.")
+		quit(1)
+		return
+	dialogue_scroll.scroll_vertical = int(dialogue_scroll.get_v_scroll_bar().max_value)
 	world.call("_start_npc_dialogue", "barista")
+	if dialogue_scroll.scroll_vertical != 0:
+		push_error("Un nuovo dialogo eredita la posizione di scorrimento della conversazione precedente.")
+		quit(1)
+		return
+	dialogue_content.custom_minimum_size.y = 0.0
+	await process_frame
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
 	if int(modal_joystick.get("active_touch")) != -1 or modal_joystick.get("direction") != Vector2.ZERO or player.get("touch_direction") != Vector2.ZERO:
 		push_error("L'apertura del dialogo non cancella la proprietà del dito e la direzione touch residua.")
@@ -1730,6 +1745,11 @@ func _run_photo_sequence_test() -> void:
 	var choice_container: BoxContainer = world.get("dialogue_choice_container")
 	if not choice_container.visible:
 		push_error("Le due opzioni narrative non diventano visibili al termine del dialogo.")
+		quit(1)
+		return
+	await process_frame
+	if dialogue_scroll.get_v_scroll_bar().max_value > 0.0 and dialogue_scroll.scroll_vertical < int(dialogue_scroll.get_v_scroll_bar().max_value):
+		push_error("Le scelte narrative non vengono portate nell'area visibile del dialogo scrollabile.")
 		quit(1)
 		return
 	var invalid_photographer_choice := InputEventKey.new()
