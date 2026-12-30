@@ -2047,6 +2047,7 @@ func _run_photo_sequence_test() -> void:
 		return
 	var cinema_dialogue_state: Dictionary = world.get("visited")
 	cinema_dialogue_state["house_memory"] = true
+	cinema_dialogue_state.erase("station_clerk_memory")
 	cinema_dialogue_state["photographer_choice"] = "kept"
 	world.set("visited", cinema_dialogue_state)
 	var cinema_talked_state: Dictionary = world.get("talked_to")
