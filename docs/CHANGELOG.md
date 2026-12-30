@@ -4,7 +4,7 @@
 - Il passaggio alla battuta successiva e la visualizzazione degli epiloghi riportano il testo in alto.
 - Quando le opzioni narrative vengono mostrate, lo scroll viene portato alla zona delle scelte dopo l'aggiornamento del layout, così i pulsanti restano raggiungibili nei pannelli compatti.
 - La regressione forza un contenuto lungo, sposta lo scroll in fondo e verifica che una nuova conversazione lo riporti a zero; verifica inoltre che il rettangolo delle opzioni sia contenuto nel viewport scrollabile quando compare la scelta.
-- GitHub Actions [run 52789276711](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52789276711), completed/success sul commit `324153c93a59b3108291f6f1f50dd3510798dc0b`: import/parsing Godot 4.4.1, smoke test e regressione gameplay completi.
+- GitHub Actions [run 52789831645](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52789831645), completed/success sul commit `d0b77c791a420b01430a55c4ad56f73836aa558e`: import/parsing Godot 4.4.1, smoke test e regressione gameplay completi.
 - La prova resta headless: non sostituisce la verifica del gesto di scorrimento, della leggibilità e della precisione touch su un dispositivo reale. La Fase 1 resta aperta.
 
 ## 2026-12-30 — Dialoghi e HUD adattivi su landscape molto bassi
