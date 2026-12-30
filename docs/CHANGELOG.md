@@ -1,3 +1,13 @@
+## 2026-12-30 — Dialoghi e HUD adattivi su landscape molto bassi
+
+- I dialoghi sono ora contenuti in uno ScrollContainer verticale: quando il viewport non può mostrare contemporaneamente testo e opzioni, il pannello resta dentro l'area sicura e il contenuto può scorrere invece di essere tagliato fuori schermo.
+- L'altezza del pannello dialogo è limitata allo spazio realmente disponibile. Il joystick riduce la propria dimensione in base sia alla larghezza sia all'altezza del viewport.
+- Il suggerimento ambientale viene posizionato nello spazio libero sopra i controlli touch; viene nascosto sui viewport troppo bassi per evitare sovrapposizioni.
+- Aggiunte regressioni per 360×220, 360×180 e 389×220, oltre ai 14 viewport e sei profili safe-area già presenti.
+- Due run intermedie hanno rilevato prima una dichiarazione mancante nel fixture e poi l'uscita del suggerimento dall'area sicura; entrambi i problemi sono stati corretti.
+- GitHub Actions [run 52786821130](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52786821130), completed/success sul commit `fee0c2012de325e1ccba3d6f9ed7b7676182c183`: import/parsing Godot 4.4.1, smoke test e regressione gameplay completi.
+- Verifica headless della geometria e della struttura scrollabile; leggibilità effettiva, gesto di scorrimento touch e comportamento su dispositivi reali restano da provare in finestra e su hardware. La Fase 1 resta aperta.
+
 ## 2026-12-29 — Chiusura dei dialoghi con Indietro ed Escape
 
 - Il comando Indietro di Android ora chiude prima il dialogo attivo; soltanto in assenza di dialogo chiude l'archivio o salva lo stato.
