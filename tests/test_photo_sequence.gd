@@ -17,6 +17,8 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 	var dialogue_choice_container := world.get("dialogue_choice_container") as BoxContainer
 	var dialogue_button := world.get("dialogue_button") as Button
 	var dialogue_options: Array = [world.get("dialogue_show_photo_button"), world.get("dialogue_keep_photo_button"), world.get("dialogue_archive_button")]
+	var dialogue_scroll := world.get("dialogue_scroll") as ScrollContainer
+	var dialogue_content := world.get("dialogue_content") as VBoxContainer
 	if top_panel == null or archive_button == null or hint_panel == null or joystick == null or interact_button == null or dialogue_panel == null or archive_panel == null or dialogue_choice_container == null or dialogue_button == null:
 		return "manca uno dei controlli HUD attesi"
 
