@@ -116,7 +116,20 @@ func _on_viewport_size_changed(viewport_width: float = -1.0) -> void:
 		last_compact_layout = compact_layout
 		return
 	last_compact_layout = compact_layout
+	var scroll_bar := archive_scroll.get_v_scroll_bar()
+	var previous_max_scroll := maxf(scroll_bar.max_value - scroll_bar.page, 0.0)
+	var previous_scroll_ratio := scroll_bar.value / previous_max_scroll if previous_max_scroll > 0.0 else 0.0
 	_rebuild_entries()
+	call_deferred("_restore_archive_scroll_ratio", previous_scroll_ratio)
+
+
+func _restore_archive_scroll_ratio(scroll_ratio: float) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(archive_scroll):
+		return
+	var scroll_bar := archive_scroll.get_v_scroll_bar()
+	var max_scroll := maxf(scroll_bar.max_value - scroll_bar.page, 0.0)
+	archive_scroll.scroll_vertical = int(round(clampf(scroll_ratio, 0.0, 1.0) * max_scroll))
 
 
 func _layout_archive_for_viewport(viewport_size: Vector2) -> void:

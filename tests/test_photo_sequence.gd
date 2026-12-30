@@ -1237,7 +1237,28 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	var archive_notes_before_resize := archive_notes_label.text
+	# Force a long archive surface so the resize regression can observe a real
+	# scroll position instead of passing trivially with a one-screen fixture.
+	archive_notes_label.custom_minimum_size.y = 1400.0
+	await process_frame
+	var archive_scroll_bar := archive_scroll.get_v_scroll_bar()
+	var archive_scroll_max := maxf(archive_scroll_bar.max_value - archive_scroll_bar.page, 0.0)
+	if archive_scroll_max <= 100.0:
+		push_error("Il fixture dell'archivio non produce un contenuto sufficientemente lungo per verificare il ripristino dello scroll.")
+		quit(1)
+		return
+	archive_scroll.scroll_vertical = int(round(archive_scroll_max * 0.6))
+	var scroll_ratio_before_resize := float(archive_scroll.scroll_vertical) / archive_scroll_max
 	journal_panel.call("_on_viewport_size_changed", 480.0)
+	await process_frame
+	await process_frame
+	var compact_scroll_bar := archive_scroll.get_v_scroll_bar()
+	var compact_scroll_max := maxf(compact_scroll_bar.max_value - compact_scroll_bar.page, 0.0)
+	var compact_scroll_ratio := float(archive_scroll.scroll_vertical) / compact_scroll_max if compact_scroll_max > 0.0 else 0.0
+	if absf(compact_scroll_ratio - scroll_ratio_before_resize) > 0.08:
+		push_error("Il passaggio al layout compatto perde la posizione relativa di lettura nell'archivio.")
+		quit(1)
+		return
 	var compact_archive_card := archive_entries_container.get_child(0) as PanelContainer
 	if compact_archive_card == null or compact_archive_card.get_child_count() == 0 or not compact_archive_card.get_child(0) is VBoxContainer:
 		push_error("L'archivio non ricompone le schede in verticale quando il viewport entra nel breakpoint compatto.")
@@ -1248,6 +1269,15 @@ func _run_photo_sequence_test() -> void:
 		quit(1)
 		return
 	journal_panel.call("_on_viewport_size_changed", 1280.0)
+	await process_frame
+	await process_frame
+	var expanded_scroll_bar := archive_scroll.get_v_scroll_bar()
+	var expanded_scroll_max := maxf(expanded_scroll_bar.max_value - expanded_scroll_bar.page, 0.0)
+	var expanded_scroll_ratio := float(archive_scroll.scroll_vertical) / expanded_scroll_max if expanded_scroll_max > 0.0 else 0.0
+	if absf(expanded_scroll_ratio - scroll_ratio_before_resize) > 0.08:
+		push_error("Il ritorno al layout largo perde la posizione relativa di lettura nell'archivio.")
+		quit(1)
+		return
 	var expanded_archive_card := archive_entries_container.get_child(0) as PanelContainer
 	if expanded_archive_card == null or expanded_archive_card.get_child_count() == 0 or not expanded_archive_card.get_child(0) is HBoxContainer:
 		push_error("L'archivio non ripristina le schede affiancate quando il viewport torna largo.")
@@ -1257,6 +1287,7 @@ func _run_photo_sequence_test() -> void:
 		push_error("Il ritorno al layout largo modifica o perde le note dell'archivio.")
 		quit(1)
 		return
+	archive_notes_label.custom_minimum_size.y = 0.0
 	world.call("_toggle_notebook")
 	if journal_panel.visible or bool(player.get("input_locked")):
 		push_error("La chiusura dell'archivio prima di proseguire non ripristina il movimento.")
