@@ -30,6 +30,7 @@ var interact_button: Button
 var notebook_panel: PanelContainer
 var notebook_label: Label
 var dialogue_panel: PanelContainer
+var dialogue_scroll: ScrollContainer
 var dialogue_content: VBoxContainer
 var dialogue_speaker_label: Label
 var dialogue_text_label: Label
@@ -543,9 +544,17 @@ func _build_hud() -> void:
 	dialogue_panel.visible = false
 	dialogue_panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(dialogue_panel)
+	dialogue_scroll = ScrollContainer.new()
+	dialogue_scroll.name = "DialogueScroll"
+	dialogue_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dialogue_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dialogue_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	dialogue_scroll.follow_focus = true
+	dialogue_panel.add_child(dialogue_scroll)
 	dialogue_content = VBoxContainer.new()
+	dialogue_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dialogue_content.add_theme_constant_override("separation", 10)
-	dialogue_panel.add_child(dialogue_content)
+	dialogue_scroll.add_child(dialogue_content)
 	dialogue_speaker_label = Label.new()
 	dialogue_speaker_label.add_theme_font_size_override("font_size", 18)
 	dialogue_speaker_label.add_theme_color_override("font_color", Color("#e5cda7"))
@@ -684,7 +693,10 @@ func _layout_hud_for_viewport(viewport_size: Vector2, safe_insets := Vector4.ZER
 	var dialogue_center_offset_y := safe_center.y - height * 0.5
 	dialogue_panel.offset_left = dialogue_center_offset_x - dialogue_width * 0.5
 	dialogue_panel.offset_right = dialogue_center_offset_x + dialogue_width * 0.5
-	var dialogue_half_height := minf(180.0, maxf(132.0, available_height * 0.42)) if narrow else (96.0 if compact else 105.0)
+	# A short landscape viewport cannot display the full dialogue and stacked
+	# choices at once. Keep the modal inside the safe rectangle and let its
+	# content scroll instead of allowing the panel to extend off-screen.
+	var dialogue_half_height := minf(140.0, maxf(82.0, (available_height - 16.0) * 0.5)) if narrow else (minf(96.0, maxf(82.0, (available_height - 16.0) * 0.5)) if compact else 105.0)
 	dialogue_panel.offset_top = dialogue_center_offset_y - dialogue_half_height
 	dialogue_panel.offset_bottom = dialogue_center_offset_y + dialogue_half_height
 	dialogue_content.add_theme_constant_override("separation", 6 if narrow else 10)

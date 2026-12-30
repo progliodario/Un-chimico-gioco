@@ -76,8 +76,10 @@ func _hud_layout_issue(world: Node, viewport_size: Vector2, safe_insets := Vecto
 	)
 	if not safe_rect.encloses(dialogue_rect):
 		return "il pannello dialogo esce dall'area sicura"
-	if width < 390.0 and (dialogue_rect.size.y < 264.0 or dialogue_text_label_min_height(world) != 72.0):
-		return "il pannello dialogo stretto non riserva spazio per tre scelte touch impilate"
+	if dialogue_scroll == null or dialogue_content == null or dialogue_scroll.get_child_count() != 1 or dialogue_scroll.get_child(0) != dialogue_content:
+		return "il contenuto del dialogo non è contenuto nello scroll verticale"
+	if width < 390.0 and (dialogue_rect.size.y < 144.0 or dialogue_text_label_min_height(world) != 72.0):
+		return "il pannello dialogo stretto non conserva un'area minima leggibile e scrollabile"
 	return ""
 
 
@@ -427,7 +429,10 @@ func _run_photo_sequence_test() -> void:
 	# Validate UI geometry across compact Android, landscape and desktop viewports.
 	var hud_viewports: Array[Vector2] = [
 		Vector2(360, 640),
+		Vector2(360, 220),
+		Vector2(360, 180),
 		Vector2(389, 640),
+		Vector2(389, 220),
 		Vector2(390, 640),
 		Vector2(519, 320),
 		Vector2(520, 320),
