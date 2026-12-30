@@ -40,7 +40,7 @@ Per ogni area annotare:
 - tempi e ripetizioni del backtracking;
 - eventuali artefatti, flicker o elementi fuori schermo.
 
-Fotografare/salvare screenshot quando il problema è visivo; associare ogni problema a una procedura riproducibile.
+Verificare inoltre che, ridimensionando la finestra attraverso il breakpoint dell'archivio, la posizione di lettura resti riconoscibile e che il giocatore non perda il punto in cui stava leggendo. Fotografare/salvare screenshot quando il problema è visivo; associare ogni problema a una procedura riproducibile.
 
 ## 4. Prova di usabilità della vertical slice
 

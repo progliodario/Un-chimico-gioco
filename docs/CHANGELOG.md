@@ -1,3 +1,10 @@
+## 2026-12-30 — Continuità di lettura durante il reflow dell'archivio
+
+- Quando il viewport attraversa la soglia responsive di 520 px, l'archivio ricostruisce le schede nel layout compatto o largo preservando la posizione relativa di scorrimento. Il ripristino avviene dopo il passaggio di layout, usando la frazione della distanza scorsa rispetto alla distanza totale disponibile.
+- La regressione forza un archivio lungo, posiziona lo scroll al 60% e verifica che il rapporto resti entro una tolleranza dell'8% sia passando al layout compatto sia tornando al layout largo. Verifica inoltre che scheda e note restino presenti.
+- GitHub Actions [run 52845594912](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52845594912), completed/success sul commit `385c55b0cc2504ed9238771048e27ff3971b20de`: import/parsing Godot 4.4.1, smoke test e regressione completa.
+- La prova è headless e non dimostra fluidità percettiva, leggibilità o comportamento touch su un dispositivo reale. La Fase 1 resta aperta.
+
 ## 2026-12-30 — Ripristino dello scroll nei dialoghi e accesso alle scelte
 
 - L'apertura di ogni conversazione riparte dall'inizio del contenuto, senza ereditare la posizione di scorrimento precedente.
