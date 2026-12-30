@@ -1379,9 +1379,13 @@ func _run_photo_sequence_test() -> void:
 		return
 	for _line in range(marta_first_lines.size()):
 		world.call("_advance_dialogue")
+	if bool((world.get("visited") as Dictionary).get("station_clerk_memory", false)):
+		push_error("Il primo incontro generico con Marta viene registrato erroneamente come testimonianza della casa.")
+		quit(1)
+		return
 	world.call("_interact")
 	var marta_second_lines: Array = world.get("dialogue_lines")
-	if marta_second_lines.size() < 2 or not str(marta_second_lines[0]).contains("Lidia"):
+	if marta_second_lines.size() < 2 or not str(marta_second_lines[0]).contains("Lidia") or not str(marta_second_lines[1]).contains("due panini"):
 		push_error("Il secondo incontro di Marta non reagisce alla scoperta nella casa.")
 		quit(1)
 		return

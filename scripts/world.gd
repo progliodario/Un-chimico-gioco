@@ -928,7 +928,12 @@ func _advance_dialogue() -> void:
 		var closing_note := "RACCONTATO · " + str(dialogue_speaker_label.text) + " — «" + dialogue_lines[dialogue_lines.size() - 1] + "»"
 		if not notes.has(closing_note):
 			notes.append(closing_note)
-	if dialogue_npc_id == "station_clerk" and visited.has("house_memory"):
+	var delivered_house_testimony := false
+	for line in dialogue_lines:
+		if line.contains("due panini"):
+			delivered_house_testimony = true
+			break
+	if dialogue_npc_id == "station_clerk" and delivered_house_testimony:
 		visited["station_clerk_memory"] = true
 	_refresh_notebook()
 	_save_progress()
