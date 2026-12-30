@@ -1,3 +1,12 @@
+## 2026-12-30 — Ripristino dello scroll nei dialoghi e accesso alle scelte
+
+- L'apertura di ogni conversazione riparte dall'inizio del contenuto, senza ereditare la posizione di scorrimento precedente.
+- Il passaggio alla battuta successiva e la visualizzazione degli epiloghi riportano il testo in alto.
+- Quando le opzioni narrative vengono mostrate, lo scroll viene portato alla zona delle scelte dopo l'aggiornamento del layout, così i pulsanti restano raggiungibili nei pannelli compatti.
+- La regressione forza un contenuto lungo, sposta lo scroll in fondo e verifica che una nuova conversazione lo riporti a zero; verifica inoltre che il rettangolo delle opzioni sia contenuto nel viewport scrollabile quando compare la scelta.
+- GitHub Actions [run 52789276711](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52789276711), completed/success sul commit `324153c93a59b3108291f6f1f50dd3510798dc0b`: import/parsing Godot 4.4.1, smoke test e regressione gameplay completi.
+- La prova resta headless: non sostituisce la verifica del gesto di scorrimento, della leggibilità e della precisione touch su un dispositivo reale. La Fase 1 resta aperta.
+
 ## 2026-12-30 — Dialoghi e HUD adattivi su landscape molto bassi
 
 - I dialoghi sono ora contenuti in uno ScrollContainer verticale: quando il viewport non può mostrare contemporaneamente testo e opzioni, il pannello resta dentro l'area sicura e il contenuto può scorrere invece di essere tagliato fuori schermo.

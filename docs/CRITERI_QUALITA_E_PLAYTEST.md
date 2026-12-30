@@ -101,6 +101,7 @@ Non è necessario che due persone abbiano la stessa interpretazione. È necessar
 - Controllare la safe area effettiva del dispositivo (notch, camera frontale, gesture bar e system bars) e confrontarla con la geometria: i profili simulati in CI sono soltanto regressioni matematiche, non prova dell'integrazione Android/iOS.
 - Sui display stretti, verificare che le opzioni dialogo passino a una colonna, restino leggibili e non vengano tagliate dal bordo del pannello.
 - Sui viewport landscape molto bassi, verificare che il pannello dialogo resti nell'area sicura, che il contenuto possa scorrere fino a tutte le opzioni e che il suggerimento ambientale non si sovrapponga ai controlli touch; quando manca spazio sufficiente, il suggerimento può essere nascosto senza perdere l'azione contestuale.
+- Aprendo più conversazioni consecutive, verificare che ciascuna inizi dalla parte alta del testo; quando compaiono le scelte, controllare che tutti i pulsanti siano effettivamente visibili e raggiungibili senza dover indovinare dove scorrere. Ripetere la prova con testo lungo e viewport compatti.
 - Verificare che nessuna informazione dipenda soltanto dal colore.
 - Registrare frame time, memoria e caricamento su un Android di fascia media documentato; target 60 fps, nessun calo sostenuto sotto 30 fps.
 - Provare salvataggio, chiusura, riapertura e ripresa su una sessione reale.
