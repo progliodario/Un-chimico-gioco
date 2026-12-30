@@ -40,7 +40,7 @@ Per ogni area annotare:
 - tempi e ripetizioni del backtracking;
 - eventuali artefatti, flicker o elementi fuori schermo.
 
-Verificare inoltre che, ridimensionando la finestra attraverso il breakpoint dell'archivio, la posizione di lettura resti riconoscibile e che il giocatore non perda il punto in cui stava leggendo. Fotografare/salvare screenshot quando il problema è visivo; associare ogni problema a una procedura riproducibile.
+Verificare inoltre che, ridimensionando la finestra attraverso il breakpoint dell'archivio, la posizione di lettura resti riconoscibile e che il giocatore non perda il punto in cui stava leggendo. Per i dialoghi state-aware, variare l'ordine con cui si scoprono casa, cinema e fiume: una testimonianza deve comparire nell'archivio soltanto dopo essere stata effettivamente pronunciata e completata. Fotografare/salvare screenshot quando il problema è visivo; associare ogni problema a una procedura riproducibile.
 
 ## 4. Prova di usabilità della vertical slice
 

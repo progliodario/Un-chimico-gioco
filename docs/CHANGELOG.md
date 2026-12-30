@@ -1,3 +1,12 @@
+## 2026-12-30 — Attribuzione corretta della testimonianza di Marta
+
+- La memoria di Marta sulla casa (l'attesa di Lidia e i due panini) viene ora proposta prima delle reazioni successive al cinema o al fiume, se non è ancora stata raccontata.
+- Il flag `station_clerk_memory` viene salvato soltanto quando il dialogo effettivamente completato contiene la testimonianza dei due panini. Un primo incontro generico non può più generare una scheda archivio per parole mai pronunciate.
+- La regressione copre sia il primo incontro generico seguito dalla testimonianza sia un ordine alternativo in cui cinema e casa sono già stati scoperti: la testimonianza viene consegnata prima della reazione alla bobina, che resta disponibile all'incontro successivo.
+- Una prima esecuzione della regressione ha correttamente esposto l'assunzione errata del vecchio test: la memoria veniva marcata dopo il dialogo generico. La condizione è stata corretta e la suite ripetuta.
+- GitHub Actions [run 52846308990](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846308990), completed/success sul commit `f4c7869a534b09409a69ad3d7d2f31cf066eb355`: import/parsing Godot 4.4.1, smoke test e regressione completa.
+- La prova headless verifica stato e contenuto dei dialoghi, non la resa recitata o il ritmo percepito. La Fase 1 resta aperta.
+
 ## 2026-12-30 — Continuità di lettura durante il reflow dell'archivio
 
 - Quando il viewport attraversa la soglia responsive di 520 px, l'archivio ricostruisce le schede nel layout compatto o largo preservando la posizione relativa di scorrimento. Il ripristino avviene dopo il passaggio di layout, usando la frazione della distanza scorsa rispetto alla distanza totale disponibile.
