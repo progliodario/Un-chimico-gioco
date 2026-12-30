@@ -114,8 +114,10 @@ func _run_photo_sequence_test() -> void:
 	var dialogue_catalog = preload("res://scripts/dialogue_catalog.gd")
 	var marta_first: Dictionary = dialogue_catalog.get_dialogue("station_clerk", false, 3, {})
 	var marta_after_house: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true})
+	var marta_after_late_episodes: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true, "cinema_reel_stage": 2, "river_reflection_stage": 2})
+	var marta_after_house_testimony: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"house_memory": true, "station_clerk_memory": true, "cinema_reel_stage": 2})
 	var photographer_choice: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {})
-	var marta_after_river: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2})
+	var marta_after_river: Dictionary = dialogue_catalog.get_dialogue("station_clerk", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2, "station_clerk_memory": true})
 	var photographer_after_river: Dictionary = dialogue_catalog.get_dialogue("photographer", true, 3, {"cinema_reel_stage": 2, "river_reflection_stage": 2, "photographer_choice": "kept"})
 	if str(marta_first.get("speaker", "")) != "MARTA" or not str(marta_first.get("lines", [])[1]).contains("18:10"):
 		push_error("Il catalogo dialoghi non restituisce il primo incontro di Marta.")
@@ -123,6 +125,10 @@ func _run_photo_sequence_test() -> void:
 		return
 	if not str(marta_after_house.get("lines", [])[0]).contains("Lidia") or not bool(photographer_choice.get("choice_available", false)):
 		push_error("Il catalogo dialoghi non gestisce i contesti e la scelta della fotografa.")
+		quit(1)
+		return
+	if not str(marta_after_late_episodes.get("lines", [])[1]).contains("due panini") or not str(marta_after_house_testimony.get("lines", [])[0]).contains("pacco"):
+		push_error("La testimonianza di Marta deve precedere le reazioni agli episodi successivi e non deve ripetersi dopo essere stata registrata.")
 		quit(1)
 		return
 	if not str(marta_after_river.get("lines", [])[0]).contains("fiume") or not str(photographer_after_river.get("lines", [])[0]).contains("riflesso"):
@@ -2048,9 +2054,21 @@ func _run_photo_sequence_test() -> void:
 	cinema_talked_state["photographer"] = true
 	world.set("talked_to", cinema_talked_state)
 	world.call("_start_npc_dialogue", "station_clerk")
+	var marta_house_testimony_after_cinema: Array = world.get("dialogue_lines")
+	if marta_house_testimony_after_cinema.size() < 2 or not str(marta_house_testimony_after_cinema[1]).contains("due panini"):
+		push_error("Marta deve raccontare il ricordo della casa prima della reazione alla bobina, anche se il giocatore ha scoperto gli episodi in ordine diverso.")
+		quit(1)
+		return
+	for _line in range(marta_house_testimony_after_cinema.size()):
+		world.call("_advance_dialogue")
+	if not bool((world.get("visited") as Dictionary).get("station_clerk_memory", false)):
+		push_error("Il ricordo di Marta viene registrato senza aver completato la testimonianza dedicata.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "station_clerk")
 	var marta_after_cinema: Array = world.get("dialogue_lines")
 	if marta_after_cinema.is_empty() or not str(marta_after_cinema[0]).contains("registro"):
-		push_error("Marta non reagisce al nuovo riscontro della bobina.")
+		push_error("Dopo la testimonianza della casa Marta non reagisce al nuovo riscontro della bobina.")
 		quit(1)
 		return
 	for _line in range(marta_after_cinema.size()):

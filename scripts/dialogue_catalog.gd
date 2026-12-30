@@ -34,23 +34,24 @@ static func get_dialogue(npc_id: String, already_met: bool, photo_stage: int, vi
 						lines = ["Marta osserva le buste rimaste sul tavolo. «Hai preparato le buste soltanto per le immagini con un destinatario sostenuto da elementi attendibili. Per le altre non hai inventato un nome. I registri dovrebbero imparare da te»."]
 					"preserved":
 						lines = ["Marta sfiora il bordo di una scatola. «Custodire non vuol dire dimenticare. Vuol dire anche sapere quando non si ha il diritto di completare una frase»."]
+			elif already_met and visited.has("house_memory") and not visited.has("station_clerk_memory"):
+				# Deliver the one-time house testimony before later episode reactions.
+				# Otherwise the archive could record a memory the player never heard.
+				lines = [
+					"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
+					"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
+					"«Non so chi sia arrivato. Il registro segna soltanto che la sala d'attesa è rimasta aperta fino a tardi»."
+				]
 			elif already_met and int(visited.get("river_reflection_stage", 0)) >= 2:
 				lines = [
 					"Marta osserva le due ombre riflesse. «Nei registri non c'è il fiume. Non saprei nemmeno da quale parte cominciare a cercare».",
 					"«Se erano in due, forse uno aspettava l'altro. Ma non posso scriverlo in un registro come se l'avessi visto»."
 				]
-
 			elif already_met and int(visited.get("cinema_reel_stage", 0)) >= 2:
 				lines = [
 					"Marta cerca una riga nel registro. «Quel pacco non compare. Non era una spedizione, o nessuno lo ha mai preso in carico».",
 					"«Non so se fosse stato lasciato per chi doveva arrivare o per chi stava per partire».",
 					"«I registri non segnano le intenzioni. A volte nemmeno i nomi»."
-				]
-			elif already_met and visited.has("house_memory"):
-				lines = [
-					"Marta rilegge la ricevuta. «Lidia non aspettava quella corriera. Aspettava qualcuno che arrivasse da quella parte».",
-					"«Quella sera aveva comprato due panini, non uno. È un dettaglio sciocco, ma è quello che mi è rimasto».",
-					"«Non so chi sia arrivato. Il registro segna soltanto che la sala d'attesa è rimasta aperta fino a tardi»."
 				]
 			elif already_met:
 				lines = ["Marta sistema una pila di vecchi orari. «Le tabelle erano precise. Le attese, molto meno»."]
