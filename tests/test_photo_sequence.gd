@@ -1603,6 +1603,17 @@ func _run_photo_sequence_test() -> void:
 		push_error("Un nuovo dialogo eredita la posizione di scorrimento della conversazione precedente.")
 		quit(1)
 		return
+	dialogue_scroll.scroll_vertical = int(dialogue_scroll.get_v_scroll_bar().max_value)
+	world.call("_advance_dialogue")
+	if dialogue_scroll.scroll_vertical != 0:
+		push_error("Il cambio di battuta conserva la posizione di scorrimento precedente.")
+		quit(1)
+		return
+	world.call("_start_npc_dialogue", "barista")
+	if int(world.get("dialogue_index")) != 0 or dialogue_scroll.scroll_vertical != 0:
+		push_error("Il riavvio del dialogo di prova non ripristina la prima battuta.")
+		quit(1)
+		return
 	dialogue_content.custom_minimum_size.y = 0.0
 	await process_frame
 	var dialogue_panel: PanelContainer = world.get("dialogue_panel")
