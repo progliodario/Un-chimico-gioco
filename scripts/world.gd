@@ -902,14 +902,6 @@ func _reset_dialogue_scroll() -> void:
 		dialogue_scroll.scroll_horizontal = 0
 
 
-func _scroll_dialogue_to_bottom() -> void:
-	if not is_instance_valid(dialogue_scroll) or not dialogue_panel.visible:
-		return
-	await get_tree().process_frame
-	if is_instance_valid(dialogue_scroll) and dialogue_panel.visible:
-		dialogue_scroll.scroll_vertical = int(dialogue_scroll.get_v_scroll_bar().max_value)
-
-
 func _advance_dialogue() -> void:
 	if not dialogue_panel.visible:
 		return
@@ -922,7 +914,7 @@ func _advance_dialogue() -> void:
 	if dialogue_choice_available and not dialogue_choice_resolved:
 		dialogue_choice_container.visible = true
 		dialogue_button.visible = false
-		call_deferred("_scroll_dialogue_to_bottom")
+		dialogue_scroll.ensure_control_visible(dialogue_choice_container)
 		return
 	dialogue_panel.visible = false
 	player.call("set_input_locked", false)
