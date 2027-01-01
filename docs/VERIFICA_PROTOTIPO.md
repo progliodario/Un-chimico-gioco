@@ -189,5 +189,6 @@ Ogni voce verificata deve indicare un'evidenza riproducibile: run CI e commit pe
 
 ## Ultima verifica automatizzata
 
-- GitHub Actions [run 52216272538](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52216272538), completed/success sul commit `2389644bed4389267c3e431b989e83d894f8a67a`: import/parsing Godot 4.4.1, smoke test headless e regressione fotografica/salvataggi completati. La suite include il controllo del bersaglio touch 88×44 px per la chiusura dell'archivio.
-- Nel controller del protagonista è stata rimossa l'invalidazione canvas per-frame (`queue_redraw`) insieme all'override `_draw()` vuoto: animazioni e ombra sono gestite da nodi figli autonomi. La run 715 conferma l'assenza di regressioni nella suite, ma non misura FPS o frame time.
+- GitHub Actions [Godot validation #751](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846308990), completed/success sul commit `f4c7869a534b09409a69ad3d7d2f31cf066eb355`: Godot 4.4.1 ha completato import/parsing, smoke test headless e regressione della sequenza fotografica/salvataggi. La suite più recente include layout su 17 viewport, sei profili safe-area simulati, reset dello scroll nei dialoghi, visibilità delle scelte, continuità di lettura dell'archivio e ordine/consegna effettiva della testimonianza di Marta.
+- Workflow documentale [#107](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846599683), completed/success sul commit `1333fbec5d5deea3eda02ce4bf92087bb95b9c4b`.
+- Queste prove sono headless/documentali: non dimostrano rendering, leggibilità, touch su dispositivo, ascolto audio, FPS o frame time. La Fase 1 resta aperta.

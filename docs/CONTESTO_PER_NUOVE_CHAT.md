@@ -9,7 +9,7 @@ L'utente ha chiesto di procedere autonomamente e a lungo: scegliere la soluzione
 - Repository: https://github.com/progliodario/Un-chimico-gioco
 - Branch: `main` soltanto. Non creare branch o PR.
 - Motore: Godot 4.x, GDScript; CI attuale Godot 4.4.1.
-- CI separata: Godot per modifiche non documentali; workflow documentale per i collegamenti Markdown locali. Ultima verifica runtime: [run 52421312767](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52421312767), completed/success sul commit `3ebce0963708a85e0ff1a8fb2085fc185a2448ac`; Godot 4.4.1 ha superato import/parsing, smoke test e regressione completa, inclusa la cancellazione del dito proprietario del joystick quando il dialogo nasconde il controllo e la nuova acquisizione dopo la chiusura. Run 52417346268 copre modalità dialogo/finale; run 52219246201 safe area e conversione display→viewport; run 52217289322 dialoghi stretti e bersagli touch. Ultima verifica documentale registrata: run 52424478968, completed/success sul commit `135382bfd0a769343de9d23733db4269bf8a669e`; precede questo aggiornamento del contesto, quindi la nuova validazione dei collegamenti va verificata sulla run generata dal commit documentale corrente. Controllare sempre lo stato live.
+- CI separata: Godot per modifiche a codice/scene/asset e workflow documentale per i collegamenti Markdown locali. Ultima verifica runtime: [Godot validation #751](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846308990), completed/success sul commit `f4c7869a534b09409a69ad3d7d2f31cf066eb355`; Godot 4.4.1 ha completato import/parsing, smoke test headless e regressione della sequenza fotografica/salvataggi. La run include layout su 17 viewport e sei profili safe-area simulati, reset dello scroll nei dialoghi, visibilità delle scelte, continuità relativa di lettura dell'archivio e ordine/consegna effettiva della testimonianza di Marta. Ultima verifica documentale: [Documentation validation #107](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846599683), completed/success sul commit `1333fbec5d5deea3eda02ce4bf92087bb95b9c4b`. Sono due prove separate su SHA diversi. Controllare sempre lo stato live prima di ulteriori modifiche.
 - Piattaforme: Android prioritaria, Windows supportata.
 - Durata di riferimento: 2–3 ore per una prima partita attenta; non allungare il gioco con contenuti di riempimento.
 - Nome: **La luce latente**.
@@ -128,14 +128,14 @@ La Fase 0 automatizzata è superata. **La Fase 1 — verità visiva e usabilità
 
 ## Verifica e CI
 
-Verifica storica input/NPC: GitHub Actions [run 675](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175660228), completed/success sul commit `b32ac62ab7a986e09bc8194135318dac66d09238`; aveva verificato interazione NPC interna e una singola pressione `E`. Il suo risultato resta valido per quei casi, ma non è l'ultima verifica del repository. **Ultima verifica runtime attuale: run 715**, riportata nello snapshot sopra, con import/parsing, smoke test e regressione completa. La [run 674](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52175429495) aveva validato per prima la correzione NPC; la run 673 documentale è uno storico precedente.
+**Ultima verifica runtime:** [Godot validation #751](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52846308990), completata con successo sul commit `f4c7869a534b09409a69ad3d7d2f31cf066eb355`. Il job `headless-validation` ha completato download Godot 4.4.1, import/parsing, smoke test e regressione completa. La workflow documentale #107 è separata e ha superato i collegamenti locali sul commit `1333fbec5d5deea3eda02ce4bf92087bb95b9c4b`.
 
 Evidenze recenti specifiche:
 - [Run 667](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172414022): interazioni NPC vincolate allo spazio corretto.
 - [Run 670](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172710552): J/Escape/CHIUDI/Indietro Android e ripristino stato dell'archivio.
 - [Run 671](https://github.com/progliodario/Un-chimico-gioco/actions/runs/52172804693): documentazione e handoff aggiornati e importati nella CI.
 
-**Limiti:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout realmente leggibile, touch su dispositivo fisico, ascolto audio qualitativo, export o prestazioni su hardware. In questa sessione non è stata eseguita una prova grafica: nel container mancava l'eseguibile Godot e il display locale non era raggiungibile. Non dichiarare questi aspetti verificati.
+**Limiti:** CI headless non verifica resa grafica, giocabilità in finestra, collisioni percepite, layout realmente leggibile, touch su dispositivo fisico, ascolto audio qualitativo, installazione/avvio degli export o prestazioni su hardware. Nella sessione corrente non è stata eseguita una prova in finestra o su telefono: il gate visivo Fase 1 resta aperto. Non dichiarare questi aspetti verificati.
 
 ## Prossimo lavoro raccomandato
 

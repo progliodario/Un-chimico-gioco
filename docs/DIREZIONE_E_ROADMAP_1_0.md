@@ -383,7 +383,7 @@ Usare queste etichette con precisione:
 
 Una run CI prova soltanto ciò che esegue. Un nodo presente nella scena non dimostra che sia visibile, leggibile o piacevole. Una build generata non dimostra che sia installabile o stabile.
 
-## 15. Stato al 2026-12-28 e prossimi passi
+## 15. Stato al 2026-12-30 e prossimi passi
 
 **Stato:** prototipo tecnico con tre episodi fotografici prototipali e una prima decisione conclusiva interattiva. Fase 0 automatizzata superata; Fase 1 aperta e bloccante; Fasi 2–6 aperte. Non è vertical slice artistica, release candidate o 1.0.
 
